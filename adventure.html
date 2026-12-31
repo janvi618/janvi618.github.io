@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1e20">
+<title>The Lost Atlas · Momo’s Quest</title>
+<link rel="preload" href="assets/lost-atlas.webp" as="image">
+<link rel="stylesheet" href="adventure.css"><link rel="stylesheet" href="trials.css">
+<script defer src="weather.js"></script><script defer src="trials.js"></script>
+<script defer src="adventure.js"></script></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true" width="0" height="0">
+<symbol viewBox="0 0 24 24" id="map"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zm6-2v15m8-12v15"/></symbol>
+<symbol viewBox="0 0 24 24" id="book"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15M5 9q2-1 4 0m-4 4q2-1 4 0m6-4q2-1 4 0m-4 4q2-1 4 0"/></symbol>
+<symbol viewBox="0 0 24 24" id="lock"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v3"/></symbol>
+<symbol viewBox="0 0 24 24" id="paw"><ellipse cx="8" cy="6" rx="2" ry="3"/><ellipse cx="16" cy="6" rx="2" ry="3"/><ellipse cx="21" cy="11" rx="1.6" ry="2.4"/><ellipse cx="3" cy="11" rx="1.6" ry="2.4"/><path d="M8 13q4-5 8 0c8 9-1 7-4 6s-12 3-4-6Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="close"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol viewBox="0 0 24 24" id="stone"><path d="m12 1 9 11-9 11-9-11Zm0 5v12M7 12h10"/></symbol>
+<symbol viewBox="0 0 24 24" id="talk"><path d="M12 3C6 3 2 6 2 11q0 4 4 6l-1 5 6-3h1c6 0 10-3 10-8S18 3 12 3Z"/><path d="M7 11h.6m4 0h.6m4 0h.6"/></symbol>
+<symbol viewBox="0 0 24 24" id="star"><path d="m12 1 2.7 8.3L23 12l-8.3 2.7L12 23l-2.7-8.3L1 12l8.3-2.7Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="check"><path d="m4 13 5 5L20 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="bell"><path d="M4 16c4-4 0-12 8-12s4 8 8 12v1H4zm5 4q3 3 6 0M12 2v2"/></symbol>
+</svg>
+<main id="view"></main>
+<dialog id="panel" aria-labelledby="subject"><div id="inside"></div></dialog>
+<div role="status" id="alert"></div>
+<audio id="solo" src="assets/marigold.mp3" preload="none" loop></audio>
+</body></html>

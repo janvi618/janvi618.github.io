@@ -1,0 +1,220 @@
+/* The old study becomes the village's hidden-object room. */
+.relic-room {
+  --relic-paper:#fff7e5;
+  --relic-gold:#ffda92;
+  --relic-rule:#ffdc973b;
+  --relic-face:var(--vserif,Fraunces,Georgia,serif);
+  --relic-sans:var(--vsans,DM,Arial,sans-serif);
+  container-type:inline-size;
+  color:var(--relic-paper);
+  font-family:var(--relic-sans);
+  text-align:left;
+}
+.relic-room #museum {
+  display:block;
+  padding:0;
+  margin:0;
+  border:0;
+  background:transparent;
+  color:inherit;
+  --gold:var(--relic-gold);
+  --pale:#efe6d1;
+}
+.relic-room #museum .site-width {width:100%;max-width:none;margin:0}
+.relic-room #museum .ms-top {display:none}
+.relic-room #museum .ms-stage {
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+  grid-template-areas:"scene text" "key text";
+  column-gap:clamp(20px,3.6cqw,42px);
+  row-gap:16px;
+  align-items:start;
+}
+.relic-room #museum .ms-room {
+  grid-area:scene;
+  width:100%;
+  aspect-ratio:1586/992;
+  isolation:isolate;
+  margin:0;
+  border-radius:17px;
+  border:1px solid #ffd3957d;
+  box-shadow:0 12px 24px #0a0d1244;
+}
+.relic-room #museum .ms-room>img {display:block;object-fit:cover;width:100%;height:100%}
+.relic-room #museum .ms-room button[data-find] {
+  margin:0;padding:0;display:block;position:absolute;
+  min-width:38px;min-height:38px;
+  background:transparent;border:0;
+  outline-offset:-3px;
+  border-radius:16px;
+}
+.relic-room #museum .ms-room button[data-find]:hover{background:radial-gradient(#f9e29b40,transparent 70%)}
+.relic-room #museum .ms-room button[data-find] span {
+  border:1.5px solid var(--relic-gold);
+  background:#102b2af2;
+  color:var(--relic-gold);
+  width:clamp(24px,3.2cqw,35px);
+  box-shadow:0 0 0 3px #29190966,0 0 13px 3px #ffdb7380;
+}
+.relic-room #museum .ms-room button[data-icon=done] span {
+  color:#dbfff5;
+  background:#0d5d53;border-color:#92dacd;
+  box-shadow:0 1px 6px #1f0c0b96;
+}
+.relic-room #museum .ms-room button:is([aria-pressed=true],[data-icon=key],:hover,:focus-visible) span {
+  background:var(--relic-gold);border-color:#55350d;color:#19190c;
+  box-shadow:0 0 0 3px #ffe8ad99,0 0 20px #ffbf4a;
+}
+.relic-room #museum .ms-detail {grid-area:text;margin:0;align-self:center}
+.relic-room #museum .ms-progress {
+  display:flex;align-items:center;
+  border-bottom:1px solid var(--relic-rule);
+  padding-bottom:14px;margin:0 0 clamp(16px,2.4cqw,30px);
+}
+.relic-room #museum .ms-score {font:400 1rem/1.4 var(--relic-sans)}
+.relic-room #museum .ms-label {
+  font:700 .8rem/1.5 var(--relic-sans);
+  color:var(--relic-gold);letter-spacing:.12em;text-transform:uppercase;
+}
+.relic-room #museum .ms-meter {display:flex;align-items:center;gap:7px;padding-inline:3px}
+.relic-room #museum .ms-meter i {
+  display:block;width:9px;height:9px;
+  rotate:45deg;background:#fbf0d61c;
+  border:1px solid #fff1b862;border-radius:2px;
+}
+.relic-room #museum .ms-meter i.lit {background:var(--relic-gold);border-color:var(--relic-gold)}
+.relic-room.relic-full #museum .ms-meter i {background:#93edc3;border-color:#aafacb}
+.relic-room #museum #ms-reveal h3 {
+  color:var(--relic-paper);
+  font:400 clamp(1.83rem,3.6cqw,2.7rem)/1.06 var(--relic-face);
+  letter-spacing:-.038em;
+  margin:.3em 0 .4em;
+  text-wrap:balance;
+}
+.relic-room #museum #ms-reveal h3.ms-question {
+  font-size:clamp(1.5rem,2.6cqw,2rem);
+  line-height:1.16;
+}
+.relic-room #museum #ms-reveal p {
+  margin:0;
+  font:400 clamp(1rem,1.67cqw,1.1rem)/1.56 var(--relic-sans);
+  color:var(--pale);letter-spacing:0;text-wrap:pretty;
+}
+.relic-room #museum .ms-nav {
+  display:flex;gap:9px 18px;
+  margin-top:20px;align-items:center;flex-wrap:wrap;
+}
+.relic-room #museum .ms-nav button {
+  display:inline-flex;min-height:44px;align-items:center;
+  border:none;
+  color:var(--relic-paper);
+  font:700 1rem/1.3 var(--relic-sans);
+}
+.relic-room #museum .ms-nav .ms-action {
+  background:var(--relic-gold);
+  color:#0b2325;padding:11px 19px;border-radius:60px;
+}
+.relic-room #museum .ms-nav button.ms-more {
+  padding:4px 0;background:none;
+  text-decoration:underline;text-underline-offset:.32em;text-decoration-color:#f3d7a882;
+}
+.relic-room #museum .ms-nav .ms-action:hover {background:var(--relic-paper)}
+.relic-room #museum .ms-nav .ms-more:hover {color:var(--relic-gold)}
+.relic-room .relic-key {
+  grid-area:key;display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1fr);
+  align-items:center;gap:8px;
+  color:var(--relic-paper);
+  border-block:1px solid var(--relic-rule);
+  padding-block:14px;
+}
+.relic-room .relic-part {
+  display:flex;align-items:center;gap:clamp(5px,1cqw,12px);
+  color:#f4eedcbd;
+  font:400 .82rem/1.3 var(--relic-sans);
+}
+.relic-room .relic-part i {
+  flex:none;
+  display:grid;place-items:center;
+  width:clamp(34px,4.35cqw,50px);aspect-ratio:1;
+  border-radius:50%;
+  border:1.5px dashed #ffe0a985;
+  background:#0b202477;
+}
+.relic-room .relic-part:not(.filled) i:before {content:'?';font:italic 1.4rem/1 var(--relic-face);color:var(--relic-gold)}
+.relic-room .relic-part.filled i {
+  border:2px solid var(--relic-gold);
+  box-shadow:0 0 0 3px #ffd98a1f;
+  animation:relic-arrive .48s ease-out;
+}
+.relic-room .relic-part b {
+  display:block;
+  color:var(--relic-paper);
+  font:700 .95rem/1.35 var(--relic-sans);
+  margin-top:2px;
+}
+.relic-room .relic-part:not(.filled) b {color:#f4eedc99;font-weight:400}
+.relic-room #museum button.relic-chest {
+  justify-self:end;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--relic-rule);
+  background:#0b202477;
+  font:700 .95rem/1.25 var(--relic-sans);
+  color:var(--relic-gold);
+  min-width:74px;
+  min-height:46px;
+  padding:7px 12px;
+  border-radius:14px;
+  gap:8px;
+}
+.relic-room #museum .relic-chest svg {width:21px;height:21px;flex:none}
+.relic-room #museum .relic-key.ready .relic-chest {
+  color:#19221c;
+  background:var(--relic-gold);
+  border-color:var(--relic-gold);
+}
+.relic-room .ready .relic-chest svg path:first-of-type {transform:translateY(-3px) rotate(-13deg);transform-origin:8px 10px}
+.relic-room #museum .relic-key.ready .relic-chest:hover {background:var(--relic-paper)}
+.relic-room #museum .relic-key.opened .relic-chest {background:#16403a;color:#dcfff4;border-color:#8bd8c5}
+.relic-room #museum .relic-key.opened .relic-chest:hover {background:#285b50}
+.relic-room.relic-revealed #museum [data-find=drawer]:after {
+  content:'';position:absolute;
+  inset:0;border-radius:12px;
+  box-shadow:inset 0 0 20px #ffdc8e;
+  animation:relic-shine .85s ease-out both;pointer-events:none;
+}
+@keyframes relic-arrive {from{scale:.62;transform:rotate(-30deg);opacity:.5}65%{scale:1.08}}
+@keyframes relic-shine {from{opacity:0}33%{opacity:1}to{opacity:.28}}
+@container (max-width:880px) {
+ .relic-room .relic-part {flex-direction:column;text-align:center}
+ .relic-room #museum button.relic-chest {flex-direction:column;gap:4px;padding:8px 5px;font-size:.86rem;min-width:0;width:100%}
+}
+@container (max-width:760px) {
+ .relic-room #museum .ms-stage {
+   grid-template-areas:"scene" "key" "text";
+   grid-template-columns:minmax(0,1fr);
+   row-gap:14px;
+ }
+ .relic-room #museum .ms-detail {width:100%;margin:0}
+ .relic-room #museum .ms-progress {padding-bottom:0;border:none;margin-bottom:12px}
+ .relic-room .relic-key {gap:4px;padding-block:10px}
+ .relic-room #museum .ms-nav {margin-top:13px}
+ .relic-room #museum .ms-room {border-radius:12px}
+ .relic-room #museum .ms-room button[data-find] span {width:22px}
+ .relic-room .relic-part {gap:3px}
+ .relic-room .relic-part b {font-size:.88rem}
+ .relic-room #museum .ms-room button[data-find=robot] {max-width:15%}
+ .relic-room #museum .ms-room button[data-find=drawer] {max-height:22%}
+}
+@container (max-width:420px) {
+ .relic-room .relic-part:not(.filled) b {display:none}
+ .relic-room #museum .ms-meter {gap:5px}
+ .relic-room #museum .ms-meter i {width:8px;height:8px}
+ .relic-room #museum #ms-reveal h3 {font-size:1.66rem}
+ .relic-room #museum #ms-reveal h3.ms-question {font-size:1.42rem}
+ .relic-room #museum .ms-room button[data-find] span {width:20px}
+ .relic-room #museum .ms-room button[data-find=robot] span {left:73%}
+}
+@media(prefers-reduced-motion:reduce) {
+ .relic-room *,.relic-room :after {animation:none!important;transition:none!important}
+}

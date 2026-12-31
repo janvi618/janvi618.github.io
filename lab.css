@@ -1,0 +1,102 @@
+/* The lab runs entirely inside the portfolio reader. */
+.jlab{color:var(--ink);background:var(--paper);font:400 1rem/1.47 var(--sans,DM,sans-serif);text-align:left;isolation:isolate;container-type:inline-size}
+.jlab *{box-sizing:border-box}
+.jlab .jl-layout{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr)}
+.jlab .jl-copy{padding:clamp(22px,4cqw,42px);min-width:0;align-self:center}
+.jlab :is(p,h2,h3,figure){padding:0;margin:0}
+.jlab h2#story-title{font:400 clamp(2.2rem,5.2cqw,3.65rem)/1 var(--serif,Fraunces,Georgia,serif);letter-spacing:-.045em;text-wrap:balance;margin-bottom:.34em;color:var(--ink)}
+.jlab h3{font:400 1.55rem/1.14 var(--serif,Fraunces,Georgia,serif);letter-spacing:-.025em;margin:10px 0 6px;color:var(--ink)}
+.jlab p{font:inherit;color:inherit;max-width:56ch}
+.jlab p+p{margin-top:10px}
+.jlab .jl-fine{margin-top:16px;color:#654958;font-size:.875rem;line-height:1.46}
+.jlab .jl-fine a{color:#822438;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.jlab .jl-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.jlab button{padding:10px 16px;min-height:44px;box-sizing:border-box;border-radius:24px;cursor:pointer;font:700 .94rem/1.25 var(--sans,DM,sans-serif);background:#fffdf6;color:var(--ink);border:1.5px solid #523446;transition:background .18s,transform .18s,box-shadow .18s;letter-spacing:0;text-align:center;max-width:100%}
+.jlab button[disabled]{opacity:.45;cursor:default}
+.jlab :is(button,a,input,[tabindex]):focus-visible{outline:3px solid #357ac5;outline-offset:3px}
+.jlab button.jl-main,.jlab button[aria-pressed=true]{background:var(--ink);color:#fff8e9}
+@media (hover:hover){
+ .jlab button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 3px 0 #df9069}
+}
+.jlab button:not(:disabled):active{box-shadow:none;transform:translateY(1px)}
+.jlab .jl-group{padding-top:14px;margin-top:16px;border-top:1px dashed #b78970}
+.jlab .jl-group b,.jlab .jl-group strong{font-weight:700}
+.jlab .jl-tag{display:block;font:400 .875rem/1.3 var(--mono);color:#9e3440}
+.jlab .jl-small{font:400 .875rem/1.3 var(--mono)}
+.jlab .jl-small:empty{display:none}
+.jlab .jl-legend,.jlab .jl-track-caption{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.jlab .jl-track-caption{font-size:.88rem;margin-top:-2px}
+.jlab .jl-track{display:block;width:100%;accent-color:var(--red,#bc3846);margin:0;height:36px;cursor:ew-resize}
+.jlab .jl-stage{position:relative;isolation:isolate;overflow:hidden;min-height:350px;display:grid;place-items:center;background:#361b48}
+.jlab .jl-stage>img,.jlab .jl-stage>svg{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:filter .6s}
+.jlab .jl-stage>img{z-index:-1}
+.jlab .jl-image-label{position:absolute;bottom:16px;left:50%;max-width:95%;transform:translateX(-50%);color:#fff9e6;background:#2e1638eb;border:1px solid #fff2cd70;padding:9px 16px;border-radius:6px;text-align:center;width:max-content;font:400 .88rem/1.4 var(--mono)}
+.jlab .jl-spark{animation:jl-flicker 2s ease-in-out infinite both;transform-box:fill-box;transform-origin:center}
+.jlab .jl-stream{animation:jl-current 4s linear infinite}
+.jlab .jl-sway{animation:jl-sway 3s ease-in-out infinite}
+.jlab .jl-pop{animation:jl-pop .34s ease-out both}
+.jlab .jl-rain{position:absolute;inset:0 0 72%;overflow:hidden;mask-image:linear-gradient(black,transparent)}
+.jlab .jl-rain i{position:absolute;top:-30%;width:1px;height:15px;background:#fac9f890;animation:jl-rain 1s linear infinite}
+.jlab .jl-scoop{animation:jl-scoop .72s ease-in-out}
+.jlab .jl-spoon{animation:jl-spoon .72s ease-out both;opacity:0}
+@keyframes jl-scoop{0%,100%{transform:translate(125px,100px) rotate(-40deg)}20%{transform:translate(111px,104px) rotate(-34deg)}60%{transform:translate(116px,64px) rotate(-17deg)}}
+@keyframes jl-spoon{0%,10%,80%,100%{opacity:0}15%,59%{opacity:1}}
+@keyframes jl-flicker{0%,100%{opacity:.3;transform:scale(.55)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes jl-sway{0%,100%{transform:translateY(-1px)}50%{transform:translateY(1px)}}
+@keyframes jl-current{to{stroke-dashoffset:-190}}
+@keyframes jl-rain{to{top:105%}}
+@keyframes jl-pop{0%{opacity:.4;transform:translateY(6px)}100%{opacity:1;transform:none}}
+.jlab .jl-gallery{display:flex;width:100%;align-items:flex-start;justify-content:center;gap:10px;padding:10px}
+.jlab .jl-audio{background:radial-gradient(ellipse at 50% 30%,#ffe6ae,#ffb768 80%);overflow:hidden}
+.jlab .jl-audio:before{content:"";position:absolute;inset:0;z-index:-1;transform:scale(1.7) rotate(-13deg);background:repeating-linear-gradient(#e6515529 0 14px,transparent 14px 28px),repeating-linear-gradient(90deg,#e6515529 0 14px,transparent 14px 28px)}
+.jlab button.jl-sample{flex:1 1 0;min-width:0;max-width:220px;padding:8px 4px 14px;border-radius:15px;background:#fff7dc;border:2px solid #643749;box-shadow:0 4px 0 #683047}
+.jlab .jl-sample svg{display:block;width:100%}
+.jlab .jl-sample .jl-wave{height:46px;margin:0 auto 8px;width:85%;display:flex;align-items:center;gap:2px}
+.jlab .jl-wave i{flex:1;background:#c87557;border-radius:1px;height:4px;min-width:1px}
+.jlab .jl-sample.jl-active i{animation:jl-peak .36s ease-out both;background:#bd304c}
+.jlab .jl-sample.jl-active .jl-chip{animation:jl-jolt .28s linear both;transform-origin:50% 50%}
+.jlab .jl-sample.jl-active .jl-chip-r{animation-name:jl-jolt-r}
+.jlab .jl-sample.jl-active .jl-chip-bits{animation:jl-jolt .45s ease-out both;transform-origin:50% 50%}
+@keyframes jl-peak{0%,100%{transform:scaleY(1)}30%{transform:scaleY(1.5)}}
+@keyframes jl-jolt{25%,55%{transform:rotate(-9deg) translate(-5px,-2px)}}
+@keyframes jl-jolt-r{25%,55%{transform:rotate(7deg) translate(6px,-3px)}}
+.jlab .jl-rating button{flex:1;padding:8px 4px;border-radius:10px;font-family:var(--mono)}
+.jlab .jl-rate{position:relative;overflow:hidden;border-radius:5px;height:10px;background:#efdcc5;margin:5px 0 12px}
+.jlab .jl-rate i{display:block;height:100%;background:#ba3f58;border-radius:5px;transition:width .4s}
+.jlab .jl-rate i.alt{background:#397665}
+.jlab .jl-note{display:block;background:#ffe7c9;padding:12px 14px;border-radius:10px;color:#4e2330;margin:14px 0 0}
+.jlab .jl-overtime{display:flex;gap:18px;justify-content:space-between;align-items:baseline;font:400 .88rem var(--mono);margin-bottom:15px}
+.jlab .jl-overtime span:last-child{color:#9e3440}
+.jlab .jl-stack{margin-top:12px;display:grid;gap:8px}
+.jlab .jl-stack button{text-align:left;border-radius:10px;padding-block:9px}
+.jlab .jl-result{margin-top:16px}
+.jlab .jl-console{display:grid;grid-template-columns:clamp(82px,12cqw,110px) minmax(0,1fr);gap:14px;align-items:center;margin-top:15px}
+.jlab .jl-wheel{touch-action:none;cursor:grab;user-select:none}
+.jlab .jl-wheel:active{cursor:grabbing}
+.jlab .jl-wheel svg{display:block;width:100%;height:auto}
+.jlab .jl-needle{transition:transform .25s cubic-bezier(.2,1.5,.6,1)}
+.jlab .jl-console .jl-slider{margin:0}
+.jlab .jl-slider{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;margin-top:12px}
+.jlab .jl-slider input,.jlab .jl-slider .jl-track-caption{grid-column:1/-1}
+.jlab .jl-time button{padding-inline:11px;font-size:.89rem}
+.jlab .jl-compare span{display:block}
+.jlab .jl-compare .jl-row{margin-top:8px}
+@container (max-width:710px) {
+ .jlab .jl-layout{grid-template-columns:100%}
+ .jlab .jl-stage{min-height:0;height:clamp(142px,46cqw,235px)}
+ .jlab .jl-gallery{gap:16px;padding:10px;align-items:center}
+ .jlab .jl-audio{height:clamp(182px,53cqw,226px)}
+ .jlab button.jl-sample{max-width:145px;padding:2px 6px 8px}
+ .jlab .jl-sample .jl-wave{height:26px;margin-bottom:5px}
+ .jlab .jl-sample svg{height:clamp(80px,26cqw,118px)}
+ .jlab .jl-image-label{bottom:8px;padding:6px 11px}
+ .jlab .jl-console{grid-template-columns:clamp(66px,20cqw,86px) minmax(0,1fr);gap:9px}
+ .jlab .jl-copy{padding:18px 20px 22px}
+ .jlab h2#story-title{font-size:clamp(1.95rem,7cqw,2.5rem)}
+ .jlab .jl-office{height:clamp(105px,32cqw,176px)}
+ .jlab .jl-row{gap:6px;margin-top:12px}
+ .jlab button{padding-inline:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .jlab *,.jlab ::before{animation:none!important;transition:none!important}
+}
