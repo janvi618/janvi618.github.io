@@ -11,14 +11,29 @@ window.SummitAir = function(canvas){
  // patch behind them reveals the fur underneath the hand as it strokes.
  const photo=document.querySelector('#summit img'),fur=new Image()
  fur.src='assets/lookout-detail.webp'
- const plate=new Path2D('M50 75 L65 82 L81 150 Q111 128 183 95 L214 93 L232 169 Q136 207 100 270 L65 263 L46 250 L38 222 L47 192 L64 174 Z M164 70 L211 27 L322 14 L330 83 L269 114 L208 110 L165 87 Z')
- const sleeve=new Path2D('M28 165 Q49 185 78 181 L99 169 Q103 164 107 163 L114 155 L122 150 L132 141 Q151 141 160 156 L161 173 L135 195 Q115 225 71 241 Q62 246 48 236 L32 215 Q22 190 28 165Z')
+ const plate=new Path2D('M96 140 L90 159 L88 175 Q117 128 183 95 L214 93 L232 169 Q136 207 100 270 L65 263 L46 250 L38 222 L51 214 L84 192 Z M164 70 L211 27 L322 14 L330 83 L269 114 L208 110 L165 87 Z')
+ const sleeve=new Path2D('M28 165 Q51 156 75 163 L79 175 L84 178 L99 169 Q103 164 107 163 L114 155 L122 150 L132 141 Q151 141 160 156 L161 173 L135 195 Q115 225 71 241 Q62 246 48 236 L32 215 Q22 190 28 165Z')
  const hand=new Path2D('M129 151 L138 142 Q143 130 149 125 L166 111 Q173 110 168 118 L158 125 L171 124 L186 118 Q192 119 192 126 L185 129 Q197 126 199 132 L197 138 Q205 139 201 145 L196 148 Q204 147 204 156 L187 159 Q169 167 155 168 L142 175Z')
  const ribbon=new Path2D('M170 70 Q200 45 224 36 L261 29 L271 29 L280 24 L281 28 L275 33 L285 42 L296 40 L309 49 L317 50 L317 54 L305 54 L308 62 L301 55 L274 51 L263 63 L250 62 Q232 75 220 74 L248 82 L260 90 L255 91 L260 98 L254 96 L249 91 L232 92 Q212 108 183 88 L170 81Z')
+ // Blend the clean background into the painting only once. Using a shadow
+ // as the alpha mask keeps the feathered edge on browsers without ctx.filter.
+ let blended
+ function background(){
+  if(blended)return blended
+  blended=document.createElement('canvas');blended.width=334;blended.height=282
+  const layer=blended.getContext('2d')
+  layer.save()
+  layer.translate(-400,0);layer.shadowOffsetX=400
+  layer.shadowBlur=13;layer.shadowColor='black';layer.fill(plate)
+  layer.restore()
+  layer.globalCompositeOperation='source-in'
+  layer.drawImage(fur,0,0)
+  return blended
+ }
  function pair(t){
   if(!(fur.naturalWidth&&photo.naturalWidth&&photo.complete&&fur.complete))return
   ctx.save();ctx.translate(1338,363)
-  ctx.save();ctx.clip(plate);ctx.drawImage(fur,0,0);ctx.restore()
+  ctx.drawImage(background(),0,0)
   function paint(path){
    ctx.save();ctx.clip(path)
    ctx.drawImage(photo,1338,363,334,282,0,0,334,282);ctx.restore()

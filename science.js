@@ -22,6 +22,7 @@ window.Science=(()=>{
   summary:['Related research','Maynez et al. · Faithfulness in summarization, 2020','https://aclanthology.org/2020.acl-main.173/'],
   journal:['Related research','Fischhoff · Hindsight and judgment, 1975','https://pmc.ncbi.nlm.nih.gov/articles/PMC1743746/'],
   hiking:['Related research','Buehler, Griffin & Ross · The planning fallacy, 1994','https://doi.org/10.1037/0022-3514.67.3.366'],
+  costs:['Study behind the hidden total','Scheibehenne · Estimating a grocery bill, 2019','https://doi.org/10.1037/dec0000089'],
   learning:['Related research','Roediger & Karpicke · Practice tests and memory, 2006','https://pubmed.ncbi.nlm.nih.gov/16507066/'],
   choice:['Related research','Hoffman, Signorini & Simons · Rating vs. choosing foods, 2025','https://pubmed.ncbi.nlm.nih.gov/41074379/'],
   model:['Method guide','scikit-learn · Testing a model on unseen examples','https://scikit-learn.org/stable/modules/cross_validation.html']
@@ -82,12 +83,15 @@ window.Science=(()=>{
   trail:['Patagonia, offline','How late could one detour make you?',
    'People often underestimate how long their own tasks will take. I built this planner after dealing with late hikes and patchy service. The study offers a useful way to think about the problem.',
    'Add 45 minutes to the hike. See what shifts and what stays fixed. For the next trip, compare your estimate with the time the last similar hike took.',['hiking'],'trail'],
+  market:['Mexico City market','How much is in Momo’s basket?',
+   'In a study of 966 grocery shoppers, people tended to underestimate their bill before checkout. I added an option to hide the running total so you can see how you do with a much shorter shopping list.',
+   'Tap Hide total, visit three stalls and guess what you’ve spent. Tap Reveal total. Were you high or low? One basket can’t tell you whether you have a consistent bias.',['costs'],'market'],
   atlas:['Momo’s Quest','Why hide the answer around the corner?',
    'The keepers ask you to recall something you saw earlier. In experiments with reading passages, practicing recall improved later memory compared with rereading. I haven’t tested that effect in Momo’s world.',
    'Read a clue, walk away and try answering from memory before returning to check.',['learning'],'momo']
  }
- const alias={ratings:'evaluation',dilemma:'sabotage',office:'sabotage','signals-demo':'signals','trail-demo':'trail',plan:'trail',aromas:'aroma',bowl:'spoon',spoonful:'spoon',market:'atlas','!pack':'atlas','!sundial':'monday',museum:'atlas'}
- function note(id){return notes[id.startsWith('atlas-')?'atlas':alias[id]||id]}
+ const alias={ratings:'evaluation',dilemma:'sabotage',office:'sabotage','signals-demo':'signals','trail-demo':'trail',plan:'trail',aromas:'aroma',bowl:'spoon',spoonful:'spoon','atlas-2':'market','!pack':'atlas','!sundial':'monday',museum:'atlas'}
+ function note(id){return notes[alias[id]||(id.startsWith('atlas-')?'atlas':id)]}
  function render(id,open=false){
   const entry=note(id)
   if(!entry)return ''

@@ -164,7 +164,7 @@ async function switchWorld(){
  if(starting)return
  starting=true;root.classList.add('r-loading')
  try{
-  const module=await import('./rpg/engine.js?v=lookout')
+  const module=await import('./rpg/engine.js?v=basket')
   forest=module.boot(controls)
   if(playing3())arrive()
  }catch(err){console.error('Island renderer',err);noGL()}
@@ -614,7 +614,7 @@ function folio(name,n=0,popping=false){
  ${rows([['tracker','Tracker','Move faster. Follow the glowing marker to a missing seal and sniff out clues on your voyage.',gift()==='tracker'?'check':'compass'],['scholar','Scholar','Remove a wrong answer from the backpack, the sundial and each keeper’s questions.',gift()==='scholar'?'check':'journal']])}`);break
  case 'menu':shortcutMenu();break
  case 'science':{
-  const groups=[['AI at work',['evaluation','judge','critic','signals','monday','sabotage','frontier']],['Food & perception',['crunch','aroma','spoon','studio','sensors','voice']],['Projects & play',['scout','sentinel','snatch','journal','trail','atlas']]]
+  const groups=[['AI at work',['evaluation','judge','critic','signals','monday','sabotage','frontier']],['Food & perception',['crunch','aroma','spoon','studio','sensors','voice']],['Projects & play',['scout','sentinel','snatch','journal','trail','market','atlas']]]
   const [group,ids]=groups[n]||groups[0]
   const sections=ids.map(id=>{
    const [name,,,,,route]=Science.notes[id]

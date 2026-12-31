@@ -4,7 +4,7 @@ import {region} from './regions.js'
 import {experiment} from './experiments.js?v=lookout'
 import {createField} from './field.js'
 import {floor} from './floor.js'
-import {mercado} from './mercado.js'
+import {mercado} from './mercado.js?v=basket'
 import {outdoors} from './outdoors.js'
 import {yard} from './yard.js'
 import {activity} from './activities.js?v=lookout'
@@ -128,6 +128,17 @@ export function boot(api){
   scene.add(quest.root)
   if(clearRoom){npc.root.visible=figShadow.visible=false;if(id!=='museum'&&id!=='fetch')place(0,6.36)}
   if(zone>=0&&dist(game,{x:0,z:-9.7})>1.55)place(0,-9.7)
+  // Inés greets the player at the counter. Keep the central aisle clear
+  // so she doesn't stand between Momo and the camera at the back stalls.
+  if(zone===2){
+   const host=npc.root
+   host.position.set(1.38,1.02,-11.72)
+   figShadow.position.set(1.38,.023,-11.72)
+   quest.ctx.dispose(()=>{
+    host.position.set(0,1.02,0)
+    figShadow.position.set(0,.023,0)
+   })
+  }
   game.tilt=clearRoom?.47:zone>=0?.255:.32;game.zoom=clearRoom?6.7:zone>=0?6.45:5.9
   setup(quest.ctx)
   if(!quest)return
@@ -465,6 +476,10 @@ export function boot(api){
     tree.visible=dx<.06||dx>arm+1||abs(u*frontZ-v*frontX)>1.56
    }
    for(let i=0;i<sites.length;i++)field.houses[i].visible=!inHouse(camera.position.x,camera.position.z,sites[i],.32)
+  }
+  if(quest&&zone>=0){
+   const u=x-npc.root.position.x,v=z-npc.root.position.z,depth=u*frontX+v*frontZ
+   npc.root.visible=figShadow.visible=depth<.1||depth>arm+.8||abs(u*frontZ-v*frontX)>1.5
   }
   if(quest)for(const o of spots){
    if(!o.object)continue

@@ -213,6 +213,7 @@ function makeBasket(ctx){
 
 export function mercado(ctx){
  const cart=Array.isArray(ctx.memory.cart)?ctx.memory.cart.filter(i=>Number.isInteger(i)&&goods[i]).slice(0,5):[]
+ let estimating=false
  const basket=makeBasket(ctx)
  const stalls=goods.map(([name,,price,,color,x,z],i)=>{
   const {g,seller,stand,source}=buildStall(ctx.root,i)
@@ -241,7 +242,12 @@ export function mercado(ctx){
  function draw(mode='main',index=0){
   const {pesos,grams,ready}=total(),full=cart.length===5
   const counts=goods.map((_,i)=>cart.filter(k=>k===i).length)
-  const status=cart.length+'/5 · '+pesos+'/79 pesos · '+grams+'/1300 g'
+  if(full)estimating=false
+  const status=cart.length+'/5 · '+(estimating?'?':pesos)+'/79 pesos · '+grams+'/1300 g'
+  const estimate=[estimating?'Reveal total':'Hide total',()=>{
+   estimating=!estimating
+   draw(estimating?'main':'reveal')
+  }]
   const receipt=goods.map(([name],i)=>counts[i]?counts[i]+'× '+name:'').filter(Boolean).join(' · ')
   const back=['Back',()=>draw()],hint=['Hint',()=>draw('hint')],bag=['Basket',()=>draw('bag')],list=['Stalls',()=>draw('list')]
   const deliver=['Deliver',()=>ctx.walk(checkout)]
@@ -250,6 +256,11 @@ export function mercado(ctx){
   checkout.rename(ready?'Deliver to Inés':'Mercado')
   checkout.mark(false,ready)
   stalls.forEach((s,i)=>s.mark(counts[i]>0,false))
+  if(mode==='reveal'&&cart.length){
+   const diff=pesos-79
+   const balance=diff===0?'Exactly on budget.':Math.abs(diff)+' pesos '+(diff>0?'over budget.':'left.')
+   return ui(pesos+' pesos',balance+' How close was your guess? In one grocery study, shoppers tended to guess low. See The science below.',[back,bag])
+  }
   if(mode==='list'){
    const [name,local,price,weight]=goods[index]
    return ui(local+' · '+(index+1)+'/4',name+' · '+price+' pesos · '+weight+' g. In basket ×'+counts[index]+'.',
@@ -265,12 +276,15 @@ export function mercado(ctx){
   if(mode==='hint')return ui('Inés’s tip','One of each costs 67 pesos and weighs 1,200 g. What fits in the last 100 g?', [back,...(cart.length?[bag]:[]),...(!full?[list]:[])])
   if(ready)return ui('Order ready',receipt+'. Bring it to the Mercado.',[deliver,bag])
   if(mode==='order')return ui('Inés’s order',order,[back,...(cart.length?[bag]:[]),hint])
+  if(estimating){
+   return ui('Guess the bill',cart.length?receipt+'. Estimate the cost so far, then reveal the total.':'Pick 3 items. Guess the cost before you reveal the total. The order still needs 5 items for 79 pesos.',[estimate,list,...(cart.length?[bag]:[]),hint])
+  }
   if(full||mode==='full'||grams>1300||pesos>=79){
    const reason=grams>1300?'Too heavy':pesos>=79?'Over budget':'Short by '+(79-pesos)+' pesos'
    return ui(reason,receipt+'. Return an item from your basket.',[bag,['Undo',()=>{cart.pop();save()}],hint])
   }
   ui('A Market in Balance',cart.length?receipt+'. Tap a stall to pick another.':'Tap stalls to collect 5 items for Inés. Spend exactly 79 pesos and carry at most 1,300 g.',
-   [list,...(cart.length?[bag]:[]),hint])
+   [list,...(cart.length?[bag]:[]),hint,estimate])
  }
  basket(cart)
  draw()
