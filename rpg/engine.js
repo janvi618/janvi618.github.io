@@ -1,4 +1,4 @@
-import {makePlay} from './play.js?v=chase'
+import {makePlay} from './play.js?v=journey'
 import {makeAtlas} from './atlas.js?v=chase'
 import {region} from './regions.js'
 import {experiment} from './experiments.js'
@@ -121,7 +121,8 @@ export function boot(api){
   const launch=['study','cabinet','chest','tinybot','fetch'].includes(id)?collection:
     ['studio','bowl','critic','judge','office','crunch','aromas','spoonful'].includes(id)?experiment:
     ['dilemma','ratings','signals-demo','trail-demo'].includes(id)?demo:activity
-  board.open(c=>launch(id,c),true,api.names[here]||'The village square')
+  const station={mondaytest:'The Monday test',scout:'Scout',sentinel:'Sentinel',snatch:'Snatch',studio:'Breakfast studio',critic:'Teach the AI',bowl:'Live bowl',crunch:'Crunch test',aromas:'Aroma lab',spoonful:'Breakfast time machine',judge:'AI judge',office:'Corporate Sabotage',fetch:'Fetch','!pack':'Trail backpack','!sundial':'Sundial'}
+  board.open(c=>launch(id,c),true,station[id]||'Janavi’s World')
  }
  const inputs=['w','s','a','d','arrowup','arrowdown','arrowleft','arrowright','q','r','shift',' ']
  const light=()=>{

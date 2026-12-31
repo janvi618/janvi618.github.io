@@ -45,10 +45,11 @@ const list={
 }
 const names=Object.keys(list), saveId='janavi.island.v1',saved=readLocal(saveId,{})||{}
 let state={started:!!saved.started,lastStop:names.includes(saved.lastStop)?saved.lastStop:'',night:!!saved.night,solved:!!saved.solved,visited:Array.isArray(saved.visited)?saved.visited.filter(k=>names.includes(k)):[],tracked:names.includes(saved.tracked)?saved.tracked:'',gift:['tracker','scholar'].includes(saved.gift)?saved.gift:''}
+let inAtlas=!!saved.inAtlas
 let here='',prev='',section='',focusEl,exitRoom,queued='',lastCount=-1,cueTime,init=false,nightArt=null,placeIndex=0,once=false
 let stamp=Journey.get()
 let seals=()=>names.filter(k=>list[k].test(stamp)),has=k=>list[k]?.test(stamp)
-const persist=()=>{try{localStorage.setItem(saveId,JSON.stringify(state))}catch{}}
+const persist=()=>{try{localStorage.setItem(saveId,JSON.stringify({...state,inAtlas}))}catch{}}
 function gift(){
  const pick=readLocal('janavi.atlas.v1',{})?.role
  return ['tracker','scholar'].includes(pick)?pick:state.gift
@@ -128,6 +129,7 @@ const controls={
  gift,choose:g=>chooseGift(g,false),
  scarf:()=>{const n=readLocal('janavi.momo.scarf',0);return n?palette[n]:null},
  zone(name){
+  inAtlas=!!name;persist()
   drawHead()
   if(!name)return
   const exit=el('.v-home')
@@ -147,6 +149,7 @@ function noGL(){
  blockedGL=true;flat=true
  root.classList.remove('r-loading','roaming')
  switchWorld();notify('3D graphics unavailable. Explore with the illustrated map.')
+ inAtlas=false;persist()
  const fallback=pending;pending=''
  if(fallback)run(fallback)
 }
@@ -160,7 +163,7 @@ async function switchWorld(){
  if(starting)return
  starting=true;root.classList.add('r-loading')
  try{
-  const module=await import('./rpg/engine.js?v=chase')
+  const module=await import('./rpg/engine.js?v=journey')
   forest=module.boot(controls)
   if(playing3())arrive()
  }catch(err){console.error('Island renderer',err);noGL()}
@@ -176,7 +179,7 @@ function openingCopy(){
  el('#opening-play span').textContent=seen?'Continue in 3D':'Play in 3D'
  const line=el('#summit-save')
  line.hidden=!seen
- line.textContent=n+' of 6 seals · '+(where?'Resume in '+list[where].title.replace(/^The /,'the '):'Return to the island')
+ line.textContent=n+' of 6 seals · '+(inAtlas?'Resume The Lost Atlas':where?'Resume in '+list[where].title.replace(/^The /,'the '):'Return to the island')
 }
 function setTitle(on){
  const was=onTitle
@@ -208,6 +211,7 @@ function launch(){
  beginSound()
  state.started=true
  persist()
+ if(inAtlas)return run('momo')
  travel(k)
 }
 intro.addEventListener('click',e=>{
@@ -534,9 +538,9 @@ function travel(k){
  stop()
  const roomKey=Object.hasOwn(list,k)?k:''
  if(!roomKey)k='home'
- const hash=pending==='momo'||pending==='sail'?'#trail-quest':'#'+k
+ const hash=(pending==='momo'||pending==='sail')?'#trail-quest':'#'+k
  if(location.hash!==hash)history.pushState({village:true},'',location.pathname+hash)
- state.started=true;state.lastStop=roomKey;persist()
+ state.started=true;state.lastStop=roomKey;inAtlas=hash==='#trail-quest';persist()
  setRoom(roomKey);switchWorld();size();announce()
  if(!root.classList.contains('at-station'))brand.querySelector('h1')?.focus({preventScroll:true})
 }

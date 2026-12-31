@@ -96,7 +96,7 @@ export function makePlay({scene,camera,surface,dog,stop,restore,where,play,api})
     deck.scrollTop=0;dirty=true
    },
    pickAt(e){
-    if(!picks.size)return
+    if(!picks.size||!root.parent)return
     const b=surface.getBoundingClientRect()
     point.set(2*(e.clientX-b.left)/b.width-1,1-2*(e.clientY-b.top)/b.height)
     ray.setFromCamera(point,camera)
@@ -135,6 +135,13 @@ export function makePlay({scene,camera,surface,dog,stop,restore,where,play,api})
        end.copy(aim);end.z+=Math.cos(angle)*d;end.y+=Math.sin(angle)*d
       }else{
        aim.copy(base.position);aim.y+=.79;end.copy(aim);end.z+=d*.752;end.y+=d*.66
+       // Leave a clear sightline past the rim. On narrow phones Momo
+       // stands behind the table, in the space above the instruments.
+       if(half*W/H<5.83){
+        dog.position.set(w.x-2.58,.035,w.z-3.52);dog.rotation.y=.54
+       }else{
+        dog.position.set(w.x-4.86,.035,w.z+1.26);dog.rotation.y=1.18
+       }
       }
       dirty=false
      }
@@ -149,7 +156,6 @@ export function makePlay({scene,camera,surface,dog,stop,restore,where,play,api})
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)elapsed=.5
   if(table){
    base.position.set(w.x,1.45,w.z);base.add(root);scene.add(base)
-   dog.position.set(w.x-4.27,.035,w.z+.34);dog.rotation.y=1.62
    w.prepare()
   }else if(chase){
    // The track spans the arrival avenue. Borrow the walking rig, then hand it
