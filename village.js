@@ -105,7 +105,7 @@ function play(id){
  if(reader.open){leavingViaNavigation=true;reader.close()}
  el('#companion-den[open]')?.close()
  const target=destinations[id]
- if(routeId())history.replaceState({village:true},'',location.pathname+'#'+target)
+ if(routeId())history.replaceState({village:true},'',location.pathname+(id==='momo'||id==='sail'?'#trail-quest':'#'+target))
  if(slugs[id])Journey.record('story',id)
  pending=id
  travel(target)
@@ -115,10 +115,16 @@ function arrive(){
  forest.set(here);resuming=false
  if(!pending)return
  const id=pending;pending=''
- if(id==='momo'||id==='sail')history.replaceState({village:true},'',location.pathname+'#trail-quest')
  forest.play(id)
 }
+function conversation(n,reply=false){
+  const [who,role,welcome,question,clue]=voices[n],done=n&&has(here)
+  const message=reply?clue:!n&&state.solved?(stones.length===6?'I see you made a little friend. Shall we take a victory lap?':'The northern lights are back! Help me find the sunstones on the garden path.'):done?'I see the '+list[here].seal+' seal on your collar! '+(seals().length===6?'The sundial is ready.':'There are more friends waiting around the square.'):welcome
+  const action=n===2&&stamp.finds.includes('build-scout')?['sentinel','Try Sentinel']:[assignments[n],tasks[n]]
+  return {who,role,message,question,action,done}
+}
 const controls={
+ conversation,
  gift,choose:g=>chooseGift(g,false),
  scarf:()=>{const n=readLocal('janavi.momo.scarf',0);return n?palette[n]:null},
  zone(name){
@@ -131,10 +137,10 @@ const controls={
  },
  names:Object.fromEntries(names.map(k=>[k,list[k].name])),
  items:k=>k==='museum'?[['Star globe','cabinet'],['Tiny robot','tinybot'],['Locked drawer','chest']]:list[k].items,
- talk:(k,id)=>folio('keeper',id),lights:()=>stones,collect:collectSun,stones:()=>folio('stones'),
+ lights:()=>stones,collect:collectSun,stones:()=>folio('stones'),
  travel,run,sound:beginSound,owned:seals,tracker:()=>state.gift==='tracker'||(!state.gift&&gift()==='tracker'),
  target:k=>k?(has(k)?'Exit':({work:'The Monday test',workshop:stamp.finds.includes('build-scout')?'Sentinel':'Scout',cottage:'About Janavi',lab:'Invent breakfast',harbor:'The Lost Atlas',museum:'Star globe'})[k]):state.tracked,
- night:()=>state.solved&&state.night,todo:objective,busy:busy3,map:()=>run('map'),
+ night:()=>state.solved&&state.night,todo:objective,busy:busy3,
  resuming:()=>resuming,fallback:()=>noGL()
 }
 function noGL(){
@@ -154,7 +160,7 @@ async function switchWorld(){
  if(starting)return
  starting=true;root.classList.add('r-loading')
  try{
-  const module=await import('./rpg/engine.js?v=atlas')
+  const module=await import('./rpg/engine.js?v=chase')
   forest=module.boot(controls)
   if(playing3())arrive()
  }catch(err){console.error('Island renderer',err);noGL()}
@@ -528,11 +534,11 @@ function travel(k){
  stop()
  const roomKey=Object.hasOwn(list,k)?k:''
  if(!roomKey)k='home'
- const hash='#'+k
+ const hash=pending==='momo'||pending==='sail'?'#trail-quest':'#'+k
  if(location.hash!==hash)history.pushState({village:true},'',location.pathname+hash)
  state.started=true;state.lastStop=roomKey;persist()
  setRoom(roomKey);switchWorld();size();announce()
- brand.querySelector('h1')?.focus({preventScroll:true})
+ if(!root.classList.contains('at-station'))brand.querySelector('h1')?.focus({preventScroll:true})
 }
 function open(id,source){
  if(!Object.hasOwn(slugs,id))return
@@ -584,9 +590,7 @@ function folio(name,n=0,popping=false){
  const owned=seals()
  switch(name){
  case 'keeper':case 'reply':{
-  const [who,role,welcome,question,clue]=voices[n],done=n&&has(here)
-  const message=name==='reply'?clue:!n&&state.solved?(stones.length===6?'I see you made a little friend. Shall we take a victory lap?':'The northern lights are back! Help me find the sunstones on the garden path.'):done?'I see the '+list[here].seal+' seal on your collar! '+(seals().length===6?'The sundial is ready.':'There are more friends waiting around the square.'):welcome
-  const action=n===2&&stamp.finds.includes('build-scout')?['sentinel','Try Sentinel']:[assignments[n],tasks[n]]
+  const {who,role,message,question,action,done}=conversation(n,name==='reply')
   show(who,role,`<p class="npc-words">“${message}”</p>`+pills(...(name==='reply'?[]:[['!reply/'+n,question]]),[...action,'gold'],[done?'!journal':'close',done?'Next quest':'Keep exploring']),'npc-talk')
   break
  }
@@ -597,7 +601,7 @@ function folio(name,n=0,popping=false){
  <div class="v-how">
  <div>${icon('map')}<p><b>Pick a building.</b> Tap the ground to walk, or use WASD or the joystick. Drag to look around. Tap a name to walk over and interact.</p></div>
  <div>${icon('journal')}<p><b>Follow the quest.</b> Talk to Pip in the square. Walk up to the Observatory and press E to enter. Look for a telescope and a two-part decision.</p></div>
- <div>${icon('compass')}<p><b>Explore freely.</b> The round map opens an illustrated view. Use Menu for fast travel, Quests for hints and the gold diamond to track sunstones.</p></div></div>
+ <div>${icon('compass')}<p><b>Explore freely.</b> The round map opens fast travel. Use Menu for the illustrated map, Quests for hints and the gold diamond to track sunstones.</p></div></div>
  <p class="v-small">Sail from the Harbor to find five atlas pages. Tap the mission for a route, or the round map to change chapters. Tap a 3D piece or use the choices below it. Number keys choose actions. Esc steps back. Shift runs. Space jumps. Q and R turn the camera. M opens the map, J opens quests and Esc closes panels. Progress saves in this browser.</p>
  ${pills(onTitle?['start',state.started||state.visited.length?'Continue in 3D':'Play in 3D','gold']:['map','Island map','gold'],['momo','The Lost Atlas'],['!gifts','Choose a gift'],['!journal','Quest log'])}`);break
  case 'gifts':show('Choose your gift','Momo · Role',`<p>Your choice travels with you from the village to The Lost Atlas. You can switch at any time.</p>
@@ -626,7 +630,8 @@ function folio(name,n=0,popping=false){
    ['office','Corporate Sabotage','Keep a rollout alive without losing your team.'],
    ['crunch','Can you hear a crunch?','Listen for a change in texture.'],
    ['aromas','One cupcake, ten aromas','Change the scent and test your expectations.'],
-   ['bowl','The last spoonful','Start a real-time breakfast experiment.']
+   ['bowl','The last spoonful','Start a real-time breakfast experiment.'],
+   ['spoonful','Breakfast time machine','Jump ahead up to 15 minutes and taste again.']
   ].map(([id,t,s])=>[id,t,s,stamp.labs.includes(id==='bowl'?'spoonful':id)?'check':'lab'])));break
  case 'projects':show('The project shelf','Workshop · Builds and tools',`<p>I built three AI tools for Railway. Try each one on the same fictional bakery, Sweet Crumbs.</p>${rows([
    ['scout','Scout','Choose evidence for a competitor briefing.',stamp.finds.includes('build-scout')?'check':'workshop'],

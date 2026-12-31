@@ -9,8 +9,9 @@ const disk=(p,c,x,y,z,r,h,r2=r)=>mesh(p,new T.CylinderGeometry(r,r2,h,36),c,x,y,
 const orb=(p,c,x,y,z,r)=>mesh(p,new T.SphereGeometry(r,18,12),c,x,y,z)
 function ring(p,c,x,y,z,r,t){const m=mesh(p,new T.TorusGeometry(r,t,8,40),c,x,y,z);m.rotation.x=PI/2;return m}
 function brass(p,c,x,y,z,r){return mesh(p,new T.OctahedronGeometry(r),c,x,y,z)}
-function keys(ctx,labels,f,active=()=>false){
+function keys(ctx,labels,f,active=()=>false,skip=-1){
  return labels.map((label,i)=>{
+  if(i===skip)return null
   const x=(i-1)*1.9,hot=active(i),g=group(ctx.root,x,.06,1.26),fn=()=>f(i)
   disk(g,wood,0,.11,0,.73,.2);disk(g,hot?jade:blue,0,.26,0,.66,.2)
   ring(g,hot?cream:gold,0,.37,0,.6,.034)
@@ -195,8 +196,8 @@ function lock(id,ctx){
     window.Journey.record('find','pack-'+(phase+1))
    }
    draw()
-  })
-  if(v.gift()==='scholar')buttons.splice((solution+1)%3,1)
+  },()=>false,v.gift()==='scholar'?(solution+1)%3:-1).filter(Boolean)
+  if(!pack)buttons.forEach(b=>{if(b[0]==='Return use')b[0]='Someone uses it again on Monday'})
   buttons.push(['Look for a clue',()=>ctx.run(pack?'!about':'monday')])
   ctx.ui({title:pack?'The trail backpack':'One last question',text:(wrong?'Still locked. ':'')+['How does Janavi like to spend time in the woods?','What did Janavi build to change plans without cell service?','After a great AI demo, which sign would tell Janavi that a tool might last?'][j],status:pack?'Clasp '+(phase+1)+' of 2':'Sundial · Six seals',buttons})
  }

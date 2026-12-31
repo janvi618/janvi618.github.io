@@ -35,19 +35,20 @@ export function makePlay({scene,camera,surface,dog,stop,restore,where,play,api})
   const c=current;if(!c)return
   current=null
   for(const fn of c.exits)fn()
-  c.clear();scene.remove(base);base.remove(c.root)
-  camera.clearViewOffset()
+  c.clear();scene.remove(base);c.root.removeFromParent()
+  if(c.table||c.chase)camera.clearViewOffset()
   hud.hidden=true;nav.replaceChildren()
   village.classList.remove('at-station')
   surface.style.cursor=''
   restore()
   if(!api.busy())surface.focus({preventScroll:true})
  }
- function open(setup,table=true,location='',restart=table){
+ function open(setup,mode=true,location='',restart=!!mode){
+  const chase=mode==='run',table=mode===true
   close();stop()
   const w=where(),root=new T.Group(),picks=new Map(),exits=[]
   let ticks=[],hotkey=null,elapsed=0,dirty=true,finished=false
-  const c=current={root,scarf:api.scarf,exits,table,dirty:()=>{dirty=true},close,dispose(fn){exits.push(fn)},
+  const c=current={root,scarf:api.scarf,exits,table,chase,dirty:()=>{dirty=true},close,dispose(fn){exits.push(fn)},
    key(fn){hotkey=fn},pick(o,fn,label){picks.set(o,{fn,label});return o},
    tick(fn){ticks.push(fn)},
    clear(){
@@ -67,7 +68,7 @@ export function makePlay({scene,camera,surface,dog,stop,restore,where,play,api})
    win(title,text){
     if(finished||current!==c)return
     finished=true;picks.clear();hotkey=null
-    c.ui({title:title||'Complete',text,status:'Saved · '+w.name,buttons:[['Keep exploring',close,'primary'],['Play again',()=>open(setup,table,location,restart)]]})
+    c.ui({title:title||'Complete',text,status:'Saved · '+w.name,buttons:[['Keep exploring',close,'primary'],['Play again',()=>open(setup,mode,location,restart)]]})
    },
    label(text,x,y,z,width=1.42,color='#16343c'){
     const cv=document.createElement('canvas'),p=cv.getContext('2d')
@@ -103,6 +104,8 @@ export function makePlay({scene,camera,surface,dog,stop,restore,where,play,api})
     hits.sort((a,b)=>Number(b.object.isSprite||0)-Number(a.object.isSprite||0))
     for(const h of hits){
      let node=h.object
+     let v=node;while(v?.visible)v=v.parent
+     if(v)continue
      while(node&&node.visible){
       if(picks.has(node))return picks.get(node)
       node=node.parent
@@ -110,7 +113,7 @@ export function makePlay({scene,camera,surface,dog,stop,restore,where,play,api})
     }
    },
    onKey(e,k){
-    if(k==='tab'||(k==='enter'||k===' ')&&e.target.closest('button:focus-visible'))return
+    if(k==='tab'||(k==='enter'||k===' '&&!chase)&&e.target.closest('button:focus-visible'))return
     e.preventDefault();e.stopImmediatePropagation()
     if(e.repeat)return
     if(k==='escape')close()
@@ -120,13 +123,19 @@ export function makePlay({scene,camera,surface,dog,stop,restore,where,play,api})
    },
    step(dt){
     elapsed+=dt
-    if(table){
+    if(table||chase){
      if(dirty){
       const W=surface.clientWidth,H=surface.clientHeight,low=deck.getBoundingClientRect().top,high=$('header').getBoundingClientRect().bottom
-      const half=Math.max(2.98*H/Math.max(100,low-high),3.53*H/W)
+      const half=Math.max((chase?3.10:2.98)*H/Math.max(100,low-high),(chase?4.5:3.53)*H/W)
       const d=half/Math.tan(Math.PI*camera.fov/360)
       camera.setViewOffset(W,H,0,(H-high-low)*.5,W,H)
-      aim.copy(base.position);aim.y+=.79;end.copy(aim);end.z+=d*.752;end.y+=d*.66
+      if(chase){
+       const angle=.37
+       aim.copy(root.position);aim.y+=1.87;aim.z+=1.57
+       end.copy(aim);end.z+=Math.cos(angle)*d;end.y+=Math.sin(angle)*d
+      }else{
+       aim.copy(base.position);aim.y+=.79;end.copy(aim);end.z+=d*.752;end.y+=d*.66
+      }
       dirty=false
      }
      camera.position.lerpVectors(origin,end,1-(1-Math.min(1,elapsed/.48))**3)
@@ -136,16 +145,24 @@ export function makePlay({scene,camera,surface,dog,stop,restore,where,play,api})
    }
   }
   const origin=camera.position.clone()
+  if(chase)origin.set(0,9,14)
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)elapsed=.5
   if(table){
    base.position.set(w.x,1.45,w.z);base.add(root);scene.add(base)
-   dog.position.set(w.x-2.95,.06,w.z+2.6);dog.rotation.y=2.37
+   dog.position.set(w.x-4.27,.035,w.z+.34);dog.rotation.y=1.62
+   w.prepare()
+  }else if(chase){
+   // The track spans the arrival avenue. Borrow the walking rig, then hand it
+   // back to the island before disposing any track geometry.
+   root.position.set(0,.02,2);root.scale.setScalar(2.22);scene.add(root)
+   c.runner=dog;c.pose=w.pose
+   c.dispose(()=>{scene.add(dog);dog.scale.setScalar(1);dog.rotation.set(0,0,0)})
    w.prepare()
   }
   hud.hidden=false;village.classList.add('at-station')
   $('#stepout').textContent='← '+w.name;$('#stepout').onclick=close
   $('header span').textContent=location||w.label
-  $('#rewind').hidden=!restart;$('#rewind').onclick=()=>open(setup,table,location,restart)
+  $('#rewind').hidden=!restart;$('#rewind').onclick=()=>open(setup,mode,location,restart)
   surface.focus({preventScroll:true})
   setup(c)
   return c

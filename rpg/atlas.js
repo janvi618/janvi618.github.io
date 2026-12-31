@@ -63,7 +63,7 @@ export const regions=[
 ]
 
 import {challenge} from './challenges.js'
-import {trail} from './trails.js'
+import {trail} from './trails.js?v=chase'
 
 const saveKey='janavi.atlas.v1',scoresKey='janavi.momo.quest.v1',scarfKey='janavi.momo.scarf'
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
@@ -138,10 +138,10 @@ export function makeAtlas({board,api,walk,travel,mark,sync}){
    records[n]={...prev,stars:Math.max(prev.stars||0,stars),pin:!!(pin||prev.pin),score:Math.max(prev.score||0,score),cleared:true,perfect:!!(prev.perfect||perfect)}
    write(scoresKey,records);s.bonus|=1<<i
    const all=records.every(a=>a.pin)
-   if(first)write(scarfKey,all?6:n+1)
+   if(first||all&&!prev.pin)write(scarfKey,all?6:n+1)
    save()
    say('Trail complete · '+'★'.repeat(stars)+'☆'.repeat(3-stars),(pin?'Pin collected! ':'Try again for the hidden pin. ')+(all?'All five pins unlocked the Aurora scarf.':neckwear[n+1]+' scarf unlocked. Collect all five pins to earn the Aurora scarf.'),[['Next stop',()=>chapter(false),'primary'],['Play again',bonus],['Scarves',closet],['Explore',board.close]],(first?'+20 XP · ':'')+status())
-  }}),true,r.name+'  /  Bonus trail')
+  }}),'run',r.name+'  /  Bonus trail')
  }
  function closet(){
   const selected=read(scarfKey,0)

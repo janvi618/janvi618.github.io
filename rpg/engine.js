@@ -1,9 +1,9 @@
-import {makePlay} from './play.js'
-import {makeAtlas} from './atlas.js'
+import {makePlay} from './play.js?v=chase'
+import {makeAtlas} from './atlas.js?v=chase'
 import {region} from './regions.js'
 import {experiment} from './experiments.js'
 import {collection} from './collection.js'
-import {activity} from './activities.js'
+import {activity} from './activities.js?v=chase'
 import {demo} from './demos.js'
 import * as T from './three.js'
 import {makeMomo} from './momo.js?v=atlas'
@@ -69,7 +69,7 @@ export function boot(api){
  const board=makePlay({scene,camera,surface,dog,stop,api,play:id=>api.run(id),
   where:()=>({
    name:zone>=0?atlas.name:api.names[here]||'Square', label:zone>=0?'The Lost Atlas':'Janavi’s World',
-   x:0,z:zone>=0?-6.35:here?.8:7,
+   x:0,z:zone>=0?-6.35:here?.8:7,pose:momo.update,
    prepare(){
     familiar.visible=shade.visible=burst.visible=false
     npc.root.visible=figShadow.visible=false
@@ -84,6 +84,25 @@ export function boot(api){
   }
  })
  const atlas=makeAtlas({api,board,walk:j=>approach(spots[j]),travel:sail,mark:annotate,sync})
+ function converse(index,reply=false){
+  const {who,role,message,question,action,done}=api.conversation(index,reply)
+  board.open(c=>{
+   const buttons=[[action[1],()=>c.run(action[0]),'primary']]
+   if(!reply)buttons.push([question,()=>converse(index,true)])
+   if(done)buttons.push(['Next quest',()=>c.run('!journal')])
+   buttons.push(['Keep exploring',c.close])
+   c.ui({title:who,status:role,text:message,buttons})
+  },false,api.names[here]||'The village square')
+ }
+ function routes(){
+  if(zone>=0)return atlas.map()
+  const owned=api.owned()
+  board.open(c=>c.ui({title:'Where to next?',status:owned.length+'/6 seals · Fast travel',
+   text:'Choose a building or set sail from the Harbor. A tick marks a seal you’ve earned.',
+   buttons:[...Object.entries(api.names).map(([k,name])=>[name+(owned.includes(k)?' ✓':''),()=>c.run('@'+k)]),
+    ['The Lost Atlas',()=>c.play('momo'),'primary'],[here?'Square':'Illustrated map',()=>c.run(here?'@home':'map')]]
+  }),false,'Janavi’s World')
+ }
  function sail(i){
   board.close();enter('atlas'+i);resume()
  }
@@ -185,7 +204,7 @@ export function boot(api){
   $('#r-map span').textContent=zone>=0?'Atlas':'Map'
   $('#r-map').setAttribute('aria-label',zone>=0?'Atlas routes and travel':'Island map and fast travel')
   $('#r-stones').setAttribute('aria-label',zone>=0?'Chapter clues':'Sunstone quest')
-  if(zone<0)annotate(characters[index],nx,nz,2.54,()=>api.talk(key,index),'person',3.65,{x:nx+(here?-1.38:1.35),z:nz+1.35})
+  if(zone<0)annotate(characters[index],nx,nz,2.54,()=>converse(index),'person',3.65,{x:nx+(here?-1.38:1.35),z:nz+1.35})
   if(!here){
    for(const p of sites){
     const b=annotate(api.names[p.key],p.dx,p.dz,3.68,()=>api.travel(p.key),'portal',3.32,{x:p.dx-p.s*1.9,z:p.dz+p.c*1.9})
@@ -226,7 +245,7 @@ export function boot(api){
   light()
   prevView='';isTracker=api.tracker()
   momo.wear(api.scarf())
-  familiar.visible=api.lights().length===6&&!board.current?.table
+  familiar.visible=api.lights().length===6&&!board.current?.table&&!board.current?.chase
   if(zone>=0){
    const [name,line,clues]=atlas.sync(spots)
    $('#mission-label').textContent=name;$('#mission-text').textContent=line
@@ -321,6 +340,7 @@ export function boot(api){
   stop()
   if(o.kind==='person'||o.kind==='object'){
    game.dir=atan2(o.x-game.x,game.z-o.z)
+   if(zone>=0||o.kind==='person'){game.cam=game.dir;position()}
   }
   o.action()
  }
@@ -529,10 +549,11 @@ export function boot(api){
   }
   last=now;light()
   if(board.active){
-   const step=min(dt,.1);t+=step
-   momo.update(t,0,0);npc.update(t,0,true)
+   const step=min(dt,.125);t+=step
+   if(!board.current.chase)momo.update(t,0,0)
+   npc.update(t,0,true)
    board.current.step(step)
-   if(zone>=0){sky(t,false,game);area.update(t,board.current?.table?{x:0,z:-6.35}:game,camera.position)}
+   if(zone>=0){sky(t,false,game);area.update(t,board.current?.table?{x:0,z:-6.35}:board.current?.chase?{x:0,z:2}:game,camera.position)}
    else if(!here)sky(t,night,game)
   }else{
   let remaining=dt
@@ -630,7 +651,7 @@ export function boot(api){
  $('#interact').onclick=()=>travelling?clearPath():interact()
  $('#leap').onclick=leap
  $('#face').onclick=()=>{game.cam=game.dir;game.tilt=.17;game.zoom=here?4.97:5.85}
- $('#r-map').onclick=()=>zone>=0?atlas.map():api.map()
+ $('#r-map').onclick=routes
  $('#r-mission').onclick=()=>zone>=0?atlas.guide():api.run('!journal')
  $('#r-help').onclick=()=>api.run('!help')
  $('#r-stones').onclick=()=>zone>=0?atlas.guide():api.stones

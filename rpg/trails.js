@@ -1,7 +1,6 @@
 // A travelling miniature track. Positions and jump windows are in track units,
 // so slowing the belt for Assist keeps every pickup and obstacle reachable.
 import * as T from './three.js'
-import {makeMomo} from './momo.js?v=atlas'
 import {batch} from './scenery.js'
 
 const {sin,cos,PI,min,max,abs}=Math
@@ -66,16 +65,16 @@ function gate(g,i){
 }
 function track(ctx,i,road,edge){
  const base=group(ctx.root)
- box(base,dark,0,.074,0,3.95,.146,4.4)
- box(base,road,0,.159,0,3.67,.042,4.38)
+ box(base,dark,0,.074,-.96,3.95,.146,6.32)
+ box(base,road,0,.159,-.96,3.67,.042,6.30)
  for(const d of [-1,1]){
-  box(base,edge,d*1.99,.135,0,.36,.27,4.28)
-  box(base,gold,d*1.81,.217,0,.05,.096,4.28)
+  box(base,edge,d*1.99,.135,-.96,.36,.27,6.2)
+  box(base,gold,d*1.81,.217,-.96,.05,.096,6.2)
  }
- gate(group(base,0,0,-2.16),i)
+ gate(group(base,0,0,-4.08),i)
  batch(base)
  // Scrolling lane guides and roadside scenery.
- return Array.from({length:8},(_,k)=>{
+ return Array.from({length:12},(_,k)=>{
   const g=group(ctx.root)
   for(const d of [-1,1]){
    box(g,ivory,d*lanes/2,deck+.004,0,.038,.008,.29)
@@ -85,7 +84,7 @@ function track(ctx,i,road,edge){
     box(g,wood,x,.51,0,.108,.61,.108)
     for(let j=0;j<3;j++)ball(g,i===0?[0xe54628,0xff8e2a,gold][j]:[0x228261,0x56ad46,0x96ca45][j],x+d*(j===1?.14:0),.73+j*.18,0,.35-j*.034,.31,.33)
    }else if(i===2){
-    const c=[0xf9a735,0x38bdc4,0xa154a3,coral][(k-1)/2]
+    const c=[0xf9a735,0x38bdc4,0xa154a3,coral][(k-1)/2%4]
     box(g,c,x,.59,0,.48,.73,.72)
     box(g,ivory,x,.99,0,.55,.06,.8)
     for(const a of [-1,1])box(g,dark,x+.108*a,.72,.364,.12,.23,.035)
@@ -145,13 +144,12 @@ function hurdle(g,width){
 }
 
 export function trail(i,ctx){
- const [title,pinName,goal,rule,road,edge,script]=routes[i],dog=makeMomo(T)
- dog.wear(ctx.scarf?.())
+ const [title,pinName,goal,rule,road,edge,script]=routes[i],dog=ctx.runner
  const belt=track(ctx,i,road,edge)
  const rider=group(ctx.root,0,deck,zDog)
  if(i===1){monster(rider);batch(rider)}
- dog.root.scale.setScalar(i===1?.415:.54);dog.root.position.y=i===1?.339:0
- dog.root.rotation.y=PI;rider.add(dog.root)
+ dog.scale.setScalar(i===1?.4:.46);dog.position.set(0,i===1?.339:0,0)
+ dog.rotation.y=PI;rider.add(dog)
  const shadow=ball(ctx.root,dark,0,deck+.013,zDog,.29,.012,.383)
  const rows=script.split(' ').map(([type,key],k)=>{
   const lane=key==='-'?-1:key==='+'?1:0
@@ -170,7 +168,7 @@ export function trail(i,ctx){
  batch(flags)
  const finish=rows.at(-1).at+spacing
  const splinters=Array.from({length:18},(_,k)=>box(ctx.root,[gold,coral,jade,ivory][k%4],0,0,0,.074,.064,.041,true))
- const windows=i===1?[-1,0,1].map(l=>box(ctx.root,dark,l*lanes,.59,-2.032,.24,.36,.045,true)):[]
+ const windows=i===1?[-1,0,1].map(l=>box(ctx.root,dark,l*lanes,.59,-3.96,.24,.36,.045,true)):[]
  let lane=0,x=0,distance=0,next=0,stars=0,hits=0,bonus=0,lives=3,assist=false,usedAssist=false
  let jumpAt=-8,duration=0,height=0,dashAt=-8,phase='ready',splash=-2,fxX=0,flash=-8,note=''
  const airborne=()=>distance<jumpAt+duration
@@ -193,13 +191,15 @@ export function trail(i,ctx){
   if(key==='right'||key==='left')lane=max(-1,min(1,lane+(key==='right'?1:-1)))
  }
  const start=()=>action('start'),easy=()=>action('assist')
+ const status=()=> '★ '+stars+'/3 · '+pinName+' '+bonus+'/'+goal+' · '+(assist?'∞':lives)+' ♥ · '+Math.floor(distance/finish*100)+'%'
+ let lastPercent=-1
  function ui(){
   const buttons=phase==='run'?[['←',()=>action('left')],['Jump',()=>action('jump'),'primary'],['→',()=>action('right')]]:[[phase==='ready'?'Start':'Resume',start,'primary']]
   if(phase==='run'&&i===2)buttons.push(['Dash',()=>action('dash')])
   buttons.push([assist?'Assist on':'Assist off',easy])
   if(phase==='run')buttons.push(['Pause',()=>action('pause')])
-  const help='Arrow keys to steer. Space to jump red rails.'
-  ctx.ui({title,status:'★ '+stars+'/3 · '+pinName+' '+bonus+'/'+goal+' · '+(assist?'∞':lives)+' ♥ · '+Math.floor(distance/finish*100)+'%',
+  const help='Steer with ← →. Tap Momo or press Space to jump red rails.'
+  ctx.ui({title,status:status(),
    text:phase==='hurt'?'Catch your breath. Resume here with three hearts.':phase==='pause'?'Paused. '+rule:phase==='ready'?(assist?'Slow pace, unlimited hearts. ':help+' ')+rule:note||rule,buttons})
  }
  ctx.key(k=>{
@@ -208,7 +208,7 @@ export function trail(i,ctx){
  })
  ctx.pick(rider,()=>action('jump'),'Jump')
  for(const d of [-1,0,1]){
-  const laneHit=box(ctx.root,dark,d*lanes,deck+.015,-.11,lanes,.01,4.16)
+  const laneHit=box(ctx.root,dark,d*lanes,deck+.015,-1,lanes,.01,6.14)
   laneHit.material.colorWrite=false;laneHit.material.depthWrite=false
   ctx.pick(laneHit,()=>{
    if(phase!=='run')start()
@@ -242,16 +242,16 @@ export function trail(i,ctx){
  }
  function render(t){
   belt.forEach((g,k)=>{
-   const z=(distance+k*.52)%4.16-2.08
-   g.position.z=z;g.scale.y=max(.001,min(1,(2.08-abs(z))*3.2))
+   const z=(distance+k*.52)%6.24-4.12
+   g.position.z=z;g.scale.y=max(.001,min(1,(3.12-abs(z+1))*3.2))
   })
   for(const row of rows){
    const {g,type,at}=row
    const z=zDog+distance-at
    g.position.z=z
-   if(z< -2.14||z>2.04){g.visible=false;continue}
+   if(z< -4.08||z>2.04){g.visible=false;continue}
    if(distance<at)g.visible=true
-   g.scale.setScalar(min(1,(z+2.14)*2.8,(2.04-z)*3.4))
+   g.scale.setScalar(min(1,(z+4.08)*2.8,(2.04-z)*3.4))
    if(type==='s'){g.rotation.y=sin(3*t)*.8;g.position.y=deck+.094*sin(5*t)}
    if(type==='b'){
     if(i===2)g.rotation.z=.25*sin(5*t)
@@ -260,15 +260,15 @@ export function trail(i,ctx){
    }
   }
   flags.position.z=zDog+distance-finish
-  flags.visible=flags.position.z>-2.04
+  flags.visible=flags.position.z>-3.99
   const q=airborne()?(distance-jumpAt)/duration:0
-  const h=4*q*(1-q)*height
+  const h=4*q*(1-q)*height*.65
   const dash=i===2&&distance-dashAt<1.35
   rider.position.set(x,deck+h+(i===1?.034*sin(t*5):.01),zDog-(dash?.17:0))
   rider.rotation.z=.115*(x-lane*lanes)+(distance-flash<.64?.192*sin(31*t):0)
   rider.rotation.x=dash?.25:q?(1-2*q)*.235:0
   shadow.position.x=x;shadow.scale.x=.29-h*.082
-  dog.update(t,phase==='run'&&i!==1?.88:0,(x-lane*lanes)*.5)
+  ctx.pose(t,phase==='run'&&i!==1?.88:0,(x-lane*lanes)*.5)
   splinters.forEach((m,k)=>{
    const a=k*2.4,p=(distance-splash)/1.48
    m.visible=p<1
@@ -285,6 +285,8 @@ export function trail(i,ctx){
    distance=min(finish,distance+min(.08,dt)*velocity)
    x=T.MathUtils.damp(x,lane*lanes,16,dt)
    if(rows[next]&&distance>=rows[next].at)pass(rows[next++])
+   const percent=Math.floor(distance/finish*100)
+   if(percent!==lastPercent){lastPercent=percent;ctx.status(status())}
    if(distance>=finish){
     phase='won'
     const pin=bonus===goal,perfect=!usedAssist&&hits===0&&stars===3&&pin
