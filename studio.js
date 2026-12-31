@@ -322,5 +322,5 @@ window.Studio=(()=>{
      if(scope.isConnected)paint(art,concept(choices))
    })
  }
- return {mount,paint,designs,concept}
+ return {mount,paint,designs,concept,postcard}
 })()

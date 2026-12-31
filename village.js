@@ -94,7 +94,41 @@ function objective(k){
  if(k==='workshop'&&stamp.finds.includes('build-scout'))return ['Strategy quest','Take your evidence to the Sentinel radar.']
  return [list[k].seal+' quest',list[k].quest]
 }
+const destinations={
+ momo:'harbor',sail:'harbor',mondaytest:'work',studio:'lab',critic:'lab',bowl:'lab',crunch:'lab',aromas:'lab',judge:'lab',office:'lab',spoonful:'lab',
+ scout:'workshop',sentinel:'workshop',snatch:'workshop',fetch:'cottage','!pack':'cottage','!sundial':'home',
+ cabinet:'museum',study:'museum',tinybot:'museum',chest:'museum',ratings:'work',dilemma:'work','signals-demo':'work','trail-demo':'workshop'
+}
+let pending=''
+function play(id){
+ if(blockedGL||!Object.hasOwn(destinations,id))return false
+ if(reader.open){leavingViaNavigation=true;reader.close()}
+ el('#companion-den[open]')?.close()
+ const target=destinations[id]
+ if(routeId())history.replaceState({village:true},'',location.pathname+'#'+target)
+ if(slugs[id])Journey.record('story',id)
+ pending=id
+ travel(target)
+ return true
+}
+function arrive(){
+ forest.set(here);resuming=false
+ if(!pending)return
+ const id=pending;pending=''
+ if(id==='momo'||id==='sail')history.replaceState({village:true},'',location.pathname+'#trail-quest')
+ forest.play(id)
+}
 const controls={
+ gift,choose:g=>chooseGift(g,false),
+ scarf:()=>{const n=readLocal('janavi.momo.scarf',0);return n?palette[n]:null},
+ zone(name){
+  drawHead()
+  if(!name)return
+  const exit=el('.v-home')
+  if(exit){exit.dataset.run='@harbor';exit.setAttribute('aria-label','Back to Harbor');exit.innerHTML=icon('harbor')+' Harbor'}
+  brand.querySelector('h1').textContent=name
+  document.title=name+' · The Lost Atlas'
+ },
  names:Object.fromEntries(names.map(k=>[k,list[k].name])),
  items:k=>k==='museum'?[['Star globe','cabinet'],['Tiny robot','tinybot'],['Locked drawer','chest']]:list[k].items,
  talk:(k,id)=>folio('keeper',id),lights:()=>stones,collect:collectSun,stones:()=>folio('stones'),
@@ -107,6 +141,8 @@ function noGL(){
  blockedGL=true;flat=true
  root.classList.remove('r-loading','roaming')
  switchWorld();notify('3D graphics unavailable. Explore with the illustrated map.')
+ const fallback=pending;pending=''
+ if(fallback)run(fallback)
 }
 async function switchWorld(){
  const active=playing3()
@@ -114,13 +150,13 @@ async function switchWorld(){
  root.classList.toggle('reading-map',!active&&!blockedGL&&!onTitle)
  wild.inert=!active
  if(!active){forest?.set(null);root.classList.remove('r-loading');return}
- if(forest){forest.set(here);resuming=false;return}
+ if(forest){arrive();return}
  if(starting)return
  starting=true;root.classList.add('r-loading')
  try{
-  const module=await import('./rpg/engine.js')
+  const module=await import('./rpg/engine.js?v=atlas')
   forest=module.boot(controls)
-  if(playing3()){forest.set(here);resuming=false}
+  if(playing3())arrive()
  }catch(err){console.error('Island renderer',err);noGL()}
  finally{starting=false}
 }
@@ -139,7 +175,7 @@ function openingCopy(){
 function setTitle(on){
  const was=onTitle
  onTitle=on
- if(on)forest?.save()
+ if(on){pending='';forest?.save()}
  document.documentElement.classList.toggle('has-route',!on)
  intro.inert=!on||!paper.hidden
  root.inert=on||!paper.hidden
@@ -173,6 +209,7 @@ intro.addEventListener('click',e=>{
  if(!a)return
  if(a===soundButton){once=true;soundtrack(tune.paused);return}
  if(a.hasAttribute('data-start'))return launch()
+ if(a.hasAttribute('data-atlas')){beginSound();return run('momo',a)}
  if(a.hasAttribute('data-meet'))return open('meet',a)
  if(a.dataset.folio)folio(a.dataset.folio)
 })
@@ -193,9 +230,9 @@ function shortcutMenu(){
  const commands=[['intro','Intro','cottage'],['map','Island map','map'],['!journal','Quests · '+seals().length+'/6','journal'],['!help','How to play','key']]
  show('Fast travel','Janavi’s World',`<nav class="stops" aria-label="Game menu">${commands.map(([key,l,mark])=>'<button data-run="'+key+'">'+icon(mark)+l+'</button>').join('')}</nav>
    <div class="stop-list">${spots}</div>
-   <nav class="v-actions shortcuts" aria-label="Portfolio shortcuts">${quick.map(([k,label])=>button(k,label)).join('')}${button('momo','The Lost Atlas')}</nav>`,'wide compass-menu')
+   <nav class="v-actions shortcuts" aria-label="Portfolio shortcuts">${quick.map(([k,label])=>button(k,label)).join('')}${button('momo','The Lost Atlas')}${button('fetch','Play fetch')}</nav>`,'wide compass-menu')
 }
-function chooseGift(g){
+function chooseGift(g,showBook=true){
  state.gift=g
  const atlas=readLocal('janavi.atlas.v1',{})
  if(atlas?.role){
@@ -203,7 +240,7 @@ function chooseGift(g){
  }
  persist()
  refresh()
- folio('journal')
+ if(showBook)folio('journal')
 }
 const waitInput=()=>playing3()||onTitle||!paper.hidden||document.querySelector('dialog[open]')||here==='museum'
 const titled=()=>here?list[here].title+' · Janavi':'The Curious World of Janavi'
@@ -415,7 +452,7 @@ function interact(index){
  move([[Math.max(25,Math.min(px,75)),76]],()=>run(key))
 }
 function closest(){
- if(!here&&Math.hypot(x-50,y-(tall.matches?44:47))<8)return folio('sundial')
+ if(!here&&Math.hypot(x-50,y-(tall.matches?44:47))<8)return run('!sundial')
  let best=1e5,key
  const test=(i,a,b)=>{const d=Math.hypot((a-x)*rect.width,(b-y)*rect.height);if(d<best){best=d;key=i}}
  if(here){list[here].items.forEach((o,j)=>test(j,o[2],75));interact(key)}
@@ -504,6 +541,7 @@ function open(id,source){
  paused()
 }
 function fetch(){
+ if(play('fetch'))return
  hidePaper();stop()
  Companion.show()
  el('#companion-den [data-cmd=fetch]')?.click()
@@ -560,8 +598,8 @@ function folio(name,n=0,popping=false){
  <div>${icon('map')}<p><b>Pick a building.</b> Tap the ground to walk, or use WASD or the joystick. Drag to look around. Tap a name to walk over and interact.</p></div>
  <div>${icon('journal')}<p><b>Follow the quest.</b> Talk to Pip in the square. Walk up to the Observatory and press E to enter. Look for a telescope and a two-part decision.</p></div>
  <div>${icon('compass')}<p><b>Explore freely.</b> The round map opens an illustrated view. Use Menu for fast travel, Quests for hints and the gold diamond to track sunstones.</p></div></div>
- <p class="v-small">Shift runs. Space jumps. Q and R turn the camera. M opens the map, J opens quests and Esc closes panels. Progress saves in this browser.</p>
- ${pills(onTitle?['start',state.started||state.visited.length?'Continue in 3D':'Play in 3D','gold']:['map','Island map','gold'],['!gifts','Choose a gift'],['!journal','Quest log'])}`);break
+ <p class="v-small">Sail from the Harbor to find five atlas pages. Tap the mission for a route, or the round map to change chapters. Tap a 3D piece or use the choices below it. Number keys choose actions. Esc steps back. Shift runs. Space jumps. Q and R turn the camera. M opens the map, J opens quests and Esc closes panels. Progress saves in this browser.</p>
+ ${pills(onTitle?['start',state.started||state.visited.length?'Continue in 3D':'Play in 3D','gold']:['map','Island map','gold'],['momo','The Lost Atlas'],['!gifts','Choose a gift'],['!journal','Quest log'])}`);break
  case 'gifts':show('Choose your gift','Momo · Role',`<p>Your choice travels with you from the village to The Lost Atlas. You can switch at any time.</p>
  ${rows([['tracker','Tracker','Move faster. Follow the glowing marker to a missing seal and sniff out clues on your voyage.',gift()==='tracker'?'check':'compass'],['scholar','Scholar','Remove a wrong answer from the backpack, the sundial and each keeper’s questions.',gift()==='scholar'?'check':'journal']])}`);break
  case 'menu':shortcutMenu();break
@@ -630,7 +668,7 @@ function folio(name,n=0,popping=false){
  }
 }
 function run(key,source){
- if(!key)return
+ if(!key||play(key))return
  if(['cabinet','study','tinybot','chest'].includes(key)){
   mapMode(true)
   const pick=key==='cabinet'?'postcard':key==='tinybot'?'robot':key==='chest'?'drawer':null
@@ -669,7 +707,7 @@ function click(e){
   if(a.matches('a')||a===musicKey)return
   if(!reader.open&&!onTitle&&a.dataset.run!=='intro')beginSound()
   const d=a.dataset
-  if(d.folio)return folio(d.folio)
+  if(d.folio)return run('!'+d.folio)
   if(d.suggest){prime(d.suggest);return here?travel(d.suggest):select(d.suggest)}
   if(d.site){prime(d.site);return select(d.site)}
   if(d.station!=null)return interact(+d.station)
@@ -743,7 +781,7 @@ el('#story').addEventListener('click',e=>{
 el('#story').addEventListener('input',e=>{if(e.target.closest('.sentinel-demo'))Journey.record('find','build-sentinel')})
 el('#v-menu').title='Menu and fast travel'
 el('.skip').addEventListener('click',e=>{e.preventDefault();travel('work');folio('career')})
-window.Village={sync,refresh,place:changePlace,travel,modal,returnFromStory,fetch,gift,seals,night:()=>state.night,lit:()=>state.solved}
+window.Village={play,supports3D:()=>!blockedGL,sync,refresh,place:changePlace,travel,modal,returnFromStory,fetch,gift,seals,night:()=>state.night,lit:()=>state.solved}
 drawMap()
 sky(state.night&&state.solved)
 routeChange()

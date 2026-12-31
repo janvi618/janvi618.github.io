@@ -1,5 +1,12 @@
+import {makePlay} from './play.js'
+import {makeAtlas} from './atlas.js'
+import {region} from './regions.js'
+import {experiment} from './experiments.js'
+import {collection} from './collection.js'
+import {activity} from './activities.js'
+import {demo} from './demos.js'
 import * as T from './three.js'
-import {makeMomo} from './momo.js'
+import {makeMomo} from './momo.js?v=atlas'
 import {island,room,sites,keys,keeper,horizon,coast,height} from './scenery.js'
 const {PI,sin,cos,hypot,atan2,min,max,abs,round}=Math,TAU=PI*2,V=T.Vector3
 const clamp=(n,a,b)=>max(a,min(b,n)),wrap=a=>atan2(sin(a),cos(a)),dist=(a,b)=>hypot(a.x-b.x,a.z-b.z)
@@ -58,33 +65,73 @@ export function boot(api){
  let destinationYaw=null,isTracker=false,thumb=null,drag=null,joyX=0,joyZ=0,t=0,last=0,frame=0,active=false
  const input=new Set()
  let paused=false,dpr=1,runningSlow=0,width=0,heightPx=0,lastPin='',load=lite?1:0,prevView=''
- let rendered=0
+ let rendered=0,zone=-1
+ const board=makePlay({scene,camera,surface,dog,stop,api,play:id=>api.run(id),
+  where:()=>({
+   name:zone>=0?atlas.name:api.names[here]||'Square', label:zone>=0?'The Lost Atlas':'Janavi’s World',
+   x:0,z:zone>=0?-6.35:here?.8:7,
+   prepare(){
+    familiar.visible=shade.visible=burst.visible=false
+    npc.root.visible=figShadow.visible=false
+    for(const p of area.walls||[])p.visible=p.userData.wall!=='south'
+    for(const p of area.stations||[])p.visible=true
+    renderer.shadowMap.needsUpdate=true
+   }
+  }),
+  restore(){
+   npc.root.visible=shade.visible=figShadow.visible=true
+   renderer.shadowMap.needsUpdate=true;resize();position();sync();resume()
+  }
+ })
+ const atlas=makeAtlas({api,board,walk:j=>approach(spots[j]),travel:sail,mark:annotate,sync})
+ function sail(i){
+  board.close();enter('atlas'+i);resume()
+ }
+ function play(id){
+  board.close();resume()
+  if(id==='momo'||id==='sail'){
+   const fresh=!api.gift()
+   sail(atlas.current)
+   if(fresh)board.open(c=>{
+    const pick=role=>{api.choose(role);c.close();atlas.guide()}
+    c.ui({title:'The Lost Atlas',text:'The wind scattered five pages of Janavi’s atlas. Choose a gift for Momo. Tracker runs faster. Scholar rules out a wrong answer at each lock.',status:'Chapter 1 · Minneapolis',buttons:[['Tracker',()=>pick('tracker'),'primary'],['Scholar',()=>pick('scholar')]]})
+   },false,'Momo’s Quest')
+   else atlas.guide()
+   return
+  }
+  const launch=['study','cabinet','chest','tinybot','fetch'].includes(id)?collection:
+    ['studio','bowl','critic','judge','office','crunch','aromas','spoonful'].includes(id)?experiment:
+    ['dilemma','ratings','signals-demo','trail-demo'].includes(id)?demo:activity
+  board.open(c=>launch(id,c),true,api.names[here]||'The village square')
+ }
  const inputs=['w','s','a','d','arrowup','arrowdown','arrowleft','arrowright','q','r','shift',' ']
  const light=()=>{
   const midnight=api.night()&&!here
   if(skyMemo===midnight+'-'+here)return
   skyMemo=midnight+'-'+here;night=midnight
   scene.fog.color.setHex(night?0x263762:0xc4dae8)
-  scene.background.setHex(here?0x1d3039:night?0x101638:0x2971bd)
-  hemi.color.setHex(here?0xfff1db:night?0x9dbefa:0xfffbf5)
+  const indoor=here&&zone<0
+  scene.background.setHex(indoor?0x1d3039:night?0x101638:0x2971bd)
+  hemi.color.setHex(indoor?0xfff1db:night?0x9dbefa:0xfffbf5)
   hemi.groundColor.setHex(night?0x807698:0xad9990)
-  hemi.intensity=here?1.95:night?1.26:1.62
-  sun.position.set(here?6:32,here?28:54,here?9:24)
-  sun.intensity=here?1.48:night?.65:2.07
+  hemi.intensity=indoor?1.95:night?1.26:1.62
+  sun.position.set(indoor?6:32,indoor?28:54,indoor?9:24)
+  sun.intensity=indoor?1.48:night?.65:2.07
   sun.color.setHex(night?0x92bbff:0xffe3be)
   fill.intensity=night?.27:.48
-  const r=here?14:46
+  const r=indoor?14:46
   Object.assign(sun.shadow.camera,{top:r,right:r,left:-r,bottom:-r,near:.5,far:120})
   sun.shadow.camera.updateProjectionMatrix()
   renderer.shadowMap.needsUpdate=true
  }
  function spawn(key,old){
   let x=0,z=key?5.7:6.5,yaw=0
+  if(zone>=0)z=12
   const portal=sites.find(b=>b.key===old)
   if(!key&&portal){
     x=portal.dx-portal.s*2.28;z=portal.dz+portal.c*2.28;yaw=atan2(-portal.s,-portal.c)
   }
-  if(old===null||api.resuming()){
+  if(old===null||api.resuming()||zone>=0||key==="harbor"&&old?.startsWith("atlas")){
    try{
     const pos=JSON.parse(localStorage.getItem('janavi.trailhead.'+(key||'square')))
     if(pos&&[pos.x,pos.z,pos.yaw].every(Number.isFinite)&&!blocked(pos.x,pos.z,.51)){x=pos.x;z=pos.z;yaw=pos.yaw}
@@ -99,6 +146,7 @@ export function boot(api){
  }
  function resize(){
   width=surface.clientWidth||innerWidth;heightPx=surface.clientHeight||innerHeight
+  board.current?.dirty()
   camera.aspect=width/heightPx;camera.fov=camera.aspect<.81?68:57;camera.updateProjectionMatrix()
   dpr=min(max(1.25,window.devicePixelRatio||1),1.8,Math.sqrt(pixels/width/heightPx))
   renderer.setPixelRatio(dpr);renderer.setSize(width,heightPx,false)
@@ -112,6 +160,7 @@ export function boot(api){
   return o
  }
  function enter(key){
+  board.close()
   if(key===here)return
   stop()
   save()
@@ -121,16 +170,22 @@ export function boot(api){
   for(const s of spots)if(s.gem)release(s.gem)
   spots=[];labels.replaceChildren()
   here=key
-  if(!cache.has(key))cache.set(key,room(key))
+  zone=key.startsWith('atlas')?Number(key.slice(5)):-1
+  if(!cache.has(key))cache.set(key,zone<0?room(key):region(zone))
   area=cache.get(key)
-  backdrop.visible=!here
-  const index=keys.indexOf(key)+1
+  backdrop.visible=!here||zone>=0
+  const index=zone>=0?zone+1:keys.indexOf(key)+1
   npc=units[index]
   scene.add(area.root,npc.root)
-  const nx=here?3:-2.08,nz=here?1.1:4.42
+  const nx=zone>=0?0:here?3:-2.08,nz=zone>=0?0:here?1.1:4.42
   npc.root.position.set(nx,1.02,nz)
   figShadow.scale.set(.76,.47,1);figShadow.position.set(nx,.023,nz)
-  annotate(characters[index],nx,nz,2.54,()=>api.talk(key,index),'person',3.65,{x:nx+(here?-1.38:1.35),z:nz+1.35})
+  if(zone>=0)atlas.enter(zone)
+  api.zone(zone>=0?atlas.name:'')
+  $('#r-map span').textContent=zone>=0?'Atlas':'Map'
+  $('#r-map').setAttribute('aria-label',zone>=0?'Atlas routes and travel':'Island map and fast travel')
+  $('#r-stones').setAttribute('aria-label',zone>=0?'Chapter clues':'Sunstone quest')
+  if(zone<0)annotate(characters[index],nx,nz,2.54,()=>api.talk(key,index),'person',3.65,{x:nx+(here?-1.38:1.35),z:nz+1.35})
   if(!here){
    for(const p of sites){
     const b=annotate(api.names[p.key],p.dx,p.dz,3.68,()=>api.travel(p.key),'portal',3.32,{x:p.dx-p.s*1.9,z:p.dz+p.c*1.9})
@@ -143,7 +198,7 @@ export function boot(api){
     const b=annotate('Sunstone',x,z,1.96,()=>take(b),'stone',2.25)
     b.num=n;b.gem=new T.Group();mark(b.gem,0xffd56d);scene.add(b.gem);b.gem.position.set(x,1.02,z)
    }
-  }else{
+  }else if(zone<0){
    const items=api.items(key)
    ;[[-6,-3.5],[0,-5],[6,-3.5]].forEach(([x,z],i)=>{
     const [title,action]=items[i]
@@ -170,18 +225,26 @@ export function boot(api){
   if(here===null)return
   light()
   prevView='';isTracker=api.tracker()
+  momo.wear(api.scarf())
+  familiar.visible=api.lights().length===6&&!board.current?.table
+  if(zone>=0){
+   const [name,line,clues]=atlas.sync(spots)
+   $('#mission-label').textContent=name;$('#mission-text').textContent=line
+   $('#stone-total').textContent=clues
+   return
+  }
   const owned=api.owned()
   for(const s of spots){
    if(s.key)s.el.classList.toggle('earned',owned.includes(s.key))
    s.el.classList.toggle('tracked',isTracker&&api.target(here)===(s.key||s.title))
   }
-  familiar.visible=api.lights().length===6
   $('#stone-total').textContent=api.lights().length+'/6'
   const todo=api.todo(here)
   $('#mission-label').textContent=todo[0];$('#mission-text').textContent=todo[1]
  }
  function blocked(x,z,r=.48){
-  if(here){
+  if(zone>=0){if(hypot(x,z)>21.7)return true}
+  else if(here){
    if(x<-8.17||x>8.17||z<-6.94||z>7.79)return true
   }else{
    if(hypot(x,z)>min(34,coast(x,z)-1.47))return true
@@ -199,7 +262,7 @@ export function boot(api){
  function navigate(goal){
   // Shortest walk on a temporary grid, then remove waypoints with clear sight lines.
   if(free(game,goal))return [goal]
-  const step=.55,limit=here?1450:15600,start={x:game.x,z:game.z}
+  const step=.55,limit=zone>=0?6500:here?1450:15600,start={x:game.x,z:game.z}
   const q=[start],seen=new Set([0]);let best=start,score=dist(start,goal)
   for(let i=0;i<q.length&&i<limit;i++){
    const a=q[i]
@@ -287,7 +350,8 @@ export function boot(api){
   const ground=base+.91
   camera.position.set(x-frontX*arm,ground+arm*Math.tan(tilt)+.94,z-frontZ*arm)
   aim.set(x+frontX*step,ground+.67-step*Math.tan(tilt)+game.lift*.24,z+frontZ*step)
-  if(here){
+  if(zone>=0)area.update(t,game,camera.position)
+  else if(here){
    for(const prop of area.stations){
     const u=x-prop.position.x,v=z-prop.position.z,dx=u*frontX+v*frontZ
     prop.visible=dx<.1||dx>arm+1.4||abs(u*frontZ-v*frontX)>1.91
@@ -350,6 +414,7 @@ export function boot(api){
    field.ship.position.y=-3+sin(t*1.4)*.13;field.ship.rotation.z=.022*cos(t)
    sky(t,night,game)
   }
+  if(zone>=0)sky(t,false,game)
   const np=npc.root.position
   npc.root.rotation.y=atan2(game.x-np.x,game.z-np.z)
   npc.update(t,0,dist(game,np)<4)
@@ -412,7 +477,7 @@ export function boot(api){
    $('#interact span').textContent=target
   }
   $('#heading3').textContent=sides[((round(f*4/PI)%8)+8)%8]
-  const r=radar.width/2,s=r/(here?13:36)
+  const r=radar.width/2,s=r/(zone>=0?25:here?13:36)
   ctx.setTransform(1,0,0,1,r,r);ctx.clearRect(-r,-r,r*2,r*2)
   ctx.fillStyle='#0c3d45';ctx.fillRect(-r,-r,r*2,r*2)
   function dot(x,z,rad,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x*s,z*s,rad,0,TAU);ctx.fill()}
@@ -426,6 +491,10 @@ export function boot(api){
     if(isTracker&&api.target('')===b.key){ctx.beginPath();ctx.arc(b.x*s,b.z*s,5.55*s,0,TAU);ctx.strokeStyle='#fffad9';ctx.lineWidth=3;ctx.stroke();ctx.strokeStyle='#b9aa77';ctx.lineWidth=3*s}
    }
    dot(0,0,s*3.5,'#f2deae')
+  }else if(zone>=0){
+   dot(0,0,s*23.6,'#477365');ctx.strokeStyle='#c4ae78';ctx.lineWidth=2*s;ctx.beginPath()
+   for(const [x,z] of [[0,18],[0,-13],[-9,-4],[9,-4],[0,-13],[0,5],[-9,-4],[0,-13],[9,-4],[0,5]])ctx.lineTo(x*s,z*s)
+   ctx.stroke()
   }else{
    ctx.fillStyle='#9b7454';ctx.fillRect(-9*s,-8*s,s*18,s*17)
   }
@@ -441,7 +510,7 @@ export function boot(api){
    stop();last=0;paused=true;return
   }
   paused=false
-  const moving=travelling||drag||thumb||input.size||game.lift||burst.visible||game.speed>.025
+  const moving=board.active||travelling||drag||thumb||input.size||game.lift||burst.visible||game.speed>.025
   const cadence=moving?12:(load===2?350:load===1?62:32)
   if(last&&now-last<cadence){frame=requestAnimationFrame(draw);return}
   const elapsed=last?(now-last)/1000:.016,dt=clamp(elapsed,.001,load===2?.52:.16)
@@ -459,14 +528,22 @@ export function boot(api){
    }
   }
   last=now;light()
+  if(board.active){
+   const step=min(dt,.1);t+=step
+   momo.update(t,0,0);npc.update(t,0,true)
+   board.current.step(step)
+   if(zone>=0){sky(t,false,game);area.update(t,board.current?.table?{x:0,z:-6.35}:game,camera.position)}
+   else if(!here)sky(t,night,game)
+  }else{
   let remaining=dt
   do{
    const delta=min(remaining,.033)
    t+=delta;update(delta)
    remaining-=delta
-  }while(remaining>.0001&&!api.busy())
+  }while(remaining>.0001&&!api.busy()&&!board.active)
+  }
   if(!active)return
-  overlay()
+  if(!board.active)overlay()
   renderer.render(scene,camera);rendered++
   root.classList.remove('r-loading')
   if(!frame)frame=requestAnimationFrame(draw)
@@ -480,7 +557,7 @@ export function boot(api){
   const was=active
   active=key!==null
   if(!active){
-   if(was)save()
+   board.close();if(was)save()
    stop();cancelAnimationFrame(frame);frame=0;last=0;return
   }
   if(!was)resize()
@@ -507,13 +584,14 @@ export function boot(api){
   if(!hit)return
   const target=spots.filter(o=>o.kind!=='exit'&&!o.el.hidden&&dist(o,hit)<(o.kind==='portal'?4:2.18)).sort((a,b)=>dist(hit,a)-dist(hit,b))[0]
   if(target)return approach(target)
-  if(here){hit.x=clamp(hit.x,-8,8);hit.z=clamp(hit.z,-6,7.45)}
+  if(zone>=0){if(hit.length()>21)hit.setLength(21)}
+  else if(here){hit.x=clamp(hit.x,-8,8);hit.z=clamp(hit.z,-6,7.45)}
   else if(hypot(hit.x,hit.z)>32)hit.setLength(32)
   route(hit,null)
  }
  function leap(){if(!game.lift&&game.vy===0){game.vy=5.2;game.lift=.01}}
  surface.onpointerdown=e=>{
-  if(!active||paused||drag)return
+  if(!active||paused||drag||board.active)return
   surface.focus({preventScroll:true});api.sound()
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:game.cam,p:game.tilt,moved:false}
   surface.setPointerCapture(e.pointerId)
@@ -532,7 +610,7 @@ export function boot(api){
   drag=null
  }
  surface.onpointercancel=()=>{drag=null}
- surface.onwheel=e=>{e.preventDefault();game.zoom=clamp(game.zoom+e.deltaY*.006,3.2,9)}
+ surface.onwheel=e=>{e.preventDefault();if(board.active)return;game.zoom=clamp(game.zoom+e.deltaY*.006,3.2,9)}
  surface.oncontextmenu=e=>e.preventDefault()
  const pad=$('#thumb')
  function joystick(e){
@@ -552,19 +630,20 @@ export function boot(api){
  $('#interact').onclick=()=>travelling?clearPath():interact()
  $('#leap').onclick=leap
  $('#face').onclick=()=>{game.cam=game.dir;game.tilt=.17;game.zoom=here?4.97:5.85}
- $('#r-map').onclick=api.map
- $('#r-mission').onclick=()=>api.run('!journal')
+ $('#r-map').onclick=()=>zone>=0?atlas.map():api.map()
+ $('#r-mission').onclick=()=>zone>=0?atlas.guide():api.run('!journal')
  $('#r-help').onclick=()=>api.run('!help')
- $('#r-stones').onclick=api.stones
+ $('#r-stones').onclick=()=>zone>=0?atlas.guide():api.stones
  function keyDown(e){
   if(!active||api.busy()||e.altKey||e.metaKey||e.ctrlKey)return
   const k=e.key.toLowerCase()
+  if(board.active)return board.current.onKey(e,k)
   if(k===' '&&e.target.closest('button:focus-visible')&&!input.size)return
   if(!inputs.includes(k)&&!['e','m','escape'].includes(k))return
   e.stopImmediatePropagation();e.preventDefault()
   if(!e.repeat)api.sound()
   if(k==='escape'){if(travelling)clearPath();else api.run('!menu');return}
-  if(k==='m'){if(!e.repeat)api.map();return}
+  if(k==='m'){if(!e.repeat)$('#r-map').click();return}
   if(k==='e'){if(!e.repeat)interact();return}
   if(k===' '){if(!e.repeat)leap();return}
   if(!input.size){last=0;surface.focus({preventScroll:true})}
@@ -578,5 +657,5 @@ export function boot(api){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)save();resume()})
  new MutationObserver(resume).observe(document.body,{subtree:true,attributes:true,attributeFilter:['inert','open']})
  surface.addEventListener('webglcontextlost',e=>{e.preventDefault();api.fallback()})
- return {set,sync,save}
+ return {set,sync,save,play}
 }

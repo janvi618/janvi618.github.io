@@ -139,5 +139,5 @@ const Bakery=(()=>{
    choose(1,response,i=>{response=i;draw()})
   }
  }
- return {entries,mount}
+ return window.Bakery={entries,mount,reports,moves,copy}
 })()

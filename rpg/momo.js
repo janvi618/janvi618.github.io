@@ -180,7 +180,7 @@ export function makeMomo(T){
   // The neckerchief has a dipped triangular bib, a raised knot and two wind-driven tails.
   const red=(u,v,j)=>j===1?col(0xffb74c):col(0xc20e21).lerp(col(0x6a0819),.16+.24*cos(j*2.5)+.14*cos(tau*u*3)).lerp(col(0xff5437),v*.23)
   const band=[[.097,.237,.265],[.11,.24,.264],[.119,.243,.268],[.14,.242,.264],[.184,.227,.25],[.212,.232,.249],[.227,.226,.239],[.234,.203,.205]]
-  loft(neck,band.map(([y,x,z])=>[0,y,.075,x,z,PI/2]),32,red,
+  const bib=loft(neck,band.map(([y,x,z])=>[0,y,.075,x,z,PI/2]),32,red,
     ([x,y,z],j,c,b)=>[x,y+.012*c+.05*b-(.124*pow(clip(-b),7)*(1-j/7)),z])
   const knot=group(neck,.158,.234,-.11)
   oval(knot,0,0,0,.072,.062,.065,0xb41c22).rotation.z=.43
@@ -308,5 +308,25 @@ export function makeMomo(T){
     scarf(t,s,turn)
   }
   update(0,0,0)
-  return {root,update}
+  const clothPieces=[bib.obj,...cloths.map(strip=>strip.obj)].map(o=>{
+    const attr=o.geometry.attributes.color
+    return [attr,attr.array.slice()]
+  })
+  const tie=knot.children.slice(0,2).map(o=>[o.material.color,o.material.color.clone()])
+  let worn=''
+  function wear(colors){
+    const key=colors?.join()||''
+    if(worn===key)return
+    worn=key
+    for(const [attr,original] of clothPieces){
+      attr.array.set(original)
+      if(colors)for(let j=0;j<attr.count;j++){
+        const shade=attr.getY(j)>.185?col(colors[1]):col(colors[2]).lerp(col(colors[0]),Math.min(1,attr.getX(j)))
+        attr.setXYZ(j,shade.r,shade.g,shade.b)
+      }
+      attr.needsUpdate=true
+    }
+    tie.forEach(([c,src],i)=>c.copy(colors?col(colors[i?0:2]):src))
+  }
+  return {root,update,wear}
 }

@@ -176,5 +176,5 @@ window.Museum=(()=>{
    if(next===-1&&!selected)more.hidden=true
    if((!selected||drawer)&&!unlocked)more.hidden=true
  }
- return {mount,update,prompt}
+ return {mount,update,prompt,items}
 })()

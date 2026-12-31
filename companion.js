@@ -340,7 +340,7 @@ window.Companion = (() => {
       case 'close':den.close();break
       case 'follow':chase();break
       case 'rest':den.close();tuck(true);break
-      case 'fetch':newLevel(0);break
+      case 'fetch':if(!window.Village?.play('fetch'))newLevel(0);break
       case 'next':newLevel(game.index+1);break
       case 'hint':{
         const plan=solve(game.map,game.pos)

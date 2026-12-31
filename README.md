@@ -8,6 +8,10 @@ A playable portfolio about building AI tools for food innovation. Explore the is
 
 Walk with WASD or the arrow keys. Drag to look around, hold Shift to run and press Space to jump. Press E near a character, object or door to interact. M opens the map and J opens the quest log. On touchscreens, use the joystick or tap a destination.
 
+[Set sail for The Lost Atlas](https://janvi618.github.io/#trail-quest) from the Harbor. Explore each region as Momo, discover two clues, speak to the keeper and complete the local challenge. A recovered page opens the next region and a bonus trail. The mission button routes Momo to the next objective. The round Atlas map lets you revisit unlocked chapters and equip scarves.
+
+In each building, interact with objects to bring the camera closer. Tap 3D pieces or use the action buttons. Number keys select actions and Escape returns to exploration. The Atlas, trails and all island activities share the same Three.js scene, camera and render loop. The older illustrated activities are the fallback when WebGL 2 is unavailable.
+
 Progress is saved in the browser for this website. The 3D world uses WebGL 2. An illustrated map is available for browsers without WebGL 2.
 
 ## Run locally

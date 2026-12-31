@@ -879,7 +879,14 @@ function openStory(id,source){
   $('.next-read').onclick=()=>visitStory(next)
   if(early)Bakery.mount(id,story)
   Journey.linkStory(id,story)
-  if(id==='evaluation'){
+  const demoKey={evaluation:'ratings',sabotage:'dilemma',signals:'signals-demo',trail:'trail-demo'}[id]
+  if(demoKey&&window.Village?.supports3D()){
+   const b=document.createElement('button')
+   b.className='pill solid story-action'
+   b.textContent={evaluation:'Compare the ratings in 3D',sabotage:'Try the 3D dilemma',signals:'Investigate the summary in 3D',trail:'Replan the hike in 3D'}[id]
+   b.onclick=()=>window.Village.play(demoKey)
+   story.querySelector('.exercise').replaceWith(b)
+  }else if(id==='evaluation'){
    all('[data-rate]').forEach(button=>button.onclick=()=>{
     const metric=Number(button.dataset.rate)
     all('[data-rate]').forEach(el=>el.setAttribute('aria-pressed',el===button))
@@ -889,7 +896,7 @@ function openStory(id,source){
     $('#ai-finding').textContent='The AI rated '+(metric?'three':'five')+' of six ideas higher than both people did.'
    })
   }
-  if(id==='sabotage'){
+  else if(id==='sabotage'){
    const outcomes=[
     'The Monday date looks good on your slide. But you’ve just asked the lead to defend a deadline before either of you knows why people stopped using the tool.',
     'A manager shows you a draft she made in ten minutes. Her colleague spent an hour checking it. You now have a specific problem to fix before the next rollout.',
@@ -901,7 +908,7 @@ function openStory(id,source){
     $('#decision').scrollIntoView({block:'nearest'})
    })
   }
-  if(id==='signals'){
+  else if(id==='signals'){
    const replies=[
     'That’s the move the summary suggests. But the first person likes the middle as it is, the second would eat it for dessert, and the third wants a smaller portion. What might you lose by changing the whole recipe?',
     'A promising test for the first taster. A thinner coating might help, but the other two comments raise questions about when people eat the bar and how big it is. What would you test for them?',
@@ -913,7 +920,7 @@ function openStory(id,source){
     $('#reason').scrollIntoView({block:'nearest'})
    })
   }
-  if(id==='trail'){
+  else if(id==='trail'){
    const slider=$('#delay')
    slider.oninput=()=>{
     const difference=Number(slider.value)
@@ -938,6 +945,7 @@ const routeId=()=>location.hash==='#snack-run'?'momo':Object.keys(slugs).find(k=
 let copyTimer=0, leavingViaNavigation=false
 const baseTitle=document.title
 function visitStory(id,from){
+ if(window.Village?.play(id))return
  const hash='#'+slugs[id]
  if(from)history.pushState({fromSite:true},'',hash)
  else history.replaceState(history.state,'',hash)
@@ -950,6 +958,7 @@ function renderEntry(id,from){
 }
 function routeChange(){
  const id=routeId()
+ if(id&&window.Village?.play(id))return
  if(id)renderEntry(id)
  else if(dialog.open){
   leavingViaNavigation=true

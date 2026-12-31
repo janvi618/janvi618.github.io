@@ -430,6 +430,6 @@ window.Journey=(()=>{
   setInterval(()=>{if(!document.hidden){clock();track()}},1000)
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){clock();refresh()}})
  }
- return {init,pages,get,record,go,place,leave,render,linkStory,refresh,sky}
+ return {classify,init,pages,get,record,go,place,leave,render,linkStory,refresh,sky}
 })()
 
