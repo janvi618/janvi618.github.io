@@ -96,7 +96,7 @@ function objective(k){
  return [list[k].seal+' quest',list[k].quest]
 }
 const destinations={
- momo:'harbor',sail:'harbor',mondaytest:'work',studio:'lab',critic:'lab',bowl:'lab',crunch:'lab',aromas:'lab',judge:'lab',office:'lab',spoonful:'lab',
+ market:'harbor',momo:'harbor',sail:'harbor',mondaytest:'work',studio:'lab',critic:'lab',bowl:'lab',crunch:'lab',aromas:'lab',judge:'lab',office:'lab',spoonful:'lab',
  scout:'workshop',sentinel:'workshop',snatch:'workshop',fetch:'cottage','!pack':'cottage','!sundial':'home',
  cabinet:'museum',study:'museum',tinybot:'museum',chest:'museum',ratings:'work',dilemma:'work','signals-demo':'work','trail-demo':'workshop'
 }
@@ -142,7 +142,7 @@ const controls={
  lights:()=>stones,collect:collectSun,stones:()=>folio('stones'),
  travel,run,sound:beginSound,owned:seals,tracker:()=>state.gift==='tracker'||(!state.gift&&gift()==='tracker'),
  target:k=>k?(has(k)?'Exit':({work:'The Monday test',workshop:stamp.finds.includes('build-scout')?'Sentinel':'Scout',cottage:'About Janavi',lab:'Invent breakfast',harbor:'The Lost Atlas',museum:'Star globe'})[k]):state.tracked,
- night:()=>state.solved&&state.night,todo:objective,busy:busy3,
+ solved:()=>state.solved,night:()=>state.solved&&state.night,todo:objective,busy:busy3,
  resuming:()=>resuming,fallback:()=>noGL()
 }
 function noGL(){
@@ -151,7 +151,8 @@ function noGL(){
  switchWorld();notify('3D graphics unavailable. Explore with the illustrated map.')
  inAtlas=false;persist()
  const fallback=pending;pending=''
- if(fallback)run(fallback)
+ if(fallback==='market')folio('places',3)
+ else if(fallback)run(fallback)
 }
 async function switchWorld(){
  const active=playing3()
@@ -163,7 +164,7 @@ async function switchWorld(){
  if(starting)return
  starting=true;root.classList.add('r-loading')
  try{
-  const module=await import('./rpg/engine.js?v=journey')
+  const module=await import('./rpg/engine.js?v=lookout')
   forest=module.boot(controls)
   if(playing3())arrive()
  }catch(err){console.error('Island renderer',err);noGL()}
@@ -236,11 +237,11 @@ function shortcutMenu(){
     '<img alt="" src="assets/'+(d.pic||'room')+'.webp"><span><b>'+d.name+'</b><small>'+d.desc+'</small>'+
     (here===k?'<em>You are here</em>':'')+'</span>'+(has(k)?'<i title="Seal earned" aria-label="Seal earned">'+icon('check')+'</i>':'')+'</button>'
  }).join('')
- const quick=[['!about','About'],['!career','Experience'],['!projects','Projects'],['!experiments','Lab'],['!contact','Contact']]
+ const quick=[['!about','About'],['!career','Experience'],['!projects','Projects'],['!experiments','Lab'],['!science','Science'],['!contact','Contact']]
  const commands=[['intro','Intro','cottage'],['map','Island map','map'],['!journal','Quests · '+seals().length+'/6','journal'],['!help','How to play','key']]
  show('Fast travel','Janavi’s World',`<nav class="stops" aria-label="Game menu">${commands.map(([key,l,mark])=>'<button data-run="'+key+'">'+icon(mark)+l+'</button>').join('')}</nav>
    <div class="stop-list">${spots}</div>
-   <nav class="v-actions shortcuts" aria-label="Portfolio shortcuts">${quick.map(([k,label])=>button(k,label)).join('')}${button('momo','The Lost Atlas')}${button('fetch','Play fetch')}</nav>`,'wide compass-menu')
+   <nav class="v-actions shortcuts" aria-label="Portfolio shortcuts">${quick.map(([k,label])=>button(k,label)).join('')}${button('momo','The Lost Atlas')}${blockedGL?'':button('market','Mexico City market')}${button('fetch','Play fetch')}</nav>`,'wide compass-menu')
 }
 function chooseGift(g,showBook=true){
  state.gift=g
@@ -508,7 +509,7 @@ function setRoom(k){
  if(!reader.open)brand.querySelector('h1').focus({preventScroll:true})
 }
 const roomHashes={work:'work',observatory:'work',experience:'work',lab:'lab',workshop:'workshop',railway:'workshop',quest:'harbor',harbor:'harbor',atlas:'harbor',chapter:'harbor',about:'cottage',cottage:'cottage',museum:'museum',notes:'cottage',souvenir:'harbor'}
-const sheets={experience:'career',about:'about',notes:'writing',contact:'contact',railway:'projects',atlas:'places',chapter:'places',souvenir:'journal',quests:'journal',projects:'projects',fast:'menu'}
+const sheets={science:'science',experience:'career',about:'about',notes:'writing',contact:'contact',railway:'projects',atlas:'places',chapter:'places',souvenir:'journal',quests:'journal',projects:'projects',fast:'menu'}
 function sync(){
  if(fromRidge()){
    hidePaper(false);setTitle(true);setRoom('');document.title='The Curious World of Janavi'
@@ -517,6 +518,7 @@ function sync(){
  if(onTitle)setTitle(false)
  if(routeId()){if(!init)setRoom('');paused();return}
  const hash=location.hash.slice(1)
+ if(hash==='market'&&play('market'))return
  hidePaper(false)
  const k=Object.hasOwn(roomHashes,hash)?roomHashes[hash]:''
  setRoom(k)
@@ -538,7 +540,7 @@ function travel(k){
  stop()
  const roomKey=Object.hasOwn(list,k)?k:''
  if(!roomKey)k='home'
- const hash=(pending==='momo'||pending==='sail')?'#trail-quest':'#'+k
+ const hash=pending==='market'?'#market':(pending==='momo'||pending==='sail')?'#trail-quest':'#'+k
  if(location.hash!==hash)history.pushState({village:true},'',location.pathname+hash)
  state.started=true;state.lastStop=roomKey;inAtlas=hash==='#trail-quest';persist()
  setRoom(roomKey);switchWorld();size();announce()
@@ -606,11 +608,22 @@ function folio(name,n=0,popping=false){
  <div>${icon('map')}<p><b>Pick a building.</b> Tap the ground to walk, or use WASD or the joystick. Drag to look around. Tap a name to walk over and interact.</p></div>
  <div>${icon('journal')}<p><b>Follow the quest.</b> Talk to Pip in the square. Walk up to the Observatory and press E to enter. Look for a telescope and a two-part decision.</p></div>
  <div>${icon('compass')}<p><b>Explore freely.</b> The round map opens fast travel. Use Menu for the illustrated map, Quests for hints and the gold diamond to track sunstones.</p></div></div>
- <p class="v-small">Sail from the Harbor to find five atlas pages. Tap the mission for a route, or the round map to change chapters. Tap a 3D piece or use the choices below it. Number keys choose actions. Esc steps back. Shift runs. Space jumps. Q and R turn the camera. M opens the map, J opens quests and Esc closes panels. Progress saves in this browser.</p>
+ <p class="v-small">Sail from the Harbor to find five atlas pages. Tap the mission for a route, or the round map to change chapters. Walk to a stall or machine and press E, or tap its label to walk there and use it. During a challenge, the round map lists all the stops. Tap the challenge title to fold the instructions. Number keys choose actions. Esc steps back. Shift runs. Space jumps. Q and R turn the camera. M opens the map, J opens quests and Esc closes panels. Progress saves in this browser.</p>
  ${pills(onTitle?['start',state.started||state.visited.length?'Continue in 3D':'Play in 3D','gold']:['map','Island map','gold'],['momo','The Lost Atlas'],['!gifts','Choose a gift'],['!journal','Quest log'])}`);break
  case 'gifts':show('Choose your gift','Momo · Role',`<p>Your choice travels with you from the village to The Lost Atlas. You can switch at any time.</p>
  ${rows([['tracker','Tracker','Move faster. Follow the glowing marker to a missing seal and sniff out clues on your voyage.',gift()==='tracker'?'check':'compass'],['scholar','Scholar','Remove a wrong answer from the backpack, the sundial and each keeper’s questions.',gift()==='scholar'?'check':'journal']])}`);break
  case 'menu':shortcutMenu();break
+ case 'science':{
+  const groups=[['AI at work',['evaluation','judge','critic','signals','monday','sabotage','frontier']],['Food & perception',['crunch','aroma','spoon','studio','sensors','voice']],['Projects & play',['scout','sentinel','snatch','journal','trail','atlas']]]
+  const [group,ids]=groups[n]||groups[0]
+  const sections=ids.map(id=>{
+   const [name,,,,,route]=Science.notes[id]
+   return '<section class="source-note"><h3>'+name+'</h3>'+Science.render(id,true)+button(route,'Explore '+name+' →','inline')+'</section>'
+  }).join('')
+  show('The science behind the projects','Janavi’s field notes',`<p>Here are the questions I’m testing, the research I used, and a few studies I’d read alongside each project. I’ve marked those as related research.</p>
+  <div class="v-tabs">${groups.map(([k],j)=>tab('!science/'+j,k,k===group)).join('')}</div>${sections}`,'wide')
+  break
+ }
  case 'contact':show('Let’s talk','A note from Janavi',`<p>What’s one AI tool your team keeps coming back to? I’d love to hear about it.</p>
  <div class="v-actions">${link(linkedin,'Connect on LinkedIn')}${link(github,'Visit my GitHub')}</div>${pills(['!about','About me'],['!career','My experience'])}`);break
  case 'journal':show('The six seals','Quest log · '+owned.length+' / 6',`<p>Help Momo bring the northern lights to the island. Earn a seal in each place, then visit the sundial in the plaza.</p>
@@ -636,16 +649,16 @@ function folio(name,n=0,popping=false){
    ['aromas','One cupcake, ten aromas','Change the scent and test your expectations.'],
    ['bowl','The last spoonful','Start a real-time breakfast experiment.'],
    ['spoonful','Breakfast time machine','Jump ahead up to 15 minutes and taste again.']
-  ].map(([id,t,s])=>[id,t,s,stamp.labs.includes(id==='bowl'?'spoonful':id)?'check':'lab'])));break
+  ].map(([id,t,s])=>[id,t,s,stamp.labs.includes(id==='bowl'?'spoonful':id)?'check':'lab']))+pills(['!science/1','Science behind the experiments']));break
  case 'projects':show('The project shelf','Workshop · Builds and tools',`<p>I built three AI tools for Railway. Try each one on the same fictional bakery, Sweet Crumbs.</p>${rows([
    ['scout','Scout','Choose evidence for a competitor briefing.',stamp.finds.includes('build-scout')?'check':'workshop'],
    ['sentinel','Sentinel','Play out the bakery’s response.',stamp.finds.includes('build-sentinel')?'check':'workshop'],
    ['snatch','Snatch','Create a campaign for the bakery.','workshop'],
    ['trail','Patagonia, offline','Replan a day when a hike runs long.','map'],
    ['!github','Inside j-stack','Three skills from my GitHub collection.','journal']
- ])}<div class="v-actions">${link(github,'All GitHub projects')}${button('!research','Research projects')}</div>`);break
- case 'github':show('Inside j-stack','GitHub · My collection',`<p>I turned some of my recurring questions into reusable Claude skills.</p><div class="v-list">${[...document.querySelectorAll('.snippets a')].map(a=>`<a class="v-listrow" target="_blank" rel="noopener" href="${a.href}">${icon('journal')}<span>${a.innerHTML}</span></a>`).join('')}</div><div class="v-actions">${link(github+'/j-stack','Browse the collection')}${button('!projects','Project shelf')}</div>`);break
- case 'research':show('What I’ve worked on','Observatory · Research and prototypes',`<div class="v-list">${[...document.querySelectorAll('.library button')].map(b=>entry(b.dataset.open,b.textContent,stories[b.dataset.open]?.section||'','work')).join('')}</div>${pills(['!career','Experience'],['!projects','Earlier builds'])}`);break
+ ])}<div class="v-actions">${link(github,'All GitHub projects')}${button('!science/2','Science behind the projects')}${button('!research','Research projects')}</div>`);break
+ case 'github':show('Inside j-stack','GitHub · My collection',`<p>I turned some of my recurring questions into reusable Claude skills.</p>${Science.render("journal")}<div class="v-list">${[...document.querySelectorAll('.snippets a')].map(a=>`<a class="v-listrow" target="_blank" rel="noopener" href="${a.href}">${icon('journal')}<span>${a.innerHTML}</span></a>`).join('')}</div><div class="v-actions">${link(github+'/j-stack','Browse the collection')}${button('!projects','Project shelf')}</div>`);break
+ case 'research':show('What I’ve worked on','Observatory · Research and prototypes',`${pills(['!science','Science & sources','gold'])}<div class="v-list">${[...document.querySelectorAll('.library button')].map(b=>entry(b.dataset.open,b.textContent,stories[b.dataset.open]?.section||'','work')).join('')}</div>${pills(['!career','Experience'],['!projects','Earlier builds'])}`);break
 
  case 'career':{
   const r=roleTabs[n]||roleTabs[0],job=document.getElementById(r.getAttribute('aria-controls'))
@@ -656,10 +669,10 @@ function folio(name,n=0,popping=false){
    <div class="v-actions">${[...job.querySelectorAll('.links > *')].map(b=>b.href?link(b.href,b.textContent):button(b.dataset.open,b.textContent)).join('')}
    ${link(linkedin,'LinkedIn')}</div></div>`,'wide');break}
  case 'writing':show('Field notes','Cottage · From my notebook',rows([['monday','Who opens the tool on Monday?','AI at work','work'],['plan','A perfectly planned day, an hour late','On the trail','map'],['spoon','The last spoonful is a different test','Earlier research','lab']])+pills(['!about','Meet Janavi'],['!pack','Open the backpack','gold']));break
- case 'about':show('I get a little carried away.','Janavi · Off the trail',`<div class="v-bio"><img src="assets/laguna.webp" alt="Janavi looking over a mountain lake"><div>
- <p>I lead a team at General Mills building AI tools for people who invent food. If we have a hundred ideas by lunch and time to make three in the kitchen, ${button('evaluation','how do we choose?','inline')}</p>
- <p>I love long runs in the woods, books about how minds work, and planning hikes in unreasonable detail. I wanted a map that worked without cell service, so I built ${button('trail','a trip planner','inline')}.</p>
- <p>I wanted a photo of ${button('meet','my dog Momo','inline')} on this site. Now he runs the place.</p>
+ case 'about':show('I’m Janavi.','About me',`<div class="v-bio"><img src="assets/laguna.webp" alt="Janavi looking over a mountain lake"><div>
+ <p>I grew up in Bengaluru and live in Minneapolis. I studied genetics, then food science.</p>
+ <p>At General Mills, I lead a team building ${button('evaluation','AI tools for food product design','inline')}. Outside work, I’m building ${button('trail','an offline trip planner','inline')} and ${button('momo','Momo’s Quest','inline')}, a game starring ${button('meet','my rescue husky mix','inline')}.</p>
+ <p>If you’re working on AI for product design, building tools for hikers, or know a good trail for a long run in the woods, <a class="v-action inline" href="${linkedin}" rel="noopener noreferrer" target="_blank">I’d love to hear from you</a>.</p>
  </div></div>${pills(['!pack','Open the backpack','gold'],['!writing','Field notes'],['!career','My experience'],['!contact','Contact'])}`,'wide');break
  case 'pack':{
   const part=stamp.finds.includes('pack-1')

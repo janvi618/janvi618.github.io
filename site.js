@@ -738,7 +738,7 @@ const stories={
   <p>The cupcake is one example in a General Mills patent application I co-invented with Scott Daniel Klimek and Christine Ng. It describes a system that delivers adjustable aromas while someone tastes a food.</p>
   <p>The proposal would let a researcher explore ten strawberry profiles while holding the base recipe constant. I like the question that comes next. If someone says they want a fresher strawberry flavor, can they show us which version they mean?</p>
   <p class="fine">This is a proposed use in the application, published November 21, 2024. The example describes a research design.</p>
-  <a href="https://patents.google.com/patent/US20240382643A1/en" class="under" target="_blank" rel="noopener">Read US20240382643A1 on Google Patents</a>`
+  `
  },
 
  signals:{
@@ -764,7 +764,7 @@ const stories={
   <p>In this case, the usage data supported the recommendation we’d made from the survey. At least three in four participants said the sensors were easy to use.</p>
   <p>The part I keep coming back to is where people put the product. The equipment may have changed how they stored it. If something moves from the back of a cupboard to the counter, might you reach for it more often?</p>
   <p class="fine">Rebecca Maine presented our work at the 2024 Society of Sensory Professionals conference. The cereal illustration is an example.</p>
-  <a class="under" href="https://curioninsights.com/resources/article/use-of-sensors-to-track-usage-and-behaviors-of-a-better-for-you-product/" target="_blank" rel="noopener">Read the research summary at Curion</a>`
+  `
  },
  voice:{
   section:'Research · Pangborn 2023',title:'When both hands are busy',
@@ -773,7 +773,7 @@ const stories={
   <h3>Whose voice is it?</h3>
   <p>In a household, even a simple question gets complicated. Did the child answer first? Did a parent finish the thought? How does a survey keep track of the person speaking?</p>
   <p>We looked at how participants identified themselves, how well the technology worked, how to design the questions and how engaged people felt. We adapted an existing engagement questionnaire to make the experience of taking part something we could measure.</p>
-  <a class="under" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4550095" target="_blank" rel="noopener">Read our Pangborn abstract</a>`
+  `
  },
  trail:{
   section:'Personal build · Interactive demo',title:'Patagonia, offline',
@@ -874,7 +874,7 @@ function openStory(id,source){
   const next=series[(series.indexOf(id)+1)%series.length]
   $('#section-name').textContent=entry.section
   dialog.setAttribute('aria-labelledby','story-title')
-  story.innerHTML='<div class="reading"><h2 id="story-title">'+entry.title+'</h2>'+entry.body+
+  story.innerHTML='<div class="reading"><h2 id="story-title">'+entry.title+'</h2>'+entry.body+Science.render(id,true)+
   '<button class="next-read"><span class="meta">'+(early?(next==='scout'?'Start again':'Next build'):isProject?'Next project':'Next note')+'</span><b>'+stories[next].title+'</b></button></div>'
   $('.next-read').onclick=()=>visitStory(next)
   if(early)Bakery.mount(id,story)

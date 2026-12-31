@@ -148,7 +148,8 @@
    actions.listen=(i,b)=>{
      const label=i===0?'A':'B'
      heard.add(i)
-     const data=audio.crunch(i===bright?1:.09,i===bright?48:12)
+     const original=audio.crunch(.84,48)
+     const data=i===bright?original:{...original,out:original.out.map(x=>x*.4)}
      const wave=b.querySelectorAll('.jl-wave i')
      wave.forEach((el,j)=>{
        el.style.height=Math.min(90,5+data.envelope[j]*.86)+'%'
@@ -157,7 +158,7 @@
      all('.jl-sample').forEach(n=>n.classList.remove('jl-active'))
      void b.offsetWidth
      b.classList.add('jl-active')
-     const desc=i===bright?'a burst of short, sharp snaps':'a few soft, muffled pops'
+     const desc=i===bright?'a louder snap':'a quieter snap'
      b.querySelector('.jl-word').textContent='Replay '+label
      b.setAttribute('aria-label','Replay '+label+', '+desc)
      const message='Sample '+label+' has '+desc+'.'
@@ -170,8 +171,8 @@
      if(heard.size<2)return
      mark(all('[data-jla=vote]'),i)
      $('.jl-result').innerHTML=`<div class="jl-pop"><strong>Only the sound changed.</strong>
-     <p>Both pictures show the same cracker. I gave ${bright?'B':'A'} a sharper crackle. ${i===bright?'You picked the sharper bite.':i===2?'You heard no difference in freshness.':'You picked the quieter bite.'} Neither sound tells us when it was baked.</p>
-     <p class="jl-fine">I’d test this with the same cracker, a randomized soundtrack and a freshness rating after every bite. These two sounds are synthesized.</p>
+     <p>Both pictures show the same cracker. I gave ${bright?'B':'A'} the louder crunch. ${i===bright?'You picked the louder bite.':i===2?'You heard no difference in freshness.':'You picked the quieter bite.'} Neither sound tells us when it was baked.</p>
+     <p class="jl-fine">I’d test this with the same cracker, a randomized soundtrack and a freshness rating after every bite. Both samples use one synthesized snap.</p>${window.Science?.render("crunch")||""}
      <div class="jl-row">${button('again','Mix them up')}</div></div>`
      complete()
      $('.jl-result').scrollIntoView({block:'nearest'})

@@ -148,63 +148,7 @@ function bakery(id,ctx){
  }
  draw()
 }
-function lock(id,ctx){
- const pack=id==='!pack',v=window.Village
- let wrong=false
- function draw(){
-  ctx.clear()
-  const g=group(ctx.root,0,.06,-.72)
-  const phase=window.Journey.get().finds.includes('pack-2')?2:window.Journey.get().finds.includes('pack-1')?1:0
-  const seals=v.seals(),solved=v.lit()
-  if(pack){
-   box(g,0x245849,0,.91,0,1.99,1.81,.93)
-   for(const side of [-1,1]){
-    box(g,0x447e62,side*1.09,.65,0,.38,1.08,.74)
-    box(g,wood,side*.61,1,.516,.17,1.78,.12)
-    const open=side===-1?phase>=1:phase>=2
-    box(g,open?jade:gold,side*.61,.94,.63,.34,.27,.09)
-    if(open)orb(g,cream,side*.61,.94,.696,.079)
-   }
-   const lid=group(g,0,1.77,-.43);box(lid,0xb66535,0,0,.48,2.12,.18,1.14);lid.rotation.x=phase===2?-1.16:0
-   if(phase===2){orb(g,gold,.55,1.89,.21,.305);files(g,-.27,2,.04).rotation.x=-1.09}
-  }else{
-   disk(g,wood,0,.13,0,1.85,.25,1.97);disk(g,blue,0,.29,0,1.71,.12)
-   ring(g,gold,0,.38,0,1.61,.036)
-   const needle=group(g,0,.52,0)
-   box(needle,cream,0,0,0,.082,.09,2.72)
-   brass(needle,gold,0,.24,0,.41)
-   ctx.tick(t=>{needle.rotation.y=t*(solved?1:.31)})
-   const rooms=['work','lab','workshop','harbor','museum','cottage']
-   rooms.forEach((k,i)=>{
-    const a=i*PI/3,x=1.33*sin(a),z=1.33*cos(a),won=seals.includes(k)
-    const m=brass(g,won?gold:slate,x,.59,z,.26)
-    ctx.tick(t=>m.rotation.y=t+i)
-    ctx.pick(m,()=>ctx.run('@'+k),k)
-   })
-   if(solved||seals.length<6){
-    const missing=rooms.find(k=>!seals.includes(k))
-    return ctx.ui({title:solved?'The sky remembers':'A sleeping sundial',text:solved?'The island lights are yours. Turn the dial to change the sky.':'Fill the six sockets to bring the northern lights home. Touch a gem to travel to its building.',status:'Village square · '+seals.length+'/6 seals',buttons:[solved?[v.night()?'Daybreak':'Nightfall',()=>ctx.run('night'),'primary']:['Find a missing seal',()=>ctx.run('@'+missing),'primary'],['Quest log',()=>ctx.run('!journal')]]})
-   }
-  }
-  ctx.tick(t=>g.rotation.y=sin(t*.8)*.2)
-  if(pack&&phase===2)return ctx.ui({title:'Packed for the trail',text:'One folded map, a tennis ball and a very well-worn pair of running shoes.',status:'Curiosity seal earned',buttons:[['Play fetch',()=>ctx.play('fetch'),'primary'],['Quest log',()=>ctx.run('!journal')]]})
-  const j=pack?phase:2,answers=[['Fossils','Drone','Long run'],['Trip planner','Recipes','Photo filter'],['Sign-ups','Return use','Applause']][j],solution=[2,0,1][j]
-  const buttons=keys(ctx,answers,n=>{
-   wrong=n!==solution
-   if(!wrong){
-    if(!pack)return ctx.run('light')
-    window.Journey.record('find','pack-'+(phase+1))
-   }
-   draw()
-  },()=>false,v.gift()==='scholar'?(solution+1)%3:-1).filter(Boolean)
-  if(!pack)buttons.forEach(b=>{if(b[0]==='Return use')b[0]='Someone uses it again on Monday'})
-  buttons.push(['Look for a clue',()=>ctx.run(pack?'!about':'monday')])
-  ctx.ui({title:pack?'The trail backpack':'One last question',text:(wrong?'Still locked. ':'')+['How does Janavi like to spend time in the woods?','What did Janavi build to change plans without cell service?','After a great AI demo, which sign would tell Janavi that a tool might last?'][j],status:pack?'Clasp '+(phase+1)+' of 2':'Sundial · Six seals',buttons})
- }
- draw()
-}
 export function activity(id,ctx){
  if(id==='mondaytest')monday(ctx)
- else if(id.startsWith('!'))lock(id,ctx)
  else bakery(id,ctx)
 }

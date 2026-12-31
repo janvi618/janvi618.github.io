@@ -7,6 +7,52 @@ window.SummitAir = function(canvas){
  const sample=(n)=>Array.from({length:n},()=>Array.from({length:5},Math.random))
  const pollen=sample(53),sea=sample(185),birds=sample(6),tau=Math.PI*2
  const {sin,cos,max,min}=Math
+ // Two articulated pieces share a contact point at the cuff. The separate
+ // patch behind them reveals the fur underneath the hand as it strokes.
+ const photo=document.querySelector('#summit img'),fur=new Image()
+ fur.src='assets/lookout-detail.webp'
+ const plate=new Path2D('M50 75 L65 82 L81 150 Q111 128 183 95 L214 93 L232 169 Q136 207 100 270 L65 263 L46 250 L38 222 L47 192 L64 174 Z M164 70 L211 27 L322 14 L330 83 L269 114 L208 110 L165 87 Z')
+ const sleeve=new Path2D('M28 165 Q49 185 78 181 L99 169 Q103 164 107 163 L114 155 L122 150 L132 141 Q151 141 160 156 L161 173 L135 195 Q115 225 71 241 Q62 246 48 236 L32 215 Q22 190 28 165Z')
+ const hand=new Path2D('M129 151 L138 142 Q143 130 149 125 L166 111 Q173 110 168 118 L158 125 L171 124 L186 118 Q192 119 192 126 L185 129 Q197 126 199 132 L197 138 Q205 139 201 145 L196 148 Q204 147 204 156 L187 159 Q169 167 155 168 L142 175Z')
+ const ribbon=new Path2D('M170 70 Q200 45 224 36 L261 29 L271 29 L280 24 L281 28 L275 33 L285 42 L296 40 L309 49 L317 50 L317 54 L305 54 L308 62 L301 55 L274 51 L263 63 L250 62 Q232 75 220 74 L248 82 L260 90 L255 91 L260 98 L254 96 L249 91 L232 92 Q212 108 183 88 L170 81Z')
+ function pair(t){
+  if(!(fur.naturalWidth&&photo.naturalWidth&&photo.complete&&fur.complete))return
+  ctx.save();ctx.translate(1338,363)
+  ctx.save();ctx.clip(plate);ctx.drawImage(fur,0,0);ctx.restore()
+  function paint(path){
+   ctx.save();ctx.clip(path)
+   ctx.drawImage(photo,1338,363,334,282,0,0,334,282);ctx.restore()
+  }
+  // Wind tips the loose scarf ends and leaves the knot fixed.
+  ctx.save();ctx.translate(175,75);ctx.rotate(.061*sin(t*3.9)+.033*sin(t*5.7+.22));ctx.translate(-175,-75)
+  paint(ribbon);ctx.restore()
+  // A pair of gentle strokes, then a pause. Elbow stays put, wrist flexes
+  // at the top of the arc to follow the curve of Momo's shoulder.
+  const time=t%6.8
+  const pat=time<3.7?(1-cos(time*tau/1.85))*.5:0
+  const arc=-.13*pat+.012*sin(t*2.1)
+  ctx.translate(59,208);ctx.rotate(arc);ctx.translate(-59,-208)
+  ctx.save()
+  ctx.translate(148,153);ctx.rotate(pat*.12);ctx.translate(-148,-153)
+  ctx.save();ctx.shadowColor='#2d120f7a';ctx.shadowBlur=5;ctx.shadowOffsetY=3
+  ctx.fillStyle='#673425';ctx.fill(hand);ctx.restore()
+  paint(hand);ctx.restore()
+  ctx.save();ctx.shadowColor='#2d120f8a';ctx.shadowBlur=9;ctx.shadowOffsetY=4
+  ctx.fillStyle='#6b2619';ctx.fill(sleeve);ctx.restore()
+  paint(sleeve)
+  ctx.restore()
+  // Wisps catch the same gust as the scarf.
+  ctx.save();ctx.lineCap='round'
+  for(let j=0;j<19;j++){
+   const a=j*1.771,q=sin(2*t+a*.12)+.28*cos(4*t+a)
+   const x=1184+17*sin(a),y=399+59*cos(a)
+   ctx.beginPath();ctx.moveTo(x+30,y-33)
+   ctx.bezierCurveTo(x-8,y+2,x-40+q*9,y-15+18*sin(a),x-37+q*13,y+24+17*cos(a))
+   ctx.bezierCurveTo(x-40+q*14,y+40,x-60+q*17,y+40,x-67+q*19,y+33+q*6)
+   ctx.strokeStyle=j%3?'#ffcb815e':'#682f1e99';ctx.lineWidth=j%3?.92:1.22;ctx.stroke()
+  }
+  ctx.restore()
+ }
  function draw(now){
    tick=requestAnimationFrame(draw)
    if(now-last<34)return
@@ -14,14 +60,16 @@ window.SummitAir = function(canvas){
    const t=clock
    ctx.clearRect(0,0,w,h)
    const tall=w<=h
-   const dw=tall?max(w,h*.563):max(w,h*1.777),dh=tall?dw/.563:dw/1.777
-   const bx=(w-dw)*(tall?.57:w/h<=1.5?.85:.76),by=tall?0:(h-dh)*(w/h>=2?.24:.40)
+   const r=1672/941,fh=photo.clientHeight||h,dw=max(w,fh*r),dh=dw/r
+   const bx=(w-dw)*(tall?.984:w/h<=1.5?.9:.81),by=tall?0:(fh-dh)*(w/h>=2?.24:.40)
+   ctx.save();ctx.translate(bx,by);ctx.scale(dw/1672,dh/941)
+   pair(t);ctx.restore()
    ctx.save();ctx.translate(bx,by);ctx.scale(dw,dh)
    ctx.fillStyle='#ffebc4'
-   if(!tall||w/h<.667)for(const [a,b,c,d,e] of sea){
+   for(const [a,b,c,d,e] of sea){
      const phase=sin(2*t+d*117+sin(t+e*6))
      if(phase<.65)continue
-     const x=tall?.32*a:.39+.28*a,y=(tall?.39+.046*b:.632+.066*b)
+     const x=.27+.35*a,y=.625+.094*b
      ctx.globalAlpha=.44*phase**9
      ctx.fillRect(x+.003*cos(t+c),y+.001*sin(t*1.7+e*12),.001+c*.005,.00045+.00045*e)
    }
@@ -54,7 +102,7 @@ window.SummitAir = function(canvas){
    const d=min(1.6,devicePixelRatio||1)
    canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)
  }
- new ResizeObserver(resize).observe(canvas)
+ const watcher=new ResizeObserver(resize);watcher.observe(canvas);watcher.observe(photo)
  document.addEventListener('visibilitychange',run)
  reduced.addEventListener('change',run)
  resize()

@@ -1,10 +1,14 @@
-import {makePlay} from './play.js?v=journey'
-import {makeAtlas} from './atlas.js?v=chase'
+import {makePlay} from './play.js?v=lookout'
+import {makeAtlas} from './atlas.js?v=lookout'
 import {region} from './regions.js'
-import {experiment} from './experiments.js'
-import {collection} from './collection.js'
-import {activity} from './activities.js?v=chase'
-import {demo} from './demos.js'
+import {experiment} from './experiments.js?v=lookout'
+import {createField} from './field.js'
+import {floor} from './floor.js'
+import {mercado} from './mercado.js'
+import {outdoors} from './outdoors.js'
+import {yard} from './yard.js'
+import {activity} from './activities.js?v=lookout'
+import {demo} from './demos.js?v=lookout'
 import * as T from './three.js'
 import {makeMomo} from './momo.js?v=atlas'
 import {island,room,sites,keys,keeper,horizon,coast,height} from './scenery.js'
@@ -65,7 +69,7 @@ export function boot(api){
  let destinationYaw=null,isTracker=false,thumb=null,drag=null,joyX=0,joyZ=0,t=0,last=0,frame=0,active=false
  const input=new Set()
  let paused=false,dpr=1,runningSlow=0,width=0,heightPx=0,lastPin='',load=lite?1:0,prevView=''
- let rendered=0,zone=-1
+ let rendered=0,zone=-1,quest=null,original=null,viewBefore=null,arrivalAction=null
  const board=makePlay({scene,camera,surface,dog,stop,api,play:id=>api.run(id),
   where:()=>({
    name:zone>=0?atlas.name:api.names[here]||'Square', label:zone>=0?'The Lost Atlas':'Janavi’s World',
@@ -83,7 +87,67 @@ export function boot(api){
    renderer.shadowMap.needsUpdate=true;resize();position();sync();resume()
   }
  })
- const atlas=makeAtlas({api,board,walk:j=>approach(spots[j]),travel:sail,mark:annotate,sync})
+ const atlas=makeAtlas({api,board,startTrial,walk:j=>approach(spots[j]),travel:sail,mark:annotate,sync})
+ function endDialogue(title,text,buttons){
+  board.open(c=>c.ui({title,text,buttons:buttons.map(([label,fn,kind])=>[label,()=>{c.close();fn()},kind])}),false,zone>=0?atlas.name:api.names[here]||'Square')
+ }
+ function place(x,z,dir=0){
+  stop();Object.assign(game,{x,z,dir,cam:dir,lift:0,vy:0});prevView=''
+ }
+ function closeQuest(){
+  if(!quest)return
+  const old=quest;quest=null
+  old.destroy()
+  root.classList.remove('in-field')
+  spots=original;original=null;near=null
+  for(const spot of spots)if(spot.gem)spot.gem.visible=true
+  npc.root.visible=figShadow.visible=true
+  Object.assign(game,viewBefore)
+  if(blocked(game.x,game.z))place(0,zone>=0?-9.7:here?5.7:6.5)
+  $('#r-map span').textContent=zone>=0?'Atlas':'Map'
+  $('#r-map').setAttribute('aria-label',zone>=0?'Atlas routes and travel':'Island map and fast travel')
+  renderer.shadowMap.needsUpdate=true
+  position();sync();resume()
+ }
+ function fieldGame(id,setup,win,clearRoom=false,leave=closeQuest){
+  board.close();closeQuest();stop()
+  viewBefore={tilt:game.tilt,zoom:game.zoom}
+  original=spots;spots=[];near=null
+  for(const o of original){o.el.hidden=true;if(o.gem)o.gem.visible=false}
+  root.classList.add('in-field')
+  renderer.shadowMap.needsUpdate=true
+  $('#r-map span').textContent='Walk to'
+  $('#r-map').setAttribute('aria-label','Walk to a challenge location')
+  const dirty=()=>{prevView=''}
+  const register=(...args)=>{
+   const o=annotate(...args)
+   o.retire=()=>{if(o===end)clearPath();if(o===near)near=null;spots=spots.filter(v=>v!==o)}
+   return o
+  }
+  quest=createField({surface,player:game,api,dog,id,clearRoom,close:closeQuest,leave,win,end:endDialogue,register,approach,stop,place,dirty})
+  scene.add(quest.root)
+  if(clearRoom){npc.root.visible=figShadow.visible=false;if(id!=='museum'&&id!=='fetch')place(0,6.36)}
+  if(zone>=0&&dist(game,{x:0,z:-9.7})>1.55)place(0,-9.7)
+  game.tilt=clearRoom?.47:zone>=0?.255:.32;game.zoom=clearRoom?6.7:zone>=0?6.45:5.9
+  setup(quest.ctx)
+  if(!quest)return
+  position();dirty();resume()
+  surface.focus({preventScroll:true})
+ }
+ function startTrial(i,win){
+  fieldGame('atlas-'+i,c=>i===2?mercado(c):outdoors(i,c),win)
+ }
+ function market(){
+  if(atlas.marketReady){sail(2);atlas.trial();return}
+  // A side trip never moves the Atlas checkpoint or awards a locked page.
+  enter('market');resume()
+  const back=()=>api.travel('harbor')
+  fieldGame('market',mercado,()=>{
+   back()
+   endDialogue('Delivered to Inés','Five items, 79 pesos. Your market visit is complete. Sail from the Harbor to collect the Mexico City page in chapter three.',[
+    ['The Lost Atlas',()=>api.run('momo'),'primary'],['Shop again',()=>api.run('market')],['Stay at Harbor',()=>{}]])
+  },false,back)
+ }
  function converse(index,reply=false){
   const {who,role,message,question,action,done}=api.conversation(index,reply)
   board.open(c=>{
@@ -95,12 +159,13 @@ export function boot(api){
   },false,api.names[here]||'The village square')
  }
  function routes(){
+  if(quest)return quest.toggle()
   if(zone>=0)return atlas.map()
   const owned=api.owned()
   board.open(c=>c.ui({title:'Where to next?',status:owned.length+'/6 seals · Fast travel',
    text:'Choose a building or set sail from the Harbor. A tick marks a seal you’ve earned.',
    buttons:[...Object.entries(api.names).map(([k,name])=>[name+(owned.includes(k)?' ✓':''),()=>c.run('@'+k)]),
-    ['The Lost Atlas',()=>c.play('momo'),'primary'],[here?'Square':'Illustrated map',()=>c.run(here?'@home':'map')]]
+    ['The Lost Atlas',()=>c.play('momo'),'primary'],['Mexico City market',()=>c.play('market')],[here?'Square':'Illustrated map',()=>c.run(here?'@home':'map')]]
   }),false,'Janavi’s World')
  }
  function sail(i){
@@ -108,6 +173,7 @@ export function boot(api){
  }
  function play(id){
   board.close();resume()
+  if(id==='market')return market()
   if(id==='momo'||id==='sail'){
    const fresh=!api.gift()
    sail(atlas.current)
@@ -118,11 +184,12 @@ export function boot(api){
    else atlas.guide()
    return
   }
-  const launch=['study','cabinet','chest','tinybot','fetch'].includes(id)?collection:
-    ['studio','bowl','critic','judge','office','crunch','aromas','spoonful'].includes(id)?experiment:
+  const collection=['study','cabinet','chest','tinybot'].includes(id)
+  if(collection||['fetch','!pack','!sundial'].includes(id))
+   return fieldGame(collection?'museum':id,c=>yard(id,c),null,collection||id==='fetch')
+  const launch=['studio','bowl','critic','judge','office','crunch','aromas','spoonful'].includes(id)?experiment:
     ['dilemma','ratings','signals-demo','trail-demo'].includes(id)?demo:activity
-  const station={mondaytest:'The Monday test',scout:'Scout',sentinel:'Sentinel',snatch:'Snatch',studio:'Breakfast studio',critic:'Teach the AI',bowl:'Live bowl',crunch:'Crunch test',aromas:'Aroma lab',spoonful:'Breakfast time machine',judge:'AI judge',office:'Corporate Sabotage',fetch:'Fetch','!pack':'Trail backpack','!sundial':'Sundial'}
-  board.open(c=>launch(id,c),true,station[id]||'Janavi’s World')
+  fieldGame(id,c=>floor(c,world=>launch(id,world)),null,true)
  }
  const inputs=['w','s','a','d','arrowup','arrowdown','arrowleft','arrowright','q','r','shift',' ']
  const light=()=>{
@@ -175,12 +242,12 @@ export function boot(api){
   const el=document.createElement('button')
   el.type='button';el.className='r-marker '+kind
   const o={title,x,z,y,action,kind,range,el,stand:stand||{x,z}}
-  el.innerHTML='<i></i><span>'+title+'</span>';el.setAttribute('aria-label',title)
+  el.innerHTML='<i></i><span></span>';el.lastElementChild.textContent=title;el.setAttribute('aria-label',title)
   el.onclick=()=>approach(o);labels.append(el);spots.push(o)
   return o
  }
  function enter(key){
-  board.close()
+  board.close();closeQuest()
   if(key===here)return
   stop()
   save()
@@ -190,9 +257,10 @@ export function boot(api){
   for(const s of spots)if(s.gem)release(s.gem)
   spots=[];labels.replaceChildren()
   here=key
-  zone=key.startsWith('atlas')?Number(key.slice(5)):-1
-  if(!cache.has(key))cache.set(key,zone<0?room(key):region(zone))
-  area=cache.get(key)
+  zone=key==='market'?2:key.startsWith('atlas')?Number(key.slice(5)):-1
+  const areaKey=zone>=0?'atlas'+zone:key
+  if(!cache.has(areaKey))cache.set(areaKey,zone<0?room(key):region(zone))
+  area=cache.get(areaKey)
   backdrop.visible=!here||zone>=0
   const index=zone>=0?zone+1:keys.indexOf(key)+1
   npc=units[index]
@@ -200,8 +268,8 @@ export function boot(api){
   const nx=zone>=0?0:here?3:-2.08,nz=zone>=0?0:here?1.1:4.42
   npc.root.position.set(nx,1.02,nz)
   figShadow.scale.set(.76,.47,1);figShadow.position.set(nx,.023,nz)
-  if(zone>=0)atlas.enter(zone)
-  api.zone(zone>=0?atlas.name:'')
+  if(zone>=0&&key!=='market')atlas.enter(zone)
+  api.zone(key==='market'?'Mexico City':zone>=0?atlas.name:'')
   $('#r-map span').textContent=zone>=0?'Atlas':'Map'
   $('#r-map').setAttribute('aria-label',zone>=0?'Atlas routes and travel':'Island map and fast travel')
   $('#r-stones').setAttribute('aria-label',zone>=0?'Chapter clues':'Sunstone quest')
@@ -246,7 +314,8 @@ export function boot(api){
   light()
   prevView='';isTracker=api.tracker()
   momo.wear(api.scarf())
-  familiar.visible=api.lights().length===6&&!board.current?.table&&!board.current?.chase
+  familiar.visible=api.lights().length===6&&!board.current?.chase
+  if(quest||here==='market')return
   if(zone>=0){
    const [name,line,clues]=atlas.sync(spots)
    $('#mission-label').textContent=name;$('#mission-text').textContent=line
@@ -269,6 +338,10 @@ export function boot(api){
   }else{
    if(hypot(x,z)>min(34,coast(x,z)-1.47))return true
    for(const b of sites)if(inHouse(x,z,b,r))return true
+  }
+  if(quest){
+   for(const b of spots)if(b.r>0&&(x-b.x)**2+(z-b.z)**2<(b.r+r)**2)return true
+   if(quest.clearRoom)return false
   }
   for(const b of area.obstacles)if((x-b.x)**2+(z-b.z)**2<(b.r+r)**2)return true
   if(npc&&(x-npc.root.position.x)**2+(z-npc.root.position.z)**2<(.34+r)**2)return true
@@ -309,8 +382,8 @@ export function boot(api){
   }
   return out
  }
- function route(goal,obj){
-  last=0;stop();path=navigate(goal);end=obj
+ function route(goal,obj,fn){
+  last=0;stop();path=navigate(goal);end=obj;arrivalAction=fn
   if(path.length){
    travelling=true
    const p=path.at(-1)
@@ -319,14 +392,14 @@ export function boot(api){
    destinationYaw=atan2(p.x-game.x,game.z-p.z)
   }else clearPath()
  }
- function approach(o){
+ function approach(o,fn){
   if(!active||paused)return
   api.sound()
-  if(dist(game,o)<=o.range){execute(o);return}
-  route(o.stand,o)
+  if(dist(game,o)<=o.range){execute(o,fn);return}
+  route(o.stand,o,fn)
  }
  function clearPath(){
-  path=[];end=null;travelling=false;tapRing.visible=false;destinationYaw=null
+  path=[];end=null;arrivalAction=null;travelling=false;tapRing.visible=false;destinationYaw=null
  }
  function neutral(){
   joyX=0;joyZ=0;thumb=null;drag=null
@@ -336,14 +409,19 @@ export function boot(api){
  function stop(){
   neutral();clearPath();game.speed=0
  }
- function execute(o){
+ function execute(o,fn){
   if(!active||paused||!o||!spots.includes(o))return
   stop()
-  if(o.kind==='person'||o.kind==='object'){
+  if(o.kind==='person'||o.kind==='object'||o.kind==='field'&&dist(o,game)>.35){
    game.dir=atan2(o.x-game.x,game.z-o.z)
-   if(zone>=0||o.kind==='person'){game.cam=game.dir;position()}
+   if(zone>=0||o.kind==='person'||o.kind==='field'){game.cam=game.dir;position()}
   }
-  o.action()
+  if(fn)fn();else o.action()
+  if(quest&&quest.clearRoom&&blocked(game.x,game.z)){
+   // Some recipes swap large machines in place between steps.
+   const stand=spots.map(o=>o.stand).filter(p=>!blocked(p.x,p.z)).sort((a,b)=>dist(game,a)-dist(game,b))[0]
+   if(stand)place(stand.x,stand.z,game.cam)
+  }
  }
  function interact(){
   if(travelling)clearPath()
@@ -375,7 +453,7 @@ export function boot(api){
   else if(here){
    for(const prop of area.stations){
     const u=x-prop.position.x,v=z-prop.position.z,dx=u*frontX+v*frontZ
-    prop.visible=dx<.1||dx>arm+1.4||abs(u*frontZ-v*frontX)>1.91
+    prop.visible=!quest?.clearRoom&&(dx<.1||dx>arm+1.4||abs(u*frontZ-v*frontX)>1.91)
    }
    for(const wall of area.walls){
     const p=camera.position
@@ -387,6 +465,11 @@ export function boot(api){
     tree.visible=dx<.06||dx>arm+1||abs(u*frontZ-v*frontX)>1.56
    }
    for(let i=0;i<sites.length;i++)field.houses[i].visible=!inHouse(camera.position.x,camera.position.z,sites[i],.32)
+  }
+  if(quest)for(const o of spots){
+   if(!o.object)continue
+   const u=x-o.x,v=z-o.z,depth=u*frontX+v*frontZ
+   o.object.visible=depth<.36||depth>arm+1.3||abs(u*frontZ-v*frontX)>max(.72,o.r)
   }
   camera.lookAt(aim);camera.updateMatrixWorld()
  }
@@ -421,8 +504,8 @@ export function boot(api){
   if(path.length&&dist(game,path[0])<.11){
    path.shift()
    if(!path.length){
-    const o=end;clearPath()
-    if(o&&dist(game,o)<=o.range){execute(o);return}
+    const o=end,fn=arrivalAction;clearPath()
+    if(o&&dist(game,o)<=o.range){execute(o,fn);return}
    }
   }
   if(game.lift>0||game.vy>0){
@@ -456,6 +539,7 @@ export function boot(api){
    b.gem.rotation.y=t*1.9;b.gem.position.y=.99+.19*sin(t*2+b.num)
    if(dist(game,b)<1.2){take(b);if(b===end)clearPath();break}
   }
+  quest?.step(dt)
   position()
  }
  function overlay(){
@@ -480,8 +564,8 @@ export function boot(api){
    px=clamp(px,w+5,width-w-5)
    const edge=width<=925&&heightPx>560
    const byMap=px+w>width-(slim?120:175)
-   const byMission=edge&&px-w<width*(slim?.625:.47)
-   py=max(py,byMap?(slim?260:300):byMission?212:slim?93:102)
+   const byMission=(edge||quest)&&px-w<(quest?min(width*(slim?.66:.57),360):width*(slim?.625:.47))
+   py=max(py,byMap?(slim?260:300):byMission?(quest?min(326,heightPx*.39):212):slim?93:102)
    for(let i=0;i<4;i++){
     if(!occupied.some(a=>abs(a.px-px)<a.w+w&&abs(a.py-py)<42))break
     py+=44
@@ -519,7 +603,7 @@ export function boot(api){
   }else{
    ctx.fillStyle='#9b7454';ctx.fillRect(-9*s,-8*s,s*18,s*17)
   }
-  for(const a of spots)if(!a.key&&a.kind!=='dial')dot(a.x,a.z,a.kind==='stone'?3:6,a.kind==='person'?'#82f5f4':'#ffe481')
+  for(const a of spots)if(!a.key&&a.kind!=='dial')dot(a.x,a.z,a.kind==='stone'?3:6,a.color||(a.kind==='person'?'#82f5f4':'#ffe481'))
   ctx.translate(game.x*s,game.z*s);ctx.rotate(game.cam)
   ctx.fillStyle='#fff7dc47';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-24,-46);ctx.lineTo(24,-46);ctx.fill()
   ctx.fillStyle='#ff7752';ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-14);ctx.lineTo(10,10);ctx.lineTo(0,6);ctx.lineTo(-10,10);ctx.closePath();ctx.fill();ctx.stroke()
@@ -554,7 +638,7 @@ export function boot(api){
    if(!board.current.chase)momo.update(t,0,0)
    npc.update(t,0,true)
    board.current.step(step)
-   if(zone>=0){sky(t,false,game);area.update(t,board.current?.table?{x:0,z:-6.35}:board.current?.chase?{x:0,z:2}:game,camera.position)}
+   if(zone>=0){sky(t,false,game);area.update(t,board.current?.chase?{x:0,z:2}:game,camera.position)}
    else if(!here)sky(t,night,game)
   }else{
   let remaining=dt
@@ -579,7 +663,7 @@ export function boot(api){
   const was=active
   active=key!==null
   if(!active){
-   board.close();if(was)save()
+   board.close();closeQuest();if(was)save()
    stop();cancelAnimationFrame(frame);frame=0;last=0;return
   }
   if(!was)resize()
@@ -593,7 +677,7 @@ export function boot(api){
   const hitbox=new T.Box3(),pt=new V()
   for(const o of spots){
    if(o.el.hidden&&o.kind!=='stone')continue
-   const w=o.kind==='portal'?3.3:o.kind==='person'?.72:o.kind==='stone'?.6:1.56
+   const w=quest?max(.48,o.r):o.kind==='portal'?3.3:o.kind==='person'?.72:o.kind==='stone'?.6:1.56
    const top=o.kind==='portal'?8:o.kind==='object'?4.15:o.y
    hitbox.min.set(o.x-w,0,o.z-w);hitbox.max.set(o.x+w,top,o.z+w)
    if(ray.ray.intersectBox(hitbox,pt)){
@@ -604,7 +688,7 @@ export function boot(api){
   if(closest)return approach(closest)
   const hit=ray.ray.intersectPlane(plane,new V())
   if(!hit)return
-  const target=spots.filter(o=>o.kind!=='exit'&&!o.el.hidden&&dist(o,hit)<(o.kind==='portal'?4:2.18)).sort((a,b)=>dist(hit,a)-dist(hit,b))[0]
+  const target=spots.filter(o=>o.kind!=='exit'&&!o.el.hidden&&dist(o,hit)<(quest?max(.65,o.r):o.kind==='portal'?4:2.18)).sort((a,b)=>dist(hit,a)-dist(hit,b))[0]
   if(target)return approach(target)
   if(zone>=0){if(hit.length()>21)hit.setLength(21)}
   else if(here){hit.x=clamp(hit.x,-8,8);hit.z=clamp(hit.z,-6,7.45)}
@@ -661,10 +745,11 @@ export function boot(api){
   const k=e.key.toLowerCase()
   if(board.active)return board.current.onKey(e,k)
   if(k===' '&&e.target.closest('button:focus-visible')&&!input.size)return
+  if(quest&&!e.repeat&&quest.key(k)){e.preventDefault();e.stopImmediatePropagation();return}
   if(!inputs.includes(k)&&!['e','m','escape'].includes(k))return
   e.stopImmediatePropagation();e.preventDefault()
   if(!e.repeat)api.sound()
-  if(k==='escape'){if(travelling)clearPath();else api.run('!menu');return}
+  if(k==='escape'){if(travelling)clearPath();else if(quest)quest.leave();else api.run('!menu');return}
   if(k==='m'){if(!e.repeat)$('#r-map').click();return}
   if(k==='e'){if(!e.repeat)interact();return}
   if(k===' '){if(!e.repeat)leap();return}

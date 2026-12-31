@@ -10,7 +10,9 @@ Walk with WASD or the arrow keys. Drag to look around, hold Shift to run and pre
 
 [Set sail for The Lost Atlas](https://janvi618.github.io/#trail-quest) from the Harbor. Explore each region as Momo, discover two clues, speak to the keeper and complete the local challenge. A recovered page opens the next region and a bonus trail. The mission button routes Momo to the next objective. The round Atlas map lets you revisit unlocked chapters and equip scarves.
 
-In each building, interact with objects to bring the camera closer. Tap 3D pieces or use the action buttons. Number keys select actions and Escape returns to exploration. The Atlas, trails and all island activities share the same Three.js scene, camera and render loop. The older illustrated activities are the fallback when WebGL 2 is unavailable.
+[Try the Mexico City market](https://janvi618.github.io/#market). Walk up to the vendors to collect the order, check your basket and bring it to Inés. The shortcut is a practice trip until you have opened both locks for Mexico City. It will not skip an Atlas chapter.
+
+During a challenge, walk up and press E, tap an object or use the round map to walk to a named stop. Click a mission title to fold its instructions. Number keys select actions and Escape returns to exploration. The Atlas, trails and all island activities share the same Three.js scene, camera and render loop. The older illustrated activities are the fallback when WebGL 2 is unavailable.
 
 Progress is saved in the browser for this website. The 3D world uses WebGL 2. An illustrated map is available for browsers without WebGL 2.
 

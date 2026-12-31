@@ -27,7 +27,7 @@ export const regions=[
  {name:'Mexico City',id:'mexico-city',guide:'Inés',job:'Market baker',trial:'A Market in Balance',gift:'Woven satchel',season:'Bellas Artes rooftop',role:'The morning market',
  spots:[[13,68,'Fruit cart'],[91,65,'Blue door']],keeper:[41,70],
  intro:'The wind dropped a page into my basket. Help me pack this order before the morning rush and I’ll trade it back. I need to check whose notes these are first.',
- challenge:'Balance the delivery using the market’s packing rules.',
+ challenge:'Walk the stalls and pack five items for Inés. Bring the order back to the Mercado.',
  clues:[
  ['Woven market bag','A note from Janavi’s consumer research in Mexico City asks what a quick breakfast means to someone with one free hand on a crowded commute.'],
  ['The baker’s calendar','Twelve little suns, one for each month. Janavi lived in Mexico City for a year, working in research with Equity Packaging LATAM.']
@@ -62,7 +62,6 @@ export const regions=[
  ],finish:'On the far shore, Janavi is waiting. Your bag is full of paper, petals and a little mud. One shake and the five pages fall into place.'}
 ]
 
-import {challenge} from './challenges.js'
 import {trail} from './trails.js?v=chase'
 
 const saveKey='janavi.atlas.v1',scoresKey='janavi.momo.quest.v1',scarfKey='janavi.momo.scarf'
@@ -72,7 +71,7 @@ const bits=n=>n.toString(2).replaceAll('0','').length
 const sum=masks=>masks.reduce((a,b)=>a+bits(b),0)
 const order=[0,4,3,1,2]
 const neckwear=['Classic','Maple','Orchid','Glacier','Marigold','Highland','Aurora']
-export function makeAtlas({board,api,walk,travel,mark,sync}){
+export function makeAtlas({board,api,startTrial,walk,travel,mark,sync}){
  const start=read(saveKey,{})
  const masks=a=>regions.map((r,j)=>(a?.[j]||0)&3)
  const s={won:Math.min(5,Math.max(0,start.won|0)),bonus:start.bonus&31,found:masks(start.found),answers:masks(start.answers)}
@@ -121,10 +120,10 @@ export function makeAtlas({board,api,walk,travel,mark,sync}){
  }
  function trial(){
   if(s.answers[i]!==3)return say(r.trial,'The mechanism needs two keys. Ask '+r.guide+' to test what you know, or search both sides of the path for clues.',[['Visit '+r.guide,()=>to(2),'primary'],...r.spots.map((a,j)=>[a[2],()=>to(j)])])
-  board.open(c=>challenge(i,{...c,win(){
+  startTrial(i,()=>{
    const fresh=s.won===i
    s.won=Math.max(s.won,i+1);save();chapter(fresh)
-  }}),true,r.name+'  /  '+r.trial)
+  })
  }
  function chapter(fresh){
   const buttons=i<4?[[ 'Sail to '+regions[i+1].name,()=>travel(i+1),'primary']]:[['Return to Harbor',back,'primary']]
@@ -179,7 +178,7 @@ export function makeAtlas({board,api,walk,travel,mark,sync}){
   mark('Harbor',0,18,3,back,'exit',3.4,{x:0,z:15.25})
   window.Journey.record('place',r.id);save()
  }
- return {enter,map,guide,get current(){return i},get name(){return r.name},sync(spots){
+ return {enter,map,guide,trial,get marketReady(){return s.won>=2&&s.answers[2]===3},get current(){return i},get name(){return r.name},sync(spots){
   const [n,line]=objective()
   spots.forEach((a,j)=>{
    a.el.classList.toggle('earned',!![s.found[i]&1,s.found[i]&2,s.answers[i]===3,s.won>i][j])

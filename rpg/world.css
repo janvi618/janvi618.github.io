@@ -58,7 +58,7 @@
 #r-mission span{font-size:1rem;line-height:1.34;text-wrap:pretty}
 #village #walkback{position:absolute;z-index:7;bottom:4%;right:3%;color:#082b2a;background:#ffdc94;font-size:1rem;font-weight:700;min-height:45px;padding:8px 22px;border-radius:25px}
 .r-loading-art{display:none}
-#village.r-loading .r-loading-art{display:block;background:linear-gradient(0deg,#051d20ee,transparent 74%),url('../assets/summit.webp') center/cover;z-index:4}
+#village.r-loading .r-loading-art{display:block;background:linear-gradient(0deg,#051d20ee,transparent 74%),url('../assets/lookout.webp') center/cover;z-index:4}
 .r-loading-art div{position:absolute;bottom:12%;left:50%;translate:-50% 0;font:italic 2rem var(--vserif);color:#ffe1a5;white-space:nowrap}
 .roaming.r-arrive #worldscreen{animation:r-arrival .45s ease-out}
 @keyframes r-arrival{from{opacity:.1}to{opacity:1}}
@@ -146,4 +146,46 @@
  #station nav{margin:0;min-width:40%;flex:1}
  #station article>div{max-width:53%}
  #station p{font-size:.82rem}#station button{min-height:32px;padding:5px 9px;font-size:.83rem}
+}
+
+/* Keep the horizon, movement pad and interaction button clear during a quest. */
+#village.in-field :is(#r-mission,#move-how,.r-counter,#v-timer),
+#village.at-station #onfoot,#onfoot [hidden],#onfoot :is(small,nav,p):empty,
+#onfoot.folded :is(.brief,nav),#onfoot:has(.places:not([hidden])) :is(.brief,nav){display:none!important}
+#onfoot{position:absolute;top:max(85px,calc(env(safe-area-inset-top) + 63px));left:2vw;width:min(350px,37vw);max-height:calc(100dvh - 217px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;border-radius:18px;border:1px solid #ffda928a;background:linear-gradient(126deg,#06252ef5,#123939f0);box-shadow:0 8px 24px #031e2240;text-align:left;font:400 1rem/1.36 var(--vsans);color:#fffaeb;scrollbar-width:thin}
+#onfoot header{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 12px;position:sticky;background:#092b31;top:0}
+#onfoot .fold{flex:1;display:flex;gap:9px;align-items:center;color:#ffe6b5;font:400 1.38rem/1.07 var(--vserif);text-align:left}
+#onfoot .fold:before{content:'−';font:1.13rem Mono,monospace;color:#ffdb9c}
+#onfoot.folded .fold:before{content:'+'}
+#onfoot .leave{font-size:.86rem;border-radius:20px;border:1px solid #ffffff45;color:#ffebc5;padding:6px 11px}
+#onfoot .brief{padding:1px 14px 11px}
+#onfoot small{display:block;font-size:.85rem;line-height:1.4;color:#96f1d2;font-weight:600}
+#onfoot p{font:inherit;font-size:.96rem;line-height:1.36;color:#fff7e7;margin:5px 0 0;max-width:none}
+#onfoot :is(nav,.places){display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+#onfoot :is(nav,.places) button{background:#24535a;border:1px solid #c0f3dc70;color:#fffbe7;padding:7px 12px;line-height:1.17;min-height:36px;font-size:.9rem;font-weight:600;border-radius:12px}
+#onfoot :is(nav,.places) button.primary{background:#ffd78b;color:#09272b}
+#onfoot :is(nav,.places) button:disabled{opacity:.46}
+#onfoot button:not(.fold):is(:hover,:focus-visible){background:#e9ffeb;color:#123a3d}
+#village.in-field .r-marker.field{font-size:.91rem;max-width:clamp(132px,30vw,195px);white-space:normal;line-height:1.1;min-height:34px;padding:7px 12px}
+#village.in-field .r-marker.field:not(.earned) i{background:var(--gem,#ffd676);flex-shrink:0}
+#village.in-field #interact{max-width:42vw;font-size:1.04rem;white-space:normal}
+#village.in-field #r-map span{white-space:nowrap}
+@media(max-width:925px),(pointer:coarse){
+ #onfoot{left:3vw;width:min(350px,59vw);max-height:34dvh}
+}
+@media(max-width:700px),(max-height:560px){
+ #onfoot{top:max(70px,calc(env(safe-area-inset-top) + 52px));width:min(328px,calc(100vw - 132px));border-radius:13px}
+ #onfoot .brief{padding:0 9px 7px}
+ #onfoot .fold{font-size:1.07rem;gap:4px}
+ #onfoot button.leave{font-size:.78rem;padding:7px}
+ #onfoot p{font-size:.86rem;line-height:1.27}
+ #onfoot header{padding:6px 8px}
+ #onfoot small{font-size:.78rem}
+ #onfoot :is(nav,.places){padding:0 8px 8px;gap:4px}
+ #onfoot :is(nav,.places) button{font-size:.83rem;min-height:34px;padding:6px 9px}
+ #village.in-field .r-marker.field{font-size:.82rem;padding:6px 9px;gap:6px}
+}
+@media(max-height:560px){
+ #onfoot{width:min(315px,38vw);max-height:calc(100dvh - 164px)}
+ #village.in-field #interact{max-width:32vw;font-size:.87rem}
 }

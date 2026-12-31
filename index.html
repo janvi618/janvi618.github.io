@@ -7,7 +7,7 @@
 <meta name="description" content="Janavi leads Future Capabilities in Global Product Design at General Mills. Try a decision about AI adoption, train a small model and explore the ideas behind her work.">
 <meta property="og:title" content="The Curious World of Janavi">
 <meta property="og:description" content="Play as Momo in Janavi’s village. Explore her work in AI and food innovation, earn six seals and light up the island.">
-<meta property="og:image" content="https://janvi618.github.io/assets/summit.webp">
+<meta property="og:image" content="https://janvi618.github.io/assets/lookout.webp">
 <meta property="og:url" content="https://janvi618.github.io/">
 <link rel="canonical" href="https://janvi618.github.io/">
 <meta property="og:type" content="website">
@@ -30,17 +30,18 @@
 <script defer src="companion.js?v=atlas"></script>
 <script defer src="journey.js?v=atlas"></script>
 <script defer src="bakery.js?v=atlas"></script>
-<script defer src="lab.js"></script>
-<script src="site.js?v=atlas" defer></script>
+<script defer src="lab.js?v=lookout"></script>
+<script src="science.js" defer></script>
+<script src="site.js?v=lookout" defer></script>
 <link rel="stylesheet" href="museum-room.css">
 <link rel="stylesheet" href="village.css">
-<link rel="stylesheet" href="summit.css">
-<link rel="stylesheet" href="rpg/world.css?v=atlas">
-<link rel="modulepreload" href="rpg/engine.js?v=journey">
-<script src="summit.js" defer></script>
+<link rel="stylesheet" href="summit.css?v=lookout">
+<link rel="stylesheet" href="rpg/world.css?v=lookout">
+<link rel="modulepreload" href="rpg/engine.js?v=lookout">
+<script src="summit.js?v=lookout" defer></script>
 <script src="museum-room.js" defer></script>
 <script src="village-motion.js" defer></script>
-<script src="village.js?v=journey" defer></script>
+<script src="village.js?v=lookout" defer></script>
 </head>
 <body>
 <script>if(location.hash && location.hash!=='#intro')document.documentElement.classList.add('has-route')</script>
@@ -59,8 +60,7 @@
 </svg>
 <section id="prologue" aria-label="Welcome to Janavi’s World" aria-labelledby="summit-title">
   <picture id="summit">
-    <source media="(max-aspect-ratio: 1/1)" srcset="assets/summit-tall.webp">
-    <img src="assets/summit.webp" fetchpriority="high" alt="Momo, a white husky mix in a red scarf, looks back from a ridge above an island with a copper observatory and a red-sailed ship.">
+    <img src="assets/lookout.webp" fetchpriority="high" alt="Janavi sits with her back to us, petting her white husky mix Momo as they look out over a mountain island at sunset.">
   </picture>
   <canvas id="summit-air" aria-hidden="true"></canvas>
   <div class="summit-glaze"></div>
@@ -76,6 +76,7 @@
       <button data-folio="career">Experience</button>
       <button data-folio="projects">Projects</button>
       <button data-folio="experiments">Lab</button>
+      <button data-folio="science">Science</button>
       <button data-atlas>The Lost Atlas</button>
       <button data-folio="contact">Contact</button>
     </nav>
@@ -332,11 +333,10 @@
  </button>
 </div>
 <div class="bio">
- <h2 id="about-title">I get a little<br><em>carried away.</em></h2>
- <p>I love long runs in the woods, books about how minds work, and planning hikes in unreasonable detail.</p>
- <p>I wanted a map that worked without cell service. I ended up building <button class="story-link" data-open="trail">a trip planner</button> that shifts my day around if I stay by the lake a little longer.</p>
- <p>I wanted a photo of my dog on this site. Momo now has <button class="story-link" data-open="momo">his own video game</button>.</p>
- <p>At General Mills, I lead a team building AI tools for people who invent food. If AI gives us a hundred ideas before lunch and we only have time to make three in the kitchen, <button class="story-link" data-open="evaluation">how do we choose?</button></p>
+ <h2 id="about-title">I’m <em>Janavi.</em></h2>
+ <p>I grew up in Bengaluru and live in Minneapolis. I studied genetics, then food science.</p>
+ <p>At General Mills, I lead a team building <button class="story-link" data-open="evaluation">AI tools for food product design</button>. Outside work, I’m building <button class="story-link" data-open="trail">an offline trip planner</button> and <button class="story-link" data-open="momo">Momo’s Quest</button>, a game starring my rescue husky mix.</p>
+ <p>If you’re working on AI for product design, building tools for hikers, or know a good trail for a long run in the woods, <a href="https://www.linkedin.com/in/janavi/" target="_blank" rel="noopener">I’d love to hear from you</a>.</p>
 </div>
 </section>
 <section class="section" id="experience" aria-labelledby="experience-title">

@@ -131,8 +131,9 @@ function gauge(ctx,x,z,fraction,c,title){
 function effects(ctx){
  const cleanup=[],audio=window.JLab.soundKit(cleanup)
  ctx.dispose(()=>cleanup.forEach(fn=>fn()))
- return (snap,seed=873)=>{
-  const bite=audio.crunch(round(100*snap)/100,seed)
+ return (snap,seed=873,gain=1)=>{
+  const source=audio.crunch(round(100*snap)/100,seed)
+  const bite=gain===1||!source.out?source:{...source,out:source.out.map(x=>x*gain)}
   audio.play(bite,()=>{})
   return bite.envelope
  }
@@ -368,7 +369,7 @@ function crunch(ctx){
   const listen=()=>{
    if(finished)return
    heard.add(i)
-   env=play(sharp===i?1:.09,sharp===i?48:12);time=0
+   env=play(.84,48,sharp===i?1:.4);time=0
    ui()
   }
   ctx.pick(base,listen,'Bite '+side)
@@ -391,12 +392,12 @@ function crunch(ctx){
   if(finished)return
   finished=true
   complete('crunch')
-  ctx.win(i===sharp?'You caught the sharper bite':'Same cracker, different sound','Both crackers were identical. I sharpened the sound of '+(sharp?'B':'A')+'. A louder snap can make a bite seem fresher.')
+  ctx.win(i===sharp?'You picked the louder bite':'One crunch, two volumes','I played the same crunch twice. '+(sharp?'B':'A')+' was louder. In a potato chip study, amplifying the sound of a bite made chips seem crisper and fresher. Your vote describes what you heard today.')
  }
  function ui(){
   const options=buttons.slice()
   if(heard.size===2)options.push(['A is fresher',()=>vote(0)],['B is fresher',()=>vote(1)],['No difference',()=>vote(2)])
-  ctx.ui({title:'The crunch test',text:heard.size===2?'Which cracker seemed fresher? Replay either bite before you decide.':'Turn up your sound. Tap each cracker and listen to it break.',status:heard.size+'/2 sampled',buttons:options})
+  ctx.ui({title:'The crunch test',text:heard.size===2?'Which cracker seemed fresher? Keep your volume fixed and compare again.':'Choose a comfortable volume. Walk to each cracker and listen with your eyes closed.',status:heard.size+'/2 sampled',buttons:options})
  }
  ui()
 }
@@ -551,7 +552,7 @@ function office(ctx){
       ['Run a two-team pilot and time the checks.','You’ll measure how long a verified draft takes.',10,20,1]
     ]]
    ][turn]
- const clock=()=>max(0,Math.ceil((deadline-Date.now())/1000))
+ const clock=()=>max(0,Math.ceil(deadline))
  function board(){
   ctx.clear()
   gauge(ctx,-1.96,-.52,trust/100,mint,'Trust '+trust)
@@ -572,7 +573,7 @@ function office(ctx){
   }
  }
  function start(limit){
-  deadline=limit?Date.now()+90000:0;playing=true;next()
+  deadline=limit?90:0;playing=true;next()
  }
  function next(){
   board()
@@ -598,8 +599,9 @@ function office(ctx){
    ctx.ui({title:question,text:last||'The operations lead wants an answer.',status:status(shown),buttons})
   }
   ui()
-  if(deadline)ctx.tick(()=>{
+  if(deadline)ctx.tick((t,dt)=>{
    if(!playing)return
+   deadline-=dt
    if(!clock())finish(true)
    else if(shown!==clock()){shown=clock();ctx.status?.(status(shown))}
   })

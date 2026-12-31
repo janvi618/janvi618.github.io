@@ -213,3 +213,33 @@ html.has-route #prologue,html:not(.has-route) #village{visibility:hidden;pointer
  #summit img{object-fit:cover;height:100%;object-position:50% 22%}
  .summit-glaze{background:linear-gradient(360deg,#02181b 1%,#03181cef 26%,#03191e77 40%,transparent 53%,#04191d4d)}
 }
+/* Keep the lookout, Momo and the island together in the top of a phone. */
+#summit img{display:block;object-position:81% 40%}
+@media (max-aspect-ratio:3/2) and (orientation:landscape){#summit img{object-position:90% 40%}}
+@media (min-aspect-ratio:2/1){#summit img{object-position:81% 24%}}
+@media (max-aspect-ratio:1/1){
+ #summit{background:#02191c}
+ #summit img{height:56%;object-position:98.4% 0}
+ .summit-glaze{background:linear-gradient(to bottom,#04191d66,transparent 18%,transparent 39%,#02191c 56%)}
+}
+/* Source notes use the same visual hierarchy in the book and beside a quest. */
+.evidence{margin:16px 0;border-block:1px solid #93a79f69;padding:12px 0;font-family:var(--vsans)}
+.evidence summary{cursor:pointer;line-height:1.28;font-weight:700;font-size:1.02rem}
+.evidence summary::marker{color:#bf893d}
+.evidence summary:before{content:'Science  /  ';font:600 .78rem var(--vsans);letter-spacing:.04em;text-transform:uppercase}
+.evidence a{display:block;padding:8px 0;text-decoration:underline;text-underline-offset:.19em;font-size:.94rem;font-weight:600}
+.evidence a span{display:block;color:inherit;text-decoration:none;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;opacity:.85;margin-bottom:4px}
+.evidence a:hover{opacity:.84}
+.reading .evidence p,#v-sheet .evidence p{font-size:1.02rem;line-height:1.46;margin:.72em 0}
+.reading .evidence a{color:#0b5d5b}
+#v-sheet .evidence a,#onfoot .evidence a{color:#ffda96}
+#v-sheet .source-note{padding:18px 0 22px}
+#v-sheet .source-note h3{font:400 1.65rem/1.14 var(--vserif);margin:0 0 8px;color:#ffdf9b}
+#v-sheet .source-note .evidence{margin-top:0}
+#v-sheet .source-note .evidence summary:before,#onfoot .evidence summary:before{content:none}
+#village #onfoot .evidence{margin:0 13px;padding:8px 0 10px;border-bottom:0}
+#village #onfoot .evidence summary{font-size:.89rem;color:#ffda96}
+#onfoot .evidence p,#onfoot .evidence a{font-size:.9rem;line-height:1.35;margin-top:10px}
+#onfoot .evidence a{margin-top:4px}
+#onfoot.folded .method,#onfoot:has(.places:not([hidden])) .method{display:none}
+@media(min-width:951px) and (max-width:1110px){.summit-head nav{gap:1.52vw}}

@@ -1,5 +1,5 @@
 // Working models from Janavi's field notes. Use the same station and controls as the Lab.
-import {group,ball,drum,ring,block,plate,consoleKey,robot,gauge,gold,brass,ivory,teak,ink,ocean,sea,mint,berry,plum,good,dark} from './experiments.js'
+import {group,ball,drum,ring,block,plate,consoleKey,robot,gauge,gold,brass,ivory,teak,ink,ocean,sea,mint,berry,plum,good,dark} from './experiments.js?v=lookout'
 const {sin,cos,PI,min,max,floor,exp}=Math
 const read=(ctx,id)=>['Read the story',()=>ctx.run(id)]
 
