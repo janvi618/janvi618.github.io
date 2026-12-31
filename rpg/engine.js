@@ -2,7 +2,7 @@ import {makePlay} from './play.js?v=lookout'
 import {makeAtlas} from './atlas.js?v=lookout'
 import {region} from './regions.js'
 import {experiment} from './experiments.js?v=lookout'
-import {createField} from './field.js'
+import {createField} from './field.js?v=journal'
 import {floor} from './floor.js'
 import {mercado} from './mercado.js?v=basket'
 import {outdoors} from './outdoors.js'
@@ -579,8 +579,9 @@ export function boot(api){
    px=clamp(px,w+5,width-w-5)
    const edge=width<=925&&heightPx>560
    const byMap=px+w>width-(slim?120:175)
-   const byMission=(edge||quest)&&px-w<(quest?min(width*(slim?.66:.57),360):width*(slim?.625:.47))
-   py=max(py,byMap?(slim?260:300):byMission?(quest?min(326,heightPx*.39):212):slim?93:102)
+   const byMission=quest?px-w<quest.bounds.right+8:edge&&px-w<width*(slim?.625:.47)
+   const below=quest?min(heightPx-125,quest.bounds.bottom+28):212
+   py=max(py,byMap?(slim?260:300):slim?93:102,byMission?below:0)
    for(let i=0;i<4;i++){
     if(!occupied.some(a=>abs(a.px-px)<a.w+w&&abs(a.py-py)<42))break
     py+=44

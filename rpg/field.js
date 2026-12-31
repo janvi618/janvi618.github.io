@@ -27,6 +27,16 @@ export function createField({surface,player,api,dog,id,clearRoom,close,leave,win
  panel.id='onfoot';panel.setAttribute('aria-label','Current challenge')
  panel.innerHTML='<header><button type="button" class="fold" aria-expanded="true"><span></span></button><button type="button" class="leave">Leave</button></header><div class="brief" role="status"><small></small><p></p></div><nav></nav><div class="places" hidden></div>'
  surface.parentElement.append(panel)
+ // Measure only when the journal changes size. Labels then avoid even a
+ // wrapped instruction, the route picker or an open research note.
+ const bounds={right:0,bottom:0}
+ const observer=new ResizeObserver(()=>{
+  bounds.right=panel.offsetLeft+panel.offsetWidth
+  bounds.bottom=panel.offsetTop+panel.offsetHeight
+  dirty()
+ })
+ observer.observe(panel)
+ dispose.push(()=>observer.disconnect())
  const $=s=>panel.querySelector(s),nav=$('nav'),places=$('.places')
  if(window.Science?.note(id)){
   const note=document.createElement('div')
@@ -105,7 +115,7 @@ export function createField({surface,player,api,dog,id,clearRoom,close,leave,win
    panel.scrollTop=0
   }
  }
- return {root,ctx,id,clearRoom,toggle,leave,
+ return {root,ctx,id,clearRoom,toggle,leave,bounds,
   key(k){if(k==='escape'&&!places.hidden){places.hidden=true;return true}
    if(/^[1-9]$/.test(k)){(places.hidden?nav:places).children[+k-1]?.click();return true}
    return false
