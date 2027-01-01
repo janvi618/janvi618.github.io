@@ -189,3 +189,34 @@
  #onfoot{width:min(315px,38vw);max-height:calc(100dvh - 164px)}
  #village.in-field #interact{max-width:32vw;font-size:.87rem}
 }
+
+/* Atlas destination picker. Landscape photographs are the same ones used
+   in Janavi's travel notes. Stamps stay visible even after a trip is replayed. */
+#v-sheet.field-trips{width:min(100%,700px)}
+.field-trips #v-subject{margin-bottom:14px}
+.field-trips .voyage{display:flex;align-items:center;gap:16px;border-bottom:1px solid #fce8bd35;padding:0 0 18px;font-size:.96rem;line-height:1.42}
+.field-trips h3{font:400 1.65rem/1.15 var(--vserif);color:var(--vhoney);margin:18px 0 4px}
+#v-sheet.field-trips h3+p{font-size:.96rem;margin:2px 0 14px;line-height:1.4}
+.trip-list{display:grid;gap:8px}
+.trip-card{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;text-align:left;border-radius:13px;overflow:hidden;min-height:76px;border:1px solid #fadf9f50;padding:8px 16px 8px 14px;background:#0e302e}
+.trip-card img,.trip-card:before{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:center 52%;z-index:-2;transition:transform .36s ease}
+.trip-card:before{content:'';z-index:-1;background:linear-gradient(100deg,#061f25f5,#042632cf 43%,#09293224 77%,#051e26c9)}
+.trip-card span{flex:1;min-width:0;text-shadow:0 2px 5px #06151a}
+.trip-card strong{font:400 1.48rem/1.12 var(--vserif);display:block;color:#fff7db}
+.trip-card small{font:500 .93rem/1.22 var(--vsans);display:block;margin-top:3px;color:#fff}
+.trip-card i{order:-1;align-items:center;justify-content:center;display:flex;border-radius:50%;width:41px;height:41px;color:#ffde9d;border:1px dashed currentColor;rotate:-9deg}
+.trip-card svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.5}
+.trip-card em{font:700 .9rem var(--vsans);border-radius:24px;padding:6px 12px;color:#ffdf93;background:#062330de;border:1px solid #f5da9187}
+.trip-card .inked{color:#113a34;background:#9affdb;outline:1px solid #93ebca;outline-offset:2px;border-style:solid}
+.trip-card:is(:hover,:focus-visible){border-color:#ffcf70}
+.trip-card:is(:hover,:focus-visible) img{transform:scale(1.06)}
+.trip-card:is(:hover,:focus-visible) em{background:#ffdc94;color:#053135}
+@media(max-width:570px){
+ .field-trips .voyage{flex-wrap:wrap;gap:8px}
+ .trip-card{gap:9px;padding:10px 8px}
+ .trip-card i{width:31px;height:31px}
+ .trip-card strong{font-size:1.27rem}
+ .trip-card small{font-size:.83rem}
+ .trip-card em{font-size:.8rem;padding:5px 8px}
+ .trip-card:before{background:linear-gradient(100deg,#031d20f5,#061f29b5 64%,#09213166)}
+}

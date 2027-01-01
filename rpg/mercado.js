@@ -213,7 +213,7 @@ function makeBasket(ctx){
 
 export function mercado(ctx){
  const cart=Array.isArray(ctx.memory.cart)?ctx.memory.cart.filter(i=>Number.isInteger(i)&&goods[i]).slice(0,5):[]
- let estimating=false
+ let estimating=!!ctx.memory.estimating
  const basket=makeBasket(ctx)
  const stalls=goods.map(([name,,price,,color,x,z],i)=>{
   const {g,seller,stand,source}=buildStall(ctx.root,i)
@@ -242,10 +242,10 @@ export function mercado(ctx){
  function draw(mode='main',index=0){
   const {pesos,grams,ready}=total(),full=cart.length===5
   const counts=goods.map((_,i)=>cart.filter(k=>k===i).length)
-  if(full)estimating=false
+  if(full&&estimating){estimating=false;delete ctx.memory.estimating;ctx.save()}
   const status=cart.length+'/5 · '+(estimating?'?':pesos)+'/79 pesos · '+grams+'/1300 g'
   const estimate=[estimating?'Reveal total':'Hide total',()=>{
-   estimating=!estimating
+   estimating=!estimating;ctx.memory.estimating=estimating;ctx.save()
    draw(estimating?'main':'reveal')
   }]
   const receipt=goods.map(([name],i)=>counts[i]?counts[i]+'× '+name:'').filter(Boolean).join(' · ')

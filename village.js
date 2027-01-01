@@ -45,11 +45,11 @@ const list={
 }
 const names=Object.keys(list), saveId='janavi.island.v1',saved=readLocal(saveId,{})||{}
 let state={started:!!saved.started,lastStop:names.includes(saved.lastStop)?saved.lastStop:'',night:!!saved.night,solved:!!saved.solved,visited:Array.isArray(saved.visited)?saved.visited.filter(k=>names.includes(k)):[],tracked:names.includes(saved.tracked)?saved.tracked:'',gift:['tracker','scholar'].includes(saved.gift)?saved.gift:''}
-let inAtlas=!!saved.inAtlas
+let inAtlas=!!saved.inAtlas,activeTrip=saved.activeTrip
 let here='',prev='',section='',focusEl,exitRoom,queued='',lastCount=-1,cueTime,init=false,nightArt=null,placeIndex=0,once=false
 let stamp=Journey.get()
 let seals=()=>names.filter(k=>list[k].test(stamp)),has=k=>list[k]?.test(stamp)
-const persist=()=>{try{localStorage.setItem(saveId,JSON.stringify({...state,inAtlas}))}catch{}}
+const persist=()=>{try{localStorage.setItem(saveId,JSON.stringify({...state,inAtlas,activeTrip}))}catch{}}
 function gift(){
  const pick=readLocal('janavi.atlas.v1',{})?.role
  return ['tracker','scholar'].includes(pick)?pick:state.gift
@@ -95,8 +95,44 @@ function objective(k){
  if(k==='workshop'&&stamp.finds.includes('build-scout'))return ['Strategy quest','Take your evidence to the Sentinel radar.']
  return [list[k].seal+' quest',list[k].quest]
 }
+// A field stamp records a completed investigation. Story locks, XP and
+// chapter checkpoints still belong to the Atlas.
+const trips=[
+ ['owl','Minneapolis','Track an owl by radio','minneapolis',1,'M3 5 7 7Q12 4 17 7L21 5V14Q19 21 12 21Q5 21 3 14ZM8 10a2 2 0 1 0 .1 0m8 0a2 2 0 1 0 .1 0M11 15l1 1 1-1'],
+ ['loch','Scotland','Investigate a ripple in the loch','scotland',4,'M6 2c0 12 12 8 12 20M18 2c0 12-12 8-12 20M7 5h10M9 9h6m-6 6h6m-8 4h10'],
+ ['market','Mexico City','Shop for Inés at the market','mexico-city',3,'M2 10h20l-3 10H5ZM6 10l4-6m8 6-4-6m-2 9v4m-5-4 1 4m9-4-1 4'],
+ ['canopy','Bengaluru','Grow shade over a park path','bengaluru',2,'M12 22V12m-3 1 3 3 4-5M7 16a5 5 0 0 1-1-10 6 6 0 0 1 12 0 5 5 0 0 1-1 10M7 22h10'],
+ ['ice','Patagonia','Race the sun on a glacier','pat',0,'M2 20 9 6l5 8 3-5 5 11ZM6 12l3 2 3-3M17 2v3m-5-1 1 1m8-1-1 1']
+]
+const stampKey='janavi.fieldtrips.v1',past=readLocal(stampKey,[])
+const fieldStamps=new Set(trips.filter(([id])=>Array.isArray(past)&&past.includes(id)).map(([id])=>id))
+const tripFor=id=>trips.find(row=>row[0]===id)
+function earnStamp(id){
+ fieldStamps.add(id)
+ try{localStorage.setItem(stampKey,JSON.stringify([...fieldStamps]))}catch{}
+ const offset=trips.findIndex(row=>row[0]===id)
+ for(let k=1;k<=trips.length;k++){
+  const next=trips[(k+offset)%trips.length][0]
+  if(!fieldStamps.has(next))return next
+ }
+}
+function fieldwork(){
+ const a=readLocal('janavi.atlas.v1',{})
+ const cards=trips.map(([id,place,task,asset,n,art],i)=>{
+  const done=fieldStamps.has(id),current=a.won===i&&a.answers?.[i]===3
+  const memory=readLocal('janavi.onfoot.v1.'+(current?(id==='market'?'atlas-2':'field-'+id):id),{})
+  const progress=Object.keys(memory).length>0
+  const verb=blockedGL?'Read':progress?'Resume':current?'Story':done?'Replay':'Play'
+  return '<button class="trip-card" data-run="'+(blockedGL?'place/'+n:id)+'"><img alt="" src="assets/'+asset+'.webp"><span><strong>'+place+'</strong><small>'+task+'</small></span><em>'+verb+' →</em><i class="'+(done?'inked':'')+'" aria-label="'+(done?'Stamp earned':'No stamp yet')+'"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+art+'"/></svg></i></button>'
+ }).join('')
+ const status=fieldStamps.size===5?'All 5 stamps earned':fieldStamps.size+' / 5 stamps'
+ show('The Lost Atlas','Momo’s field journal · '+status,
+  '<div class="voyage">'+button('momo',stamp.pages||a.found?.some?.(Boolean)||a.answers?.some?.(Boolean)?'Resume story':'Start the story','gold')+'<span>Recover five pages in order. Solve two locks at each stop.</span></div>'+
+  '<h3>Science trips</h3><p>'+(blockedGL?'You can read the travel notes and research here. The 3D trips require WebGL 2.':'Pick any stop to earn a stamp. Only the chapter you’ve unlocked can earn its story page.')+'</p>'+
+  '<nav class="trip-list" aria-label="Science trips">'+cards+'</nav><div class="v-actions">'+button('!science/3','Research behind the trips','inline')+'</div>','wide field-trips')
+}
 const destinations={
- market:'harbor',momo:'harbor',sail:'harbor',mondaytest:'work',studio:'lab',critic:'lab',bowl:'lab',crunch:'lab',aromas:'lab',judge:'lab',office:'lab',spoonful:'lab',
+ ...Object.fromEntries(trips.map(([id])=>[id,'harbor'])),momo:'harbor',sail:'harbor',mondaytest:'work',studio:'lab',critic:'lab',bowl:'lab',crunch:'lab',aromas:'lab',judge:'lab',office:'lab',spoonful:'lab',
  scout:'workshop',sentinel:'workshop',snatch:'workshop',fetch:'cottage','!pack':'cottage','!sundial':'home',
  cabinet:'museum',study:'museum',tinybot:'museum',chest:'museum',ratings:'work',dilemma:'work','signals-demo':'work','trail-demo':'workshop'
 }
@@ -106,6 +142,7 @@ function play(id){
  if(reader.open){leavingViaNavigation=true;reader.close()}
  el('#companion-den[open]')?.close()
  const target=destinations[id]
+ if(onTitle&&(id==='momo'||tripFor(id))&&navigator.userActivation?.isActive)beginSound()
  if(routeId())history.replaceState({village:true},'',location.pathname+(id==='momo'||id==='sail'?'#trail-quest':'#'+target))
  if(slugs[id])Journey.record('story',id)
  pending=id
@@ -125,11 +162,11 @@ function conversation(n,reply=false){
   return {who,role,message,question,action,done}
 }
 const controls={
- conversation,
+ conversation,stamp:earnStamp,
  gift,choose:g=>chooseGift(g,false),
  scarf:()=>{const n=readLocal('janavi.momo.scarf',0);return n?palette[n]:null},
- zone(name){
-  inAtlas=!!name;persist()
+ zone(name,trip){
+  inAtlas=!!name;activeTrip=trip;persist()
   drawHead()
   if(!name)return
   const exit=el('.v-home')
@@ -151,7 +188,7 @@ function noGL(){
  switchWorld();notify('3D graphics unavailable. Explore with the illustrated map.')
  inAtlas=false;persist()
  const fallback=pending;pending=''
- if(fallback==='market')folio('places',3)
+ if(tripFor(fallback))folio('fieldwork')
  else if(fallback)run(fallback)
 }
 async function switchWorld(){
@@ -164,7 +201,7 @@ async function switchWorld(){
  if(starting)return
  starting=true;root.classList.add('r-loading')
  try{
-  const module=await import('./rpg/engine.js?v=journal')
+  const module=await import('./rpg/engine.js?v=expedition')
   forest=module.boot(controls)
   if(playing3())arrive()
  }catch(err){console.error('Island renderer',err);noGL()}
@@ -180,7 +217,7 @@ function openingCopy(){
  el('#opening-play span').textContent=seen?'Continue in 3D':'Play in 3D'
  const line=el('#summit-save')
  line.hidden=!seen
- line.textContent=n+' of 6 seals · '+(inAtlas?'Resume The Lost Atlas':where?'Resume in '+list[where].title.replace(/^The /,'the '):'Return to the island')
+ line.textContent=n+' of 6 seals · '+(inAtlas?(tripFor(activeTrip)?'Resume in '+tripFor(activeTrip)[1]:'Resume The Lost Atlas'):where?'Resume in '+list[where].title.replace(/^The /,'the '):'Return to the island')
 }
 function setTitle(on){
  const was=onTitle
@@ -212,7 +249,7 @@ function launch(){
  beginSound()
  state.started=true
  persist()
- if(inAtlas)return run('momo')
+ if(inAtlas)return run(tripFor(activeTrip)?activeTrip:'momo')
  travel(k)
 }
 intro.addEventListener('click',e=>{
@@ -220,7 +257,7 @@ intro.addEventListener('click',e=>{
  if(!a)return
  if(a===soundButton){once=true;soundtrack(tune.paused);return}
  if(a.hasAttribute('data-start'))return launch()
- if(a.hasAttribute('data-atlas')){beginSound();return run('momo',a)}
+ if(a.hasAttribute('data-atlas'))return folio('fieldwork')
  if(a.hasAttribute('data-meet'))return open('meet',a)
  if(a.dataset.folio)folio(a.dataset.folio)
 })
@@ -238,7 +275,7 @@ function shortcutMenu(){
     (here===k?'<em>You are here</em>':'')+'</span>'+(has(k)?'<i title="Seal earned" aria-label="Seal earned">'+icon('check')+'</i>':'')+'</button>'
  }).join('')
  const quick=[['!about','About'],['!career','Experience'],['!projects','Projects'],['!experiments','Lab'],['!science','Science'],['!contact','Contact']]
- const commands=[['intro','Intro','cottage'],['map','Island map','map'],['!journal','Quests · '+seals().length+'/6','journal'],['!help','How to play','key']]
+ const commands=[['intro','Intro','cottage'],['map','Island map','map'],['!fieldwork','Science trips','compass'],['!journal','Quests · '+seals().length+'/6','journal'],['!help','How to play','key']]
  show('Fast travel','Janavi’s World',`<nav class="stops" aria-label="Game menu">${commands.map(([key,l,mark])=>'<button data-run="'+key+'">'+icon(mark)+l+'</button>').join('')}</nav>
    <div class="stop-list">${spots}</div>
    <nav class="v-actions shortcuts" aria-label="Portfolio shortcuts">${quick.map(([k,label])=>button(k,label)).join('')}${button('momo','The Lost Atlas')}${blockedGL?'':button('market','Mexico City market')}${button('fetch','Play fetch')}</nav>`,'wide compass-menu')
@@ -509,7 +546,7 @@ function setRoom(k){
  if(!reader.open)brand.querySelector('h1').focus({preventScroll:true})
 }
 const roomHashes={work:'work',observatory:'work',experience:'work',lab:'lab',workshop:'workshop',railway:'workshop',quest:'harbor',harbor:'harbor',atlas:'harbor',chapter:'harbor',about:'cottage',cottage:'cottage',museum:'museum',notes:'cottage',souvenir:'harbor'}
-const sheets={science:'science',experience:'career',about:'about',notes:'writing',contact:'contact',railway:'projects',atlas:'places',chapter:'places',souvenir:'journal',quests:'journal',projects:'projects',fast:'menu'}
+const sheets={fieldwork:'fieldwork',science:'science',experience:'career',about:'about',notes:'writing',contact:'contact',railway:'projects',atlas:'places',chapter:'places',souvenir:'journal',quests:'journal',projects:'projects',fast:'menu'}
 function sync(){
  if(fromRidge()){
    hidePaper(false);setTitle(true);setRoom('');document.title='The Curious World of Janavi'
@@ -518,7 +555,7 @@ function sync(){
  if(onTitle)setTitle(false)
  if(routeId()){if(!init)setRoom('');paused();return}
  const hash=location.hash.slice(1)
- if(hash==='market'&&play('market'))return
+ if(tripFor(hash)){if(play(hash))return;return folio('fieldwork')}
  hidePaper(false)
  const k=Object.hasOwn(roomHashes,hash)?roomHashes[hash]:''
  setRoom(k)
@@ -540,7 +577,7 @@ function travel(k){
  stop()
  const roomKey=Object.hasOwn(list,k)?k:''
  if(!roomKey)k='home'
- const hash=pending==='market'?'#market':(pending==='momo'||pending==='sail')?'#trail-quest':'#'+k
+ const hash=tripFor(pending)?'#'+pending:(pending==='momo'||pending==='sail')?'#trail-quest':'#'+k
  if(location.hash!==hash)history.pushState({village:true},'',location.pathname+hash)
  state.started=true;state.lastStop=roomKey;inAtlas=hash==='#trail-quest';persist()
  setRoom(roomKey);switchWorld();size();announce()
@@ -609,16 +646,17 @@ function folio(name,n=0,popping=false){
  <div>${icon('journal')}<p><b>Follow the quest.</b> Talk to Pip in the square. Walk up to the Observatory and press E to enter. Look for a telescope and a two-part decision.</p></div>
  <div>${icon('compass')}<p><b>Explore freely.</b> The round map opens fast travel. Use Menu for the illustrated map, Quests for hints and the gold diamond to track sunstones.</p></div></div>
  <p class="v-small">Sail from the Harbor to find five atlas pages. Tap the mission for a route, or the round map to change chapters. Walk to a stall or machine and press E, or tap its label to walk there and use it. During a challenge, the round map lists all the stops. Tap the challenge title to fold the instructions. Number keys choose actions. Esc steps back. Shift runs. Space jumps. Q and R turn the camera. M opens the map, J opens quests and Esc closes panels. Progress saves in this browser.</p>
- ${pills(onTitle?['start',state.started||state.visited.length?'Continue in 3D':'Play in 3D','gold']:['map','Island map','gold'],['momo','The Lost Atlas'],['!gifts','Choose a gift'],['!journal','Quest log'])}`);break
+ ${pills(onTitle?['start',state.started||state.visited.length?'Continue in 3D':'Play in 3D','gold']:['map','Island map','gold'],['!fieldwork','The Lost Atlas'],['!gifts','Choose a gift'],['!journal','Quest log'])}`);break
  case 'gifts':show('Choose your gift','Momo · Role',`<p>Your choice travels with you from the village to The Lost Atlas. You can switch at any time.</p>
  ${rows([['tracker','Tracker','Move faster. Follow the glowing marker to a missing seal and sniff out clues on your voyage.',gift()==='tracker'?'check':'compass'],['scholar','Scholar','Remove a wrong answer from the backpack, the sundial and each keeper’s questions.',gift()==='scholar'?'check':'journal']])}`);break
  case 'menu':shortcutMenu();break
+ case 'fieldwork':fieldwork();break
  case 'science':{
-  const groups=[['AI at work',['evaluation','judge','critic','signals','monday','sabotage','frontier']],['Food & perception',['crunch','aroma','spoon','studio','sensors','voice']],['Projects & play',['scout','sentinel','snatch','journal','trail','market','atlas']]]
+  const groups=[['AI at work',['evaluation','judge','critic','signals','monday','sabotage','frontier']],['Food & perception',['crunch','aroma','spoon','studio','sensors','voice']],['Projects & play',['scout','sentinel','snatch','journal','trail','atlas']],['Science trips',trips.map(([id])=>id)]]
   const [group,ids]=groups[n]||groups[0]
   const sections=ids.map(id=>{
    const [name,,,,,route]=Science.notes[id]
-   return '<section class="source-note"><h3>'+name+'</h3>'+Science.render(id,true)+button(route,'Explore '+name+' →','inline')+'</section>'
+   return '<section class="source-note"><h3>'+name+'</h3>'+Science.render(id,true)+button(blockedGL&&tripFor(route)?'place/'+tripFor(route)[4]:route,(blockedGL&&tripFor(route)?'Travel notes for ':'Explore ')+name+' →','inline')+'</section>'
   }).join('')
   show('The science behind the projects','Janavi’s field notes',`<p>Here are the questions I’m testing, the research I used, and a few studies I’d read alongside each project. I’ve marked those as related research.</p>
   <div class="v-tabs">${groups.map(([k],j)=>tab('!science/'+j,k,k===group)).join('')}</div>${sections}`,'wide')
@@ -629,7 +667,7 @@ function folio(name,n=0,popping=false){
  case 'journal':show('The six seals','Quest log · '+owned.length+' / 6',`<p>Help Momo bring the northern lights to the island. Earn a seal in each place, then visit the sundial in the plaza.</p>
  <div class="v-gift"><button data-run="!gifts">${icon('key')} ${gift()?('Change gift · '+(gift()==='tracker'?'Tracker':'Scholar')):'Choose Momo’s gift'}</button><span>${owned.length} / 6</span></div>
  <div class="v-list log">${names.map(k=>entry('@'+k,list[k].name+' · '+list[k].seal,has(k)?'Seal earned':list[k].quest,has(k)?'check':k)).join('')}</div>
- ${pills(['!sundial',owned.length===6?'Visit the sundial':'Inspect the sundial','gold'],['report','My report'],['postcard','Postcard'])}
+ ${pills(['!sundial',owned.length===6?'Visit the sundial':'Inspect the sundial','gold'],['!fieldwork','Science trips'],['report','My report'],['postcard','Postcard'])}
  <p class="v-small">${stamp.pages}/5 atlas pages · ${stamp.clues}/10 clues · ${stamp.museum.length}/8 museum finds · Saved in this browser</p>`);break
  case 'sundial':{
   if(state.solved){
@@ -685,7 +723,7 @@ function folio(name,n=0,popping=false){
   const src=loc.querySelector('img').src
   show('Places I carry','Harbor · Travel notes',`<div class="v-tabs">${scenes.map((s,j)=>tab('place/'+j,s.dataset.name.split(',')[0],j===placeIndex)).join('')}</div>
   <img class="v-wide-art" src="${src}" alt="${loc.querySelector('img').alt}"><div class="v-career"><h3>${d[0]}</h3><p>${d[1]}</p></div>
-  ${pills(['sail','Travel with Momo','gold'],[d[3]==='career'?'!career/2':d[3],d[2]],['favorite',stamp.favorite===loc.id?'Saved as favorite':'Save as favorite'])}`,'wide')
+  ${pills(blockedGL?['sail','Travel with Momo','gold']:[trips.find(t=>t[4]===placeIndex)[0],'Play this science trip','gold'],[d[3]==='career'?'!career/2':d[3],d[2]],['favorite',stamp.favorite===loc.id?'Saved as favorite':'Save as favorite'])}`,'wide')
   break}
  }
 }

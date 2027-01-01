@@ -10,7 +10,17 @@ Walk with WASD or the arrow keys. Drag to look around, hold Shift to run and pre
 
 [Set sail for The Lost Atlas](https://janvi618.github.io/#trail-quest) from the Harbor. Explore each region as Momo, discover two clues, speak to the keeper and complete the local challenge. A recovered page opens the next region and a bonus trail. The mission button routes Momo to the next objective. The round Atlas map lets you revisit unlocked chapters and equip scarves.
 
-[Try the Mexico City market](https://janvi618.github.io/#market). Walk up to the vendors to collect the order, check your basket and bring it to Inés. The shortcut is a practice trip until you have opened both locks for Mexico City. It will not skip an Atlas chapter.
+## Science trips
+
+Open [Momo’s field journal](https://janvi618.github.io/#fieldwork) from The Lost Atlas on the intro or Science trips in the menu. Earn one stamp per location in any order. Each trip includes a source note under **The science**. Readings and effects are simulated.
+
+- [Minneapolis](https://janvi618.github.io/#owl) — use two radio bearings to locate a tagged owl.
+- [Scotland](https://janvi618.github.io/#loch) — compare environmental DNA readings, flag two bays and report the evidence at the beacon.
+- [Mexico City](https://janvi618.github.io/#market) — pack an order for Inés. Hide the total to test your price estimate.
+- [Bengaluru](https://janvi618.github.io/#canopy) — grow a canopy over four patches of granite and compare surface temperatures.
+- [Patagonia](https://janvi618.github.io/#ice) — predict which surface melts fastest, then check three gauges and collect runoff.
+
+The shortcut earns a page only if both locks are open for the current story chapter. Other trips have separate saves, so you can try them without skipping chapters. Replay the earlier radio, tower, irrigation and route puzzles from **Original puzzle** on a restored chapter’s reward screen.
 
 During a challenge, walk up and press E, tap an object or use the round map to walk to a named stop. Click a mission title to fold its instructions. Number keys select actions and Escape returns to exploration. The Atlas, trails and all island activities share the same Three.js scene, camera and render loop. The older illustrated activities are the fallback when WebGL 2 is unavailable.
 

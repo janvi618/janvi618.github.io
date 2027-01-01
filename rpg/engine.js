@@ -1,11 +1,15 @@
 import {makePlay} from './play.js?v=lookout'
-import {makeAtlas} from './atlas.js?v=lookout'
+import {makeAtlas,regions} from './atlas.js?v=expedition'
 import {region} from './regions.js'
 import {experiment} from './experiments.js?v=lookout'
-import {createField} from './field.js?v=journal'
+import {createField} from './field.js?v=expedition'
 import {floor} from './floor.js'
-import {mercado} from './mercado.js?v=basket'
-import {outdoors} from './outdoors.js'
+import {mercado} from './mercado.js?v=expedition'
+import {outdoors} from './outdoors.js?v=expedition'
+import {owl} from './owl.js?v=expedition'
+import {loch} from './loch.js?v=expedition'
+import {canopy} from './canopy.js?v=expedition'
+import {ice} from './ice.js?v=expedition'
 import {yard} from './yard.js'
 import {activity} from './activities.js?v=lookout'
 import {demo} from './demos.js?v=lookout'
@@ -72,7 +76,7 @@ export function boot(api){
  let rendered=0,zone=-1,quest=null,original=null,viewBefore=null,arrivalAction=null
  const board=makePlay({scene,camera,surface,dog,stop,api,play:id=>api.run(id),
   where:()=>({
-   name:zone>=0?atlas.name:api.names[here]||'Square', label:zone>=0?'The Lost Atlas':'Janavi’s World',
+   name:zone>=0?regions[zone].name:api.names[here]||'Square', label:zone>=0?'The Lost Atlas':'Janavi’s World',
    x:0,z:zone>=0?-6.35:here?.8:7,pose:momo.update,
    prepare(){
     familiar.visible=shade.visible=burst.visible=false
@@ -87,9 +91,11 @@ export function boot(api){
    renderer.shadowMap.needsUpdate=true;resize();position();sync();resume()
   }
  })
- const atlas=makeAtlas({api,board,startTrial,walk:j=>approach(spots[j]),travel:sail,mark:annotate,sync})
+ const trips=['owl','loch','market','canopy','ice']
+ const games=[owl,loch,mercado,canopy,ice]
+ const atlas=makeAtlas({api,board,startTrial,classic,walk:j=>approach(spots[j]),travel:sail,mark:annotate,sync})
  function endDialogue(title,text,buttons){
-  board.open(c=>c.ui({title,text,buttons:buttons.map(([label,fn,kind])=>[label,()=>{c.close();fn()},kind])}),false,zone>=0?atlas.name:api.names[here]||'Square')
+  board.open(c=>c.ui({title,text,buttons:buttons.map(([label,fn,kind])=>[label,()=>{c.close();fn()},kind])}),false,zone>=0?regions[zone].name:api.names[here]||'Square')
  }
  function place(x,z,dir=0){
   stop();Object.assign(game,{x,z,dir,cam:dir,lift:0,vy:0});prevView=''
@@ -145,18 +151,32 @@ export function boot(api){
   position();dirty();resume()
   surface.focus({preventScroll:true})
  }
- function startTrial(i,win){
-  fieldGame('atlas-'+i,c=>i===2?mercado(c):outdoors(i,c),win)
+ function classic(i,finish){
+  // Preserve the older puzzles and their in-progress saves after the story.
+  fieldGame('atlas-'+i,c=>outdoors(i,c),finish)
  }
- function market(){
-  if(atlas.marketReady){sail(2);atlas.trial();return}
-  // A side trip never moves the Atlas checkpoint or awards a locked page.
-  enter('market');resume()
+ function startTrial(i,win){
+  // Keep the original market basket and use fresh keys for revised chapters.
+  fieldGame(i===2?'atlas-2':'field-'+trips[i],games[i],()=>{
+   api.stamp(trips[i]);win()
+  })
+ }
+ function expedition(i){
+  // Only the current unlocked challenge can advance the story. A practice
+  // trip can be played at any time and never moves an Atlas checkpoint.
+  if(atlas.readyFor(i)){sail(i);atlas.trial();return}
+  const id=trips[i]
+  enter(id);resume()
   const back=()=>api.travel('harbor')
-  fieldGame('market',mercado,()=>{
+  fieldGame(id,games[i],()=>{
+   const next=api.stamp(id)
    back()
-   endDialogue('Delivered to Inés','Five items, 79 pesos. Your market visit is complete. Sail from the Harbor to collect the Mexico City page in chapter three.',[
-    ['The Lost Atlas',()=>api.run('momo'),'primary'],['Shop again',()=>api.run('market')],['Stay at Harbor',()=>{}]])
+   const buttons=[next?['Visit '+regions[trips.indexOf(next)].name,()=>api.run(next),'primary']:['Field journal',()=>api.run('!fieldwork'),'primary'],
+    ['The Lost Atlas',()=>api.run('momo')],[i===2?'Shop again':'Play again',()=>api.run(id)]]
+   if(next)buttons.push(['Field journal',()=>api.run('!fieldwork')])
+   endDialogue(['Owl located','Report sealed','Delivered to Inés','Path cooled','Pail delivered'][i],
+    ['Two bearings pointed to the same maple.','Ewan has the evidence from both bays.','Five items, 79 pesos.','Four stretches of path under two trees.','A thin layer of dark dust changed how much light the ice absorbed.'][i]+
+    (next?' Field stamp earned. Your story checkpoint is unchanged.':' All five field stamps collected! Your Atlas story is saved separately.'),buttons)
   },false,back)
  }
  function converse(index,reply=false){
@@ -176,7 +196,7 @@ export function boot(api){
   board.open(c=>c.ui({title:'Where to next?',status:owned.length+'/6 seals · Fast travel',
    text:'Choose a building or set sail from the Harbor. A tick marks a seal you’ve earned.',
    buttons:[...Object.entries(api.names).map(([k,name])=>[name+(owned.includes(k)?' ✓':''),()=>c.run('@'+k)]),
-    ['The Lost Atlas',()=>c.play('momo'),'primary'],['Mexico City market',()=>c.play('market')],[here?'Square':'Illustrated map',()=>c.run(here?'@home':'map')]]
+    ['The Lost Atlas',()=>c.play('momo'),'primary'],['Science trips',()=>c.run('!fieldwork')],[here?'Square':'Illustrated map',()=>c.run(here?'@home':'map')]]
   }),false,'Janavi’s World')
  }
  function sail(i){
@@ -184,13 +204,13 @@ export function boot(api){
  }
  function play(id){
   board.close();resume()
-  if(id==='market')return market()
+  if(trips.includes(id))return expedition(trips.indexOf(id))
   if(id==='momo'||id==='sail'){
    const fresh=!api.gift()
    sail(atlas.current)
    if(fresh)board.open(c=>{
     const pick=role=>{api.choose(role);c.close();atlas.guide()}
-    c.ui({title:'The Lost Atlas',text:'The wind scattered five pages of Janavi’s atlas. Choose a gift for Momo. Tracker runs faster. Scholar rules out a wrong answer at each lock.',status:'Chapter 1 · Minneapolis',buttons:[['Tracker',()=>pick('tracker'),'primary'],['Scholar',()=>pick('scholar')]]})
+    c.ui({title:'The Lost Atlas',text:'The wind scattered five pages of Janavi’s atlas. Choose a gift for Momo. Tracker runs faster. Scholar rules out a wrong answer at each lock.',status:'Chapter 1 · Minneapolis',buttons:[['Tracker',()=>pick('tracker'),'primary'],['Scholar',()=>pick('scholar')],['Science trips',()=>c.run('!fieldwork')]]})
    },false,'Momo’s Quest')
    else atlas.guide()
    return
@@ -268,7 +288,7 @@ export function boot(api){
   for(const s of spots)if(s.gem)release(s.gem)
   spots=[];labels.replaceChildren()
   here=key
-  zone=key==='market'?2:key.startsWith('atlas')?Number(key.slice(5)):-1
+  zone=key.startsWith('atlas')?Number(key.slice(5)):trips.indexOf(key)
   const areaKey=zone>=0?'atlas'+zone:key
   if(!cache.has(areaKey))cache.set(areaKey,zone<0?room(key):region(zone))
   area=cache.get(areaKey)
@@ -279,8 +299,8 @@ export function boot(api){
   const nx=zone>=0?0:here?3:-2.08,nz=zone>=0?0:here?1.1:4.42
   npc.root.position.set(nx,1.02,nz)
   figShadow.scale.set(.76,.47,1);figShadow.position.set(nx,.023,nz)
-  if(zone>=0&&key!=='market')atlas.enter(zone)
-  api.zone(key==='market'?'Mexico City':zone>=0?atlas.name:'')
+  if(zone>=0&&!trips.includes(key))atlas.enter(zone)
+  api.zone(zone>=0?regions[zone].name:'',trips.includes(key)?key:'')
   $('#r-map span').textContent=zone>=0?'Atlas':'Map'
   $('#r-map').setAttribute('aria-label',zone>=0?'Atlas routes and travel':'Island map and fast travel')
   $('#r-stones').setAttribute('aria-label',zone>=0?'Chapter clues':'Sunstone quest')
@@ -326,7 +346,7 @@ export function boot(api){
   prevView='';isTracker=api.tracker()
   momo.wear(api.scarf())
   familiar.visible=api.lights().length===6&&!board.current?.chase
-  if(quest||here==='market')return
+  if(quest||trips.includes(here))return
   if(zone>=0){
    const [name,line,clues]=atlas.sync(spots)
    $('#mission-label').textContent=name;$('#mission-text').textContent=line
@@ -352,6 +372,7 @@ export function boot(api){
   }
   if(quest){
    for(const b of spots)if(b.r>0&&(x-b.x)**2+(z-b.z)**2<(b.r+r)**2)return true
+   for(const b of quest.barriers)if((x-b.x)**2+(z-b.z)**2<(b.r+r)**2)return true
    if(quest.clearRoom)return false
   }
   for(const b of area.obstacles)if((x-b.x)**2+(z-b.z)**2<(b.r+r)**2)return true
@@ -619,6 +640,7 @@ export function boot(api){
   }else{
    ctx.fillStyle='#9b7454';ctx.fillRect(-9*s,-8*s,s*18,s*17)
   }
+  quest?.ctx.drawRadar?.(ctx,s)
   for(const a of spots)if(!a.key&&a.kind!=='dial')dot(a.x,a.z,a.kind==='stone'?3:6,a.color||(a.kind==='person'?'#82f5f4':'#ffe481'))
   ctx.translate(game.x*s,game.z*s);ctx.rotate(game.cam)
   ctx.fillStyle='#fff7dc47';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-24,-46);ctx.lineTo(24,-46);ctx.fill()

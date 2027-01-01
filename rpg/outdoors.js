@@ -458,3 +458,5 @@ function pass(ctx,state,save,win){
  })
  advance()
 }
+
+export {node, shape, box, ball, drum, hoop, ring, beam, glow, sign, rock, cone, cube, orb, cylinder, vec}

@@ -22,6 +22,13 @@ window.Science=(()=>{
   summary:['Related research','Maynez et al. · Faithfulness in summarization, 2020','https://aclanthology.org/2020.acl-main.173/'],
   journal:['Related research','Fischhoff · Hindsight and judgment, 1975','https://pmc.ncbi.nlm.nih.gov/articles/PMC1743746/'],
   hiking:['Related research','Buehler, Griffin & Ross · The planning fallacy, 1994','https://doi.org/10.1037/0022-3514.67.3.366'],
+  direction:['Field method','Department of Conservation · Radio tracking by triangulation','https://www.doc.govt.nz/about-us/our-policies-and-plans/our-procedures-and-sops/ground-based-radio-tracking-protocol/'],
+  tracking:['Regional research','US Forest Service · Tracking boreal owls in northeastern Minnesota','https://research.fs.usda.gov/treesearch/15491'],
+  ness:['Study behind the mystery','University of Otago · The Loch Ness survey, 2019','https://www.otago.ac.nz/news/newsroom/otago-scientist-reveals-loch-ness-monster-could-be-a-giant-eel'],
+  traces:['Background reading','Wilson and colleagues · Environmental DNA and species detection','https://www.glfc.org/pubs/pdfs/research/eDNA_STP/eDNA_Agency_Fact_Sheet.pdf'],
+  trees:['Study behind the shade survey','Vailshery, Jaganmohan & Nagendra · Street trees in Bengaluru, 2013','https://doi.org/10.1016/j.ufug.2013.03.002'],
+  light:['Science behind the simulation','NASA Earth Observatory · Debris and melting ice','https://science.nasa.gov/earth/earth-observatory/painted-glaciers-examining-debris-on-top-of-earths-icy-white-canvases/'],
+  glacier:['Regional research','Journal of Glaciology · Melt on the Southern Patagonia Icefield','https://www.cambridge.org/core/journals/journal-of-glaciology/article/surface-ablation-and-its-drivers-along-a-westeast-transect-of-the-southern-patagonia-icefield/663F331974028168D071875AAEAD00A9'],
   costs:['Study behind the hidden total','Scheibehenne · Estimating a grocery bill, 2019','https://doi.org/10.1037/dec0000089'],
   learning:['Related research','Roediger & Karpicke · Practice tests and memory, 2006','https://pubmed.ncbi.nlm.nih.gov/16507066/'],
   choice:['Related research','Hoffman, Signorini & Simons · Rating vs. choosing foods, 2025','https://pubmed.ncbi.nlm.nih.gov/41074379/'],
@@ -83,6 +90,18 @@ window.Science=(()=>{
   trail:['Patagonia, offline','How late could one detour make you?',
    'People often underestimate how long their own tasks will take. I built this planner after dealing with late hikes and patchy service. The study offers a useful way to think about the problem.',
    'Add 45 minutes to the hike. See what shifts and what stays fixed. For the next trip, compare your estimate with the time the last similar hike took.',['hiking'],'trail'],
+  owl:['Minneapolis · The River Signal','Why do we need two aerials?',
+   'An owl’s radio tag sends a pulse. Turn a directional antenna until the signal is strongest and you have a bearing. The owl could be anywhere along that line. A second bearing helps narrow the search. The beams and perfect readings here are imaginary. Real signals can bounce.',
+   'Follow the first line with your eyes. How many trees could hide the owl? Compare that with the view after the second signal locks.',['direction','tracking'],'owl'],
+  loch:['Scotland · Traces in the Loch','Can a ripple tell us how big an eel is?',
+   'Animals leave traces of DNA in their surroundings. Researchers found eel DNA across Loch Ness, but they couldn’t tell how big the eels were. I invented the three bays and their readings for Momo’s mystery.',
+   'Check the control that should be blank. If a signal appears there too, how much confidence would you put in that signal from a bay?',['ness','traces'],'loch'],
+  canopy:['Bengaluru · The Shade Survey','How hot is the path under a paw?',
+   'Researchers compared tree-lined and exposed roads at 20 locations in Bengaluru. The road surface showed larger cooling differences than the surrounding air. Momo’s sensors show simulated surface temperatures for matching stones.',
+   'Measure the same paver before and after the canopy grows. Why might two trees with overlapping shade leave a stretch of the path hot?',['trees'],'canopy'],
+  ice:['Patagonia · Sun on the Ice','Which surface will fill a pail first?',
+   'Albedo is the fraction of sunlight a surface reflects. A thin dusting of dark particles can lower it. The three patches in this model start at their melting points. Only absorbed sunlight drives melting here. On real glaciers, wind and heat from the air also matter.',
+   'Give each patch ten units of sunshine. Subtract the reflected units on its gauge. Can you predict the order of the meltwater levels before you start the dial?',['light','glacier'],'ice'],
   market:['Mexico City market','How much is in Momo’s basket?',
    'In a study of 966 grocery shoppers, people tended to underestimate their bill before checkout. I added an option to hide the running total so you can see how you do with a much shorter shopping list.',
    'Tap Hide total, visit three stalls and guess what you’ve spent. Tap Reveal total. Were you high or low? One basket can’t tell you whether you have a consistent bias.',['costs'],'market'],
@@ -90,7 +109,7 @@ window.Science=(()=>{
    'The keepers ask you to recall something you saw earlier. In experiments with reading passages, practicing recall improved later memory compared with rereading. I haven’t tested that effect in Momo’s world.',
    'Read a clue, walk away and try answering from memory before returning to check.',['learning'],'momo']
  }
- const alias={ratings:'evaluation',dilemma:'sabotage',office:'sabotage','signals-demo':'signals','trail-demo':'trail',plan:'trail',aromas:'aroma',bowl:'spoon',spoonful:'spoon','atlas-2':'market','!pack':'atlas','!sundial':'monday',museum:'atlas'}
+ const alias={ratings:'evaluation',dilemma:'sabotage',office:'sabotage','signals-demo':'signals','trail-demo':'trail',plan:'trail',aromas:'aroma',bowl:'spoon',spoonful:'spoon','atlas-2':'market','field-loch':'loch','field-owl':'owl','field-ice':'ice','field-canopy':'canopy','!pack':'atlas','!sundial':'monday',museum:'atlas'}
  function note(id){return notes[alias[id]||(id.startsWith('atlas-')?'atlas':id)]}
  function render(id,open=false){
   const entry=note(id)

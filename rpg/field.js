@@ -17,7 +17,7 @@ export function releaseProps(root){
 
 export function createField({surface,player,api,dog,id,clearRoom,close,leave,win,end,register,approach,stop,place,dirty}){
  const root=new T.Group(),key='janavi.onfoot.v1.'+id
- const markers=new Map(),dispose=[],ticks=[]
+ const markers=new Map(),dispose=[],ticks=[],barriers=[]
  let elapsed=0,alive=true,memory={}
  try{
   const data=JSON.parse(localStorage.getItem(key))
@@ -95,6 +95,8 @@ export function createField({surface,player,api,dog,id,clearRoom,close,leave,win
  function run(k){if(alive){close();api.run(k)}}
  const ctx={
   root,id,api,player,dog,memory,walk,spot,run,play:run,close,place,stop,
+  block(x,z,r){barriers.push({x,z,r})},
+  radar(draw){ctx.drawRadar=draw;dirty()},
   face(x,z){player.cam=player.dir=Math.atan2(x-player.x,player.z-z);dirty()},
   save(){if(alive)try{localStorage.setItem(key,JSON.stringify(memory))}catch{}},
   tick:f=>ticks.push(f),dispose:f=>dispose.push(f),
@@ -115,7 +117,7 @@ export function createField({surface,player,api,dog,id,clearRoom,close,leave,win
    panel.scrollTop=0
   }
  }
- return {root,ctx,id,clearRoom,toggle,leave,bounds,
+ return {root,ctx,id,clearRoom,toggle,leave,bounds,barriers,
   key(k){if(k==='escape'&&!places.hidden){places.hidden=true;return true}
    if(/^[1-9]$/.test(k)){(places.hidden?nav:places).children[+k-1]?.click();return true}
    return false

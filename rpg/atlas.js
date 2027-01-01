@@ -1,8 +1,8 @@
 export const regions=[
- {name:'Minneapolis',id:'minneapolis',guide:'June',job:'Park ranger',trial:'River Frequency',gift:'Brass compass',season:'Stone Arch Bridge',role:'The first signal',
+ {name:'Minneapolis',id:'minneapolis',guide:'June',job:'Park ranger',trial:'The River Signal',gift:'Brass compass',season:'Stone Arch Bridge',role:'The first signal',
  spots:[[13,63,'Field tent'],[86,65,'Park bench']],keeper:[36,67],
- intro:'Your human dropped a notebook by the river. I caught a page, but somebody put a voice lock on the radio. Was it you, little wolf?',
- challenge:'A voice on the radio knows where the next page landed.',
+ intro:'An owl flew off with your page, Momo. I can hear her radio tag from the riverbank. Open both locks and we can use the tracking aerials.',
+ challenge:'Find the owl’s tree using two radio signals. Start at the radio on the river path.',
  clues:[
  ["A muddy collar","The tag reads “Momo”. A white husky mix who loves other dogs and will take the long way around a puddle. The river path has a bridge for a reason."],
  ["Friday’s memo","Janavi leads AI innovation in product design at General Mills. She watches what happens on Monday. Who opens the new tool without being asked?"]
@@ -11,19 +11,19 @@ export const regions=[
  ['Which route would Momo prefer?', ['A swim across the river','The long dry bridge','A shortcut through puddles'],1],
  ['What does Janavi look for after a great AI demo?',['Who uses it again on Monday','How many slides it took','How many people applauded'],0]
  ],
- finish:'The static clears. A man with a Scottish accent is counting flashes from a tower. Your compass needle swings east.'},
- {name:'Scotland',id:'scotland',guide:'Ewan',job:'Keeper of the lights',trial:'Echoes of the Keep',gift:'Glass prism',season:'The northern loch',role:'Light across the water',
+ finish:'A page floats down from the maple. On the back is a sketch of a long, low ripple in a Scottish loch.'},
+ {name:'Scotland',id:'scotland',guide:'Ewan',job:'Keeper of the lights',trial:'Traces in the Loch',gift:'Glass prism',season:'The northern loch',role:'Light across the water',
  spots:[[10,58,'Telescope'],[89,59,'Writing desk']],keeper:[66,64],
- intro:'A page is caught in the beacon. The lenses seized in the frost. Remind me why your friend came here and I’ll show you the sequence.',
- challenge:'The keep answers in light. Repeat its signal to free the page.',
+ intro:'Something moved under the water by the keep. I have the readings, Momo. Help me decide what I can honestly write on this page.',
+ challenge:'Compare the three bays with a control, raise two flags and carry the evidence to the beacon.',
  clues:[
  ['A fogged lens','You can see a castle in the glass. Someone drew a lake monster in the margin. In Janavi’s original game, Momo rides that patient creature across the loch.'],
- ['Postcard from a student','A folded postcard sits inside a textbook. Janavi spent part of her studies in Scotland. In the margin, someone has drawn six flashes from a castle window.']
+ ['Postcard from a student','A folded postcard sits inside a textbook. Janavi spent part of her studies in Scotland. In the margin, someone has drawn three tiny bays.']
  ],
  quiz:[
  ['In Momo’s original game, what carries him across the loch?', ['A sailboat','A floating book','A lake monster'],2],
  ['What first brought Janavi to Scotland?', ['A hiking race','Her studies','A market research job'],1]
- ],finish:'The last shutter opens. Light passes through a tiny prism and reveals a street market, bright with oranges.'},
+ ],finish:'Ewan draws a silver eel in the margin. His glass prism casts the colors of a Mexico City market across the next page.'},
  {name:'Mexico City',id:'mexico-city',guide:'Inés',job:'Market baker',trial:'A Market in Balance',gift:'Woven satchel',season:'Bellas Artes rooftop',role:'The morning market',
  spots:[[13,68,'Fruit cart'],[91,65,'Blue door']],keeper:[41,70],
  intro:'The wind dropped a page into my basket. Help me pack this order before the morning rush and I’ll trade it back. I need to check whose notes these are first.',
@@ -36,10 +36,10 @@ export const regions=[
  ['What everyday meal was Janavi thinking about in these notes?', ['A quick breakfast','A midnight snack','A holiday dinner'],0],
  ['How long did Janavi live in Mexico City?', ['A month','Three years','One year'],2]
  ],finish:'The basket settles. A pressed purple blossom slips from the page. Even after all those miles, Momo remembers the scent.'},
- {name:'Bengaluru',id:'bengaluru',guide:'Ravi',job:'Garden keeper',trial:'The Thirsty Garden',gift:'Jacaranda seed',season:'Cubbon Park',role:'Roots in the rain',
+ {name:'Bengaluru',id:'bengaluru',guide:'Ravi',job:'Garden keeper',trial:'The Shade Survey',gift:'Jacaranda seed',season:'Cubbon Park',role:'A cooler walk',
  spots:[[11,63,'Tea stall'],[89,66,'Garden gate']],keeper:[62,67],
- intro:'A page blew into the greenhouse. I could use your nose, Momo. The rain tank is full, but the last tree is still thirsty. Help me open the valve.',
- challenge:'Turn the pipes to bring the rainwater to a jacaranda sapling.',
+ intro:'Momo, have you been hopping between patches of shade? I have room for two more trees. Let’s find the best spots for them.',
+ challenge:'Measure the paving in sun and shade. Plant two trees to shade four stretches of path.',
  clues:[
  ['Old notebook','Tiny double helices cover the page. Janavi studied genetics before she moved into food science. There is a tea ring over the word “genes”.'],
  ['A note under a stone','“This is where I grew up.” A purple blossom marks Bengaluru on the map. A second note puts her current home in Minneapolis.']
@@ -47,11 +47,11 @@ export const regions=[
  quiz:[
  ['What did Janavi study before food science?', ['Architecture','Astronomy','Genetics'],2],
  ['Which city did Janavi grow up in?', ['Bengaluru','Minneapolis','Mexico City'],0]
- ],finish:'A little stream reaches the roots. Under the wet soil is a route to the last page, high above a glacial lake.'},
- {name:'Patagonia',id:'patagonia',guide:'Luz',job:'Mountain guide',trial:'A Window in the Storm',gift:'Summit lantern',season:'Laguna de los Tres',role:'The way home',
+ ],finish:'Jacaranda petals settle on the cool path. Among them lies a page with a trail to a glacier in Patagonia.'},
+ {name:'Patagonia',id:'patagonia',guide:'Luz',job:'Mountain guide',trial:'Sun on the Ice',gift:'Summit lantern',season:'Laguna de los Tres',role:'The way home',
  spots:[[16,59,'Base camp'],[89,60,'Summit cairn']],keeper:[35,67],
- intro:'The final page is across the pass. We can beat the storm, but the plan has changed. Show me you know how Janavi travels and I’ll unfold the forecast.',
- challenge:'Choose a safe sequence of trails before the storm covers the pass.',
+ intro:'The last page is frozen in the ice, Momo. I’ve set out a pail and three light gauges. Which way do we go?',
+ challenge:'Predict which surface will melt fastest. Take three readings, run the sun dial and bring the pail to Luz.',
  clues:[
  ['The rain log','The hike to Laguna de los Tres moved one day earlier. Rain came the very next morning. Sometimes the right thing to do with a careful plan is to change it.'],
  ['A smudged itinerary','Janavi built a trip planner that works offline. If a long hike ends late, the rest of that day can shift. Tomorrow’s first stop stays exactly where it was.']
@@ -71,7 +71,7 @@ const bits=n=>n.toString(2).replaceAll('0','').length
 const sum=masks=>masks.reduce((a,b)=>a+bits(b),0)
 const order=[0,4,3,1,2]
 const neckwear=['Classic','Maple','Orchid','Glacier','Marigold','Highland','Aurora']
-export function makeAtlas({board,api,startTrial,walk,travel,mark,sync}){
+export function makeAtlas({board,api,startTrial,classic,walk,travel,mark,sync}){
  const start=read(saveKey,{})
  const masks=a=>regions.map((r,j)=>(a?.[j]||0)&3)
  const s={won:Math.min(5,Math.max(0,start.won|0)),bonus:start.bonus&31,found:masks(start.found),answers:masks(start.answers)}
@@ -128,6 +128,7 @@ export function makeAtlas({board,api,startTrial,walk,travel,mark,sync}){
  function chapter(fresh){
   const buttons=i<4?[[ 'Sail to '+regions[i+1].name,()=>travel(i+1),'primary']]:[['Return to Harbor',back,'primary']]
   buttons.push([s.bonus&(1<<i)?'Replay bonus trail':'Run bonus trail',bonus],['Replay challenge',trial],['Travel log',map])
+  if(i!==2)buttons.push(['Original puzzle',()=>classic(i,()=>chapter(false))])
   say((fresh?'Page restored · ':'')+r.gift,r.finish,buttons,(fresh?'+40 XP · ':'')+status())
  }
  function bonus(){
@@ -148,6 +149,7 @@ export function makeAtlas({board,api,startTrial,walk,travel,mark,sync}){
  }
  function map(){
   const actions=regions.map((a,j)=>[a.name+(s.won>j?' ✓':''),j<=s.won?()=>j===i?guide():travel(j):null,j===i?'primary':''])
+  actions.push(['Science trips',()=>{board.close();api.run('!fieldwork')}])
   say('The Lost Atlas',s.won<5?'Restore each page to open the next route. Choose '+r.name+' to follow a clue or visit the challenge.':'All five pages restored. Return to any chapter to hunt for missing pins.',[...actions,['Scarves',closet],['Harbor',back]],status()+' · '+records.filter(a=>a.pin).length+'/5 pins')
  }
  function objective(){
@@ -178,7 +180,7 @@ export function makeAtlas({board,api,startTrial,walk,travel,mark,sync}){
   mark('Harbor',0,18,3,back,'exit',3.4,{x:0,z:15.25})
   window.Journey.record('place',r.id);save()
  }
- return {enter,map,guide,trial,get marketReady(){return s.won>=2&&s.answers[2]===3},get current(){return i},get name(){return r.name},sync(spots){
+ return {enter,map,guide,trial,readyFor(j){return j===s.won&&s.answers[j]===3},get current(){return i},get name(){return r.name},sync(spots){
   const [n,line]=objective()
   spots.forEach((a,j)=>{
    a.el.classList.toggle('earned',!![s.found[i]&1,s.found[i]&2,s.answers[i]===3,s.won>i][j])
