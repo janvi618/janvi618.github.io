@@ -68,6 +68,9 @@ export function region(index){
   occluders.push({g,r})
   return g
  }
+ // Keep moving parts out of the static mesh bake, but hide them along
+ // with their landmark when it comes between the camera and Momo.
+ const fittings=group(null)
  const left=prop(-9,-4,1.65,.43),right=prop(9,-4,1.65,-.43),test=prop(0,-13,2.32)
  block(-9,-4,1.4);block(9,-4,1.4);block(0,-13,2.3);block(0,18,1.9)
  function ground(c){
@@ -192,7 +195,7 @@ export function region(index){
    line(test,ink,[u,3+j*.66,-.5],[-u+.18,3.66+j*.66,-.5],.052)
   }
   plaque(test,'River radio',3.15,.15,3.2)
-  const aerial=group(root,0,7.2,-13.5)
+  const aerial=group(fittings,0,7.2,-.5)
   ball(aerial,pearl,0,0,0,.24)
   for(const x of [-1,1])for(let r=1;r<4;r++)put(aerial,new T.TorusGeometry(.46*r,.055,5,15,PI*.51),ice,0,0,0).rotation.z=(x<0?PI:0)-PI*.255
   anim.push(t=>aerial.rotation.y=sin(t*1.59)*.59)
@@ -239,7 +242,7 @@ export function region(index){
   for(let j=0;j<4;j++){
    const x=(j-1.5)*.87
    box(test,ink,x,2.12,1.22,.68,1.92,.12)
-   const pane=box(root,pearl,x,2.1,-11.68,.48,1.59,.09)
+   const pane=box(fittings,pearl,x,2.1,1.32,.48,1.59,.09)
    anim.push(t=>pane.scale.y=1.2+.37*sin(3*t-j*1.4))
   }
   plaque(test,'The beacon',.73,1.3,3.4)
@@ -354,7 +357,7 @@ export function region(index){
    line(test,bronze,[k*1.74,3.16,.62],[k*.85,3.16,.62],.144)
    ball(test,gold,k*1.74,3.16,.62,.188)
   }
-  const valve=group(root,0,1.73,-11.43)
+  const valve=group(fittings,0,1.73,1.57)
   loop(valve,0xd74334,0,0,0,.76,.109)
   for(let i=0;i<3;i++)box(valve,gold,0,0,0,1.44,.089,.126).rotation.z=i*PI/3
   ball(valve,pearl,0,0,0,.16);batch(valve);anim.push(t=>valve.rotation.z=t*.56)
@@ -392,7 +395,7 @@ export function region(index){
    const sign=group(test,0,4.87-.59*j,.15,(j%2?.52:-.52))
    plaque(sign,['Cumbre','Laguna','Refugio'][j],0,.12,2.04)
   }
-  const ribbon=box(root,0xff6621,.64,5.44,-13,1.33,.47,.083)
+  const ribbon=box(fittings,0xff6621,.64,5.44,0,1.33,.47,.083)
   anim.push(t=>ribbon.rotation.y=.37*sin(t*3.6))
  }
  // The ferry is moored off the end of a low landing, clear of the arrival camera.
@@ -527,6 +530,7 @@ export function region(index){
  put(map,new T.CircleGeometry(24,96),texture(1536,1536,ground),0,0,0).rotation.x=-PI/2
  batch(map)
  for(const {g} of occluders)batch(g)
+ if(fittings.children.length)test.add(fittings)
  root.name=names[index]
  return {root,obstacles,update(t,player,camera){
   for(const move of anim)move(t)

@@ -160,7 +160,7 @@ export function owl(ctx){
    s.sight.visible=!stages[i];s.needle.visible=!!stages[i];s.sight.rotation.y=s.a
   })
   if(found())trees.forEach((p,j)=>{
-   if(!p.handle)p.handle=ctx.spot({title:p.name,x:p.x,z:p.z,y:2.12,range:p.range,r:.88,
+   if(!p.handle)p.handle=ctx.spot({title:p.name,x:p.x,z:p.z,y:j===2?4.5:2.12,range:p.range,r:.88,
      stand:{x:p.x,z:p.z-3.14},object:p.g,color:'#ffdd96',action:()=>listen(j)})
    p.handle.mark(missed.has(j)||j===2&&seen,hint&&j===2)
   })
