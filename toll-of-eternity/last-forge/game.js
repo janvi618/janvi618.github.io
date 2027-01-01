@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const MEDIA={"aether.mp3":"../media/aether.mp3","anvil.mp3":"../media/anvil.mp3","atlas.png":"../media/atlas.png","bay.mp3":"../media/bay.mp3","beacon.mp4":"./media/beacon.mp4","breath.mp4":"../media/breath.mp4","breeze.mp4":"./media/breeze.mp4","bronze.mp3":"../media/bronze.mp3","cinder.png":"../media/cinder.png","crossing.mp4":"./media/crossing.mp4","crossing.png":"../media/crossing.png","dawn.mp4":"../media/dawn.mp4","descent.mp4":"./media/descent.mp4","dirge.mp3":"../media/dirge.mp3","drive.mp3":"../media/drive.mp3","eclipse.png":"../media/eclipse.png","father.mp4":"../media/father.mp4","father.png":"../media/father.png","ferryman.mp4":"./media/ferryman.mp4","floe.mp4":"./media/floe.mp4","folio-daven.jpg":"../media/folio-daven.jpg","folio-delve.jpg":"../media/folio-delve.jpg","folio-mire.jpg":"../media/folio-mire.jpg","folio-plain.jpg":"../media/folio-plain.jpg","folio-reaches.jpg":"../media/folio-reaches.jpg","folio-wastes.jpg":"../media/folio-wastes.jpg","folio-zenith.jpg":"../media/folio-zenith.jpg","forge.mp4":"../media/forge.mp4","forge.png":"../media/forge.png","foundry.png":"../media/foundry.png","freedom.mp3":"../media/freedom.mp3","furnace.png":"../media/furnace.png","giant.mp4":"./media/giant.mp4","glass.mp4":"../media/glass.mp4","grate.mp4":"../media/grate.mp4","heaven.png":"../media/heaven.png","home.mp3":"../media/home.mp3","horizon.mp4":"./media/horizon.mp4","ice.mp3":"../media/ice.mp3","intro.mp4":"../media/intro.mp4","journey-battle.mp3":"../media/journey-battle.mp3","journey-daven.mp3":"../media/journey-daven.mp3","journey-delve.mp3":"../media/journey-delve.mp3","journey-hearth.mp3":"../media/journey-hearth.mp3","journey-hollow.mp3":"../media/journey-hollow.mp3","journey-mire.mp3":"../media/journey-mire.mp3","journey-reaches.mp3":"../media/journey-reaches.mp3","journey-siege.mp3":"../media/journey-siege.mp3","journey-step.mp3":"../media/journey-step.mp3","journey-updraft.mp3":"../media/journey-updraft.mp3","journey-wastes.mp3":"../media/journey-wastes.mp3","journey.png":"../media/journey.png","king.mp4":"./media/king.mp4","lament.mp3":"../media/lament.mp3","laststand.mp4":"./media/laststand.mp4","legion.mp3":"../media/legion.mp3","leviathan.mp4":"./media/leviathan.mp4","march.mp4":"./media/march.mp4","maren.png":"./media/maren.png","minute.mp4":"../media/minute.mp4","mire.png":"../media/mire.png","morning.mp4":"./media/morning.mp4","names.mp4":"../media/names.mp4","north.png":"../media/north.png","obol.mp4":"./media/obol.mp4","pall.mp4":"./media/pall.mp4","pinion.mp4":"./media/pinion.mp4","prelude.mp3":"../media/prelude.mp3","procession.mp3":"../media/procession.mp3","reclaim.mp4":"../media/reclaim.mp4","regent.png":"../media/regent.png","returning.mp4":"../media/returning.mp4","river.mp4":"../media/river.mp4","rupture.mp4":"./media/rupture.mp4","sail.mp4":"./media/sail.mp4","sky.png":"../media/sky.png","sovereign.mp4":"../media/sovereign.mp4","span.mp4":"../media/span.mp4","stag.mp4":"../media/stag.mp4","thaw.mp4":"./media/thaw.mp4","throne.png":"../media/throne.png","toll.mp4":"./media/toll.mp4","trailer.mp4":["../media/trailer/part0.bin","../media/trailer/part1.bin","../media/trailer/part2.bin","../media/trailer/part3.bin"],"trial.mp4":"./media/trial.mp4","vesper.png":"../media/vesper.png","vow.mp4":"./media/vow.mp4","warden.mp3":"../media/warden.mp3","waste.mp3":"../media/waste.mp3","whalefall.png":"../media/whalefall.png","wind.mp3":"../media/wind.mp3","wings.png":"../media/wings.png","winterbell.mp4":"../media/winterbell.mp4","wrath.mp3":"../media/wrath.mp3","zenith.mp4":"./media/zenith.mp4"};
+const MEDIA={"aether.mp3":"../media/aether.mp3","anvil.mp3":"../media/anvil.mp3","atlas.png":"../media/atlas.png","bay.mp3":"../media/bay.mp3","beacon.mp4":"./media/beacon.mp4?v=eb24febed6d1","breath.mp4":"../media/breath.mp4","breeze.mp4":"./media/breeze.mp4?v=0394f49a5b3f","bronze.mp3":"../media/bronze.mp3","cinder.png":"../media/cinder.png","crossing.mp4":"./media/crossing.mp4?v=5a3b17a2691a","crossing.png":"../media/crossing.png","dawn.mp4":"../media/dawn.mp4","descent.mp4":"./media/descent.mp4?v=8f48cd4c341f","dirge.mp3":"../media/dirge.mp3","drive.mp3":"../media/drive.mp3","eclipse.png":"../media/eclipse.png","father.mp4":"../media/father.mp4","father.png":"../media/father.png","ferryman.mp4":"./media/ferryman.mp4?v=99e70045a13c","floe.mp4":"./media/floe.mp4?v=2d78fc501716","folio-daven.jpg":"../media/folio-daven.jpg","folio-delve.jpg":"../media/folio-delve.jpg","folio-mire.jpg":"../media/folio-mire.jpg","folio-plain.jpg":"../media/folio-plain.jpg","folio-reaches.jpg":"../media/folio-reaches.jpg","folio-wastes.jpg":"../media/folio-wastes.jpg","folio-zenith.jpg":"../media/folio-zenith.jpg","forge.mp4":"../media/forge.mp4","forge.png":"../media/forge.png","foundry.png":"../media/foundry.png","freedom.mp3":"../media/freedom.mp3","furnace.png":"../media/furnace.png","giant.mp4":"./media/giant.mp4?v=86f9e4f06860","glass.mp4":"../media/glass.mp4","grate.mp4":"../media/grate.mp4","heaven.png":"../media/heaven.png","home.mp3":"../media/home.mp3","horizon.mp4":"./media/horizon.mp4?v=45bde3a960c8","ice.mp3":"../media/ice.mp3","intro.mp4":"../media/intro.mp4","journey-battle.mp3":"../media/journey-battle.mp3","journey-daven.mp3":"../media/journey-daven.mp3","journey-delve.mp3":"../media/journey-delve.mp3","journey-hearth.mp3":"../media/journey-hearth.mp3","journey-hollow.mp3":"../media/journey-hollow.mp3","journey-mire.mp3":"../media/journey-mire.mp3","journey-reaches.mp3":"../media/journey-reaches.mp3","journey-siege.mp3":"../media/journey-siege.mp3","journey-step.mp3":"../media/journey-step.mp3","journey-updraft.mp3":"../media/journey-updraft.mp3","journey-wastes.mp3":"../media/journey-wastes.mp3","journey.png":"../media/journey.png","king.mp4":"./media/king.mp4?v=fe503964a3ae","lament.mp3":"../media/lament.mp3","laststand.mp4":"./media/laststand.mp4?v=1229933d85c8","legion.mp3":"../media/legion.mp3","leviathan.mp4":"./media/leviathan.mp4?v=1aff71e7f17f","march.mp4":"./media/march.mp4?v=c35513563677","maren.png":"./media/maren.png","minute.mp4":"./media/minute.mp4?v=85ef43df4e2f","mire.png":"../media/mire.png","morning.mp4":"./media/morning.mp4?v=e72107eb079e","names.mp4":"../media/names.mp4","north.png":"../media/north.png","obol.mp4":"./media/obol.mp4?v=f2a7cd3a9de9","pall.mp4":"./media/pall.mp4?v=8aad9f5dfb0a","pinion.mp4":"./media/pinion.mp4?v=2a1042fc4ea5","prelude.mp3":"../media/prelude.mp3","procession.mp3":"../media/procession.mp3","reclaim.mp4":"../media/reclaim.mp4","regent.png":"../media/regent.png","returning.mp4":"../media/returning.mp4","river.mp4":"../media/river.mp4","rupture.mp4":"./media/rupture.mp4?v=c6f906ecdd30","sail.mp4":"./media/sail.mp4?v=543d998282d1","sky.png":"../media/sky.png","sovereign.mp4":"./media/sovereign.mp4?v=0763a5b34efa","span.mp4":"../media/span.mp4","stag.mp4":"../media/stag.mp4","thaw.mp4":"./media/thaw.mp4?v=8fdc12bc102b","throne.png":"../media/throne.png","toll.mp4":"./media/toll.mp4?v=a3b68dfc7158","trailer.mp4":["../media/trailer/part0.bin","../media/trailer/part1.bin","../media/trailer/part2.bin","../media/trailer/part3.bin"],"trial.mp4":"./media/trial.mp4?v=d8e962b5297a","vesper.png":"../media/vesper.png","voices.mp3":"./media/voices.mp3","vow.mp4":"./media/vow.mp4?v=e350b5db5c7c","warden.mp3":"../media/warden.mp3","waste.mp3":"../media/waste.mp3","whalefall.png":"../media/whalefall.png","wind.mp3":"../media/wind.mp3","wings.png":"../media/wings.png","winterbell.mp4":"../media/winterbell.mp4","wrath.mp3":"../media/wrath.mp3","zenith.mp4":"./media/zenith.mp4?v=d5f5e46dec9f"};
 const FILM_CC = {
   intro: [
     [0, 2.2, "[A bell tolls. A child laughs.]"],
@@ -39,8 +39,8 @@ const FILM_CC = {
     [18.44, 20.74, "[A metallic chime gives way to drums]"],
   ],
   crossing: [
-    [0.12, 2.84, "The night the Bell fell, a ferryman turned back."],
-    [2.9, 5.94, "This morning his boat came home alone."],
+    [0.42, 3.07, "NESSA   ·   If you hear him call, don't answer."],
+    [3.63, 5.29, "MAREN   ·   Who's calling me?"],
   ],
   river: [
     [0.12, 2.8, "Thirty-one fares in the ledger."],
@@ -56,36 +56,31 @@ const FILM_CC = {
     [6.41, 9.27, "Deep under the river, something answers."],
   ],
   descent: [
-    [0.25, 3.17, "First bell, below. Second bell, at your benches."],
-    [3.22, 6.21, "Third bell, home."],
+    [0.41, 6.03, "IRI   ·   First bell, below. Second, to work. Do you hear a third?"],
   ],
   minute: [
-    [0.31, 3.02, "“I let the wheel slip once an hour.”"],
-    [3.1, 6.18, "“One whole minute. We did what we liked.”"],
+    [1.37, 4.24, "IRI   ·   One minute an hour. We danced."],
   ],
   span: [
     [0.35, 3.2, "A spark, falling up."],
     [3.27, 6.19, "Somewhere under that bridge, my hammer is answering itself."],
   ],
   sovereign: [
-    [0.24, 2.96, "“I volunteered for one shift.”"],
-    [3.2, 6.24, "“You think I haven’t tried to leave?”"],
+    [1.26, 4.19, "REGENT   ·   I volunteered for one shift. One."],
   ],
   dawn: [
     [0.33, 2.65, "[The third bell sounds]"],
     [2.9, 6.22, "For the first time in three hundred years, the lift goes up."],
   ],
   horizon: [
-    [0.28, 2.98, "I was told I would come to a sea."],
-    [3.08, 6.14, "I found the wave that killed it."],
+    [1.45, 2.93, "MAREN   ·   Where's the water?"],
+    [3.48, 6.07, "KAIA   ·   You're standing on it. Watch your feet."],
   ],
   vow: [
-    [0.29, 3.01, "“I tied a knot for every day Sera was gone.”"],
-    [3.12, 6.12, "“Then I ran out of thread.”"],
+    [1.44, 4.64, "KAIA   ·   One knot a day. I ran out of thread."],
   ],
   sail: [
-    [0.25, 3.03, "“Let the sail fill. Give her a little room.”"],
-    [3.13, 6.12, "“She remembers the water.”"],
+    [1.08, 3.51, "KAIA   ·   Easy. She remembers the water."],
   ],
   leviathan: [
     [0.13, 2.15, "I can hear them now."],
@@ -96,16 +91,14 @@ const FILM_CC = {
     [2.99, 6.17, "The wind carries the smell of salt. And snow."],
   ],
   floe: [
-    [0.18, 3.4, "Beyond the Wind Door I found the tracks of a girl."],
-    [3.58, 7.19, "They were mine. I had never been here."],
+    [0.84, 2.66, "MAREN   ·   Those are my footprints."],
+    [3.38, 6.93, "VEY   ·   Step in them. The ice remembers the way back."],
   ],
   beacon: [
-    [0.26, 3.44, "“Every spring, my brother lit the way for the whales.”"],
-    [3.64, 7.14, "“This year the lamps are dark.”"],
+    [1.43, 3.82, "VEY   ·   My brother lit the way every spring."],
   ],
   rupture: [
-    [0.27, 3.04, "[A crack races under the ice]"],
-    [3.41, 7.11, "“Keep moving. The sea is waking up.”"],
+    [3.23, 5.74, "VEY   ·   Run! The sea is waking up!"],
   ],
   giant: [
     [0.27, 3.27, "A bell in its chest. A hand on the clapper."],
@@ -116,28 +109,26 @@ const FILM_CC = {
     [3.64, 7.19, "The first sound of spring is a drop of water."],
   ],
   pall: [
-    [0.18, 3.46, "At the edge of the Reaches, the snow turned to ash."],
-    [3.64, 7.22, "The dead were waiting in a line."],
+    [0.56, 3.81, "CORVIN   ·   Back of the line. Even if you're only visiting."],
+    [4.31, 5.68, "MAREN   ·   One for the crossing."],
   ],
   ferryman: [
-    [0.16, 3.71, "“He took every name so Death couldn’t find his daughter.”"],
-    [3.89, 7.21, "“You see the length of my queue.”"],
+    [2.12, 4.53, "CORVIN   ·   My first passenger still waits."],
   ],
   march: [
-    [0.21, 3.32, "[A bell sounds above the procession]"],
-    [3.53, 7.26, "“If it sees you move, it knows you’re alive.”"],
+    [3.42, 5.96, "CORVIN   ·   Move, and it knows you're alive."],
   ],
   king: [
-    [0.16, 2.67, "“Who taught my dead to speak?”"],
-    [2.84, 4.92, "“They taught me.”"],
+    [0.34, 2.43, "LORD OF THE OSSUARY   ·   Who taught my dead to speak?"],
+    [3.12, 4.29, "MAREN   ·   They taught me."],
   ],
   obol: [
     [0.24, 3.33, "A thousand names drift across the water."],
     [3.52, 7.07, "I listen for hers until the boat is gone."],
   ],
   zenith: [
-    [0.25, 3.42, "Before there was light, there was sound."],
-    [3.59, 7.69, "Above the clouds, I found the man who took it."],
+    [0.14, 4.04, "MAREN   ·   Dad? If you can hear me... I haven't forgotten."],
+    [4.39, 7.82, "LUCIAN   ·   Two taps. You still expect him to answer."],
   ],
   pinion: [
     [0.24, 3.39, "Father used to hold the iron for me."],
@@ -156,8 +147,8 @@ const FILM_CC = {
     [18.12, 20.0, "[A roar swells, then cuts out]"],
   ],
   laststand: [
-    [0.19, 3.75, "LUCIAN    “I only wanted one more hour with her.”"],
-    [4.1, 7.79, "MAREN    “I know. So did I.”"],
+    [0.66, 2.71, "MAREN   ·   Did she ask you to stop the world?"],
+    [3.19, 7.34, "LUCIAN   ·   She asked me to sit with her. I was busy saving her."],
   ],
   toll: [
     [0.12, 1.76, "[The hammer falls]"],
@@ -165,9 +156,9 @@ const FILM_CC = {
     [4.77, 8.33, "The first sound to come back was a baby crying."],
   ],
   morning: [
-    [0.18, 2.69, "FATHER   ·   “You’re late.”"],
-    [2.92, 6.54, "MAREN   ·   “You have no idea how good that sounds.”"],
-    [6.92, 11.62, "For the first time in a thousand years, the day got away from us."],
+    [0.36, 4.23, "FATHER   ·   Still got that nail. East gate. Third plank up."],
+    [4.55, 6.49, "MAREN   ·   I thought you'd thrown it away."],
+    [6.99, 11.22, "FATHER   ·   Holds the door better. Crooked nails fight back."],
   ],
   trailer: [
     [0, 2.2, "[A bell tolls. A child laughs.]"],
@@ -405,6 +396,7 @@ const cast=(()=>{
   }
 
   return function cast(send,who,x,y,z,yaw,t,m={}){
+    const talk=m.speech,open=talk?.open||0,rounding=talk?.round||0;
     const M=who==='maren',F=who==='father',A=who==='archer',G=who==='guard',C=who==='cantor',B=who==='brute',P=M||F,E=!P;
     const atForge=M&&m.inForge&&m.forgeMade===false, attention=atForge?sat(m.forgeApproach||0):0,
       rite=atForge?sat(m.forgeTouch||0):0,align=m.forgeAlign??sat(4*rite),
@@ -580,7 +572,7 @@ const cast=(()=>{
       }
     }
     const soaring=m.soar?sin(PI*m.soar.t):0,bank=m.soar?.bank||0;
-    const lean=.38*soaring-.114*liftCoin+(m.skating?.246+.062*abs(cycle)+.18*flight:0)+(m.sailing?.201+.018*sin(t*4.3):0)+(M?.078:B?.21:C?.05:F?.155-.048*alive-.066*inhale:.135)+forwardStep*(atForge?.027:.153)+walk*(atForge?.015:.042)+attention*.037+.233*leanIn-.142*balance+hit*-.31+shell*.105+touch*.13+
+    const lean=(talk?.lean||0)+.38*soaring-.114*liftCoin+(m.skating?.246+.062*abs(cycle)+.18*flight:0)+(m.sailing?.201+.018*sin(t*4.3):0)+(M?.078:B?.21:C?.05:F?.155-.048*alive-.066*inhale:.135)+forwardStep*(atForge?.027:.153)+walk*(atForge?.015:.042)+attention*.037+.233*leanIn-.142*balance+hit*-.31+shell*.105+touch*.13+
        .094*carryHit-.052*rise-(reaction?.164*buckle*reaction.front:0)+swing*(ranged?.29:heavy?.5:.24)-wind*(heavy?.34:.16)+pulse*.34+.58*roll+.44*daze+(M?.007*beat-.03*contact:F?-.008*beat:.014*sin(clock*2.4+.4));
     const dip=(m.skating?.123+.042*abs(cycle)+.047*abs(carve):0)+(m.sailing?.167+.019*sin(t*4.3):0)+.108*shell+.108*wind+(heavy?(B?.278:.29):.14)*swing+.20*pulse+.045*hit+.065*touch+.023*leanIn+.011*shock-.013*balance;
     const torsoY=.923-.049*carryHit-.043*buckle-.029*load+.016*rise+bob+beat*.004-dip-.47*roll+.173*roll**5-.702*dead+gone*.09-.146*daze+(A?.065+.09*sin(clock*2.7):0);
@@ -590,8 +582,8 @@ const cast=(()=>{
       .31*lateral-(heavy?.08:.208)*carryHit*armSide+(G&&!spinning?.18*load:0)+wind*(heavy?.22:backhand?-.94:.97)-swing*(heavy?.32:backhand?-.78:finisher?1.3:1.04)-touch*.43;
     const body=spin(root,lean,twist,-.23*bank+.043*cycle+hit*.18+wind*.115+.13*lateral-.052*plant*armSide+(m.skating?.178*cycle-.222*carve:0));
     const torso=spin(body,0,0,0,width,1,E?1+.5*(width-1):1);
-    const head=spin(loc(body,0,.622+(M?.002:.009)*beat,.025),-.64*lean+.119*attention-.193*arc+.163*leanIn+.093*balance-.059*contact+.034*shock+hit*.39-.036+wind*.14+(F?.225-.131*alive-.122*inhale-.024*beat:0)+.78*roll,
-      -.346*liftCoin-(atForge?1.04:.77)*twist+((F?.018*steady:.042)*sin(clock*1.41)+look+turn*.11)*(1-.84*attention)*(1-leanIn)-.044*leanIn+.024*balance,-.058*leanIn-.036*cycle+.021*gather-.08*hit+.053*sideStep-.17*lateral+(F?.043-.069*respond:0),
+    const head=spin(loc(body,0,.622+(M?.002:.009)*beat,.025),-.64*lean+.119*attention-.193*arc+.163*leanIn+.093*balance-.059*contact+.034*shock+hit*.39-.036+wind*.14+(F?.225-.131*alive-.122*inhale-.024*beat:0)+.78*roll+(talk?.pitch||0),
+      (talk?.look||0)-.346*liftCoin-(atForge?1.04:.77)*twist+((F?.018*steady:.042)*sin(clock*1.41)+look+turn*.11)*(1-.84*attention)*(1-leanIn)-.044*leanIn+.024*balance,(talk?.tilt||0)-.058*leanIn-.036*cycle+.021*gather-.08*hit+.053*sideStep-.17*lateral+(F?.043-.069*respond:0),
       M?1:F?1.15:1.08,M?1:1.07,M?1:1.08);
     if(F)probes.founderEyes=world(p(head,0,.065,.095));
     const hip=spin(root,.025,.18*cycle*cos(delta)+.14*twist+.119*sideStep,-cycle*.05,1+.55*(width-1),1,E?1.09:1);
@@ -1024,7 +1016,9 @@ const cast=(()=>{
               +.003*ridge(.009,-.033,.036,.025)+.003*ridge(.012,.011,.022,.017)
               +.0017*ridge(.032,.047,.035,.011);
           }
-          const local=[x,y,z+v*d+bulge], vertex=world(p(H,...local));
+          const local=[x,y,z+v*d+bulge];
+          const jaw=open*max(0,v)*ramp(.001,-.029,y);
+          const vertex=world(p(H,x,y-.012*jaw,local[2]-.003*jaw));
           if(M&&!stone)vertex.head=local;
           if(F&&!stone)vertex.elder=local;
           row.push(vertex)
@@ -1046,7 +1040,7 @@ const cast=(()=>{
       const beatLid=F?max(1-ramp(.54,.612,thaw),.84*blinkCurve((thaw-.691)*4.5),steady*blinkCurve(clock%4.39-3.15)):stone?0:blinkCurve((clock+.4)%4.91-2.88)*(1-ramp(0,.08,rite));
       const prepared=M?max(.26*attention,gather*(1-fall),strike):0;
       const shut=M?max(blinkCurve((rite-.314)*2.48)*.93,blinkCurve((rite-.757)*2.48),hit*.84):0;
-      const gaze=M?.0015*sin(clock*1.67)*(1-attention)+.00084*sin(5*clock)*(1-extend)-.0006*extend:F?.0017*alive-.0035*inhale:0;
+      const gaze=(talk?.glance||0)+(M?.0015*sin(clock*1.67)*(1-attention)+.00084*sin(5*clock)*(1-extend)-.0006*extend:F?.0017*alive-.0035*inhale:0);
       for(let s of [-1,1]){
         if(far){
           const eye=spin(loc(H,s*.034,.067,.093),-.05,s*.41,s*.08);
@@ -1073,7 +1067,7 @@ const cast=(()=>{
           gem(loc(focus,-.003,-.0011,.008),.00055,.00078,.0005,0xc6864a,.29,5);
           curve([[-.017,0,.0004],[-.008,-.007*blink,.0033],[.004,-.0073*blink,.004],[.013,-.004*blink,.003],[.022,.003,-.004]],[.0004,.0016,.0013,.0011,.00035],0xa1664b);
           curve([[-.018,.003,.001],[-.011,.006*blink+.002,.0035],[.003,.006*blink+.003,.005],[.015,.005*blink+.003,.004],[.023,.007,-.003]],[.0004,.0023,.0022,.0019,.0003],0x8e5941);
-          const frown=F?.0021-.0034*alive+.0012*s-.002*inhale:.0017*prepared+.001*contact+.00047*s+.0004*beat;
+          const frown=-(talk?.brow||0)+(F?.0021-.0034*alive+.0012*s-.002*inhale:.0017*prepared+.001*contact+.00047*s+.0004*beat);
           const brows=[[-.021,.013-frown,.0087],[-.013,.016-frown,.0098],[.003,.019-frown*.7,.0098],[.016,.020,.0076],[.028,.014,-.0005]];
           finish=5;
           if(F){
@@ -1132,7 +1126,7 @@ const cast=(()=>{
         }
       }
       if(M){
-        const breath=.00056+.0013*(.5+.5*beat)*(1-prepared)+.001*rebound;
+        const breath=.013*open+.00056+.0013*(.5+.5*beat)*(1-prepared)+.001*rebound;
         const shades=[0xb5795b,0xab6753,0x9a5146,0x914739,0x853d36,0x70342e,0x502722,
           0x73332c,0xa24c40,0xb46050,0xb46454,0xad5a49,0xa65a48,0xad6d50];
         let last;
@@ -1140,8 +1134,8 @@ const cast=(()=>{
         for(let i=0;i<=segments;i++){
           const u=2*i/segments-1,t=abs(u),f=.012+.988*(1-u*u);
           const ridge=Math.exp(-((t-.247)**2)/.021),centre=Math.exp(-t*t/.019);
-          const x=u*.0264,z=.1079-.00869*t*t,
-            y=-.0051-.0019*t*t-.0015*prepared*t*t-.00037*centre+.00016*ridge,
+          const x=u*(.0264-.004*rounding),z=.1079-.00869*t*t+.0021*rounding,
+            y=-.0051+.001*open+(talk?.smile||0)*t*t-.0019*t*t-.0015*prepared*t*t-.00037*centre+.00016*ridge,
             bow=.00525+.00209*ridge-.00037*centre,part=breath*f;
           const seam=1138+6*t*t,upper=57+16*ridge-8*centre;
           const row=[[bow+.0035,-.0035,1.55],[bow+.0008,.00017,1.12],[bow,.00084,1],
@@ -1159,9 +1153,9 @@ const cast=(()=>{
           last=row
         }
       }else{
-        const mouth=.0013+.003*inhale+.00035*beat;
+        const mouth=.0057*open+.0013+.003*inhale+.00035*beat;
         for(let i of [-1,1]){
-          const pts=[0,.25,.52,.82,1].map(u=>p(H,i*.024*u,-.005-.002*u*u,.111-.008*u*u));
+          const pts=[0,.25,.52,.82,1].map(u=>p(H,i*(.024-.004*rounding)*u,-.005+((talk?.smile||0)-.002)*u*u,.111-.008*u*u));
           const line=(v,z)=>pts.map((a,j)=>plus(plus(a,H[2],v*(1-(j/4)**2)),H[3],z));
           sweep(line(0,0),[mouth,mouth,.84*mouth,.55*mouth,.00051],0x43201c,6,2);
           sweep(line(mouth+.0013,.0004),[.0023,.0031,.0028,.002,.0006],0x905242,6,2);
@@ -1213,7 +1207,7 @@ const cast=(()=>{
           const rowCount=far?9:22;
           for(let j=0;j<=rowCount;j++){
             const u=j/rowCount,k=sin(1.54*u),b=cos(1.54*u),c=sin(8*j+s);
-            const y=-.013+.06*ramp(.09,.91,u)+.047*ramp(.8,1,u)+.0026*c;
+            const y=-.013-.008*open*b+.06*ramp(.09,.91,u)+.047*ramp(.8,1,u)+.0026*c;
             const length=.04+.008*cos(8*u)+.003*c;
             const whiskers=[
               [.087*k,y,.009+.089*b],
@@ -1958,6 +1952,12 @@ const cast=(()=>{
         target=right?[.529,.37,.452]:[-.558,.211+.067*turn,-.14];
         weapon=[.18,.81,.69]
       }
+      if(talk){
+        const f=talk.gesture;
+        if(M&&right){target=[.267,-.132+.01*beat,.102];weapon=[.16,-.804,.42]}
+        if(M&&!right){target=[-.289+.173*f,-.07+.349*f,.227+.187*f];shield=[-.89,.107,-.26]}
+        if(F&&right)target=[.258-.134*f,-.042+.345*f,.277+.095*f]
+      }
       if(m.soar){target=mix(target,[s*.64,.21+bank*s*.15,-.19],soaring);weapon=mix(weapon,[.44,-.21,-.85],soaring)}
       let hand=p(root,...target);
       let poleDir=vee(root,s*(.59+.29*strike),-.51,-1);
@@ -2037,6 +2037,8 @@ const cast=(()=>{
         const reach=unit(vee(root,s*(-.28*respond-.08),right?-.26+.66*respond:-.92,right?.83:.36));
         const normal=vee(root,s*.92,right?-.35-.51*respond:.08,.062);
         founderHand(along(end,reach,normal),s)
+      }else if(M&&talk&&!right){
+        smithHand(along(end,unit(vee(root,.31,.16*talk.gesture,.73)),vee(root,-.56,-.68,.034)))
       }else if(atForge&&!right&&gather<.966){
         const opening=unit(mix(mult(lower[2],-1),vee(root,.58,-.09,.64),extend));
         const normal=unit(vee(root,-.84,.06+.31*extend,.28-.01*extend));
@@ -2044,7 +2046,7 @@ const cast=(()=>{
       }else if(atForge&&!right){
         palm(along(end,shaft,body[1]),s,false)
       }else palm(handBasis,s,(!right&&(touch>.2||liftCoin>.19))||A);
-      if(!atForge&&!right&&(M||G)){
+      if(!talk&&!atForge&&!right&&(M||G)){
         const dir=unit(vee(root,...shield));buckler(plus(mix(end,elbow,.29+.29*touch),dir,.089),dir,shell)
       }
       if(right){
@@ -7517,6 +7519,7 @@ function entities(G,v,tri){
 ;
 function davenPerson(tri,kind,x,z,yaw,pose={}){
  const {sin,cos,sqrt,abs,min,max,hypot,PI}=Math;
+ const talk=pose.speech, gapLip=talk?.open||0;
  const mother=kind==='mother',child=kind==='child',oren=kind==='oren',elin=kind==='elin';
  const {t=0,alive=1,act=1,look=0,lod=0,ward=false}=pose,far=lod>0;
  const a=max(0,min(1,act)),frozen=alive<=0,life=frozen?0:alive,clock=frozen?0:t;
@@ -7695,6 +7698,14 @@ function davenPerson(tri,kind,x,z,yaw,pose={}){
      hand[1]+=breath;
      palmDir=mix([-.291*s,.31,.983],[-.857*s,-.2,.187],a)
    }
+   if(talk&&mother){
+     hand=s>0?[.406,.802+breath,.175]:[.139-.119*talk.gesture,.784+.112*talk.gesture,.303];
+     palmDir=s>0?[-.1,-.9,.04]:[.59,.22,.47]
+   }else if(talk){
+     const gesture=s>0?talk.gesture:0;
+     hand=[s*.26,shoulder-.43+.34*gesture,.286+.142*gesture];
+     palmDir=[-.43*s,.26,.7]
+   }
    const finger=unit(palmDir),wrist=along(hand,finger,-.061*arm);
    const delta=unit(sub(wrist,top)),length=hypot(...sub(wrist,top));
    const guide=[s*.82,-1,mother||child?.53:-.137];
@@ -7728,9 +7739,9 @@ function davenPerson(tri,kind,x,z,yaw,pose={}){
    pipe([hand,along(hand,right,-.047*s*arm),along(tip,right,-.032*s*arm)],[.025*arm,.016*arm,.011*arm],skin,3,far?3:5);
    result[s<0?'left':'right']=W(hand)
  }
- const turn=(mother||child?-.45*a:0)+glance*(mother||child?.25:1);
- const pitch=(mother?.114+.24*a:child?-.248+.326*a:oren?.32-.25*a:ward?.192:-.29+.19*a)+breath*1.74;
- const roll=(mother?.217*a:child?.133*a:elin?-.035:0)+breath*1.1;
+ const turn=talk?talk.look+glance*.45:(mother||child?-.45*a:0)+glance*(mother||child?.25:1);
+ const pitch=talk?talk.pitch+breath*1.27:(mother?.114+.24*a:child?-.248+.326*a:oren?.32-.25*a:ward?.192:-.29+.19*a)+breath*1.74;
+ const roll=talk?talk.tilt:(mother?.217*a:child?.133*a:elin?-.035:0)+breath*1.1;
  const size=child?.92:oren?1.057:1;
  const ct=cos(turn),st=sin(turn),cp=cos(pitch),sp=sin(pitch),cr=cos(roll),sr=sin(roll);
  function F(u,h,f){
@@ -7744,12 +7755,12 @@ function davenPerson(tri,kind,x,z,yaw,pose={}){
    [-.014,.087,.103,.003],[.006,.087,.101,.001],[.018,.086,.101,.001],[.036,.091,.108,0],
    [.067,.092,.101,0],[.109,.073,.073,0],[.134,.039,.046,-.007],[.141,.002,.003,-.009]],far?12:30,skin,3);
  const blink=life*max(0,min(1,1.28-abs(((clock+seed*.56+.43)%3.47)-1.76)*14));
- const ease=(mother||child?max(0,(a-.76)*4.15):0)*life;
+ const ease=talk?0:(mother||child?max(0,(a-.76)*4.15):0)*life;
  const aperture=(1-blink)*(1-ease*.98);
- const mouth=life*(.001+.002*sin(phase));
+ const mouth=.01*gapLip+life*(.001+.002*sin(phase));
  for(const s of sides){
    seedBead(F(.087*s,-.009,-.008),.015,.032,.021,skin,3);
-   const brow=.037+breath*.22;
+   const brow=.037+(talk?.brow||0)+breath*.22;
    pipe([F(.012*s,brow+.003,.109),F(.029*s,brow+.007,.104),F(.047*s,brow+.005,.095),F(.061*s,brow-.003,.078)],
     [.002,.005,.004,.001],hair,5,far?3:6,.71);
    const E=(u,y,b)=>F(s*u,y,.1037-.0072*(u/.034)**2+b);
@@ -7781,15 +7792,15 @@ function davenPerson(tri,kind,x,z,yaw,pose={}){
  }
  lathe(F,[[-.029,.008,.011,.108],[-.023,.017,.014,.11],[-.016,.013,.021,.11],[-.009,.01,.018,.107],
     [.009,.008,.014,.103],[.034,.012,.009,.102]],far?6:12,skin,3);
- const smile=.0048*a*life;
+ const smile=talk?talk.smile:.0048*a*life;
  const lip=(s,u,y,h)=>F(s*u,-.051+y+smile*(u/.025)**2,h);
  for(const s of sides){
    pipe([lip(1,0,.003,.104),lip(s,.007,.004,.104),lip(s,.017,.002,.101),lip(s,.025,-.001,.095)],
       [.003,.004,.003,.0012],blush,3,far?3:6);
    pipe([lip(1,0,-.005-mouth,.102),lip(s,.013,-.005-mouth,.102),lip(s,.025,-.001,.096)],
       [.005,.004,.001],oren?blush:0xb56b59,3,far?3:6);
-   if(!far)pipe([lip(1,0,-.001,.106),lip(s,.011,-.001,.105),lip(s,.025,-.001,.097)],
-    [.0014+mouth*.4,.0012,.0005],dark,3,4)
+   if(!far)pipe([lip(1,0,-.001-.005*gapLip,.106),lip(s,.011,-.001-.003*gapLip,.105),lip(s,.025,-.001,.097)],
+    [.0014+mouth*.4,.0012+.0035*gapLip,.0005],dark,3,4)
  }
  const cap=(q,t)=>{
    const a=1.046+.866*(1-cos(q))+.30*(1-cos(2*q))+.043*sin(4*q);
@@ -11377,7 +11388,7 @@ function game(save,events){
     emit('tide',i-16);return true;
    case 'plate':{
     const both=wakeCount(s)===6;
-    emit('choice',{title:both?'Six hands on the oars':'One crossing left',body:both?'The six you led home have brought a second boat. Tovin lifts the lantern. “Which shore first?”':'One light remains in the bronze. Tovin stands alone in the reeds. His thirty-one passengers wait on the far bank. Nessa’s coin is still warm in my hand.',one:both?'Tovin first   /   Bring them all home':'Keep the promise to Nessa',two:both?'Passengers first   /   Save them all':'Light the way for the thirty-one',cb:n=>{
+    emit('choice',{title:both?'Six hands on the oars':'One crossing left',body:both?'The six you led home have brought a second boat. Tovin lifts the lantern. “Which shore first?”':'One light remains in the bronze. Tovin stands alone in the reeds. His thirty-one passengers wait on the far bank. Nessa’s coin is still warm in my hand.',one:both?'Tovin first   /   Bring them all home':m.oath===1?'Keep the promise to Nessa':'Bring Nessa’s father home',two:both?'Passengers first   /   Save them all':'Light the way for the thirty-one',cb:n=>{
      m.ending=n;m.plate=m.finish=s.done[23]=s.won=true;fxn('toll',3);check();emit('movie','returning')
     }});return true
    }
@@ -11398,8 +11409,11 @@ function game(save,events){
   if(o.type==='wind'){launchWind();return true}
   if(!s.cleared[i])return false;
   if(o.type==='voice'){
+   const friend=['father','nessa','iri','kaia','vey','corvin'][o.n];
+   const aid=!d.voices[o.n]&&s.bonds?.[friend]?.trust>=2;
+   if(aid){p.hp=min(life(),p.hp+24);p.energy=100;rain(p,'ring',2.8,.91,0xffdf9f)}
    d.voices[o.n]=1;fxn('toll',o.n);check();
-   emit('read',zenFates[o.n],zenMemory(s,o.n),'A voice joins the Bell.   '+zenCount(s)+' of 6      ·      +1 healing on a returned blade.');return true
+   emit('read',zenFates[o.n],zenMemory(s,o.n),(aid?'A friend restores health and resonance.   ':'')+'A voice joins the Bell.   '+zenCount(s)+' of 6      ·      +1 healing on a returned blade.');return true
   }
   if(o.type==='loom'){emit('heliograph',o.n);return true}
   if(o.type==='sixth'){d.six=s.done[i]=true;fxn('toll',5);check();
@@ -15233,7 +15247,11 @@ const Sound = (() => {
    }
   }catch(_){} // Gameplay also works without an audio output device.
  }
- return Object.freeze({start,area,fx,hush,setVolume,setScore,listen});
+ function speech(active){
+  if(ac&&master)ramp(master.gain,active?vol*.25:muted?0:vol,.09);
+  return ac
+ }
+ return Object.freeze({speech,start,area,fx,hush,setVolume,setScore,listen});
 })();
 
 ;
@@ -16749,7 +16767,8 @@ function mireLights(G,v){
 }
 
 const fareGestures=new WeakMap();
-function nessaAt(tri,x,z,t,p,s){
+function nessaAt(tri,x,z,t,p,s,speech){
+ const gapLip=speech?.open||0;
  const {PI,cos,sin,hypot,atan2,min,max,abs,sqrt}=Math,TAU=PI*2;
  const smooth=(a,b,x)=>{const k=min(1,max(0,(x-a)/(b-a)));return k*k*(3-2*k)};
  const add=([x,y,z],a,b,c)=>[x+a,y+b,z+c];
@@ -16808,9 +16827,9 @@ function nessaAt(tri,x,z,t,p,s){
    }
   }
  }
- const crown=B(0,1.25,.023),nod=.026*sin(phase*.68)+.011*sin(phase*1.61);
- const pitch=.4*away-.175*near+nod-(home?.035:0),tilt=.04-.084*near+.014*sin(phase*.53);
- const turn=.109*away*cos(phase*.47)+.032*sin(phase*.82);
+ const crown=B(0,1.25,.023),nod=(speech?.pitch||0)+.026*sin(phase*.68)+.011*sin(phase*1.61);
+ const pitch=.4*away-.175*near+nod-(home?.035:0),tilt=(speech?.tilt||0)+.04-.084*near+.014*sin(phase*.53);
+ const turn=(speech?.look||0)+.109*away*cos(phase*.47)+.032*sin(phase*.82);
  const c=cos(pitch),b=sin(pitch),cs=cos(tilt),sn=sin(tilt),ct=cos(turn),st=sin(turn);
  function H(u,h,f){
   let U=u*cs-h*sn,Y=h*cs+u*sn,Z=f*c+Y*b;
@@ -16822,9 +16841,9 @@ function nessaAt(tri,x,z,t,p,s){
   [.045,.096,.107,.001],[.077,.094,.095,0],[.101,.08,.084,-.011],[.124,.05,.056,-.017],[.138,.004,.005,-.012]],far?12:28,skin,3);
  cloth(H,[[-.032,.007,.008,.106],[-.027,.014,.012,.11],[-.019,.013,.015,.11],[-.012,.01,.015,.108],[.016,.008,.01,.103],[.038,.009,.005,.102]],far?5:11,skin,3);
  const blink=smooth(.016,.108,abs(((t+.22)%3.71)-1.88))*(1-.12*away);
- const mood=(home?.006:-.002)+.0014*sin(.63*phase)+.001*near;
+ const mood=(speech?.smile||0)+(home?.006:-.002)+.0014*sin(.63*phase)+.001*near;
  for(const k of sides){
-  let brow=.035+.005*near+breath*.29;
+  let brow=(speech?.brow||0)+.035+.005*near+breath*.29;
   tube([H(.013*k,brow+.005,.109),H(.03*k,brow+.005,.105),H(.048*k,brow+.003,.096),H(.064*k,brow-.004,.083)],[.0015,.0047,.0039,.0007],hair,5,2,0,5);
   const E=(u,h,d)=>H(u*k,h,.1046-.00692*(u/.034)**2+d);
   if(far){
@@ -16855,7 +16874,9 @@ function nessaAt(tri,x,z,t,p,s){
   }
   tube([H(0,-.052,.104),H(.007*k,-.05,.104),H(.017*k,-.052+.4*mood,.102),H(.025*k,-.054+mood,.097)],
    [.0024,.0036,.0032,.001],lip,5,2,0,3);
-  tube([H(0,-.057,.104),H(.013*k,-.056+.31*mood,.102),H(.025*k,-.054+mood,.097)],[.004,.0036,.001],0xbb715d,5,2,0,3)
+  if(speech)tube([H(0,-.055-gapLip*.005,.104),H(.012*k,-.055-.004*gapLip+mood*.3,.103),H(.025*k,-.054+mood,.097)],
+   [.0012+.005*gapLip,.001+.004*gapLip,.0007],0x3d2024,5,2,0,3);
+  tube([H(0,-.057-.011*gapLip,.104),H(.013*k,-.056-.008*gapLip+.31*mood,.102),H(.025*k,-.054+mood,.097)],[.004,.0036,.001],0xbb715d,5,2,0,3)
  }
  const arc=(u,k)=>{
   let q=-.56+(PI+1.12)*u,c=cos(q),h=sin(q);
@@ -19775,7 +19796,7 @@ const [brassCast,brassBrace]=(()=>{
      for(let j=0;j<=8;j++){
       const h=j/8,u=h*2-1,w=sin(PI*h);
       let a=Q(u*.041,.022*w-.004,.009-.008*u*u),b=Q(u*.041,-.017*w-.004,.009-.008*u*u),
-          c=Q(u*.049,.048+.009*w-.014*h+.004*nod*i,.007-.014*u*u);
+          c=Q(u*.049,.048+(a.speech?.brow||0)+.009*w-.014*h+.004*nod*i,.007-.014*u*u);
       if(j){
        rod(last,a,.0033,penny,5);rod(lastB,b,.0024,rim,5);
        rod(lastC,c,.002+.0028*w,0x69321b,5)
@@ -19813,14 +19834,15 @@ const [brassCast,brassBrace]=(()=>{
      ring(frame(P(i*.114,.002,.016),A[1]),.044,.007,.005,au,0,16)
     }
     path(shift(A,0,-.056,.109),[[0,.018,.01],[.009,.016,.017],[.025,.01,.011],[.087,.008,.006,-.008]],0xd09153,10,0,2,3);
+    const jawShift=(a.speech?.open||0)*.012;
     let lip;
     for(let j=-4;j<=4;j++){
      const h=j/4;
-     let q=P(.031*h,-.09+.008*h*h+.001*h,.111-.004*h*h);
-     if(lip)rod(lip,q,.0021,0x421e13,5);
+     let q=P(.031*h,-.09+.008*h*h+.001*h-jawShift*.5*(1-h*h),.111-.004*h*h);
+     if(lip)rod(lip,q,.0021+.5*jawShift*(1-h*h),0x421e13,5);
      lip=q
     }
-    rod(P(-.017,-.098,.11),P(.017,-.098,.11),.002,au,6);
+    rod(P(-.017,-.098-jawShift,.11),P(.017,-.098-jawShift,.11),.002,au,6,jawShift*41);
     const crown=P(0,.079,.101);
     ring(frame(crown,A[3]),.022,.003,.003,penny,0,20);
     ring(frame(crown,A[3]),.019,.002,.002,rim,0,18);
@@ -20117,7 +20139,7 @@ const [brassCast,brassBrace]=(()=>{
        const seam=Q(i*.177,.29,.04);
        wheel(frame(seam,[.21*i,.21,1]),.042,9,cu,0,.12*t)
      }
-     let A=spin(H(0,.55,.012),-.045+.034*breath+.18*lift*(1.-rise(2.3,3.24,age)),(offering?.086:.211)*sin(t*.661),-.067+.04*sin(clock*.39));
+     let A=spin(H(0,.55,.012),(a.speech?.pitch||0)-.045+.034*breath+.18*lift*(1.-rise(2.3,3.24,age)),a.speech?a.speech.look:(offering?.086:.211)*sin(t*.661),(a.speech?.tilt||0)-.067+.04*sin(clock*.39));
      path(A,[[-.157,.122,.133,-.035],[-.034,.163,.157,-.032],[.12,.167,.167,-.021,patina],[.174,.124,.141,-.029,jade],[.205,.051,.073,-.041]],back,17,0,4,3);
      if(far)mask(shift(A,0,0,.057),.137,0xba7f42);
      else smithMask(shift(A,0,0,.063));
@@ -22916,7 +22938,7 @@ const [sandCast,sandScarf,sandBoard]=(()=>{
    path(A,[[-.79,.289,.178],[-.752,.285,.18,0,au],[-.721,.28,.177,0,ink],[-.686,.286,.179,0,br],[-.221,.224,.161,0,0xdbc5a1],[-.081,.191,.159],[.04,.158,.115],[.19,.137,.114],[.34,.178,.154,.022],[.407,.188,.138,.011],[.468,.192,.11],[.51,.108,.094]],marble,16,0,1,3,.056);
    const hands=[];
    for(let i of S){
-    const hit=(i===1?.34:.075)*(.78+.22*sin(.7*clock)),P=p(A,i*.179,.41,0),Q=p(A,i*(.229+hit*.081),.116,.03),R=p(A,i*(.204+.085*hit),-.16+hit*.72,.11+hit*.72);
+    const hit=(i===1?.34:.075)*(.78+.22*sin(.7*clock))+(i>0?.161:0)*(a.speech?.gesture||0),P=p(A,i*.179,.41,0),Q=p(A,i*(.229+hit*.081),.116,.03),R=p(A,i*(.204+.085*hit),-.16+hit*.72,.11+hit*.72);
     hands.push({P,Q,R,i});
     orb(P,.099,.091,.115,0xd2b99a,12,0,1);
     rod(P,Q,.092,marble,10,0,.072,3,1);rod(Q,R,.072,bark,9,0,.042,3,4);
@@ -22984,7 +23006,8 @@ const [sandCast,sandScarf,sandBoard]=(()=>{
     let y=.459-.021*j,r=.214-.009*j;
     if(!far||j<2)path(spin(shift(A,0,y,.015),0,.018*j,.064+.02*j),[[-.004,r,.142+.006*j],[.004,r,.142+.006*j]],j===2?0xe3cbb0:br,20,0,2)
    }
-   const H=spin(shift(A,0,.522,.007),.047+.044*sin(t*1.24),.146*sin(t*1.04)-.071,.047*cos(t*1.26));
+   const talk=a.speech,H=spin(shift(A,0,.522,.007),(talk?.pitch||0)+.047+.044*sin(t*1.24),
+     talk?talk.look:.146*sin(t*1.04)-.071,(talk?.tilt||0)+.047*cos(t*1.26));
    path(H,[[.009,.083,.076],[.065,.093,.092,.021],[.139,.105,.105,.016],[.222,.089,.094,.008],[.254,.053,.058]],skin,16,0,3);
    path(H,[[-.088,.124,.101,-.067],[.049,.144,.096,-.073],[.179,.137,.116,-.049],[.271,.094,.092,-.024],[.289,.043,.044]],ochre,12,0,1);
    const blink=rise(.116,.018,abs(((t+1.163)%3.81)-1.74)),look=.004*sin(t*.91)-.002,eye=1-.99*blink;
@@ -23014,7 +23037,7 @@ const [sandCast,sandScarf,sandBoard]=(()=>{
     }
     let last;
     for(let n=0;n<=10;n++){
-     let u=n/10,x=u-.5,step=P(.069*x,.022+.0065*cos(x*4)+x*.005,.012-.013*x*x);
+     let u=n/10,x=u-.5,step=P(.069*x,.022+(talk?.brow||0)+.0065*cos(x*4)+x*.005,.012-.013*x*x);
      if(n)rod(last,step,.0043-.0026*u,0x281711,6,0,.0036-.0023*u,0,1);
      last=step
     }
@@ -23027,10 +23050,11 @@ const [sandCast,sandScarf,sandBoard]=(()=>{
     let r=.126+.011*cos(j*1.68),y=.192+.021*j;
     path(spin(shift(H,0,y,-.01),-.021,.11*j,.084*(j%2?1:-1)),[[-.021,r*.94,r*1.04],[.002,r,r*1.08],[.019,r*.97,r*1.03]],j===2?0x711919:j===4?0xce4422:red,20,0,1,3)
    }
-   path(H,[[-.106,.152,.136],[-.056,.192,.171],[-.034,.185,.164,0,scarlet],[.039,.119,.127,.014],[.099,.104,.111,.033],[.116,.102,.116,.037,0xc73f22]],red,18,0,1,.0,.042);
+   const cloth=(talk?.open||0)*.009;
+   path(H,[[-.106,.152,.136],[-.056,.192,.171],[-.034,.185,.164,0,scarlet],[.039-cloth,.119,.127,.014+cloth*.56],[.099,.104,.111,.033],[.116,.102,.116,.037,0xc73f22]],red,18,0,1,.0,.042);
    for(let j=0;j<7;j+=far?3:1){
-    let r=.168-.008*j,u=.16-.003*j;
-    path(spin(shift(H,0,-.063+.024*j,.011),0,.017,.12-.028*j),[[0,r,u],[.008,r+.004,u+.001],[.014,r,u]],j<2?0xb96928:j%3?0x8e2319:0xa62d1c,18,0,1);
+    let r=.168-.008*j,u=.16-.003*j,billow=cloth*sin(PI*j/7);
+    path(spin(shift(H,0,-.063+.024*j-billow,.011+.52*billow),0,.017,.12-.028*j),[[0,r,u],[.008,r+.004,u+.001],[.014,r,u]],j<2?0xb96928:j%3?0x8e2319:0xa62d1c,18,0,1);
    }
    if(!far)for(let n=0;n<15;n++){
     let z=n/14,pos=p(H,-.099+.197*z,.226+.016*sin(PI*z),.051+.066*sin(PI*z));
@@ -25741,8 +25765,9 @@ const [iceActor,iceKeeper]=(()=>{
    }
   }
   if(keeper){
+   const talk=a.speech,jawShift=(talk?.open||0)*.011;
    const H=spin(base([.011*cos(clock*.6),1+.009*breath,0]),.053+breath*.012,.032*sin(clock*.41)),
-    B=spin(shift(H,0,.517,.112),-.052+.031*cos(clock*.743),.144*sin(clock*.519)),
+    B=spin(shift(H,0,.517,.112),(talk?.pitch||0)-.052+.031*cos(clock*.743),talk?talk.look:.144*sin(clock*.519),talk?.tilt||0),
     wine=0x5b1c30,saffron=0xce5724,linen=0xf8dbb3,skin=0xc58d70;
    for(let i of S){
     path(base([i*.115,0,0]),[[.01,.083,.154,.055],[.052,.087,.159,.057],[.119,.076,.13,.033],[.174,.08,.091],[.273,.087,.093,0,brass],[.34,.093,.097]],night,10,0,1,3);
@@ -25787,7 +25812,7 @@ const [iceActor,iceKeeper]=(()=>{
    path(B,[[-.029,.025,.034,.076],[-.018,.044,.062,.055],[.013,.074,.088,.035],[.056,.089,.101,.021],[.078,.09,.096,.019],[.106,.087,.103,.018],[.139,.088,.107,.011],[.173,.08,.092,.012],[.204,.045,.045]],skin,24,0,3,3);
    const lids=1-.965*rise(.111,.014,abs((t+1.87)%4.69-2.35)),gaze=.0039*sin(t*1.05);
    path(B,[[.036,.011,.008,.121],[.044,.016,.014,.125],[.052,.012,.018,.127],[.074,.009,.011,.118],[.102,.007,.006,.114]],skin,10,0,3,3);
-   orb(p(B,0,.009,.122),.021,.005,.006,0x984f50,9,0,3);
+   orb(p(B,0,.009-jawShift,.122),.021,.005,.006,0x984f50,9,0,3);
    for(let i of S){
     const E=spin(shift(B,i*.036,.078,.11),-.03,.418*i,.065*i),point=(x,y,z)=>p(E,x*i,y,z);
     path(E,[[-.018,.015,.012,-.005],[-.009,.032,.018,-.007],[.001,.031,.012,-.006],[.013,.031,.017,-.005],[.021,.022,.011,-.004]],0x955d49,10,0,3,3);
@@ -25803,12 +25828,12 @@ const [iceActor,iceKeeper]=(()=>{
      }
     }
     for(let n=0;n<4;n++){
-     const brow=s=>point((s/4-.43)*.056,.016+.007*sin(s*.72),.01-.004*abs(s-1));
+     const brow=s=>point((s/4-.43)*.056,.016+(talk?.brow||0)+.007*sin(s*.72),.01-.004*abs(s-1));
      rod(brow(n),brow(n+1),.0042-.00061*n,0x583c3e,6,0,.0038-.00061*n,0,1)
     }
     orb(p(B,i*.013,.045,.129),.008,.006,.007,skin,8,0,3);
     rod(p(B,i*.003,.013,.127),p(B,i*.022,.012,.118),.0037,0x814044,6,0,.0013);
-    rod(p(B,0,.011,.128),p(B,i*.021,.012,.119),.0013,0x542530,6);
+    rod(p(B,0,.011-.5*jawShift,.128),p(B,i*.021,.012+(talk?.smile||0),.119),.0013+.5*jawShift,0x542530,6,0,.0013);
     const silver=[0xe4ddcc,0x918d97,0x62596a,0xbdb4b2];
     for(let j=0;j<(far?4:10);j++){
      let last;
@@ -28953,12 +28978,12 @@ const [boneActor,boneFerryman,boneShade]=(()=>{
    if(npc||widow){
      const windUp=widow?(rise(.05,.45,f)*(1-rise(.6,.84,f))):0,
       glance=npc&&hero?max(-.52,min(.52,sin(Math.atan2(hero.x-a.x,a.z-hero.z)-(a.yaw||0))))*approach:0,
-      nod=npc?answer*approach:0,
+      talk=a.speech,nod=npc?answer*approach:0,
       fog=0x393743,grey=0x3e3643,pearl=0x9a8a75,skin=0xb3886c,ash=0x77757b,
       robe=npc?fog:0x14111f,trim=npc?ash:0x362942,
       riseY=widow?.619+.108*breath+.21*load-.209*hit-.509*stun:-.021*nod,
       B=spin(base([widow?.071*breath:0,1.012+riseY+.012*breath,widow?.278*hit:0]),.068+.024*breath+.177*run+.22*stun-.249*load+.17*hit+.071*nod,.069*sin(clock*.706)+.31*glance,.029*breath-.056*wail),
-      H=spin(shift(B,0,.601,.087),.016+.032*w+(widow?.07-.21*load+.12*hit:.134*nod-.072*wail),.055*cos(clock*.51)+.69*glance,widow?.247+.067*breath:.038*sin(clock*.433));
+      H=spin(shift(B,0,.601,.087),(talk?.pitch||0)+.016+.032*w+(widow?.07-.21*load+.12*hit:.134*nod-.072*wail),(talk?.look||0)+.055*cos(clock*.51)+.69*glance,widow?.247+.067*breath:(talk?.tilt||0)+.038*sin(clock*.433));
      if(npc)for(let i of S){
        path(base([.131*i,.01,.071*i]),[[0,.084,.149,.053],[.051,.093,.156,.073],[.117,.097,.143,.034],[.181,.083,.09],[.284,.104,.089,0,brass],[.333,.1,.105]],iron,10,0,1,3)
      }
@@ -29090,18 +29115,18 @@ const [boneActor,boneFerryman,boneShade]=(()=>{
        return
      }
      const blink=rise(.014,.135,abs(sin(t*.93+.087*sin(t*2.91)))),
-       drop=.011*nod+.003*breath;
+       jawShift=(talk?.open||0)*.013,drop=.011*nod+.003*breath+jawShift;
      path(H,[[-.096,.049,.054,.117],[-.067,.076,.084,.107],[-.036,.097,.089,.102],
        [.019,.116,.098,.101],[.048,.11,.092,.101],[.078,.108,.103,.098],
        [.132,.102,.102,.092],[.169,.093,.091,.084],[.187,.077,.069,.066]],skin,24,.034,3,3);
      path(H,[[-.039,.012,.016,.209],[-.018,.022,.027,.211,0xb47b5f],[-.005,.021,.026,.21],
        [.021,.015,.023,.199],[.052,.013,.016,.194],[.081,.015,.014,.185]],0xb98767,12,.048,3,3);
-     path(shift(H,0,-.051-drop,.193),[[-.009,.022,.011],[0,.033,.01],[.006,.024,.007]],0x41222a,10,.026,3);
+     path(shift(H,0,-.051-drop+.5*jawShift,.193),[[-.009-.5*jawShift,.022,.011],[0,.033,.01],[.006+.5*jawShift,.024,.007]],0x41222a,10,.026,3);
      path(shift(H,0,.129,.082),[[0,.124,.136],[.013,.127,.137,0,brass],[.022,.132,.141,0,0x54444c],[.079,.133,.118],[.102,.102,.079]],grey,20,.024,1,3);
      path(shift(H,0,-.112-drop,.154),[[-.112,.021,.023,.043],[-.07,.049,.043,.039],[-.022,.068,.056,.021],[.045,.079,.046,.001]],0x5c5553,15,.032,1,3,.071);
      for(let i of S){
        const E=spin(shift(H,i*.046,.046,.188),0,.35*i),
-          h=.001+.009*blink,focus=glance*.011;
+          h=.001+.009*blink,focus=glance*.011+(talk?.glance||0);
        path(axial(E),[[-.006,.03,.013],[.006,.027,.011,0,0x704235],[.009,.024,h,0,0xc6ae91]],0x664435,12,.064,3,3);
        if(blink>.2){
          path(axial(E,focus,0,.009),[[0,.009,h],[.003,.009,h]],0x2d3329,10,.08,1,3);
@@ -31425,7 +31450,7 @@ const zenActor=(()=>{
           .092*swing-.109*load-.068*kneel+.078*land]),.033*run,.106*step,-.046*step),
    B=spin(shift(pelvis,0,.061,0),.096*run-.172*load+(slam?.48:.168)*swing+.168*freeze+.357*kneel+.013*breath+.33*land-.17*flight-.15*sin(PI*fall),
          twist,.025*breath-.17*freeze+.054*load),
-   H=spin(shift(B,0,.934+.009*breath,-.012),.07+.134*freeze-.151*kneel-.235*raise-.12*load-.18*land-.19*flight-.25*sin(PI*fall),-twist*.78+.045*sin(time*.61),.023*breath-.073*freeze),
+   H=spin(shift(B,0,.934+.009*breath,-.012),(a.speech?.pitch||0)+.07+.134*freeze-.151*kneel-.235*raise-.12*load-.18*land-.19*flight-.25*sin(PI*fall),(a.speech?.look||0)-twist*.78+.045*sin(time*.61),(a.speech?.tilt||0)+.023*breath-.073*freeze),
    bias=clamp((a.spread??1)*(1-kneel*.86)),
    spread=bias*(1-.11*freeze)*(knight?.53:1);
   if(boss||knight){
@@ -31668,7 +31693,7 @@ const zenActor=(()=>{
    shell(shift(H,0,0,-.05),[[-.145,.081,.087],[-.061,.117,.103],[.061,.125,.109],[.131,.112,.108],[.169,.078,.069],[.183,.007,.011]],0x291e24,16,.053,2,true);
    if(phase>1||fall>.054){
     const skin=0xdd9a77,ear=0xb36e55,ash=0x948679,brown=0x2a1920;
-    const fill=.12+.32*loss;
+    const fill=.12+.32*loss,jaw=(a.speech?.open||0)*.017;
     shell(H,[[-.167,.029,.037,.073],[-.144,.071,.063,.049],[-.121,.095,.092,.024],
      [-.082,.11,.101,.02],[-.044,.12,.12,.013],[-.013,.116,.116,.009],
      [.021,.12,.129,.005],[.083,.124,.127],[.128,.092,.099],[.153,.074,.063]],skin,18,fill,0,true);
@@ -31693,18 +31718,19 @@ const zenActor=(()=>{
      strut(inner,upper,.001,brown,.003);strut(upper,outer,.003,brown,.002);
      strut(inner,lower,.0006,ear,.002);strut(lower,outer,.002,ear,.0012);
      for(let k=0;k<3;k++){
-      const y=.004+k*.003;
+      const y=.004+k*.003+(a.speech?.brow||0);
       strut(U(.019,y,.138),U(.059,y+.011,.125),.004,k?ash:brown,.005);
       strut(U(.059,y+.011,.125),U(.095,y,.091),.005,ash,.001,.16);
       strut(U(.068,-.035-k*.003,.123),U(.095,-.036-k*.005,.091),.001,ear,.0008)
      }
      triFace(U(0,-.103,.128),U(.043,-.106,.116),U(.014,-.093,.127),0x6e3831,fill,0);
-     triFace(U(0,-.113,.121),U(.043,-.106,.116),U(0,-.103,.128),0xa35945,fill,0);
+     if(jaw)triFace(U(0,-.103,.128),U(.043,-.106,.116),U(0,-.103-jaw,.128),0x351a20,.073,0);
+     triFace(U(0,-.113-jaw,.121),U(.043,-.106,.116),U(0,-.103-jaw,.128),0xa35945,fill,0);
      strut(U(0,-.104,.129),U(.044,-.106,.117),.0021,0x3d1619,.001,.18);
      for(let k=0;k<17;k++){
       let u=k/17,a=u*1.29;
-      let x=.113*sin(a),z=.121*cos(a),y=-.099+.048*u*u;
-      leaf(U(x,y,z+.004),U(x*.73,-.189+.096*u*u-.013*sin(k*8),z-.014),.011,k%4?0x5c4240:ash,0x35282b,.27)
+      let x=.113*sin(a),z=.121*cos(a),y=-.099+.048*u*u-jaw*(1-u);
+      leaf(U(x,y,z+.004),U(x*.73,-.189+.096*u*u-.013*sin(k*8)-jaw*(1-u),z-.014),.011,k%4?0x5c4240:ash,0x35282b,.27)
      }
      for(let j=0;j<9;j++){
       let h=.01+j*.005;
@@ -32716,7 +32742,7 @@ for (const [list, key, title, ending] of [
 
 ;
 const Campaign=(()=>{
- let filmReturn=false;
+ let filmReturn=false,peoplePage=null;
  const slot='eternity.lastforge.campaign.r1', starts=[0,14,24,36,48,60,72,84];
  const realm=['Daven','The Mire of Drowned Echoes','The Deep Delve','The Singing Wastes','The Rime-Bound Reaches','The Ossuary Plain','The Zenith Foundry'];
  const sigils=['I','II','III','IV','V','VI','VII'],short=['Daven','Mire','Delve','Wastes','Reaches','Ossuary','Zenith'];
@@ -32794,6 +32820,7 @@ const Campaign=(()=>{
  }
  function onMode(n){
   if(!active)return;
+  peoplePage=null;
   if(n==='title'){
    G=null;practice=false;pending=null;unlocked='';saved=primary;flags(chapter(saved?.i??0));menu=0;tip='';Sound.hush(true)
   }
@@ -32978,14 +33005,20 @@ const Campaign=(()=>{
   if(count(s,j)<2||G.frame().battle)return;
   s.keep=s.keep===j?null:j;s.hasWorn=true;G.frame().p.keepsake=s.keep;G.check();Sound.fx('collect')
  }
+ function people(){
+  peoplePage=peoplePage?null:bondPages(G.frame().s,folios,realm,hit,people)
+ }
  function archive(){
+  if(peoplePage)return peoplePage.draw();
   let s=G.frame().s,n=count(s,leaf),seen=!!s.seen[starts[leaf]]||chapter(s.i)===leaf||n>0,gift=relics[leaf],ready=n>=2;
   const locked=G.frame().battle;
   rect(0,0,1280,720,'#080e13');
   cap('The founder’s journal    /    '+Object.keys(s.notes).length+' of 84 inscriptions',70,41);
   txt(realm[leaf],67,83,40);
-  if(s.keep!=null)cap('Worn    /    '+relics[s.keep][0],1018,74,12,teal,'right',285);
-  makeButton(1056,52,157,43,'Esc    Return',resume,'tiny');tabs(145);
+  if(s.keep!=null)cap('Worn    /    '+relics[s.keep][0],800,41,12,teal,'right',284);
+  makeButton(1056,52,157,43,'Esc    Return',resume,'tiny');
+  makeButton(820,52,220,43,gamepadActive()?'Relationships':'R    Relationships',people,'tiny');
+  tabs(145);
   const row=(id,y,str,on,col)=>{
    let h=on&&hit(60,y-13,374,28,()=>entry=id);
    if(h||entry===id)rect(60,y-13,367,27,'#e3b7721a');
@@ -33043,7 +33076,15 @@ const Campaign=(()=>{
   if(mode==='realms'&&leaf===1&&code==='KeyT'){riverStudy(0);return true}
   if(mode==='end'&&code==='Enter'){next();return true}
   if(mode==='play'&&code==='KeyB'){openScreen('journal');entry=-2;return true}
-  if(mode==='journal'&&code==='KeyB'){if(entry===-2)resume();else entry=-2;return true}
+  if(mode==='journal'){
+   if(code==='KeyR'||peoplePage&&code==='Escape'){people();return true}
+   if(code==='KeyB'){if(!peoplePage&&entry===-2)resume();else{peoplePage=null;entry=-2}return true}
+   if(peoplePage){
+    if(['ArrowUp','ArrowLeft'].includes(code))peoplePage.step(-1);
+    if(['ArrowDown','ArrowRight'].includes(code))peoplePage.step(1);
+    return code!=='Tab'&&code!=='KeyM'
+   }
+  }
   if(['journal','films','realms'].includes(mode)){
    if(code==='ArrowLeft'||code==='ArrowRight'){look(leaf+(code==='ArrowLeft'?-1:1));return true}
    if(mode==='realms'&&code==='Enter'){start(side[leaf]||builders[leaf](),true);return true}
@@ -33178,6 +33219,11 @@ const {gamepadFrame,gamepadAxes,gamepadActive,gamepadFocused,gamepadOverlay,game
   selection=next
  }
  function browse(dt,move,mask,hit){
+  if(typeof Dialogue!=='undefined'&&Dialogue.active&&!Dialogue.choosing){
+   if(hit(1)||hit(9))key('Escape');else if(hit(0))key('Space');
+   else if(hit(2))key('KeyC');else if(hit(3))key('KeyR');
+   return
+  }
   let d=-1;
   for(let i=0;i<4;i++)if(mask&(1<<(12+i))){d=i;break}
   if(d<0&&move&&Math.max(Math.abs(move[0]),Math.abs(move[1]))>.42){
@@ -33268,6 +33314,7 @@ const {gamepadFrame,gamepadAxes,gamepadActive,gamepadFocused,gamepadOverlay,game
    return
   }
   if(['play','movie','witness','study'].includes(mode))return;
+  if(typeof Dialogue!=='undefined'&&Dialogue.active&&!Dialogue.choosing)return;
   if(mode==='title'&&!tip&&localOK&&typeof navigator!=='undefined'&&navigator.userActivation?.hasBeenActive===false)
    cap('Click once to enable sound',665,688,11,amber,'center');
   startFocus();
@@ -33521,7 +33568,14 @@ function visitMire(n){
  const {p,banner}=G.frame();
  banner.left=0;
  if(i===16){p.x=-3.4;p.z=16.6}
- if(i===15){p.z=13.45}
+ if(i===15){
+  p.z=13.45;
+  if(typeof location!=='undefined'&&location.hash==='#voices'){
+   p.x=-1;p.z=9.57;G.tell('The Lantern Tree','E    Speak with Nessa again.    Tab then R    Relationships',6);
+   for(let j=0;j<14;j++)G.update(1/60);
+   G.press('KeyE',true);G.update(1/60);G.press('KeyE',false)
+  }
+ }
  if(i===21)p.z=13;
  if(i===19)p.z=25;
  if(i===23)G.tell('The Reed Reaper','F   Return waves    ·    L   Scorch the veil    ·    K   Counter',4.9)
@@ -33611,13 +33665,14 @@ function advanceWitness(dt){
   if(old<.44&&w.time>=.44)Sound.fx('break');
   if(old<1.79&&w.time>=1.79)Sound.fx('heal')
  }
- if(w.time>(w.wake?6.1:2.7))finishWitness()
+ if(w.time>(w.wake?6.1:2.7))finishWitness(true)
 }
-function finishWitness(){
+function finishWitness(natural=false){
  const {back}=witness;witness=null;
  if(back==='study')return showStudy();
  setMode(back);
- if(back==='play')G.tell('Two wards hold the gate','Restore water in the west and voices in the east.   M   Map',4.6)
+ if(back==='play')G.tell('Two wards hold the gate','Restore water in the west and voices in the east.   M   Map',4.6);
+ if(natural&&back==='play'&&!G.frame().s.davenStudy)Dialogue.open(arrivalScene(G.frame().s,'father'))
 }
 function drawFather(elapsed,wake){
  const frame=G.frame(),thaw=wake?clip((elapsed+.35)/3.67):-1;
@@ -33695,11 +33750,817 @@ function paintConversation(){
 }
 
 ;
+function bondPages(s,folios,realm,hit,back){
+ const people=[];
+ const z=s.zen||{},home=z.visitors||{},gifts=s.choices||{};
+ const add=(id,name,where,role,met,first,second,states)=>{
+  let b=s.bonds?.[id];
+  if(!met&&!b?.visits&&!b?.last&&!b?.choice&&!Object.keys(b?.moments||{}).length)return;
+  const memory=typeof b?.last==='string'?b.last.slice(0,220).trim().replace(/\s+/g,' '):'';
+  const state=Math.sign(Number.isFinite(b?.trust)?b.trust:0);
+  people.push({id,name,where,role,story:memory||first,aside:second,
+    attitude:states[state+1],ink:state>0?'#9adfd4':state<0?'#ffac83':'#eac688'})
+ };
+ const awake=s.movies?.breath||s.mist?.carry||s.zen?.reply||s.i===83;
+ add('father','Father',0,'The bellfounder',s.i<14||s.movies?.father||awake,
+  awake?'He made the same face he used to make when the kettle boiled over. All that work to bring him back, and I’d forgotten that face.':
+   s.found?'He’s where I left him, in the square. I laid my cheek against his apron. There’s still a little heat in the bronze.':
+    'When I was small he’d let me hold the tongs. I knew he was still taking the weight. I never told him.',
+  z.reply?'I tapped twice. He answered once. We used to do that through the wall when I was afraid of the dark.':
+   awake?'Every time I set my hammer down, I listen for him to pick his up.':
+   s.found?'I know the rhythm of his work. If I can get the wheel and the bells moving, I can try to give it back to him.':
+   'The forge is quiet. I keep turning round to tell him so.',
+  ['Something unsaid','Family','At ease together']);
+ add('oren','Oren',0,'The miller',gifts[3]||s.awakened?.[3],
+  'Oren hid a sack of barley under the axle. A man who knows what hunger sounds like will always put something by.',
+  gifts[3]===1?'We sent the grain to the square. I can smell warm crust all the way across the bridge.':
+   gifts[3]===2?'I asked him to take the night shift for the infirmary. He hired the boy who used to steal his meal.':
+   'After the wheel turns, there’s a little knock from the other side of the mill.',
+  ['Keeps his distance','A neighbour','A place at his table']);
+ add('elin','Elin',0,'The chorister',gifts[8]||s.awakened?.[8],
+  'Elin leaves a breath between each name she sings. She’s waiting for the person in the song to answer.',
+  gifts[8]===1?'She took her song to the square. The third time she paused, a window rang back.':
+   gifts[8]===2?'She stayed with the last travellers. She carries her lamp low, where it lights the stones.':
+   'It takes six swifts to carry one of her notes. I watched them do it.',
+  ['Still listening','A familiar voice','In harmony']);
+ add('nera','Nera',0,'Founders’ Square',s.awakened?.family,
+  'I found them a step apart. One of his hands was still reaching up for hers.',
+  s.awakened?.family?'Her little boy had been running to tell her he could whistle. Now he has to wriggle free of her arms to show her.':
+   'His coat has a blue wheel stitched into it. I wonder who taught her to sew.',
+  ['Holds back','A mother in the square','A friend in Daven']);
+ const m=s.mist,crew=m?.souls&&wakeCount(s)===6;
+ add('nessa','Nessa',1,'The Lantern Tree',m?.heard||m?.ending||home[0],
+  'Her father took thirty-one passengers across the river. When the boat came back empty, Nessa stayed by the tree.',
+  home[0]&&crew?'Nessa has a seat of her own up front now. I think she could find that pier in the dark.':
+   m?.ending?crew?(m.ending===1?'We brought Tovin in first. Nessa was in the water before he could tie up. The others came in two to an oar.':'The last passenger helped a man onto the pier. Nessa knew her father by his hands.'):
+    m.ending===1?'I kept my promise to her. Tovin came home. I can still see the far bank where the passengers waited.':
+    'I used the last light for the passengers. Now Nessa rows the ferry. At night she keeps a lamp lit for Tovin.':
+   crew?'Six lights reached the mirrors. That’s six more hands to help her father row.':
+   m?.oath===1?'She gave me the long wick. When the flame should have gone out, it held.':m?.oath===2?'She gave me the oil her father kept for the journey home.':'I keep listening for the scrape of a boat on the landing.',
+  ['Waiting for proof','A promise','She counts on me']);
+ const d=s.deep,workers=d?.workers&&savedKin(s)===6;
+ add('iri','Iri',2,'The coppersmith',d?.iri||d?.ending||home[1],
+  'For three hundred years the third bell has had no hammer. Iri still knows the exact minute her shift should end.',
+  home[1]&&workers?'Pell has made the first minute of every hour a holiday. Iri brought me the little whistle that sounds it.':
+   d?.ending?workers?(d.ending===1?'I put my hammer in Iri’s hand. She missed once. The second swing set the whole shift free.':'When the Regent and I rang the bell, he asked Iri if she knew a good place to sit.'):
+    d.ending===1?'I left the plate in the furnace. She took my hand and promised we’d find a way to give it back.':
+    'I took the plate. She stayed at the lever. For one minute every hour, Iri lets the city go dark.':
+   workers?'Six workers are ready to help her take the strain.':d?.oil===2?'She wound a warm spring into my brake. I feel it every time a cut closes.':
+    'Iri thinks six workers still know the way out. I’ll listen for the sound of their hearts.',
+  ['On her guard','Workmates','She trusts my hands']);
+ const k=s.sand,song=k?.records&&sunRecords(s)===3;
+ add('kaia','Kaia',3,'The last pilot',k?.oath||k?.ending||home[2],
+  'When the sea turned to glass, her sister was still out on it. Kaia listens at the shore for a voice in the wind.',
+  home[2]&&song?'Two short taps on my shoulder and one long. Sera wanted me to have the last knot.':
+   k?.ending?song?(k.ending===1?'I handed her the hammer. She and Sera kept talking in taps until the first stars came out.':'Sera’s last words were about the shoes her sister left on the steps. Kaia was laughing when she untied the knot.'):
+    k.ending===1?'I sent the voices out on the wind. Somewhere in the chorus, a whistle answered Kaia.':
+    'I kept the voices in the bronze. Some nights I hear a cup knocking against a saucer.':
+   song?'All three winds have answered. I can make out Sera’s words now.':
+    k?.oath?'She tied her scarf to my '+(k.oath===1?'boots':'hammer')+'. Three winds carried Sera’s voice to shore. I’ll listen to each one.':
+    'On those flats you can feel a wave coming before you hear it.',
+  ['A little wary','Fellow travellers','She lets me steer']);
+ const v=s.ice,calves=v?.calves&&iceYoung(s)===3;
+ add('vey','Vey',4,'The keeper',v?.pact||v?.ending||home[3],
+  v?.ending?'Vey used to listen to her brother tap on the bell. Once for good night. Twice when he couldn’t sleep.':'Vey remembers when her brother kept the lamps lit for the whales. I can see why she wants them shining again.',
+  home[3]&&calves?'She put a cup to my ear in Daven. Three calls tumbled out. The calves followed the river south.':
+   v?.ending?calves?(v.ending===1?'Vey set out a second cup for Edrin. Before long they were arguing over whose turn it was to light the fire.':'Edrin showed the herd the way. Vey put out the lantern and slept through the night.'):
+    v.ending===1?'Vey took her brother’s hand on the stair. The herd left a strip of sky clear for the calves.':
+    'Edrin went north with the whales. When two taps sounded overhead, Vey answered on the lamp glass.':
+   calves?'Three calves made it home. I can tell their calls apart now.':
+   'The youngest whales need a steady light. I have to stay close enough for them to see me.',
+  ['Keeps her counsel','A shared watch','She speaks freely']);
+ const c=s.bone,letter=c?.letters&&boneLetters(s)===3;
+ add('corvin','Corvin',5,'The ferryman',c?.gift||c?.ending||home[4],
+  'He can tell which bank you came from by the side of the coin your thumb has worn smooth.',
+  home[4]&&letter?'Corvin showed me a drawing. The King drew the boat. Enna added the oars. They had to count the seats three times.':
+   c?.ending?letter?(c.ending===1?'Enna paid her fare. I spent mine on her father. Halfway across, he lost his crown. Neither of them looked back.':'Enna went on alone. Her father took off his crown and asked Corvin if he could use another pair of hands.'):
+    c.ending===1?'I paid for the girl. Her father stood in the shallows long after the boat had gone.':
+    'I paid for the King. His daughter asked me to wait with her, so I did.':
+   letter?'I have all three scraps of the letter. Enna wants to pay for her own passage.':c?.gift?'He says the girl left a letter on the roads. I’ll have to look for it from the other side.':'His boat lies so still in the water I can’t tell where its reflection begins.',
+  ['His guard is up','A shared crossing','A seat beside him']);
+ add('lucian','Lucian',6,'The High Warden',z.verdict||s.movies?.trial,
+  'When the war ended, he promised no one would ever suffer again. I wonder how long he’d been awake when he said it.',
+  z.verdict===1?'I gave him my hand. He held it a long time after the bronze came free.':
+   z.verdict===2?'He pulled the shard free himself. When he set it in my hands, I heard him draw breath.':
+   s.movies?.trial?'He asked what I would give them. I told him. Every breath he stole.':'Every road I’ve taken leads back to the promise he made.',
+  ['Still opposed','An uneasy silence','A moment of trust']);
+ let selected=people.findIndex(p=>p.id===s.lastBond);
+ if(selected<0)selected=Math.max(0,people.length-1);
+ function step(delta){if(people.length)selected=(selected+people.length+delta)%people.length}
+ function draw(){
+  const p=people[selected],pad=gamepadActive();
+  rect(0,0,1280,720,'#070e14');
+  if(p){
+   const im=artwork[folios[p.where]];
+   C.drawImage(im,373,0,907,380);
+   rect(373,0,907,380,fade(373,0,1280,0,'#070e14','#070e1418','#070e1400'));
+   rect(373,0,907,380,fade(0,0,0,380,'#070e14cd','#070e1408','#070e1416','#070e14c0','#070e14'));
+  }
+  cap('The founder’s journal',67,53,13,amber);
+  txt('Relationships',64,99,43);
+  makeButton(1022,39,187,44,'Esc    Journal',back,'tiny');
+  if(p){
+   for(let i=0;i<people.length;i++){
+    const u=people[i],y=167+49*i,current=i===selected;
+    const h=hit(58,y-23,310,46,()=>selected=i);
+    if(current||h)rect(58,y-23,310,46,fade(58,0,368,0,current?'#c48a3d37':'#c48a3d1f','#c48a3d00'));
+    if(current)line(58,y-21,58,y+21,amber,2);
+    bondMark(u.id,89,y,14,current?amber:h?parchment:'#8b8270');
+    txt(u.name,122,y,current?25:22,current?parchment:h?amber:fog);
+   }
+   line(397,314,397,625,fade(0,314,0,625,'#c0985800','#c0985888','#c0985822'));
+   cap(realm[p.where],452,302,14,amber);
+   txt(p.name,449,354,53,parchment);
+   cap(p.role,453,399,13,fog);
+   cap(p.attitude,1198,399,13,p.ink,'right');
+   line(451,421,1200,421,'#665032');gem(1198,421,4,amber);
+   const storyY=461;
+   C.save();C.beginPath();C.rect(447,439,763,203);C.clip();
+   const y=lines(p.story,452,storyY,736,22,30,parchment);
+   lines(p.aside,452,y+16,736,19,26,'#bdd0d3');
+   C.restore();
+  }else{
+   stamp(796,277,54,amber);
+   txt('A page for the people I meet',796,395,32,parchment,'center');
+   txt('I’ll write down what we say to one another as I go.',796,453,21,fog,'center')
+  }
+  line(65,654,1213,654,'#5a4d39');
+  cap(pad?'LB / RB    Change person       /       B    Journal':
+   (p&&people.length>1?'↑  ↓    Change person       /       ':'')+'R    Journal       /       Tab    Close',65,683,12,fog);
+  if(p)cap((selected+1)+'   /   '+people.length,1208,683,12,amber,'right')
+ }
+ return {step,draw}
+}
+
+function bondMark(id,x,y,r,ink){
+ C.save();C.translate(x,y);C.scale(r/14,r/14);
+ C.lineJoin=C.lineCap='round';
+ const path=(...points)=>{
+  C.beginPath();C.moveTo(points[0],points[1]);
+  for(let i=2;i<points.length;i+=2)C.lineTo(points[i],points[i+1]);
+  C.strokeStyle=ink;C.lineWidth=1.5;C.stroke()
+ };
+ switch(id){
+  case 'father':
+   C.rotate(.6);path(-10,-10,10,-10,10,-3,-10,-3,-10,-10);path(-2,-3,-1,13,1,13,2,-3);path(5,-9,5,-4);break;
+  case 'oren':
+   for(let i=0;i<6;i++){C.rotate(TAU/6);path(0,2,0,11,6,10)}
+   circle(0,0,12,'',ink,1.5);circle(0,0,2,ink);break;
+  case 'elin':
+   path(-12,-7,0,-2,12,-7,6,0,0,2,-6,0,-12,-7);path(-4,8,0,2,4,8);break;
+  case 'nera':
+   for(let i of [-1,1])circle(i*5,-2,6,'',ink,1.5);
+   path(-7,7,0,11,7,7);break;
+  case 'nessa':
+   path(-9,3,-7,-7,7,-7,9,3,-9,3);path(-4,-7,-2,-11,2,-11,4,-7);gem(0,-2,3,ink);
+   for(let i of [7,11])path(-10,i,-5,i-1,0,i,5,i-1,10,i);break;
+  case 'iri':
+   circle(0,0,9,'',ink,1.5);circle(0,0,4,'',ink,1.5);
+   for(let i=0;i<8;i++){C.rotate(TAU/8);path(-1,9,-1,12,1,12,1,9)}break;
+  case 'kaia':
+   path(-10,5,1,-11,1,4,-10,5);path(5,-7,10,2,5,3,5,-7);path(-11,8,11,6,5,11,-6,11,-11,8);break;
+  case 'vey':
+   path(-10,6,-7,2,-6,-5,-2,-9,2,-9,6,-5,7,2,10,6,-10,6);path(0,-9,0,-12);circle(0,10,2,ink);break;
+  case 'corvin':
+   circle(0,0,11,'',ink,1.4);circle(0,0,8,'',ink);gem(0,0,4,'',ink);break;
+  case 'lucian':
+   C.beginPath();C.arc(0,0,9,0,TAU);C.arc(3,-1,7,0,TAU);C.fillStyle=ink;C.fill('evenodd');
+   for(let i=0;i<12;i++){C.rotate(TAU/12);path(0,11,0,13)}break
+ }
+ C.restore()
+}
+
+;
+function voiceStage(d,v){
+ if(typeof renderer!=='function'||!v?.W||!v.p)return false;
+ const {W,s}=v,t=max(0,d.elapsed||0),line=max(0,d.lineTime||0),n=+d.turn||0;
+ const names={nessa:'child',iri:'iri',kaia:'sailor',vey:'keeper',corvin:'boatman',lucian:'mercy',father:W.i===83?'homecoming':'father',nera:'family'};
+ const guests=['nessa','iri','kaia','vey','corvin'];
+ const key=d.partner&&d.partner!=='maren'?d.partner:d.who;
+ const folk=key==='oren'||key==='elin',tower=key==='lucian',low=key==='nera';
+ const valid=pt=>pt&&Number.isFinite(pt.x)&&Number.isFinite(pt.z);
+ const stone=d.intro&&key==='father'&&W.i===1,plate=key==='nessa'&&W.i===23;
+ const at=stone||plate?W.items.find(o=>o.type===(stone?'father':'plate')):
+  d.intro?null:valid(d.subject)?d.subject:W.items.find(o=>
+  o.type==='visitor'?guests[o.n]===key:folk?o.g===(key==='oren'?3:8)&&
+  (o.id==='echo-soul'||o.type==='aftermath'||o.type==='gift'):o.type===names[key]);
+ const mark={oren:[1.65,.233],elin:[1.56,.151],nera:[1.013,.323],father:[1.666,.19],
+  nessa:[1.275,.121],iri:[1.587,.16],kaia:[1.582,.137],vey:[1.59,.246],corvin:[1.63,.33],lucian:[3.614,.951]};
+ const remote=!mark[key]||!valid(at)||at.remnant&&((at.remnant===1)!==(W.i===1));
+ const [h,zf]=remote?[1.6,0]:plate?[1.6,0]:mark[key],target={x:remote?v.p.x:at.x,z:remote?v.p.z:at.z,kind:key};
+ const gap=remote?0:tower?2.9:plate?2.13:low?1.53:1.35;
+ const x=target.x,z=target.z,hero=d.who==='maren'||remote,alone=d.intro&&remote;
+ const p={...v.p,x,z:z+gap,yaw:0,travelYaw:0,run:0,moveBlend:0,turnSpeed:0,
+  reaction:null,poseProbe:null,coinTurn:0,scan:0,flame:0,stop:0,look:0,pulse:0,soar:null,roll:0,guard:0,guardBlend:0,attack:0,portrait:true,
+  forgeTouch:0,braidTurn:0,skating:false,sailing:false,hurt:0,touch:0,stun:0,lod:0,
+  hasWard:!!s.mist?.lamp&&W.mire,hasBrake:!!s.deep?.brake&&W.delve,hasScarf:!!(W.waste||W.rime||W.bone||W.zenith)};
+ const time=(v.time||0)+t,set=W.rime||W.i<14?{...W}:W.delve?{...W,gearTime:(W.gearTime??v.time??0)+t}:W;
+ const stage={...v,W:set,p,time,focus:remote?null:at,conversation:true,offer:t,foes:[],gone:[],fx:[],shots:[]};
+ const quiet={...G,pick:()=>false,target:()=>false};
+ const ease=u=>{u=clip(u);return u*u*(3-2*u)},move=settings.shake!==false;
+ const enter=move?1-Math.exp(-.86*line):.66;
+ const two=!remote&&(d.choosing||stone&&n===0||plate&&!hero),establish=alone&&n===0;
+ let eye,aim,decentre=0,lens;
+ if(establish){
+  eye=[x+1.03-.27*enter,1.86+.26*enter,z+2.61-.7*enter];
+  aim=[x-.87,1.9,z-3.18];
+ }else if(two){
+  const width=tower?4.31:plate?2.67:low?1.79:1.56;
+  eye=[x+width+.17*(1-enter),tower?2.38:1.48,z+gap*.65];
+  aim=[x,(1.61+h)*.5-width*(tower?.03:plate?.052:.117),z+gap*.51];
+  lens=width+.02
+ }else{
+  const scale=hero?1:tower?2.68:(key==='iri'||key==='corvin')?1.18:1;
+  const reverse=hero?-1:1;
+  const range=scale*((alone?(d.who==='maren'?.82:.641):low&&!hero?.86:n>1?.655:.715)+.117*(1-enter));
+  const ang=(hero?.364:.29)+.093*enter+(n%3===1?.159:0);
+  const y=hero?1.599:h,f=hero?p.z-.182:z+zf,high=remote?.015:clip(((hero?h:1.61)-y)*.31,-.51,.11);
+  eye=[x+sin(ang)*range,y+high+range*(.042-.034*enter),f+reverse*cos(ang)*range];
+  aim=[x,y-range*.146,f];
+  lens=hypot(range,high)+.022;
+  decentre=-reverse*(remote||low?.107:.192)
+ }
+ const dx=aim[0]-eye[0],dz=aim[2]-eye[2];
+ const yaw=atan2(dx,-dz)+decentre,tilt=atan2(eye[1]-aim[1],hypot(dx,dz));
+ const u=sin(yaw),c=cos(yaw),q=cos(tilt),r=sin(tilt);
+ const cam={eye,yaw,tilt,thaw:stone?-1:1,mat:[c,u*r,u*q,0,q,-r,u,-c*r,-c*q],lens};
+ const [sources,air]=lighting(quiet,stage);
+ const lamps=[];
+ function light(y,f,k,sign){
+  const intensity=W.i===83&&key!=='father'?.49:W.waste?.25:W.delve?.61:W.bone?.59:folk?.53:!W.i?2.44:1;
+  const glint=tower&&sign===1?.43:key==='father'&&!remote&&sign===1?.28:.135;
+  lamps.push([x+.62*k,y+.27*k,f+.58*k*sign,.62*k*intensity],
+    [x-.58*k,y+.46*k,f-.34*k*sign,(W.waste?-.78:-1.13)*k],
+    [x-.16*k,y-.05*k,f+.47*k*sign,glint*k*intensity])
+ }
+ light(1.598,p.z-.16,1,-1);
+ if(!remote)light(h,z+zf,tower?1.68:1,1);
+ lamps.push(...sources.filter(o=>hypot(o[0]-x,o[2]-z)>2.27));
+ const mood=d.mood==='warm'?1:d.mood==='wary'?-1:0;
+ function pose(id){
+  const speaks=id===d.who&&!d.choosing,seed=id==='maren'?0:2.63;
+  const beat=sin(2.64*time+seed),phrase=ease(line/.34)*(1-ease((line-1.05)/.72));
+  const listen=ease((line-.28)/.39)*(1-ease((line-.68)/.52));
+  const voice=speaks?clip(d.mouth||0):0,form=voice*(.5+.5*cos(12.43*line+sin(6.2*line)));
+  const gaze=(speaks?.12*phrase:.04*listen)*(n%2?1:-1);
+  const incline=id==='maren'?clip((1.602-h)*.51,-.46,.33):id==='nessa'?0:id==='lucian'?.043:clip((h-1.602)*.58,-.47,.12);
+  return {open:voice,round:form,smile:mood*.0037,look:gaze+.014*beat,
+   pitch:incline+.026*beat+(speaks?.049*phrase*sin(5.32*line)-.033*voice:.085*listen),
+   tilt:.026*sin(time*1.173+seed)+(speaks?-.039*phrase:.045*listen),
+   lean:(speaks?.033*phrase:.022*listen)+mood*.019,
+   gesture:speaks?phrase*(.73+.21*beat):.13*listen,
+   brow:(speaks?.0038*phrase:.0021*listen)+mood*.0015,glance:.0011*sin(time*2.3+seed)-.002*phrase}
+ }
+ p.speech=pose('maren');
+ p.lod=hero||two?0:1;
+ const speech=pose(key),npc={...target,yaw:PI,lod:hero&&!two?1:0,speech};
+ renderer(W,cam,lamps,remote?[p]:[p,target],air,time,tri=>{
+  if(set!==W)for(const k in W)if(!(k in set))set[k]=W[k];
+  if(W.zenith)zenMotion(quiet,stage,tri);
+  else if(W.bone)boneMotion(quiet,stage,tri);
+  else if(W.rime)iceMotion(quiet,stage,tri);
+  else if(W.waste)duneMotion(quiet,stage,tri);
+  else if(W.delve)brassMotion(set,stage,tri);
+  else if(W.mire)marshMotion(W,stage,tri);
+  else if(!W.i)entities(quiet,stage,tri);
+  else if(W.obst)davenAir(stage,tri);
+  cast(tri,'maren',p.x,0,p.z,p.yaw,time,p);
+  if(p.hasScarf)sandScarf(tri,p,time,stage);
+  if(p.hasWard)bogLantern(tri,p,time,stage);
+  if(p.hasBrake)brassBrace(tri,p,time,stage);
+  if(remote)return;
+  if(plate)mireObjects(quiet,stage,tri);
+  else if(stone)cast((a,b,c,k)=>tri(a,b,c,k,-35,3),'father',x,0,z,PI,0,{stone:true,lod:npc.lod});
+  else if(folk||low){
+   davenPerson(tri,low?'mother':key,x,z,0,{speech,t:time,alive:1,act:1,lod:npc.lod});
+   if(low)davenPerson(tri,'child',x+.397,z+.136,PI*.5,{t:time,alive:1,act:1,lod:npc.lod});
+  }else if(key==='father')cast(tri,'father',x,0,z,PI,time,{...npc,founderPortrait:!npc.lod,thaw:1});
+  else if(key==='nessa')nessaAt(tri,x,z,time,p,s,speech);
+  else if(key==='iri')brassCast(tri,{...npc,kind:'mason'},time,stage);
+  else if(key==='kaia')sandCast(tri,{...npc,kind:'sailor'},time,stage);
+  else if(key==='vey')iceActor(tri,{...npc,kind:'keeper',signal:.28+speech.gesture*.53},time,stage);
+  else if(key==='corvin')boneActor(tri,{...npc,kind:'ferryman'},time,stage);
+  else if(tower)zenActor(tri,{...npc,kneel:1,spread:.12,phase:4},time)
+ });
+ return true
+}
+
+;
+const spokenLines={
+"father.nail":["Save that one for me.",0.35,1.53,"0169aaaabdbdecabdddb87acdca7569abaa87664200000"],
+"father.why":["Holds the door better. Crooked nails fight back.",2.23,4.23,"00111100029d92000011112210147adcccbb979ca88adddcca99aa97778620000000000000016aceea8cd99ceeeddcba9a9635bdb963127bcba875113320000"],
+"father.twice":["Two taps when you get in. So I know it's you.",6.81,3.09,"04bb87789ccbb9878bdd944543453377776777531100000000000000028dfecbbca7559a88766adc9766543210000"],
+"father.breath":["Been trying to tell you something. Your hammer's ringing flat.",10.25,3.78,"0013344548ca99bbbbdcddcb858a9bcbcdcbaa9aa75568730000000000000000014bdcbbabdeddddcdba9acdeedca877777abbba8632310000"],
+"father.stay":["I heard every word, love. Even the ones you took back.",14.38,3.9,"0028deda9aceedb74248bca999bccbaabcba8653333577653442000000000000000000017dfeddeeddccccdddcb86877779741169997531221000"],
+"father.door":["Still got that nail. East gate. Third plank up.",18.63,3.87,"0000037898537bbbbabddcb87bddb978abbbbbbbbba62000000000000029efeb757cdc973100000000000247dffdb7347bedca8bcba7300000000"],
+"maren.bent":["It bent again.",22.85,1.25,"01576202aeec856cb749bcdcbb866664310000"],
+"maren.straight":["I've got a dozen straight ones.",24.45,2.5,"01233459ec79b952543bdaccba864337ceed889a98887776446acca9658a987655654431000"],
+"maren.answer":["And one from you. So I know you're there.",27.3,2.89,"0147756bddddb8557888cdddcba975432100000000000000026ab99ceffdccdeedbabca437aaaa976420000"],
+"maren.still":["Dad? If you can hear me... I haven't forgotten.",30.54,3.9,"157bdeddca64321000000000000000134678a9557bddb878dfedccbaa95321000000000000000147cdcbbccdb79ca44676879bcb847cc94100000"],
+"maren.flat":["You've been stone for days. That's what you want to tell me?",34.79,4.95,"038866544332101474100000000000003689bdb85257bcecaaaa746accddc74479610268877889877666786310000000000000028bdfffd99a8cda8accdeedb8ba77cdcbbbcccb7300000"],
+"maren.nailhome":["I thought you'd thrown it away.",40.09,1.94,"003589988999bdd957bdb3037aa9cffdbbaba877acca987655432100000"],
+"maren.bread":["How long since you ate, Oren?",42.38,2.03,"00268acb89baabbb888befea9acca89bbabdcb765558bbbaabbbba8520000"],
+"maren.share":["You take the first loaf. Then feed the square.",44.76,3.17,"16adffc99cec8439a6349ddca886579865422221000000000169ceedccca620001238bba76aca9835bdca87654200000"],
+"maren.night":["I'll tell the infirmary. Mind you eat, too.",48.28,3.09,"17deda78bdeec9acdddb6239baa9998766542110000000000017bdeddccbacdb527aba96256324679a98654210000"],
+"maren.early":["Did you ever catch that little thief?",51.72,2.37,"013238dda86beabb9cbbcba968ca73443adc856645ab98adc9aa62016988998200000000"],
+"maren.gate":["How far can you carry a note?",54.44,2.1,"00369bec877777aefeda62578cded94789bdddcccccbaaba986321014531000"],
+"maren.sing":["Sing in the square. Give them a way to find each other.",56.89,3.72,"01379a98cedccca9aa99bb8668abbba9865321000000000000000145896557ceeeeeeeddcb9787644449bcccb99863698896368974200000"],
+"maren.light":["Keep a light here. I'll take the first watch with you.",60.96,2.96,"0149ec69dddedca86445898655410000000000029deda8adc73299337cdca87559a9524436741367654320000"],
+"maren.heard":["There's someone answering you.",64.27,1.81,"01689a9cefecba768bb95548aa9648dd97798633567766533200000"],
+"maren.whistle":["I heard it. Just at the end.",66.43,2.43,"0037aaaaabbdedcaaa97457532100000000000002aeccbddabb62589cedca853224520000"],
+"maren.river":["Who's calling me?",69.21,1.66,"000123445adda8557731157779cdddefedcba8877642100000"],
+"maren.child":["What's that you've got there?",71.22,1.53,"00148ba8aa879dda53add954addb6248cedcba74210000"],
+"maren.oar":["I'll find your father. I promise.",73.1,2.91,"146acdca644335beffffebcdc95348aa9973587764210000000000000000148721467acbba86457876300000"],
+"maren.honest":["I can't promise he'll come back. I can promise I'll look.",76.36,4.34,"02598358aaadedb6115667bddddcb988866ab73467abba9aa987631222100000000000000000028ca4579bceffffd8679bbbbba8887537bcbbaaa97511343200000"],
+"maren.wait":["Did you wait here all night?",81.05,1.67,"27777bdcacb878bcca9999beeddddddcbcccbb9742267410000"],
+"maren.tovin":["Bring him in. His daughter's waited long enough.",83.07,3.25,"01358ceecdeeddcbbaa866543210000000000028cb97426ceedc9acb9899bcb967aa88abbcdedbacbba986421221000000"],
+"maren.fares":["Take the passengers first.",86.67,1.59,"17aa97335754bfecbdec87ab989bc8667887668997531000"],
+"maren.sorry":["I should've come back and told you myself.",88.61,2.56,"0124689adffdaacdb8759aa9cdcbcedb73579bba987aba79abcddcb9bddb9aab9644455421000"],
+"maren.room":["Is there room for one more?",91.52,1.7,"01568bb679aaa988befecb9667accbdedbabcccb98544310000"],
+"maren.clock":["How long have you been down here?",93.57,1.9,"00257acca999abccccca9abb98ceeed99bbaabccdbaaaa87655310000"],
+"maren.spring":["Give me time. I'll get those doors open.",95.82,2.68,"1489bdcaadeed978bcbaa99865531000000016bddda8bc944adca855accb976899731465443200000"],
+"maren.mend":["My hands are shaking. Can you fix that?",98.85,3.13,"017baa999aaabdddeedaaba9abb9899862478abaa874100000000000013469cefffd96545aa458858a988754310000"],
+"maren.minute":["What did you do with your minute?",102.33,1.92,"02799bb735ac657cfd8778bcdcbbcb646addddddccbba7432135310000"],
+"maren.lever":["Take my plate. Nobody stays down here.",104.6,2.67,"038bdd947cdc8348bca8534663100000026bdeeeeec8bcaa986548cca853599878778765542100000"],
+"maren.lift":["I'm taking the bronze. I'll find a way back for you.",107.62,3.71,"016899a6227abddb768bbcddda867bddccba987777765421000000000000018dda7447ceddeedcbdddb87aba843433788888765432000000"],
+"maren.iri":["Your shift. Your bell. You ring it.",111.68,3.32,"158beedca9aa99bb963222122000000000000169ceeec965adccb9876543100000000000028bddcbbceecbb9742135310000"],
+"maren.regent":["We'll ring it together. Even him.",115.35,2.41,"038ceedcabddddc8348b98bcb96676542000000000000017cedbacdddcccbaa9986410000"],
+"maren.sea":["Where's the water?",118.11,1.48,"01345789bdedb8865cfeccccca733688ab88875200000"],
+"maren.knot":["What's the loose knot for?",119.94,1.73,"0379bb8455327bddedddb8777adedb9732222268766654200000"],
+"maren.boots":["Tie it round my boots. I'll listen for her.",122.02,2.79,"037adfffeda8beeedddeddca759ba96413677532100000000039cdddddda9889a8325887777666410000"],
+"maren.hammer":["The hammer. She'll feel it through the glass.",125.16,2.93,"138cedcbbcdeeddcb9876420000000000038bbdeb754335addefecb722467aba9a669bbbba87655788631000"],
+"maren.wind":["What if she can't hear us?",128.44,1.72,"00258ba9998beeb747ababca446778beebaa9876568987531000"],
+"maren.call":["Go on. She's listening.",130.51,2.14,"279ceedeedcbbba743432000000000027cdbccccaaaa9abb967a9653223210000"],
+"maren.listen":["Wait. She's trying to say something.",133.0,2.49,"017dfeb8412884100000000000015acaacb9ccbcb84489bddcbb989cca85212577631000000"],
+"maren.free":["Open the door. Let the wind carry them.",135.84,3.12,"16ced948defffd97adcbba987531000000000000016acb7216bca989cccccba98754213469a9988752576654210000"],
+"maren.keep":["Keep them in the bronze. Just until we find a way.",139.31,3.38,"0258ced734adeeedddc978acba9876545665311000000000001689bdca99769ded98accabdc8459bbbbaaa9999876531000000"],
+"maren.ice":["Those are my footprints.",143.04,1.82,"0379ceeedda89deddeedcbabb963349941023687655445665310000"],
+"maren.cups":["You put out two cups.",145.21,1.69,"0036787425bccddeda6202bec866329a9a96410169997410000"],
+"maren.heart":["Bind it here, over my heart.",147.25,2.3,"149adeeeeebb9655559bba977642000000000015acb9abccbbba86798653113310000"],
+"maren.hand":["My wrist. Quickly, before I change my mind.",149.9,3.6,"029cccdca988acddca9998645531000000000016add837bdda987310000000014bb657ceeeed979acdcc99acbaaaba98766653210000"],
+"maren.lost":["How do I know when I've found them?",153.85,1.93,"01379bcddbbccdeeeeedddddcbcddccb843238aabccc98876655410000"],
+"maren.bring":["Come home, Edrin. She's kept the fire going.",156.13,3.23,"15679beffdb99dffdca98855aca68869ba975310000000000000379abcb78aca314aa766acddddcb77aba998876410000"],
+"maren.north":["Go north with them. Show them the way.",159.71,2.67,"0279cddbacedca876656743359b96311110000000000000149decbcca9cdddeedcbbb986532100000"],
+"maren.fare":["One for the crossing.",162.73,1.37,"148ceeedddb54abbb6789ba9766688765531000000"],
+"maren.name":["Who was first in line?",164.45,1.62,"002469decabbbdda768cdcaacbaacddeeddcba86433310000"],
+"maren.mercy":["Teach me to turn aside. I've done enough harm.",166.42,3.44,"1489befc999aded88a87889cddccb99989aaaa98743321000000000000148ba753116abbdddeeedddda654345899987774200000"],
+"maren.wrath":["I want him to feel what he's done.",170.21,2.4,"16dfedcbbdeecb878bcca77a83100018decccb97667975555787653116bb975431100000"],
+"maren.girl":["What does the girl want?",172.96,1.66,"00126bdc74abbcdc88843aaabcdca86579aa96322676310000"],
+"maren.both":["Here. My fare for her father.",174.97,2.55,"0014bddba87665310000000000018deedc95336cedddca5238aaabb8412799875345544200000"],
+"maren.alone":["Let her go on her own.",177.87,1.55,"14adeda89bdc87bddddddccccbbbbaa9987554431000000"],
+"maren.young":["Give the coin to the girl.",179.77,1.62,"148adfda88bb7679ceddcccb98abab946bcba976544210000"],
+"maren.king":["Take the King. I'll stay with her.",181.74,2.35,"28bcdc9768a78aaaddca7542210000000000000017dfedddbcddcbaba7789aa97420000"],
+"maren.hour":["Did she ask you to stop the world?",184.44,2.05,"166549efeb8bddca9abb689aa6976acdb898741236abaacdcb987311310000"],
+"maren.help":["Give me your hand. We'll do it together.",186.84,2.75,"013679877ceededdb999bdcba742243210000000000000028dfc69cdccb72299567bdc76aca74310000"],
+"maren.release":["You can do this. I'll stay right here.",189.94,3.05,"0135686479ceecaabcbb9668987679aa8631000000000000000159ccbbbba9ceeedbaceedb977779cca986420000"],
+"maren.now":["Now. Breathe.",193.34,2.24,"001233444bfffedba98776532100000122111111000027ceedca8865456642100000"],
+"maren.home":["You made it.",195.93,1.31,"00138aceeddddddc99accbddcba8535653200000"],
+"maren.what":["What happened after I left?",197.59,1.94,"01313addb9899aacb625bffedddc966889bdeeedccccb97333323200000"],
+"maren.another":["Tell me the rest.",199.88,1.25,"0258acddddeedbacbbbcb97643455422200000"],
+"maren.apart":["I know. That's why I came.",201.48,2.24,"0259dddeeedba86533211000000000000026a959a67ceedcb83568aa998874110000"],
+"oren.sack":["I hid barley under the axle. Enough for the square or a night at the mill.",204.07,4.52,"15bccbceda8753aeeeedba98877888777689bbbb945654421000000000000000028deeec6448aaba888649cddcbbaa87544457889999aa9acddcaa724addccca64200000"],
+"oren.yesterday":["Yesterday, I think. What day is it?",208.94,3.29,"02456679bddcccb9bcbaaaa9986554333356667642239cba865432110000000000001369aadd512beeefeb88acb62110000"],
+"oren.bread":["You'll have to tell my wife I ate before the children.",212.58,3.61,"0144445ba301342000001000000016ceddedc626a868cedccdccbbceedc942269ba7218ddb7312675349ba8775688bb97544321110000"],
+"oren.night":["Fine. But you're having the heel.",216.54,2.68,"0012249ccb998533322221100000000025addb512479bdeeeedbabddb789989ab98bcb85311100000"],
+"oren.caught":["Hired him. He's been knocking since five, asking if he can start early.",219.57,4.88,"00000001235bcbcdeeeda8538855542100000000000029ec989ccaaabccdd936acb8669ba8753213aedccba86421000000148acb9767abaa859a659a98755beec979bbaa99754210000"],
+"oren.flour":["You should see him now. Flour up to his ears.",224.8,3.6,"001139ddddedbabdc988989bddddcaaabbcccba7642000000024555558bdddeeeddddedb51137bbaba754312589aceedb85322210000"],
+"elin.song":["Six voices in my choir. I keep starting on the wrong beat.",228.75,4.26,"0148ccc97549db6245667acb87aba9987775116545689887665443321000000000000147424688836bddca999aabdffffedcaaddcdee9216abcca73027841000"],
+"elin.far":["To the square. Or I can stay and light the road for the stragglers.",233.36,4.59,"028ddaacaa9449deeddca87643100000000000017ceedb96531000244799842689988649efeddca999aabbbbaacedb627bbadeddc855887988659bb9744887654345410000"],
+"elin.names":["I'll leave a space after each name.",238.3,2.35,"00017bcccbacb968cdefe94adca8769cdb636cc8638a8448a749dcbaba9754211000000"],
+"elin.road":["Good. Hold it low. There's a man coming up on crutches.",241.0,4.04,"02889decb964321000000000025adda89a757abba987642100000000000018ceeccdffedcbaa97347acdcbaa97359bba63468973356765323576410000"],
+"elin.third":["The third window. That's my little sister.",245.39,3.35,"0023455669ba8646bddccab98bdeebbbba865310134432211000001114beda8cdbbdca9bc9889bddd979cdb8aba8753200000"],
+"elin.steps":["Listen. Two steps and a tap. He's nearly here.",249.09,4.11,"00269bdeec8653100000000000000000029cacdcbdec58bb85138cc9315bdcba6389aa9753201210000000000136adecbdeeddb9bc96569a876543210000"],
+"nera.boy":["He ran all this way to show me he could whistle.",253.55,3.68,"00134566666788adedddc93002bcbccca7adccca648decbba8620023322211128acdcccbccdccdb878ba458b96459ccddc8875432100000"],
+"nera.again":["Oh, now he's going to do it all day.",257.58,3.72,"0157877779ca6432226bd856bc51154100135665543310039cdeeddbadedb9abccccbab958bbcdc9300158abbbbca889ccccccbbb9520000"],
+"nessa.warn":["If you hear him call, don't answer.",261.65,2.65,"169999ba998abbcddbbddba869ddcccccca865310000000013bdca852259aa856adc988654210000"],
+"nessa.reeds":["That's the reeds. They borrow somebody you miss.",264.65,3.79,"0259ccbba8646acdc88bb9414cecbbddddeffdcabbcb96543110000000016bdc854bccccdedaabbbcddccbcccccddddcbbbcb99aaa98631000"],
+"nessa.coin":["Dad's last fare. He took thirty-one people across. Only the boat came back.",268.79,5.84,"0368ceffeda7777adddcba88765448a9778877741000000000000014abaada65532227cedc9abba889cdddcbb9669a835aaa965579aa87657887520000000000000149cdedca9bb96beec732458aaba98888631332100000"],
+"nessa.wick":["Take the long wick, then. He'll see you coming.",274.98,2.74,"137bd9303adba9adeffdcccccca844325887666664100000027cec9779bbca7569cbaab865665320000"],
+"nessa.oil":["Have the oil. It heals things. You won't have to lie to me.",278.07,4.32,"0137acefeb999cda8adeedcbba97642111000000000169a99aba9accaacec88aaa879857aba8521100000000136bdedb89bbca9aaabbbcddcb9aaaa99753100000"],
+"nessa.promise":["You promised. Say it again.",282.74,2.43,"015897301356668999aabcdddb9888874563100000014799adedddcdc9dedcb9887631000"],
+"nessa.look":["You said you'd look. That's more than the others did.",285.52,3.4,"002478adffdcdc977acb76889bba852128743211000000000001379867bcb9beeddc97acdeeeddca8abbabb89aaa9755310000"],
+"nessa.six":["Six blue lights. If you get them to the mirrors, Dad won't have to row alone.",289.27,4.69,"02699adda358963349bddccbbdb9753126887642000000002ab9acb9beea33bcca9babdddddedddcccc988741002129ccdecacdcabbbcb768abbbdddddcbbcca9887777631000"],
+"nessa.boat":["One boat. Dad on one bank. Everyone else on the other.",294.31,4.13,"001689abcccb9aa8765575322100000011121148ceccdddddcbccdccbaabbbba96764200010110002bfd9addcdedeebaaa99abbcbbbbba86777764210000"],
+"nessa.two":["Six hands on the oars! We can bring them all back. Who goes first?",298.79,4.43,"01466668dda7888acdddb98bcaaccbcdbacddbbbca8863000012238b87cc979bcddeeb8976bbabdea69ba88785245200000000039da7beb86536cddbb855664221000"],
+"nessa.broke":["You promised me. I had to work that out from an empty boat.",303.57,4.35,"012347610267666789bb98abaa997679aa99998764100000000000000017bbbbbb769ba9aeea534bdccefea678cdefc9512aca9647ab964128989ba851025631000"],
+"nessa.row":["I'm learning to row. The current pulls hardest just before home.",308.27,4.28,"02588423479998687337b9644457788765322221110000000000017dc7bcbbdeffd95379bcbbb8889bdecabba9abb625bbbcca559a9769bcb88acca9884100000"],
+"nessa.ticket":["Dad put a seat up front for me. I get to punch the tickets.",312.9,3.74,"01566acccdc7324abbca88779bddcdc51129dda6435ab99aa86653100257339da57ca47c93126ada877539b5577bc758cdca6225665420000"],
+"nessa.pass":["I've saved a place for you. Next to me.",316.99,2.56,"15aba779acefd87bb546cfda988549cddddca99852000000000016cda568989abbba999851000"],
+"nessa.stay":["Sit with me a minute. Don't say anything.",319.9,2.8,"0037bdedcddaaca888bdb85357645542100000000000000000029dedb8cdbbddca978843565421100000"],
+"iri.third":["First bell, below. Second, to work. Do you hear a third?",323.05,5.62,"00246beeedcb95312bfedcbaa986432211000000015bbbbbbbaa987542100000000000000159acec658cb98766310000000016abda88bddba875114300000000000000015accb869bbab95334bdddcbacb9741000"],
+"iri.time":["Three hundred years. Give or take a lunch break.",329.02,3.48,"0134678cdcdca889cddcbbdd8458cedcba98778aa84100000000000014328cc99bdd969bddb68ddccdda868833aba9a9424420000"],
+"iri.hand":["An hour brake. I made it with my good hand. I can tune it for time, or for pain.",332.85,6.96,"0013447bbbb92017aabbbaabb8411357788999862168754321000000000000159abcdeffececbcc88bcca6217ded9788bba9999a83001111000000000016cd97acecabbcdcbbca679c84899bdedddcbaa9742100000016abbaa997656697213568aa9888876520000"],
+"iri.long":["Count to six. You get every second.",340.16,2.85,"147beda74259aa9999ceca83017aa972000000039dc7bdda30002aeea7669aa999bc9625bdb87656851000"],
+"iri.heal":["Give me your wrist. There. That's the worst of it.",343.36,3.59,"169aa9869b98998767aa866adecb8753100000000000000029effecba752000000000000129db9bdb9ccabcbbccba957996329a51000"],
+"iri.secret":["Let the wheel slip. We got sixty seconds. Pell taught me to dance.",347.3,5.37,"00114acbba972039ba99befeeecbaaa989bcccba7312442100000017bb9deb6689989ca56766aa888aa8539dcbbba9884100000000000000168bddcccdc768adda8acb6ada65acb99ba87547aa98510000"],
+"iri.six":["Six workers remember. Wind their hearts on the gold beat, and we can share the load.",353.02,6.4,"037999bc92169865aeeed836bddba9759ccbbbcbaa979a9852000000000000000148ceeddcbb98cdccca99dfeddc738aacdb9aa6216acccdcb96312adb975228a7200000017cdb97459eeb96459bba9aa99abbaa968cccbccbba998745862000"],
+"iri.open":["When you ring it, leave the doors open. I want to see where they go.",359.77,4.17,"15aefddddfebabeebababdc74896200029bcccb54bc7228ccccddb822addb8227bca9863100000000149cbaa8567aaa99aa99cda7bcb625bddccbaa8520000"],
+"iri.offer":["If you take that plate, somebody has to stay and feed the furnace. I'll do it.",364.29,4.91,"0387568bc94799aa72248a9610245799864268643210137899beeeeeeddca9aa9747a99854acbbba98644599743886546aa99876458aa8410000000000002aefeda78a96542146410000"],
+"iri.all":["Six of us. Enough to keep the city warm. Who gets the hammer?",369.55,4.2,"037abdc946abee9aba8679aa85100000000029dddec96438b758bb625bca9aca78bcb88bccccddb87520000000000036bdc87aa87986cc879bbcedba841000"],
+"iri.debt":["You pulled the gate shut. I counted every floor on your way up.",374.1,4.21,"039dd921567dfd857b738cca736bdcbaba98634997410000000000025995568abba9bc852029dda657bdc87667adedba999aaaaaba879aa9999753101210000"],
+"iri.spring":["We made a new heart. Your bronze got there in time, didn't it?",378.66,4.19,"028ccccbbbbbb9bcddedddddeddc98779a988873148731000000000025acd9227deb99aa848ed86adddeedca7988a978abbaa8439c948a99cedba736751000"],
+"iri.dance":["Pell stopped the whole square at noon. We're teaching them the steps.",383.2,5.21,"15743221102ab6100234433100000147adedcbbaa964bec8202aeda75558ddbbccbaaa637cdcccccceeb46abbcddcba9877510000000000027ced869cd9549bcbbddccdca855bbaa9621699851000"],
+"iri.talk":["I can't give you those hours back either. We could start with this one.",388.76,4.54,"01698427abbcba72168a97789878aaacc75acbaaaaba538ba733569aa84589987532100000000000000000000037beeb447de7228cb98ceeb6ada35ccbca7bddcb9610000"],
+"kaia.sea":["You're standing on it. Watch your feet.",393.65,2.59,"015988a9987646bcdeffeddccb97555532154210000000368aca8bdeea753369a9a83256310000"],
+"kaia.knot":["My sister ties the last one. When she comes home.",396.59,3.43,"17ceeca9aacca97aed95677acccb9624acbbcba8787434666533541000000000000002aefdaaab9769cdc98569bcb8644541000"],
+"kaia.gift":["Take a strip. I can quiet your steps or let your hammer mend you.",400.37,5.11,"0279dd56ccbba879ba531011100000000000000015b9459dec88547cdcccb848cc98ab979ccba61148a98874100128bbcba99988763149bb989bca8879cdefffeddcddddddb888765544210000"],
+"kaia.boots":["Left foot first. Sera used to laugh at me for that.",405.83,3.71,"1589bdeda422323aec52113cfdcda778887565321000000001379aa867bdcccb99bb87758bb999aadec9425986787762147778aa98741000"],
+"kaia.iron":["Hold it steady. These knots slip if you pull too hard.",409.89,3.74,"00257cefdade84799974adb99854322211000000000028bbbbceedcca45aba9877acedb7215785468733448b9556689767777543322100000"],
+"kaia.three":["Three winds caught her voice. Raise every stone on each road.",413.98,5.28,"001345668bdeedba98ceeedddcb98996366779a96333698557987544346776420000000000000000158dffeecba7215bdb877addcabba967cdccbbaaa9769bba731588866764259a876665422100000"],
+"kaia.door":["Leave the door open. One more minute.",419.61,2.53,"01478bdda76bb799766554102333222100000000000013589bdefffeddcca976531210000000"],
+"kaia.found":["That's her. All three pieces. Give me the hammer. Please.",422.49,5.0,"00122333346aba649b87898777643100000111111111225becdd745adcb737799999865568975321000001222222116cebeffebdcaabccaaa88754320000000001445adca9878aa9620000"],
+"kaia.gone":["They're fading. The wind can take them, or we can keep them in the plate.",427.84,4.87,"000024655543227878a9aa98775421000000000000000015bb89cdeec568cda8558a73226bddee95100000000011235bdeedddcabb548dd96689326acccbb9422356641134210000000"],
+"kaia.laugh":["She told me to move my shoes. A whole sea between us. My shoes!",433.06,6.73,"0013443210015861000000000000025788997774489659abaabbbcba86345899767776678887655568752100000000000000027998765447999989abaaa9999899abb8599466558aa9988766788875100000000029effedddcbaeffffffecb977787520000"],
+"kaia.bound":["Sometimes I put my ear to the bronze. I hear her making tea.",440.14,4.17,"016befdb75adccc967ddb8579a888dedb6239aaa864885587216788755531128bb8410000000000000015aa8889cda89cedcca87867a969b88998631000000"],
+"kaia.gull":["A gull followed me all the way here. Whistled just like her.",444.66,4.21,"01341002acdedb9877866addb9aaaa89aba5226bbbaa879a88aa9878879aaa9886431000000000000000026abefeccb6128ba9ced958bb73788989974210000"],
+"kaia.last":["Give me your hand. This one's your knot.",449.22,2.6,"0026cc78dfedccb976677765445543100000000000029db9868abcdb88abbbba97763013310000"],
+"vey.tracks":["Step in them. The ice remembers the way back.",452.17,3.55,"0159b948a9856775322444310000000000000000000158dc66beeda9bcdb77cdddeeddcb99989ba7677468986579a98631001530000"],
+"vey.cup":["He hates cold tea. I make it anyway.",456.07,3.22,"0035667ceca9999abccb9537aa88999aa98646bb899999996432100000000000269bcdddca68dcdfffeca9aaa99841000"],
+"vey.brother":["Lucian took my brother from the tower. Help me light the lamps. Heart or hand?",459.64,5.56,"029deeda899adedb788883389aa62159aa7677533688886578899887777641000000000000027cee95aefeeedb724accca87542146654200000000000000248bca975113420000017a975569aa8643333221000"],
+"vey.heart":["Heart, then. Each echo will mend a little of it.",465.55,3.74,"0025789dfda97426511578888876410000000000002aeec76ab847bb63669bbba9869bbdeeedccddc9aaaa998666666776324542014410000"],
+"vey.wrist":["You'll hear your second strike before the first has faded.",469.64,3.55,"0258bceed97aeffecbcca866668bc836aa8777656777786331178531028ccbb98a73224bea766655668875215987643333213200000"],
+"vey.calves":["Three blue fins under the ice. Stay close. A frightened calf goes silent.",473.54,6.08,"001248acdeeefd527ceffec97546bdcbbaa9997349cddbb97ba658bba766899974100000000269a8acb748a89a9545789862000000000000000147765568bcb8479beea53788abba986444225887679999789aa9877653114420000"],
+"vey.two":["One tap for good night. Two, when he couldn't sleep.",479.97,4.57,"00259cca6434ab9987642102124665228766645665431000155200000000000000000000002acadffdb98741000000000002aefedcdc77a9bacda79bba9aba974113200000"],
+"vey.all":["The calves are safe. He can come home or teach the herd to fly without our lamps.",484.89,5.32,"0169638bcbbbba8678787787777887666543332000000000000014a967adc979ceffda9bdeeeddddb77988527989a768849db99beeb426853226bdcaaa9877878aa97677999877887542126777520000"],
+"vey.few":["He can stay and light the tower, or follow the lost ones north.",490.56,4.76,"0158999aa648bba976663139bceeefffdbabbccb512852799aaaaa99aaba620000000000001379cdca997643331139bcbdeb88cb9acb8777554589abb978bccba86433432100000"],
+"vey.tea":["He's home a single night and we're arguing over who lays the fire.",495.67,5.06,"014321111027895100123444453129ba97557cdddb88ab8655566adddddbbdddeddccddcb8778635539cddddc724adefec979a8766689759a758bbaaceca8742673211289778986443221000"],
+"vey.sky":["Two taps on the roof this morning. I didn't even have to get up.",501.08,3.91,"17ca879859cccb9759dd99abba98ab98877789cdd9689986577643222100000000000027a96acb9befec869dba976689779cb89bb8532014310000"],
+"vey.apple":["I've never seen an apple tree in flower. Does it always snow like this?",505.34,4.79,"01588656ceddca9758ca9998878cdc99bcddb88a96457768989a9998985446999988899962000000000000017ba9ada423aefffecdca989aa99aa9998988521269aa756877631000"],
+"corvin.line":["Back of the line. Even if you're only visiting.",510.48,3.25,"02237bcb846a989dedddddcbba988778975421000000001357aa9bdddb768deeedddddddc9779ba7665555533222210000"],
+"corvin.coin":["Put that away. It's the only way you'll get back.",514.08,3.25,"17987779dfedcb9559dedb97543210000000000000028ca578733aca898787668bba98887538a984128eedca6212431000"],
+"corvin.first":["A girl. The King struck every name from the rolls to keep his daughter here.",517.68,5.18,"17a9648deedb986444320000000000000000028b6259bddeeda97547cc84441015acc977acddddddca98888657aaccccaadeeba987777646633569a525aa97427deda76667654468986544310000"],
+"corvin.gift":["Turn the coin just before the blade lands. Shall I teach you mercy, or wrath?",523.21,6.28,"158bdeedeedb525779ccba99a98631479bdca8864327a9634aeedc8ab868abccba879bbbb986422336875200000000000000000147cdddccb7358aa7689abccdeeedb98778887776776310000000149cccba9889bdeedb988763110000000"],
+"corvin.kind":["A rare choice here. Don't waste it on the grateful.",529.84,3.51,"001469bbbdeeeec955bedccccbcdedc989aa998653100000000000000028cdc9427cddcdc78bbbccb999868bba7577778986420000"],
+"corvin.hard":["Best keep your thumb clear of the edge.",533.7,2.53,"02445bdcba975579ba55aeda864334beedb999865657ceddb96679abccba974479a976520000"],
+"corvin.letter":["Three scraps of a letter. You'll see them on the other side of the veil.",536.58,4.5,"001259bdedcaa997335cedb963689ab99cddedc97776664431000000000000000015beeb98889acda8aaaabcccdddddca9bba989cccbb9aa77ab878cdba876543210000"],
+"corvin.ask":["Has anyone thought to ask her?",541.43,1.98,"014789a9abdeeeeffdb73126aa85269972159bbaaaa96588bca964200000"],
+"corvin.own":["She's brought her own penny. Your fare would buy her father a seat.",543.76,4.41,"01368bb97213aedb8569cdeefedcb9425779a9864321000000000000000226bccb964336cedcbbaaaaadd954adddb879a84228cca9679aaba87766677631013310000"],
+"corvin.short":["One coin short. The King or the girl. I won't decide for you.",548.52,5.22,"00259ba986357779aa9779baaa8776666414753210000000000000000168427abcefeecb9864310168ab9bb768ddbaaab973100000000000000015acddeffea8accbbcdcba8767898788765420000"],
+"corvin.crown":["His crown fell in. Neither of them even looked round.",554.09,4.27,"001223237ba9997356667bdccdca9876668cddddccccba87677410000000000000000159bcddc9bddca988bdddeedbaadeeedeb53567bccbba987654444310000"],
+"corvin.hand":["He asked if I needed another pair of hands. I gave him an oar.",558.71,4.32,"002479acdddcbba42798547bba978999aa8899abbb8787359bcbaa9668a99aaa974236aa8410000000000000000000148a969deecbceefffd9accb999996410000"],
+"corvin.wait":["Someone stayed behind. There's always someone left on the bank.",563.38,4.12,"01479bccddeeefdbbddb9bccb738cddeeddedca97656653210000000000000000369bdeddddcbabbceeddbaaabbaaabdd9548aaa99855adca85214421000"],
+"corvin.sun":["I've forgotten what the sun feels like on the backs of my hands.",567.85,3.96,"002579ab96446ab747cddda9bdeddca314aba99999abcddb743359bdedb9999abcc9425bdddd953acba74799976aeedba9889aaa865433466531000"],
+"lucian.knock":["Two taps. You still expect him to answer.",572.16,3.43,"039866552299766545425677654200000000000000027decccdc68deeecb838ca78deb649cdc9a967acdec9569a866665321000"],
+"lucian.sister":["She asked me to sit with her. I was busy saving her.",575.94,4.15,"0148cdcddbbdfecbc948acddcbbbbccba95534677766776554210000000000000000000000159dedbccba637decbbbcbbbbbacddc97ab6655676543210000"],
+"lucian.bronze":["The last piece is here. If I take it out, I'll feel all of it.",580.44,5.41,"01489999aceffdbaa720017bcaaabaa9aaaa9abcdcbcccccca6310122222111111111147646ad9428abb779ccceffecb977884100000000148a975433345899a962000016decbccbba767a9611676310000"],
+"lucian.hand":["Please. Don't let go.",586.2,2.64,"158757dfeddc9879aa973100233233321000000000002adcaba6229cee9302accca9886433200000"],
+"lucian.self":["A thousand years. I've forgotten how.",589.19,3.63,"0025677778adeedcbbaa99658988789a9876547aa951001232222221110000000026adca768cb5aefeda79cccbabcccba974211000000"],
+"sera.berth":["Kaia, they gave us a cabin with two bunks. I've left you the high one.",593.17,4.63,"01579aaaaabbcca876420000129dc626cedb89ca99b724568abc99ddccdc41001776cfd9648cbbbba7347997410000000029dc87beeb5247debcc9889cccb87655443200000"],
+"sera.map":["I know the way, little sister. Keep the red scarf where I can see it.",598.15,4.34,"002249baabddbaaaaaa98ceedddccba889857986667987653698752000000000000168dc414bdbbdec659c947cdca865339cbaa942589889aa99976310002210000"],
+"sera.boat":["There are children on the rocks. Turn back for them. I'll wait.",602.84,3.79,"025bdccdb637abbdeebadeccdcbbcc9addcba634777520000000278bdefea65accb854459ca8ab9876310011212aeddcaacdccb83146410000"],
+"enna.pain":["I thought the worst part of dying would be the pain. It was the way Father kept telling me to wait.",606.98,5.81,"0026aca99bccca748cca69cdddefc638cdccbb85249ccbcddb889aa756aba768428a999cdcbba9854321000000000000000015bbaabdeb8bcaceeec9777bccb9cd847abb525bbaacdddcccccbaa84238aa9973116951000"],
+"enna.day":["The ferryman asked what I wanted for my birthday. I said I wanted to ride in his boat. He looked at Father before he answered.",613.14,7.69,"038a745beedcccddcdd959cccbb9972236acccca78abcbcb95348aabba538ba82017ba98765310000000000018deda888adeddb998acdbabccbbb9879977beeec99abaaba7229ccccb731000000000000000025bdbbdc626bc943459deeda59bba96687547ab9669bcbba987779998753210000"],
+"enna.coat":["My name is Enna. If you find this, please let me pay for my own crossing. The coin is in my coat.",621.18,6.63,"15adffedeffeeddddda6ac97412addcaaa8654210000000000029847ceb523aecb99aaaaa97776310000002348beeeeda76ab88ab83478996448aabba724acbaaa64458ba76677986664100000000029a5778bcbbcca889bbcba7356579963134200000"],
+"maren.list":["Then show me where to start.",628.16,1.76,"016bcbbbbccabdeddeeedcbbb966567788579aa99753134210000"],
+"maren.waited":["I’m still listening.",630.27,1.37,"0037755aeec8aaa98766889cdda558875322100000"],
+"maren.back":["How can I make it right?",631.99,1.79,"000135799bda66789deeedbbbb9446863589a99874214532100000"],
+"maren.count":["I’ll stay till you finish counting.",634.13,2.03,"0158989ceeb6aaaa9755ada8778887778668bdb68a9753269766532110000"],
+"maren.water":["I can take the other oar, if you like.",636.51,2.09,"03acb55bddbbdd9779ceeecacecabbbaa9996201479747abaa9a98532100000"],
+"maren.won":["We should try that again sometime.",638.95,2.02,"002579dfec935cdbcdda56acaa8449bdd967bdb9853389998765311110000"],
+"maren.yours":["It’s your turn. What do you want?",641.32,2.46,"013546bdcaaccb99b988875311110000000000000000259b74abaceeeeedcca52136631000"],
+"maren.teach":["Were you any good?",644.13,1.39,"1685239ddcddca9aaaaaa9bba868bcba9972000000"],
+"iri.good":["Terrible. Best minute of the day.",645.87,3.78,"025787765542113ac5100000000015ab9326ba45cec737cdc930002467766543321000029dcccdc96addbcdbab843ac67bcccccb9875310000"],
+"maren.shift":["You get the first dance. I mean it.",650.0,2.75,"0147adedb9bdb413a930029eedb864323698754211244320000000017bddddeeeddccb9620135410000"],
+"maren.refuse":["I can’t stay. I have to keep moving.",653.1,2.82,"00368538bcbaa86adcbbbbba876543200000000000000014beddefd97a95689a858deeca88aa974210000"],
+"maren.carry":["May I carry that for you?",656.27,1.65,"159ceeeec9886259bddddccaabb963347bcccbbcba84100000"],
+"maren.pace":["I can walk at your pace.",658.27,1.64,"038bca446cddeeeda56aa88abccb72369a8765456653100000"],
+"maren.helped":["I thought I was helping.",660.26,1.66,"0135789aa8889abbcccdcaa9bddbcddcdb429aaa9754421000"],
+"nessa.sit":["Just for a bit. Then I’ll show you how to steer.",662.27,2.94,"027a98abc96678997467887631266322100000000000017ceeeedbeeccdddcccbb98aabca6898765543210000"],
+"nessa.no":["He said that too.",665.56,1.74,"00234567bcccddcabdb66beedc5128dda8bdeeedbaab842100000"]
+};
+
+;
+const voiceNames={maren:'Maren',father:'Father',nessa:'Nessa',iri:'Iri',kaia:'Kaia',vey:'Vey',corvin:'Corvin',oren:'Oren',elin:'Elin',nera:'Nera',lucian:'Lucian',sera:'Sera',enna:'Enna'};
+function recollect(s,id,key,note,change=0,choice=0){
+ if(!voiceNames[id]||id==='maren'||id==='sera'||id==='enna')return;
+ if(!s.bonds||typeof s.bonds!=='object'||Array.isArray(s.bonds))s.bonds={};
+ let old=s.bonds[id],b=old&&typeof old==='object'?old:{};
+ let seen=b.moments&&typeof b.moments==='object'?b.moments:{};
+ let first=!Object.hasOwn(seen,key);
+ b.moments={...seen,[key]:true};b.visits=(b.visits|0)+1;
+ b.trust=Math.max(-3,Math.min(3,(b.trust|0)+(first?change:0)));
+ if(note)b.last=note;
+ if(choice)b.choice=choice;
+ s.bonds[id]=b;s.lastBond=id
+}
+function spokenScene(id,key,title,lines,note,extra={}){
+ return {id,key,title,lines:lines.split(' ').filter(Boolean),note,...extra}
+}
+function arrivalScene(s,k){
+ const doors={
+  intro:['father','The crooked nail','maren.bent father.nail maren.straight father.why','He kept the first nail I ever made. He said a bent one holds the door better.'],
+  crossing:['nessa','A voice in the reeds','nessa.reeds','A girl warned me that the reeds borrow the voices of people we miss.'],
+  descent:['iri','A break in the shift','maren.clock iri.time','She has been listening for the third bell for three hundred years.'],
+  horizon:['kaia','The waterline','','A pilot talked me out onto what used to be a sea.'],
+  floe:['vey','The way back','','She knew the ice would remember my footsteps.'],
+  pall:['corvin','A single fare','corvin.coin','He wouldn’t take my coin. I might need it for the way home.'],
+  zenith:['lucian','At the threshold','maren.apart','He knows the knock. How long has he been listening?'],
+  father:['father','One from you','father.twice maren.answer maren.still','I remembered our knock. Two taps meant I was home. One meant he was listening.'],
+  morning:['father','The east gate','','I found my crooked nail in the east gate. Third plank up.'],
+  breath:['father','A little flat','father.breath maren.flat father.stay','He heard me all that time. I wish I could remember everything I said.']
+ };
+ if(!Object.hasOwn(doors,k))return null;
+ const [id,title,lines,note]=doors[k];
+ return spokenScene(id,k,title,lines,note,{intro:k!=='breath'&&k!=='morning',delta:k==='breath'||k==='morning'?1:0})
+}
+function offerScene(s,choice){
+ const meet=(id,lines,one,two,a,b,delta=[1,1],key='offer')=>spokenScene(id,key,choice.title,lines,'',{
+  answers:[one.split(' '),two.split(' ')],notes:[a,b],shifts:delta,options:[choice.one,choice.two],decision:choice
+ });
+ switch(choice.title){
+ case 'Bread before sunrise':return meet('oren','oren.sack maren.bread oren.yesterday','maren.share oren.bread','maren.night oren.night','We split the grain in the square. I made him promise to eat first.','Oren stayed up at the wheel. He saved the heel of the loaf for me.');
+ case 'The song at the gate':return meet('elin','elin.song maren.gate elin.far','maren.sing elin.names','maren.light elin.road','She went looking for her choir, one name at a time.','I took the first watch with Elin. Now I know why she carries her lamp so low.');
+ case 'Nessa’s offering':return meet('nessa','maren.child nessa.coin','maren.oar nessa.wick','maren.honest nessa.oil','I promised to find her father. She gave me his long wick.','I told her the truth about my chances. She gave me the healing oil.',[1,1]);
+ case 'A minute of her own':return meet('iri','iri.hand','maren.spring iri.long','maren.mend iri.heal','She trusted me with six whole seconds. I gave her my word about the doors.','She saw my hands shaking and mended the pain in them.');
+ case 'The pilot’s gift':return meet('kaia','maren.knot kaia.knot kaia.gift','maren.boots kaia.boots','maren.hammer kaia.iron','Kaia knelt at my left boot and told me a little about her sister.','We bound my hammer together. Her fingers shook at the last knot.');
+ case 'The keeper’s offer':return meet('vey','maren.cups vey.cup vey.brother','maren.heart vey.heart','maren.hand vey.wrist','She wound a length of copper over my heart.','She bound my wrist. Her brother used to wear a bell there.');
+ case 'The ferryman’s wage':return meet('corvin','maren.name corvin.first corvin.gift','maren.mercy corvin.kind','maren.wrath corvin.hard','I chose mercy. Corvin asked me to save some for the ungrateful.','I chose wrath. He showed me how to keep a thumb clear of the edge.',[1,0]);
+ case 'Six hands on the oars':
+ case 'One crossing left':{
+  const both=wakeCount(s)===6,vow=s.mist.oath===1;
+  return meet('nessa',both?'nessa.two':'nessa.boat','maren.tovin','maren.fares',
+    both?'Her father came home at the head of two boats.':'I brought her father home. The far bank went dark.',
+    both?'Every passenger made it. She knew her father by his hands.':vow?'I broke my promise to Nessa. Thirty-one people came back without him.':'I lit the way for thirty-one. She took her father’s place at the oars.',[1,both?1:vow?-3:-2],'crossing')
+ }
+ case 'A seventh pair of hands':
+ case 'The price of daylight':return savedKin(s)===6?
+   meet('iri','iri.all','maren.iri','maren.regent','I gave her the hammer. The whole shift saw her ring it.','We rang the bell with the Regent. For once he asked to sit down.',[2,1],'shift'):
+   meet('iri','iri.offer','maren.lever','maren.lift','I left the plate to keep the furnaces alive. She held my hand all the way to the lift.','I took the plate and left her alone below. I can still see her through the gate.',[2,-3],'shift');
+ case 'One last crossing':return sunRecords(s)===3?
+   meet('kaia','kaia.found','maren.call','maren.listen','I let her answer her sister. Two quick taps and a long one.','Sera had the last word. I’d never heard Kaia laugh like that.',[2,2],'wind'):
+   meet('kaia','kaia.gone','maren.free','maren.keep','We sent the voices out on the wind. She listened for a whistle.','I kept the voices inside the bronze. She still listens when she thinks I’m asleep.',[1,-1],'wind');
+ case 'The last keeper':{
+  const all=iceYoung(s)===3;
+  return meet('vey',all?'vey.all':'vey.few','maren.bring','maren.north','I sent Edrin home. She had already put the kettle on.',all?'He taught the herd the way. Vey slept through the night.':'I sent him north to look for the calves. She kept the second cup out.',[2,all?1:-1],'keeper')
+ }
+ case 'One fare short':return boneLetters(s)===3?
+   meet('corvin','maren.girl corvin.own','maren.both','maren.alone','I spent my fare on her father. She showed him where to sit.','Enna paid her own fare. The King stayed to take an oar.',[2,2],'coin'):
+   meet('corvin','corvin.short','maren.young','maren.king','The little girl went first. Corvin waited until the King could stand alone.','I stayed on the bank with Enna. The King crossed alone.',[1,-1],'coin');
+ case 'The last prisoner':return meet('lucian','lucian.bronze','maren.help lucian.hand maren.now','maren.release lucian.self maren.now','His hand was shaking. I held on until he was ready.','He took the last shard out himself. I stayed and counted his breaths.',[2,1],'seventh');
+ }
+}
+function voiceVisit(s,id){
+ const b=s.bonds?.[id],known=b?.moments?.home;
+ const scene=(title,lines,note,detail={})=>spokenScene(id,'home',title,lines,note,detail);
+ if(known&&id!=='nessa'&&id!=='iri')return scene('In the square',({kaia:'maren.carry kaia.last',vey:'vey.two maren.waited',corvin:'corvin.sun maren.pace'})[id],b.last);
+ if(id==='nessa'){
+  const saved=wakeCount(s)===6||s.mist?.ending===1;
+  if(saved)return scene('A seat up front',known?'maren.room nessa.pass':'maren.home nessa.ticket maren.room nessa.pass','Nessa has a job punching tickets. There’s a place next to her for me.',{delta:1});
+  const broke=s.mist?.oath===1;
+  if(b?.moments?.sit)return scene('An oar between us',b.trust<0?'maren.back nessa.stay':'maren.water nessa.sit',b.last);
+  return spokenScene(id,'sit','An empty boat',broke?'nessa.broke maren.sorry nessa.stay':'nessa.row maren.water nessa.stay','',{
+    options:['Sit with her','Tell her you have to go'],answers:[['maren.waited','nessa.sit'],['maren.refuse','nessa.no']],shifts:[2,-1],
+    notes:['I sat beside her without trying to explain. She offered to teach me to steer.','I left her at the water. It sounded too much like her father’s last goodbye.']
+  })
+ }
+ if(id==='iri'){
+  const left=savedKin(s)<6&&s.deep?.ending===2;
+  if(b?.moments?.dance)return scene('An hour of our own',b.choice===1?'iri.dance maren.won':left?'iri.debt maren.sorry':'maren.minute iri.secret maren.teach iri.good',b.last);
+  const begin=left?'iri.debt maren.back iri.talk':savedKin(s)===6?(b?.moments?.listen?'maren.what iri.dance':'maren.minute iri.secret maren.teach iri.good'):'iri.spring maren.home';
+  return spokenScene(id,'dance','An hour of our own',begin,'',{
+   options:['Stay for a dance','Say you have to go'],answers:[begin.endsWith('iri.dance')?['maren.shift']:['maren.shift','iri.dance'],['maren.refuse']],shifts:[left?3:1,-2],
+   notes:['I finally gave Iri an hour of my own. We danced in the square.','She asked for an hour. I told her I had to go.']
+  })
+ }
+ if(id==='kaia')return scene('The last knot','maren.what '+(sunRecords(s)===3?(s.sand.ending===2?'kaia.laugh':'kaia.gull'):s.sand.ending===2?'kaia.bound':'kaia.gull')+' kaia.last','Kaia tied a knot for me this morning.',{delta:1});
+ if(id==='vey')return scene('The second cup','maren.what '+(s.ice?.ending===1?'vey.tea':'vey.sky')+' vey.apple','We stood under the apple tree until petals covered her hair.',{delta:1});
+ return scene('Two shores','maren.what '+(boneLetters(s)===3?(s.bone.ending===1?'corvin.crown':'corvin.hand'):'corvin.wait')+' corvin.sun','We stood in the sun. He turned his hands over and over.',{delta:1})
+}
+function visitScene(s,title,subject){
+ const chat=(id,key,turns,note,extras)=>spokenScene(id,key,title,turns,note,extras);
+ const after=(id,lines,note,other)=>chat(id,'return',s.bonds?.[id]?.moments?.return&&other?other:lines,note,{subject,delta:1});
+ const invite=(id,turns,a,b,one,two,warm,cold)=>chat(id,'listen',turns,'',{
+   options:[a,b],answers:[one.split(' '),two.split(' ')],notes:[warm,cold],shifts:[1,-1]
+ });
+ const said=id=>s.bonds?.[id]?.moments?.listen;
+ if(s.i===83){
+  const id=['nessa','iri','kaia','vey','corvin'].find(k=>voiceNames[k]===title);
+  if(id&&s[({nessa:'mist',iri:'deep',kaia:'sand',vey:'ice',corvin:'bone'})[id]])return voiceVisit(s,id)
+ }
+ switch(title){
+ case 'The last step':return after('nera','nera.boy maren.whistle nera.again','She made me stop and listen. You can just hear the whistle at the end.','maren.whistle nera.again');
+ case 'The first flour':case 'The first shift':case 'The night shift':
+  return after('oren','maren.early oren.caught','He gave the boy who stole his flour a job.','maren.another oren.flour');
+ case 'A song in the square':case 'Six open doors':return after('elin','maren.heard elin.third','The voice at the third window belonged to her sister.','elin.song maren.count');
+ case 'The slowest walker':case 'Light on the road':return after('elin','elin.steps maren.pace','We held the light low and walked beside the last man.');
+ case 'Nessa at the tree':{
+  const vow=s.mist.oath===1;
+  if(said('nessa'))return chat('nessa','guide','maren.list nessa.six','Six blue lights can bring a second boat to the crossing.');
+  return invite('nessa','maren.wait '+(vow?'nessa.promise':'nessa.look'),'Stay and listen','Get back to the river',(vow?'maren.oar ':'maren.list ')+'nessa.six','maren.refuse nessa.no','We traced the six lights in the mud together.','I was in a hurry. So was the last person who left her on this bank.')
+ }
+ case 'Iri, coppersmith':
+  if(s.i===35)return after('iri','maren.yours iri.open','She asked me to leave the doors open when the bell rings.');
+  if(said('iri'))return chat('iri','guide','maren.list iri.six','The six workers can take the strain together.');
+  return invite('iri','maren.minute iri.secret','Ask her about the dance','Ask about the other workers','maren.teach iri.good','maren.list iri.six','She was a terrible dancer. She misses it every day.','She was telling me about a dance. I steered her back to the work.');
+ case 'Kaia, last pilot':
+  if(s.i===47)return after('kaia','kaia.door maren.waited','I held the Wind Door open a little longer.');
+  if(said('kaia'))return chat('kaia','guide','maren.wind kaia.three','There’s a piece of Sera’s voice on each road.');
+  return invite('kaia','maren.wind kaia.three','Listen beside her','Move on','maren.waited kaia.knot','maren.refuse','I listened with her for Sera’s voice.','I left her listening on her own.');
+ case 'Vey, the keeper':
+  if(s.i===59)return after('vey','vey.two maren.waited','Two taps when he was awake. It’s almost the same as ours.');
+  if(said('vey'))return chat('vey','guide','maren.lost vey.calves','We went over the three roads where the calves hide.');
+  return invite('vey','maren.lost vey.calves','Hear more about her brother','Leave for the ice','maren.another vey.two','maren.refuse','She taught me to recognise her brother’s knock.','I went out onto the ice before she could talk about him.');
+ case 'Corvin, ferryman':
+  if(s.i===71)return after('corvin','maren.girl corvin.ask','For once he asked what the girl wanted.');
+  if(said('corvin'))return chat('corvin','guide','maren.list corvin.letter','There are three fragments beyond the veil.');
+  return invite('corvin','corvin.letter','Ask about the girl','Leave for the crossing','maren.girl corvin.ask','maren.refuse','We agreed the child ought to have a say.','I left before I could ask what Enna wanted.');
+ case 'The spare berth':case 'A torn map':case 'The other boat':return chat('sera','glass',({38:'sera.berth',40:'sera.map',42:'sera.boat'})[s.i]||'sera.boat','',{intro:true});
+ case 'A letter from the princess':return chat('enna','letter',({62:'enna.pain',64:'enna.day',66:'enna.coat'})[s.i]||'enna.coat','',{intro:true});
+ }
+ if(s.zen&&s.i>=73&&s.i<=78&&title===zenFates[s.i-73]){
+  const j=s.i-73,id=['father','nessa','iri','kaia','vey','corvin'][j],m=s.bonds?.[id],wary=m?.trust<0;
+  const voices=['father.twice maren.answer',
+   s.mist?(wakeCount(s)===6||s.mist.ending===1?'nessa.ticket':'nessa.row'):'nessa.reeds',
+   s.deep?(savedKin(s)===6?'iri.dance':s.deep.ending===1?'iri.spring':'iri.debt'):'iri.secret',
+   s.sand?(sunRecords(s)===3&&s.sand.ending===2?'kaia.laugh':s.sand.ending===2?'kaia.bound':'kaia.gull'):'kaia.knot',
+   s.ice?(s.ice.ending===1?'vey.tea':'vey.sky'):'vey.two',
+   s.bone&&boneLetters(s)===3?(s.bone.ending===1?'corvin.crown':'corvin.hand'):'corvin.wait'];
+  let line=voices[j];
+  if(j&&m)line+=' '+(wary?'maren.helped':'maren.waited');
+  if(id==='nessa'&&wary&&s.mist?.oath===1&&s.mist.ending===2&&wakeCount(s)<6)line='nessa.broke maren.sorry';
+  return chat(id,'echo',line,'',{intro:true})
+ }
+}
+
+function decisionText(scene,s){
+ const t=scene.title;
+ switch(t){
+ case 'Bread before sunrise':return 'Oren has one sack left. The square needs bread now. The infirmary needs flour by morning.';
+ case 'The song at the gate':return 'Elin could call the missing home from the square, or stay out here with the last few walkers.';
+ case 'Nessa’s offering':return 'Nessa holds out her father’s things. Taking the wick means promising to find him. Take the oil and tell her you can only promise to look.';
+ case 'A minute of her own':return 'Iri can tune the hour brake once. Do you need another second to get clear, or a chance to heal?';
+ case 'The pilot’s gift':return 'Kaia waits with a strip of her sister’s scarf. Where should she tie it?';
+ case 'The keeper’s offer':return 'Vey cuts a length of copper. Around your heart it heals you when you call an echo. Around your hand it brings the second strike sooner.';
+ case 'The ferryman’s wage':return 'A crossing at the last instant can mend a wound or turn an enemy’s blow against them. Corvin will teach you one technique.';
+ case 'Six hands on the oars':return 'The six you rescued brought a second boat. Everyone gets home. Who should land first?';
+ case 'One crossing left':return (s.mist.oath===1?'You promised Nessa you would find him. ':'')+'One light remains. Tovin stands on one bank. His thirty-one passengers wait on the other.';
+ case 'A seventh pair of hands':return 'All six workers have joined their gears. They can keep the city warm in shifts. Who rings the bell?';
+ case 'The price of daylight':return 'The homes above need heat. Leave the plate to power the furnaces, or take it with you and leave Iri at the lever.';
+ case 'One last crossing':return sunRecords(s)===3?'You found all three pieces of Sera’s voice. There’s time for one last message between the sisters.':'The voices are fading. You can send them out on the wind or keep them in the plate until you find another way.';
+ case 'The last keeper':return iceYoung(s)===3?'All three calves are safe. Edrin can go home, or teach the herd a route that needs no lamps.':'Edrin can stay at the tower with Vey or follow the missing calves into the long night.';
+ case 'One fare short':return boneLetters(s)===3?'Enna has paid her own way. Spend your fare on her father, or let her go alone while he stays to help Corvin.':'You have one fare left. The little girl is holding on to the edge of the King’s sleeve.';
+ case 'The last prisoner':return 'The last shard has kept his heart still for a thousand years. Lucian reaches for it. His hand shakes.';
+ default:return scene.decision.body
+ }
+}
+
+;
+const Dialogue=(()=>{
+ let scene=null,ac=null,bank=null,pending=null,src=null,gain=null,failed=false;
+ const level=()=>settings.volume*(settings.voice??1);
+ function warm(){
+  if(typeof MEDIA==='undefined'||!MEDIA['voices.mp3']||pending||bank)return;
+  Sound.start();ac=Sound.speech(false);
+  if(!ac)return;
+  failed=false;
+  pending=fetch(MEDIA['voices.mp3']).then(r=>{
+   if(!r.ok)throw Error('Voice bank '+r.status);
+   return r.arrayBuffer()
+  }).then(b=>ac.decodeAudioData(b)).then(samples=>{bank=samples})
+    .catch(()=>{failed=true}).finally(()=>{pending=null})
+ }
+ function quiet(){
+  if(!src)return;
+  const t=ac.currentTime;
+  gain.gain.cancelScheduledValues(t);gain.gain.setTargetAtTime(0,t,.004);
+  src.stop(t+.02);src=gain=null
+ }
+ function stop(){
+  quiet();scene=null;buttons=[];Sound.speech(false)
+ }
+ function open(story,back='play',hint=''){
+  if(!story?.lines?.length||typeof MEDIA==='undefined'||!MEDIA['voices.mp3']||scene)return false;
+  warm();openScreen(story.decision?'choice':'read');Sound.speech(true);
+  let trust=G.frame().s.bonds?.[story.id]?.trust||0;
+  scene={story,partner:story.id,mood:trust<0?'wary':trust>1?'warm':'neutral',
+   intro:story.intro,subject:story.subject,sequence:story.lines,turn:-1,back,hint,
+   elapsed:0,hold:false,choosing:false,picked:0};
+  next();return true
+ }
+ function finish(){
+  const d=scene,{story,picked}=d;
+  if(story.decision&&!picked)return;
+  const s=G.frame().s;
+  recollect(s,story.id,story.key,picked?story.notes[picked-1]:story.note,
+   picked?story.shifts[picked-1]:story.delta,picked);
+  setMode(d.back);
+  if(story.decision){currentChoice=null;story.decision.cb(picked)}
+  else if(d.hint&&d.back==='play')G.tell(story.title,d.hint,6);
+  G.check()
+ }
+ function next(){
+  quiet();buttons=[];
+  const d=scene;
+  d.turn++;d.lineTime=d.wait=d.mouth=0;d.started=false;
+  if(d.turn>=d.sequence.length){
+   if(d.story.options&&!d.picked){d.choosing=true;d.who=d.partner;d.cue=spokenLines[d.sequence.at(-1)];return}
+   return finish()
+  }
+  const id=d.sequence[d.turn];
+  d.who=id.split('.')[0];d.cue=spokenLines[id]
+ }
+ function choose(n){
+  const d=scene;if(!d?.choosing)return;
+  d.choosing=false;d.picked=n;d.sequence=d.story.answers[n-1];d.turn=-1;
+  next()
+ }
+ function run(d){
+  const [,offset,len]=d.cue;
+  if(d.lineTime>=len||!level()||failed||!ac){d.started=true;return}
+  if(!bank||ac.state!=='running'){
+   if(d.wait>(bank?2:12))d.started=true;
+   return
+  }
+  const t=ac.currentTime+.035,left=len-d.lineTime;
+  src=ac.createBufferSource();src.buffer=bank;
+  gain=ac.createGain();src.connect(gain);gain.connect(ac.destination);
+  gain.gain.setValueAtTime(0,t);
+  gain.gain.linearRampToValueAtTime(level(),t+min(.009,left*.35));
+  gain.gain.setValueAtTime(level(),t+left*.85+max(0,left*.15-.022));
+  gain.gain.linearRampToValueAtTime(0,t+left);
+  src.start(t,offset+d.lineTime,left);d.start=t-d.lineTime;d.started=true
+ }
+ function update(dt){
+  const d=scene;if(!d||d.hold)return;
+  d.elapsed+=dt;
+  if(d.choosing)return;
+  if(!d.started){d.wait+=dt;run(d);if(!d.started)return}
+  d.lineTime=src?max(0,ac.currentTime-d.start):d.lineTime+dt;
+  const [, ,len,env]=d.cue,t=d.lineTime*30,i=floor(t);
+  const a=parseInt(env[i]||'0',16),b=parseInt(env[i+1]||'0',16);
+  d.mouth=(a+(b-a)*(t-i))/15;
+  if(d.lineTime>=len+.21)next()
+ }
+ function pause(yes){
+  let d=scene;if(!d||d.hold===yes)return;
+  d.hold=yes;
+  if(yes&&src){d.lineTime=max(0,ac.currentTime-d.start);quiet();d.started=false}
+  if(!yes)Sound.start();
+  Sound.speech(!yes)
+ }
+ function key(code){
+  const d=scene;
+  if(d.hold){pause(false);return}
+  if(code==='KeyC'){settings.cc=!settings.cc;writeLocal(settingsKey,settings);return}
+  if(d.choosing){
+   if(['Digit1','Digit2','Numpad1','Numpad2'].includes(code))choose(+code.at(-1));
+   else if(code==='Escape'&&!d.story.decision)setMode(d.back);
+   return
+  }
+  if(code==='Escape'){
+   if(d.story.options&&!d.picked){d.turn=d.sequence.length-1;next()}
+   else finish()
+  }else if(code==='KeyR'){d.turn--;next()}
+  else if(['Space','Enter','KeyE'].includes(code))next()
+ }
+ function centered(text,bottom,width,size,col){
+  const rows=[];let buf='';C.font=size+'px Georgia, serif';
+  for(const word of text.split(' ')){
+   if(buf&&C.measureText(buf+' '+word).width>width){rows.push(buf);buf=''}
+   buf+=(buf?' ':'')+word
+  }
+  rows.push(buf);
+  const y=bottom-(rows.length-1)*(size+7);
+  rows.forEach((row,i)=>txt(row,640,y+i*(size+7),size,col,'center'));
+  return y
+ }
+ function paint(){
+  const d=scene,s=d.story,v=G.frame();
+  if(!voiceStage(d,v))rect(0,0,1280,720,'#070b10');
+  rect(0,0,1280,138,fade(0,0,0,138,'#050709ec','#05070900'));
+  rect(0,0,1280,25,'#040609');rect(0,661,1280,59,'#040609');
+  C.save();C.shadowColor='#000';C.shadowBlur=6;
+  gem(62,65,4,amber);cap(s.title,81,66,14,parchment);
+  if(d.choosing){
+   rect(0,316,1280,345,fade(0,316,0,661,'#04060900','#040609d9','#040609'));
+   let top=centered(s.decision?decisionText(s,G.frame().s):d.cue[0],551,1035,21,parchment);
+   cap(s.decision?'Your choice':voiceNames[d.who],640,top-36,14,amber,'center');
+   C.restore();
+   s.options.forEach((opt,i)=>makeButton(115+536*i,587,514,58,(i+1)+'     '+opt,()=>choose(i+1)));
+   cap((gamepadActive()?'D-pad    Select      /      A    Answer':'1   /   2      Answer')+(s.decision?'':'          Esc    Leave'),640,687,12,fog,'center')
+  }else{
+   rect(0,429,1280,232,fade(0,429,0,661,'#04060900','#04060991','#040609f2'));
+   const waiting=!d.started||d.hold;
+   let top=waiting||settings.cc||!src?centered(d.hold?'Paused':!d.started?'…':d.cue[0],611,985,27,parchment):625;
+   cap(voiceNames[d.who],640,top-39,15,amber,'center');C.restore();
+   let nextLabel=d.hold?'Resume':gamepadActive()?'A    Next':'Space    Next';
+   makeButton(1049,671,182,37,nextLabel,()=>key('Space'),'tiny');
+   makeButton(51,671,151,37,'C    CC '+(settings.cc?'on':'off'),()=>key('KeyC'),'tiny');
+   makeButton(216,671,164,37,gamepadActive()?'Y    Replay':'R    Replay',()=>key('KeyR'),'tiny');
+   makeButton(846,671,189,37,d.story.options&&!d.picked?'Esc    To choice':'Esc    Skip',()=>key('Escape'),'tiny');
+   const count=d.sequence.length;
+   for(let i=0;i<count;i++)gem(640+(i-(count-1)*.5)*23,690,3.5,i===d.turn?amber:'#564d40')
+  }
+ }
+ return {warm,open,key,stop,paint,update,pause,get active(){return !!scene},get choosing(){return !!scene?.choosing}}
+})();
+
+;
 const el=id=>document.getElementById(id),worldCanvas=el('world'),H=el('hud'),V=el('story'),notice=el('status'),C=H.getContext('2d');
 const FILE='eternity.lastforge.daven.ch1.r3',settingsKey=FILE+'.settings';
 let hiddenHUD=false,portraitView=null;
 let mouse={x:-10,y:-10},buttons=[],mode='title',G=null,renderer=null,artwork={},age=0,pausedAt=0,previous=0;
-let settings={ultra:true,assist:false,cc:true,music:.80,volume:.76,shake:true,low:false,look:1,contrast:false},localOK=true;
+let settings={ultra:true,assist:false,voice:1,cc:true,music:.80,volume:.76,shake:true,low:false,look:1,contrast:false},localOK=true;
 let currentChoice=null,saved=null,currentPuzzle=null,book=[],index=0,panel='',origin='play',reel=null,silent=false,loading=false,report='',needGesture=false,drag=null,loaded=false,tip='',lastAuto=0,wasLive=false;
 const runtimeLabels={intro:'The day the Bell went silent',forge:'The clapper’s core',father:'A face in the ash',reclaim:'The empty hand',breath:'The first breath'};
 const keyPages=[
@@ -33735,13 +34596,13 @@ function action(type,a,b,c,subject){
  if(type==='movie')return a==='breath'&&G?.frame().s.davenStudy?film(a,'study'):film(a);
  if(type==='defeat')return openScreen('defeat');
  if(type==='read'){
-  book=[a,b,c];openScreen('read');
+  book=[a,b,c];if(b!==notes[G.frame().s.i]?.[1]&&Dialogue.open(visitScene(G.frame().s,a,subject),'play',c))return;openScreen('read');
   conversation=subject?.remnant?{o:subject,begin:age}:null;
   let s=G.frame().s,k=recoveryKey(s,a,b,c);
   if(k){s.movies[k]=true;G.check();film(k,'read')}
   return
  }
- if(type==='choice'){currentChoice=a;openScreen('choice');return}
+ if(type==='choice'){currentChoice=a;if(!Dialogue.open(offerScene(G.frame().s,a)))openScreen('choice');return}
  if(type==='shop')return openScreen('shop');
  if(type==='heliograph'||type==='puzzle'||type==='seal'||type==='tide'||type==='gear'||type==='chime'||type==='epitaph'||type==='astrolabe'){
   let s=G.frame().s,i=s.i;openScreen('puzzle');Sound.hush(false);
@@ -33754,6 +34615,7 @@ function action(type,a,b,c,subject){
  }
 }
 function setMode(n){
+ if(Dialogue.active)Dialogue.stop();
  portraitView=null;if(n!=='read')conversation=null;mode=n;buttons=[];drag=null;G?.reset();Sound.hush(!(n==='end'&&G?.frame().s.zen)&&!['play','puzzle','shop','title','witness'].includes(mode));
  Campaign.onMode(n);
  if(G&&n==='play'){lastAuto=age;let f=G.frame();Sound.area(f.s.i,f.battle,f.foes[0]?.phase)}
@@ -33768,9 +34630,9 @@ function keepPuzzle(){
  if(G&&mode==='puzzle'&&currentPuzzle){let s=G.frame().s;s.savedPuzzles[s.i]=currentPuzzle.progress();G.check()}
 }
 function begin(s){
- hiddenHUD=false;Sound.start();origin='play';G=game(s?JSON.parse(JSON.stringify(s)):fresh(),action);
+ hiddenHUD=false;Sound.start();Dialogue.warm();origin='play';G=game(s?JSON.parse(JSON.stringify(s)):fresh(),action);
  G.enter(s?.i??0);setMode('play');
- if(!s)film('intro');else if(s.won)setMode('end');else if(s.zen){if(!s.movies.zenith)film('zenith')}else if(s.bone){if(!s.movies.pall)film('pall')}else if(s.ice){if(!s.movies.floe)film('floe')}else if(s.sand){if(!s.movies.horizon)film('horizon')}else if(s.deep){if(!s.movies.descent)film('descent')}else if(s.mist&&!s.movies.crossing)film('crossing')
+ if(!s)film('intro');else if(s.forgeStudy&&s.i===0&&!s.bonds?.father?.moments?.intro)Dialogue.open(arrivalScene(s,'intro'));else if(s.won)setMode('end');else if(s.zen){if(!s.movies.zenith)film('zenith')}else if(s.bone){if(!s.movies.pall)film('pall')}else if(s.ice){if(!s.movies.floe)film('floe')}else if(s.sand){if(!s.movies.horizon)film('horizon')}else if(s.deep){if(!s.movies.descent)film('descent')}else if(s.mist&&!s.movies.crossing)film('crossing')
 }
 let movieUrl='',trailerRequest=null;
 async function loadTrailer(parts,session){
@@ -33850,7 +34712,12 @@ function finishFilm(natural=false){
  if(k==='intro')G.tell('Find the glow at the anvil','W A S D   Walk to the core      ·      E   Interact      ·      Esc   Controls',6);
 
  if(k==='father')G.tell('Two wards hold the gate','Restore water in the west and voices in the east.   M   Map',7);
- if(k==='reclaim')G.tell('One last journey','Cross the gold arch. Feed the spark to Father.',5)
+ if(k==='reclaim')G.tell('One last journey','Cross the gold arch. Feed the spark to Father.',5);
+ if(natural===true&&G){
+  const s=G.frame().s,scene=arrivalScene(s,k);
+  if(scene&&!scene.lines.length){recollect(s,scene.id,scene.key,scene.note,scene.delta);G.check()}
+  else if(scene)Dialogue.open(scene,mode)
+ }
 }
 function downloadSave(){G?.check();exportCheckpoint(saved)}
 function exportCheckpoint(saved){
@@ -34006,14 +34873,15 @@ function options(){
  heading('Options','Sight & sound');
  let list=[
  ['Combat assist','Reduce damage and make parries and timing easier.',settings.assist?'On':'Off',()=>settings.assist=!settings.assist],
- ['English captions','Display story text and sound cues in all chapters.',settings.cc?'On':'Off',()=>settings.cc=!settings.cc],
+ ['English captions','Story text and sound cues. Muted speech stays readable.',settings.cc?'On':'Off',()=>settings.cc=!settings.cc],
  ['Camera motion','Hammer impact, breathing and travel movement.',settings.shake?'On':'Off',()=>settings.shake=!settings.shake],
  ['Graphics quality','540p for speed, 810p balanced or full HD for detail.',settings.low?'960 × 540':settings.ultra?'1920 × 1080':'1440 × 810',()=>{if(settings.low)settings.low=false;else if(settings.ultra){settings.low=true;settings.ultra=false}else settings.ultra=true}],
  ['Sound level','Master volume for effects, music and films.',round(settings.volume*100)+'%',()=>settings.volume=settings.volume>=.99?0:clip(Math.round((settings.volume+.2)*5)/5)],
  ['Music   /   All realms','Score during exploration, puzzles and battles.',round(settings.music*100)+'%',()=>settings.music=settings.music>=.99?0:clip(Math.round((settings.music+.2)*5)/5)],
+ ['Voice level','Dialogue in the world and at decisions.',round((settings.voice??1)*100)+'%',()=>settings.voice=(settings.voice??1)>=.99?0:clip(round((settings.voice+.2)*5)/5)],
  ['Turn speed','Mouse and trackpad drag sensitivity.',settings.look+'×',()=>settings.look=settings.look>=1.5?.5:settings.look+.25]
  ];
- list.forEach(([k,d,val,f],i)=>{let y=186+69*i;txt(k,84,y,22);txt(d,377,y,18,fog);makeButton(965,y-23,209,47,val,()=>{f();preferences()})});
+ list.forEach(([k,d,val,f],i)=>{let y=178+61*i;txt(k,84,y,22);txt(d,377,y,18,fog);makeButton(965,y-23,209,47,val,()=>{f();preferences()})});
  cap('Select a value to change it.       /       F3    Show frame times in play',85,655)
 }
 function journal(){
@@ -34172,7 +35040,7 @@ function movieFrame(){
  makeButton(1091,650,152,39,'Space   Skip',finishFilm,'tiny');
  makeButton(40,650,123,39,settings.cc?'C   CC on':'C   CC off',()=>{settings.cc=!settings.cc;preferences()},'tiny');
  let q=(FILM_CC[reel.k]||[]).find(([a,b])=>V.currentTime>=a&&V.currentTime<b);
- if(q&&settings.cc){C.font='24px Georgia, serif';let w=min(890,C.measureText(q[2]).width+35);rect(640-w/2,625,w,42,'#03060cda');txt(q[2],640,646,24,'#fff2d9','center','Georgia, serif',860)}
+ if(q&&(settings.cc||!settings.volume)){C.font='24px Georgia, serif';let w=min(890,C.measureText(q[2]).width+35);rect(640-w/2,625,w,42,'#03060cda');txt(q[2],640,646,24,'#fff2d9','center','Georgia, serif',860)}
 }
 function retry(){origin='play';G.retry();setMode('play')}
 function key(code,down=true,repeat=false){
@@ -34187,6 +35055,7 @@ function key(code,down=true,repeat=false){
  }
  if(repeat)return;
  if(code==='F3'){monitorFrames.toggle();return}
+ if(Dialogue.active)return Dialogue.key(code);
  if(mode==='study'){studyKey(code);return}
  if(mode==='witness'){if(code==='Escape'||code==='Space'||code==='Enter')finishWitness();return}
  if(mode==='play'&&code==='KeyT'&&G.frame().s.davenStudy)return G.frame().s.zenStudy?zenStudy():G.frame().s.boneStudy?boneStudy():G.frame().s.iceStudy?iceStudy():G.frame().s.windStudy?windStudy():G.frame().s.shiftStudy?shiftStudy():G.frame().s.riverStudy?riverStudy():showStudy();
@@ -34230,14 +35099,14 @@ function clickUI(x,y){
 }
 function controls(){
  window.addEventListener('keydown',e=>{
-  if(!loaded||e.ctrlKey||e.metaKey||e.altKey||(mode==='play'||mode==='witness')&&worldLoading)return;
+  if(!loaded||e.ctrlKey||e.metaKey||e.altKey||(mode==='play'||mode==='witness'||Dialogue.active)&&worldLoading)return;
   if(['F3','Tab','Space','ArrowDown','ArrowUp','ArrowRight','ArrowLeft','Escape'].includes(e.code))e.preventDefault();
   if(!e.repeat)Sound.start();key(e.code,true,e.repeat);if(!G)Campaign.music(true)
  });
  window.addEventListener('keyup',e=>key(e.code,false));
  H.oncontextmenu=e=>e.preventDefault();
  H.onpointerdown=e=>{
-  if(!loaded||(mode==='play'||mode==='witness')&&worldLoading)return;H.focus();Sound.start();mouse=point(e);if(H.setPointerCapture)H.setPointerCapture(e.pointerId);
+  if(!loaded||(mode==='play'||mode==='witness'||Dialogue.active)&&worldLoading)return;H.focus();Sound.start();mouse=point(e);if(H.setPointerCapture)H.setPointerCapture(e.pointerId);
   if(mode==='play'){
    if(!portraitView&&e.button===2)G.press('Mouse2',true);
    else drag={...mouse,len:0}
@@ -34265,13 +35134,14 @@ function controls(){
   else G.scroll(clip(e.deltaY*.007,-.61,.61));e.preventDefault()
  }};
  const away=()=>{
+  if(Dialogue.active)return Dialogue.pause(true);
   if(mode==='play'){G.check();openScreen('pause')}
   else if(mode==='puzzle'){keepPuzzle();Sound.hush(true)}
   else if(mode==='movie'&&!V.paused){V.pause();needGesture=true}
  };
- document.addEventListener('visibilitychange',()=>Campaign.music());
+ document.addEventListener('visibilitychange',()=>{Campaign.music();Dialogue.pause(document.hidden)});
  window.addEventListener('blur',away);
- window.addEventListener('focus',()=>{if(mode==='puzzle')Sound.hush(false)});
+ window.addEventListener('focus',()=>{Dialogue.pause(false);if(mode==='puzzle')Sound.hush(false)});
  window.addEventListener('pagehide',()=>{if(G){keepPuzzle();G.check()}});
 }
 let viewActor=null,viewLead=0,viewTick=0;
@@ -34302,7 +35172,8 @@ function portraitCamera(v,t){
 }
 function paint(t){
  buttons=[];C.clearRect(0,0,1280,720);C.save();
- if(mode==='play'&&G.frame().W.moment)paintMoment(G,G.frame());
+ if(Dialogue.active)Dialogue.paint();
+ else if(mode==='play'&&G.frame().W.moment)paintMoment(G,G.frame());
  else if(mode==='play'){
   let v=G.frame(),cam=portraitView?portraitCamera(v,t):heroCamera(v,t);Sound.listen?.(v);
   let [lamps,atmos]=lighting(G,v);
@@ -34331,6 +35202,7 @@ function paint(t){
 }
 function update(dt){
  gamepadFrame(dt);age+=dt;
+ if(Dialogue.active)return Dialogue.update(dt);
  if(mode==='witness')return advanceWitness(dt);
  if(mode==='play'){
   if(portraitView)return;
@@ -34376,7 +35248,7 @@ function animate(ts){
   monitorFrames.sample(ts);
   let dt=clip((ts-previous)*.001,0,.092);previous=ts;
   if(!document.hidden){
-   if((mode==='play'||mode==='witness')&&worldLoading){
+   if((mode==='play'||mode==='witness'||Dialogue.active)&&worldLoading){
     buttons=[];C.clearRect(0,0,1280,720);
     C.drawImage(artwork[Campaign.folios[currentRealm]],0,92,1280,536);
     rect(0,0,1280,720,'#04090cbf');stamp(640,317,30);
@@ -34463,6 +35335,7 @@ async function boot(){
   else if(wind>=0)windStudy(wind);
   else if(location.hash==='#delve')Campaign.crossingMap(2);
   else if(shift>=0)shiftStudy(shift);
+  else if(location.hash==='#voices')riverStudy(1);
   else if(location.hash==='#mire')Campaign.crossingMap();
   else if(river>=0)riverStudy(river);
   else if(shortcut>=0){
