@@ -3007,7 +3007,11 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
     gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,target,c,0);
     gl.generateMipmap(target)
    }
-   if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('The graphics driver cannot create the requested drawing surface.');
+   if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE){
+     gl.bindFramebuffer(gl.FRAMEBUFFER,null);release({fbo,depth,c});
+     const err=Error('The graphics driver cannot create the requested drawing surface.');
+     err.surface=true;throw err
+   }
    return {w,h,fbo,depth,c}
  }
  function release(s){if(s){gl.deleteTexture(s.depth);if(s.c)gl.deleteTexture(s.c);gl.deleteFramebuffer(s.fbo)}}
@@ -3102,7 +3106,13 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
    let w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,hq=w>960;
    if(!main||main.w!==w||main.h!==h){
     release(main);release(shadow);release(mirror);
-    main=surface(w,h);mirror=surface(Math.max(1,w>>1),Math.max(1,h>>1));shadow=surface(hq?1536:768,hq?1536:768,true)
+    main=mirror=shadow=null;
+    try{
+     main=surface(w,h);mirror=surface(Math.max(1,w>>1),Math.max(1,h>>1));shadow=surface(hq?1536:768,hq?1536:768,true)
+    }catch(e){
+     release(main);release(mirror);release(shadow);main=mirror=shadow=null;
+     throw e
+    }
    }
    const markCount=trackSteps(people[0],world,time,scene!==world);
    if(scene!==world){
@@ -23140,8 +23150,33 @@ function update(dt){
   if(age-lastAuto>=6){keepPuzzle();lastAuto=age}
  }
 }
+let graphicsLost=false,activeContext=null;
+function reduceGraphics(){
+ settings.ultra=false;settings.low=true;preferences()
+}
+function watchGraphics(gl){
+ activeContext=gl;
+ worldCanvas.addEventListener('webglcontextlost',event=>{
+  event.preventDefault();
+  graphicsLost=true;G?.reset();drag=null;Sound.hush(true);
+  notice.textContent='Restoring the scene at reduced resolution …';notice.style.display='grid';
+ });
+ worldCanvas.addEventListener('webglcontextrestored',()=>{
+  try{
+   reduceGraphics();renderer=null;
+   rebuildGraphics(gl);
+   previous=performance.now();graphicsLost=false;notice.style.display='none';
+   Sound.hush(!['play','puzzle','shop','title'].includes(mode));
+  }catch(e){fail(e)}
+ })
+}
+function rebuildGraphics(gl){
+ const j=currentRealm;currentRealm=-1;gameGL=gl;
+ if(j>=0)streamScene(j)
+}
 function animate(ts){
  try{
+  if(graphicsLost||activeContext?.isContextLost()){requestAnimationFrame(animate);return}
   let dt=clip((ts-previous)*.001,0,.092);previous=ts;
   if(!document.hidden){
    if(mode==='play'&&worldLoading){
@@ -23152,7 +23187,13 @@ function animate(ts){
    }else {update(dt);paint(age)}
   }
   requestAnimationFrame(animate)
- }catch(e){fail(e)}
+ }catch(e){
+  if(activeContext?.isContextLost()){requestAnimationFrame(animate);return}
+  if(e.surface&&!settings.low){
+   reduceGraphics();requestAnimationFrame(animate);return
+  }
+  fail(e)
+ }
 }
 
 let gameGL,worldLoading=false,currentRealm=-1;
@@ -23176,7 +23217,7 @@ function streamScene(j){
  if(!artwork[panel])artwork[panel]=artwork[Campaign.folios[j]];
  artFor(panel,'low').catch(()=>{});
  Promise.all(['sky','atlas','foundry','maren',panorama].map(k=>artFor(k,'high'))).then(()=>{
-  if(currentRealm!==j)return;
+  if(currentRealm!==j||gameGL.isContextLost())return;
   if(!renderer){
    let empty=document.createElement('canvas');empty.width=empty.height=1;
    renderer=pipeline(gameGL,artwork.sky,artwork.atlas,artwork.foundry,empty,empty,empty,empty,empty,empty,artwork.maren)
@@ -23197,8 +23238,14 @@ async function boot(){
   let z=readLocal(ZEN_FILE);if(goodSave(z)&&z.zen)saved=zenSave=z;
   let opts=readLocal(settingsKey);if(opts)Object.assign(settings,opts);
   Campaign.boot();preferences();
-  let gl=worldCanvas.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+  const config={antialias:false,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'};
+  let gl=worldCanvas.getContext('webgl2',{...config,failIfMajorPerformanceCaveat:true});
+  if(!gl){
+   gl=worldCanvas.getContext('webgl2',config);
+   if(gl&&!opts)reduceGraphics()
+  }
   if(!gl)throw Error('The 3D renderer could not start.');
+  watchGraphics(gl);
   gameGL=gl;
   await Promise.all(['journey',...Campaign.folios].map(k=>artFor(k,k==='journey'?'high':'auto')));
   controls();loaded=true;notice.style.display='none';requestAnimationFrame(animate)
