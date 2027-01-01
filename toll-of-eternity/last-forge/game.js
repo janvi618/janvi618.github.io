@@ -2243,6 +2243,27 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
  const sunrise=`
  uniform float zen,storm;
  uniform vec4 vale;
+ vec3 fenSun(){
+   return normalize(vec3(-.33+.071*cos(vale.y*2.74),.294+.174*vale.w,-1.));
+ }
+ vec3 fenSky(sampler2D imageMap,vec3 ray,float clock,vec3 fogColor){
+   float elevation=asin(clamp(ray.y,-1.,1.));
+   float longitude=atan(ray.x,-ray.z);
+   float side=sin(longitude-.195);
+   vec2 uv=vec2(.5+.444*side,.587-.535*tanh(elevation*1.57));
+   vec3 plate=textureLod(imageMap,uv,1.4).rgb;
+   vec3 over=textureLod(imageMap,vec2(.5+.493*sin(longitude+clock*.008),clamp(.43-.76*elevation,.01,.99)),2.4).rgb;
+   float cloud=dot(over,vec3(.21,.67,.12));
+   float brightness=dot(plate,vec3(.32,.52,.16));
+   float radius=length(ray-fenSun());
+   vec3 tone=mix(vec3(.56,.83,.98),vec3(1.18,.87,.54),vale.w);
+   vec3 sky=mix(fogColor*.47+plate*vec3(.61,.72,.84),tone*brightness,.48*vale.w);
+   float gap=smoothstep(.21,.65,brightness+.21*cloud);
+   sky+=tone*(.13+.65*gap)*exp(-radius*4.5);
+   sky+=tone*exp(-radius*21.)*(.14+1.28*gap);
+   sky+=vec3(1.,.96,.76)*(.95+gap)*(1.-smoothstep(.025,.030,radius));
+   return mix(fogColor,sky,smoothstep(-.19,.074,ray.y));
+ }
  vec2 zenSun(){
    return vec2(zen==1.?-.15:zen==2.?.21:zen==3.?-.32:zen==4.||zen==8.||zen==6.?.0:zen==5.?.23:zen==7.?-.13:zen==9.?.39:zen==12.?-.26:.0,
                zen==10.?.213:zen==2.? .118:zen==11.? .216:zen==1.?.187:.148);
@@ -2307,6 +2328,9 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
    vec3 env=zenHeaven(img,atan(sin(phi),cos(phi)),atan(h),skyTime);
    col=vec4(env*(1.-.081*dot(nd,nd)),1.);return;
  }
+ if(marsh>.5&&marsh<1.5){
+   col=vec4(fenSky(img,normalize(vec3(sin(phi),h,-cos(phi))),skyTime,air)*(1.-.09*dot(nd,nd)),1.);return;
+ }
  if(marsh>2.5){
    float phi2=phi+coast;float a=atan(sin(phi2),cos(phi2));
    float u=.5+.453*sin(clamp(a,-1.46,1.46));
@@ -2363,17 +2387,27 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
  uniform vec3 L,S,T;
  uniform vec3 center;
  vec3 shadowSpace(vec3 b){vec3 d=b-center;return vec3(dot(d,S)/26.,dot(d,T)/26.,-dot(d,L)/83.);}`;
- const shade=program(sun+`
+ const reedWind=`
+ uniform float reedTime;
+ vec3 windAt(vec3 p,float mat){
+   if(reedTime<0.||abs(mat+12.)>.1)return p;
+   float h=smoothstep(.07,1.58,p.y);
+   float breeze=sin(p.z*.65-p.x*.28+reedTime*1.44)+.48*sin(p.y*2.77+reedTime*2.31+p.x*.81);
+   vec2 flow=vec2(.057,.026)*breeze*h*(1.+smoothstep(1.5,6.,p.y));
+   p.xz+=flow;p.y-=.011*breeze*breeze*h;
+   return p;
+ }`;
+ const shade=program(sun+reedWind+`
  layout(location=0) in vec3 P;layout(location=1) in vec4 C;
- void main(){gl_Position=vec4(shadowSpace(P),1.);if(C.w>.86)gl_Position=vec4(2.,2.,2.,1.);}`, 'void main(){}');
- const lit=program(`
+ void main(){gl_Position=vec4(shadowSpace(windAt(P,C.w)),1.);if(C.w>.86||abs(C.w+54.)<.1)gl_Position=vec4(2.,2.,2.,1.);}`, 'void main(){}');
+ const lit=program(reedWind+`
  layout(location=0) in vec3 P; layout(location=1) in vec4 C;
  layout(location=2) in vec4 Ns;
  uniform vec3 eye;uniform mat3 view;uniform float aspect,mirror;
  out vec3 p;out vec4 cd,ns;
  void main(){
-  p=P;cd=C;ns=Ns;
-  vec3 v=view*(P*vec3(1.,mirror,1.)-eye);
+  p=windAt(P,C.w);cd=C;ns=Ns;
+  vec3 v=view*(p*vec3(1.,mirror,1.)-eye);
   gl_Position=vec4(v.x/(aspect*.502),v.y/.502,1.00059*v.z-.169,v.z);
  }`,sun+sunrise+`
  in vec3 p;in vec4 cd,ns;uniform vec3 eye,air;
@@ -2484,6 +2518,14 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
  vec3 B=an.y>.69?vec3(0.,0.,1.):vec3(0.,1.,0.);
  float haze=noise(p.xz*.41+p.yy*.18);
  if(mirror<0.&&p.y<.12)discard;
+ if(bog>.5&&abs(cd.a+54.)<.1){
+   float edge=1.-clamp(dot(N,V),.0,1.);
+   float wave=sin(p.y*35.-time*4.21+noise(p.xz*8.)*4.);
+   float tide=noise(vec2(p.x*17.+p.z*9.,p.y*2.1-time*.55));
+   if(tide<.22||wave<-.72&&edge<.44)discard;
+   float k=.49+.63*edge+.123*wave+.17*tide;
+   col=vec4(vec3(.27,.91,.93)*k,1.);return;
+ }
  if(ground){
    wet=smoothstep(.32,.78,haze+grit*.4);
    albedo=mix(vec3(.317,.311,.313),cd.rgb,.32)*clamp(.085+lum*2.99,.15,1.83)*(.81+.31*haze)*(1.-wet*.28);
@@ -2619,12 +2661,52 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
    albedo*=.719+.285*noise(p.xz*6.3+p.y*.14);
  }
  float pondDist=distance(p.xz,people[0].xy);
+ float drips=0.;
+ if(bog>.5&&!water&&cd.w<=.01){
+   float tideLine=1.-smoothstep(.015,.36+haze*.49,p.y);
+   float soaked=clamp(tideLine+.26*vale.z+.23*noise(p.xz*.87+p.y*.46)*max(0.,N.y),0.,1.);
+   if(!skin&&!groom){
+     albedo*=1.-soaked*.29;
+     gloss=mix(gloss,min(.84,gloss+.38),soaked);
+   }
+   if(bark||wood||abs(cd.a+2.)<.1){
+     vec2 axis=vec2(p.x+p.z,p.y);
+     float split=noise(axis*vec2(7.,1.046)+2.3*haze);
+     float lichen=smoothstep(.42,.81,haze*.36+.44*split+.27*lum+.21*max(0.,N.y));
+     albedo=mix(albedo,vec3(.083,.155,.073)*(.46+split),lichen*.81);
+     albedo*=.86+.268*smoothstep(.17,.45,split);
+     float seam=abs(p.y-.044-.031*split);
+     albedo+=vec3(.119,.158,.11)*(1.-smoothstep(.005,.031,seam));
+   }
+ }
  if(water){
    float w=sin(pondDist*11.-time*7.4)*exp(-.744*pondDist)*(.146*pace+.05);
    vec2 eddy=normalize(p.xz-people[0].xy+vec2(.0001))*w;
    vec2 flow=p.xz*vec2(1.47,4.99);
    vec2 swell=vec2(noise(flow+time*.44),noise(flow*.83+vec2(-.1,time*1.21)))-.5;
-   N=normalize(vec3(eddy.x+.097*swell.x,1.,eddy.y+.126*swell.y));
+   vec2 curls=vec2(noise(flow*.375+vec2(time*.19,-time*.14)),noise(flow*.493+vec2(.0,time*.37)))-.5;
+   vec2 slope=eddy+swell*vec2(.059,.071)+curls*.077;
+   if(d<29.){
+     vec2 site=p.xz*1.11;
+     vec2 cell=floor(site);
+     float cycle=time*1.047+hash(cell+7.)*12.;
+     float age=fract(cycle),live=step(hash(cell+floor(cycle)),.13+.81*vale.z);
+     vec2 delta=fract(site)-.32-.36*vec2(hash(cell+33.),hash(cell-14.));
+     float radius=length(delta)+.0004,phase=radius-.316*age;
+     float ripple=sin(phase*129.)*exp(-phase*phase*741.)*live*(1.-age)*(1.-smoothstep(14.,29.,d));
+     slope+=.077*delta/radius*ripple;
+     drips=.19*max(0.,ripple);
+     for(int i=0;i<5;i++){
+       vec2 rel=p.xz-people[i].xy;
+       float r2=dot(rel,rel);
+       if(r2>3.24)continue;
+       float dist=sqrt(.001+r2);
+       float wave=sin(24.*dist-time*(i==0?6.+pace*5.:8.));
+       slope+=rel/dist*wave*exp(-dist*2.11)*.103;
+       drips+=.077*wave*exp(-dist*2.54);
+     }
+   }
+   N=normalize(vec3(slope.x,1.,slope.y));
    albedo=vec3(.046,.097,.092)*(.64+haze*.5);
    gloss=.91;
  }
@@ -2808,8 +2890,15 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
  vec3 cool=vec3(.61,.835,1.0),heat=vec3(1.,.412,.123);
  if(forge>.5)cool=vec3(.96,.87,.723);
  if(sands>.5)cool=vec3(1.17,.889,.618);
- if(bog>.5)cool=vec3(1.,.965,.67);
+ if(bog>.5)cool=mix(vec3(.49,.871,1.18),vec3(1.28,.875,.486),vale.w);
  vec3 ambient=mix(vec3(.447,.542,.618),vec3(.426,.595,.575),bog)*(.82+.15*N.y);
+ if(bog>.5){
+   vec2 at=p.xz-L.xz*(p.y/L.y);
+   float mottled=noise(.247*at+time*.025)+.24*noise(at*.86-time*.038);
+   lit*=.225+.78*smoothstep(.26,.79,mottled);
+   ambient=vec3(.354,.498,.542)*(.81+.19*N.y)+vec3(.042,.018,.001)*vale.w;
+   heat=vec3(1.,.482,.163);
+ }
  if(zen>.5){
    cool=mix(vec3(1.119,.92,.663),vec3(.931,.617,.78),storm);
    ambient=mix(vec3(.326,.431,.514),vec3(.227,.192,.379),storm)*(.94+.11*N.y);
@@ -2950,6 +3039,16 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
        }
      }
    }
+   if(bog>.5){
+     if(poison)lum2*=.71;
+     else if(!actor)lum2*=.84;
+     if(water){
+       vec3 hv=normalize(k+V);
+       float ribbon=pow(max(.0,dot(hv,N)),136.);
+       float poolBlur=pow(max(.0,dot(hv,N)),24.);
+       light=vec3(.029+1.13*ribbon+.112*poolBlur);
+     }
+   }
    c+=rad*lum2*light*(skin?.45:actor?.694:.89);
  }
  if(inside>.5){
@@ -3070,21 +3169,31 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
    }
  }
  if(bog>.5){
-   vec3 riverAir=vec3(.23,.381,.325);
    if(water){
-     vec2 offset=N.xz*vec2(.185,.281);
-     vec3 env=riverAir*(.58+haze*.39);
+     vec3 ray=reflect(-V,N);
+     vec3 env=fenSky(skyIce,ray,time,air);
      if(quality>.5&&mirror>.0){
-       vec3 r=textureLod(pool,clamp(gl_FragCoord.xy*pixel+offset,.003,.997),1.06).rgb;
-       env=mix(r,riverAir,.48*(1.-smoothstep(.02,.25,dot(r,vec3(.4,.47,.13)))));
+       vec2 offset=N.xz*vec2(.082,.179)*(1.-.56*smoothstep(9.,42.,d));
+       vec4 hit=textureLod(pool,clamp(gl_FragCoord.xy*pixel+offset,.002,.998),.38+smoothstep(8.,34.,d));
+       env=env*(1.-hit.a)+max(vec3(.0),hit.rgb-vec3(.098,.134,.16)*(1.-hit.a));
+     }else{
+       vec3 canopy=textureLod(skyIce,vec2(.5+.48*sin(atan(ray.x,-ray.z)-.19),clamp(.668-.83*ray.y,.01,.998)),2.3).rgb;
+       env=mix(env,canopy*vec3(.39,.54,.61),.579);
      }
-     c=env*vec3(.68,.81,.78)*(.69+edge*.3)+c*.5;
-     float glint=pow(max(dot(N,normalize(V+normalize(vec3(-.25,.3,-1.)))),0.),215.);
-     c+=vec3(1.,.766,.338)*glint*(.29+lit*.89);
-     c*=.9+.10*haze;
+     float scatter=pow(max(dot(ray,L),0.),128.);
+     float shift=clamp(.38+.41*edge+.1*haze,.0,.95);
+     vec3 silt=vec3(.023,.077,.072)*(.61+.31*lit+.42*haze);
+     c=mix(silt,env*vec3(.76,.921,.947),shift)*(.79+.21*occ)+c*.295;
+     c+=cool*scatter*(.15+.46*lit);
+     c+=vec3(.57,.86,.87)*drips;
+   }else{
+     float rim=pow(1.-ndv,2.)*max(.0,dot(N,L)+.5);
+     if(actor)c+=mix(vec3(.29,.658,.74),vec3(1.,.652,.306),vale.w)*rim*.67;
+     if(moss)c+=cool*(.062+.136*lit)*pow(max(.0,dot(-V,L)),3.);
+     if(!actor&&cd.w<.1)c*=vec3(.914,.967,1.02);
+     if(wood&&!bark)c=c*vec3(1.36,1.14,.99)+vec3(.041,.021,.011);
+     if(actor&&p.y<.135)c*=.71+.29*smoothstep(.0,.135,p.y);
    }
-   if(actor)c+=edge*vec3(.76,.638,.36)*max(0.,dot(N,L)+.37);
-   else c*=vec3(.86,1.02,.92);
  }
  if(sands>.5){
    if(glass||dust){
@@ -3216,12 +3325,17 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
  fog+=.105*exp(-abs(p.y)*.48)*smoothstep(4.,22.,d);
  vec3 fogCol=mix(air,vec3(.42,.542,.593),.24)*(.87+.23*clamp(p.y*.095,0.,1.));
  if(bog>.5){
-   float swirl=noise(vec2(p.x+p.z*.41,p.y*.7+p.z*.3)*.221+time*.079);
-   float low=exp(-.85*max(.0,p.y))*(.135+.33*swirl);
-   fog=1.-exp(-d*.024*(.66+.37*swirl))-low*-.81*smoothstep(1.9,16.,d);
-   fogCol=mix(air,vec3(.54,.59,.392),.27+swirl*.22);
+   vec3 mid=eye+(p-eye)*.72;
+   float swirl=noise(mid.xz*vec2(.183,.117)+mid.y*.197+time*vec2(.048,-.029));
+   float ribbon=noise(mid.xz*vec2(.042,.128)-time*.035);
+   float low=exp(-1.6*max(.0,mid.y-.417))*(.23+.57*swirl*ribbon);
+   fog=1.-exp(-max(d-2.7,0.)*(.013+.009*swirl+.008*vale.z));
+   fog+=low*smoothstep(5.,22.,d)*(.55+.42*vale.z);
+   float hazeSun=pow(max(0.,dot(-V,L)),5.);
+   fogCol=mix(air*vec3(.77,.918,1.06),vec3(.215,.366,.406),swirl*.53);
+   fogCol+=cool*(.053+.235*hazeSun)*(.41+.64*ribbon);
    float glowPool=flare*(1.-smoothstep(4.45,5.55,pondDist));
-   c+=vec3(.21,.124,.027)*glowPool*exp(-.63*abs(p.y));
+   c+=vec3(.245,.121,.027)*glowPool*exp(-.63*abs(p.y));
    fog*=1.-glowPool*.88;
  }
  if(forge>.5){
@@ -3300,18 +3414,26 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
     }
    }
    if(town)c+=cool*(.014+forward*(.032+day*.072))*shaft*.2*min(d*.066,1.);
-   else c+=cool*(zen>.5?.027+forward*.121:.075+forward*.22)*shaft*.2*min(d*.057,1.);
+   else if(bog<.5)c+=cool*(zen>.5?.027+forward*.121:.075+forward*.22)*shaft*.2*min(d*.057,1.);
    if(bog>.5){
-    float beam=0.;
-    float path=min(27.,d);
-    float f=hash(gl_FragCoord.xy);
-    for(int j=0;j<9;j++){
-      vec3 ray=eye-V*path*((float(j)+f)/9.);
-      float u=ray.x-.48*ray.z+.39*ray.y;
-      float blade=sin(u*.676+.64*sin(ray.z*.354+ray.y*.32));
-      beam+=pow(max(0.,blade),8.)*smoothstep(.0,3.,ray.y);
+    float reach=min(32.,d),beam=0.;
+    for(int j=0;j<8;j++){
+      vec3 ray=eye-V*reach*((float(j)+.5)/8.);
+      vec2 site=ray.xz-L.xz*(ray.y/L.y);
+      float gap=noise(site*.231+time*.025)+.21*noise(site*.601-time*.021);
+      float open=smoothstep(.594,.803,gap);
+      beam+=open*(.43+.57*smoothstep(-.36,3.,ray.y));
     }
-    c+=vec3(1.,.878,.52)*beam*.00117*path*(.45+forward*2.);
+    c+=cool*(.031+forward*.226)*beam*.125*min(reach/13.,1.51)*(.39+.122*shaft);
+    for(int j=0;j<5;j++){
+      float flux=fire[j].w;
+      if(flux==.0||flux< -64.)continue;
+      vec3 rel=fire[j].xyz-eye;
+      float dp=dot(-V,rel);
+      float r=length(rel+V*clamp(dp,.0,d));
+      vec3 hue=flux>0.?heat:vec3(.107,.724,.901);
+      c+=hue*min(abs(flux),6.)*smoothstep(.0,1.,dp)*smoothstep(-.15,.39,d-dp)*(.037*exp(-2.32*r)+.145*exp(-7.1*r));
+    }
    }
    if(inside>.5){
     float mist=forgeLight(-V,min(d,21.))*(portrait>.5?.58:.87);
@@ -3446,7 +3568,7 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
  const drift=program(`
  uniform vec3 eye;
  uniform mat3 view;
- uniform float aspect,height,t;
+ uniform float aspect,height,t,rainfall;
  uniform int realm;
  out vec4 tint;
  out vec2 axis;
@@ -3471,6 +3593,11 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
      if(wind.x>.818){
        dye=vec3(.942,1.,.434);
        alpha=.88*smoothstep(-.76,.82,gust);size=.065;
+     }
+     if(wind.x<rainfall*.88){
+       velocity=vec3(1.32+.49*wind.z,-10.3-1.7*wind.y,.46);
+       slope=8.1;size=.247;alpha=.41;
+       dye=vec3(.69,.85,.86);
      }
    }else if(realm==2){
      velocity=vec3(.26,.86+.66*wind.z,.143);slope=2.7;
@@ -3576,13 +3703,14 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
    gl.depthMask(true);gl.disable(gl.BLEND);gl.bindVertexArray(null)
  }
  const particleCounts=[1024,2150,2420,3200,3900,2550,1800];
- function driftPass(realm,eye,mat,w,h,time,hq){
+ function driftPass(realm,eye,mat,w,h,time,hq,rainfall){
    gl.useProgram(drift);gl.bindVertexArray(driftVAO);
    gl.uniform3fv(u(drift,'eye'),eye);gl.uniformMatrix3fv(u(drift,'view'),false,mat);
    gl.uniform1f(u(drift,'aspect'),w/h);gl.uniform1f(u(drift,'height'),h);
-   gl.uniform1f(u(drift,'t'),time);gl.uniform1i(u(drift,'realm'),realm);
+   gl.uniform1f(u(drift,'rainfall'),rainfall);gl.uniform1f(u(drift,'t'),time);gl.uniform1i(u(drift,'realm'),realm);
    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
-   gl.drawArrays(gl.POINTS,0,hq?particleCounts[realm]:particleCounts[realm]>>1);
+   const count=particleCounts[realm]+Math.floor(rainfall*3290);
+   gl.drawArrays(gl.POINTS,0,hq?count:count>>1);
    gl.depthMask(true);gl.disable(gl.BLEND);gl.bindVertexArray(null)
  }
 
@@ -3651,7 +3779,7 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
   vec3 shadow=vec3(.009,.022,.031),tint=vec3(1.037,1.013,.979);
   float chroma=.849,light=.98;
   if(realm==1){
-    shadow=vec3(.004,.027,.026);tint=vec3(1.03,1.,.951);chroma=.798;light=.893;
+    shadow=vec3(.002,.015,.023);tint=vec3(1.025,.982,1.014);chroma=.907;light=.963;
   }else if(realm==2){
     shadow=vec3(.005,.015,.031);tint=vec3(1.073,.994,.914);chroma=.879;light=.899;
   }else if(realm==3){
@@ -3753,7 +3881,7 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
  const heelMarks=[],markBuffer=new Float32Array(32);
  function trackSteps(hero,world,time,reset){
    const step=floor((hero.stride||0)/1.31);
-   if(reset||hypot(hero.x-lastX,hero.z-lastZ)>4.6||strideIndex>step)heelMarks.length=0;
+   if(reset||hero.afloat||world.mire&&hero.wade<0||hypot(hero.x-lastX,hero.z-lastZ)>4.6||strideIndex>step)heelMarks.length=0;
    else if(step>strideIndex&&!hero.skating&&!hero.sailing&&!hero.lift&&!hero.jump&&!hero.roll&&(world.waste||world.mire||world.rime||world.bone||world.i>0&&world.i<14)){
      let yaw=hero.travelYaw??hero.yaw;
      let side=step%2?.098:-.098;
@@ -3856,8 +3984,10 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
     }
    }
    const town=world.i>0&&world.i<14;
-   const climate=[town?world.dawn??0:-1,world.i,world.flow||0,town&&world.late?clip(1.2-2.5*(world.dawn||0)):0];
-   const sx=town?-.174:-.51,sy=town?.288:.87,sz=town?1:-.72;
+   const tide=world.mire;
+   const light=tide?clip([.85,.45,.12,.23,.59,.19,.98,.13,.35,.025][world.i-14]+(world.sunrise||0)*.34):0;
+   const climate=[town?world.dawn??0:-1,world.i,tide?[.07,0,.21,.56,.035,.94,.03,.65,.83,.22][world.i-14]:world.flow||0,tide?light:town&&world.late?clip(1.2-2.5*(world.dawn||0)):0];
+   const sx=town?-.174:tide?-.33+.071*cos(world.i*2.74):-.51,sy=town?.288:tide?.294+.174*light:.87,sz=town?1:tide?-1:-.72;
    const len=hypot(sx,sy,sz);
    if(town)setPaving();
    const markCount=trackSteps(people[0],world,time,scene!==world);
@@ -3885,6 +4015,7 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
          sv=round((hero.x*Tx+hero.z*Tz)/sc)*sc-(hero.x*Tx+hero.z*Tz);
    const origin=[hero.x+su*Sx+sv*Tx,sv*Ty,hero.z+su*Sz+sv*Tz];
    function daylight(shader){
+     gl.uniform1f(u(shader,'reedTime'),tide?time:-1);
      gl.uniform3f(u(shader,'L'),sx/len,Ly,sz/len);
      gl.uniform3f(u(shader,'S'),Sx,0,Sz);
      gl.uniform3f(u(shader,'T'),Tx,Ty,Tz)
@@ -3920,7 +4051,7 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
    gl.enable(gl.DEPTH_TEST);gl.useProgram(lit);gl.uniform1f(u(lit,'mirror'),1);draw();
    const realm=world.zenith?6:world.bone?5:world.rime?4:world.waste?3:world.delve?2:world.mire?1:0;
    if(town)chimneyPass(world,eye,mat,w,h,time);
-   driftPass(realm,eye,mat,w,h,world.delve?world.gearTime:time,hq);
+   driftPass(realm,eye,mat,w,h,world.delve?world.gearTime:time,hq,tide?max(0,climate[2]-.16):0);
    start(null);tex(4,main.c);gl.generateMipmap(target);tex(5,main.depth);
    gl.useProgram(post);gl.uniform4fv(u(post,'vale'),climate);gl.disable(gl.DEPTH_TEST);gl.uniform1i(u(post,'realm'),realm);
    gl.uniform1f(u(post,'smithy'),world.i===0?1:0);gl.uniform1f(u(post,'impact'),world.i===0&&hero.forgeTouch>=.748?Math.exp(-25*(hero.forgeTouch-.748)):0);
@@ -6850,6 +6981,7 @@ function entities(G,v,tri){
  if(W.mire){
    if(typeof marshMotion==='function')marshMotion(W,v,tri);
    if(typeof mireObjects==='function')mireObjects(G,v,tri);
+   if(typeof fenMarks==='function'&&!v.conversation){fenMarks(v,tri);fenSpray(v,tri)}
  }
  for(let o of W.items){
   if((W.zenith||W.bone||W.rime||W.mire||W.delve||W.waste)&&!['note','cache','well','shop'].includes(o.type))continue;
@@ -6969,7 +7101,7 @@ function entities(G,v,tri){
    else if(W.waste&&a!==p){if(typeof sandCast==='function')sandCast(tri,a,t,v)}
    else if(W.delve&&a!==p){if(typeof brassCast==='function')brassCast(tri,a,W.gearTime,v)}
    else if(W.mire&&a!==p){if(typeof bogCast==='function')bogCast(tri,a,t,v)}
-   else cast(tri,a.kind,a.x,up,a.z,a.yaw,t,a);
+   else cast(tri,a.kind,a.x,up-(W.mire&&a===p&&!p.afloat?p.wade||0:0),a.z,a.yaw,t,a);
    if(a===p&&p.hasBrake&&typeof brassBrace==='function')brassBrace(tri,p,t,v);
    if(a===p&&p.sailing&&p.sailHook){
      const a=p.yaw;
@@ -8002,7 +8134,7 @@ function game(save,events){
   if(champions[i])W.order=W.order.concat(champions[i]);
   if(i>=2&&!W.order.length)s.cleared[i]=true;
   if(i>=2&&i<=12&&(s.done[i]||s.cleared[i]&&!W.code.length))s.forks[i]=true;
-  if(i>=2&&i<=12&&!s.cleared[i]&&s.wave[i]>=W.order.length)s.wave[i]=max(0,W.order.length-1);
+  if((W.mire||i>=2&&i<=12)&&!s.cleared[i]&&s.wave[i]>=W.order.length)s.wave[i]=max(0,W.order.length-1);
   if((i===3||i===8)&&typeof echoCourt==='function'){
     W.echo=echoCourt(W,s);W.items.push(...W.echo.items)
   }
@@ -8021,7 +8153,7 @@ function game(save,events){
   if(i!==1&&spawn&&!spawn.back&&!retry&&s.cleared[i])z=-W.d+4;
   if((W.zenith||W.bone||W.rime||W.mire||W.delve||W.waste)&&spawn&&!retry){x=spawn.x*.78;z=spawn.z*.77}
   let hp=p?.hp;
-  p=actor(x,z,'maren',0,life());p.realmGust=i===0?.03:i<14?.24:i<24?.34:i<36?.14:i<48?1:i<60?.8:i<72?.49:.91;p.keepsake=s.keep;p.st=breath();p.energy=100;p.inv=1.65;p.combo=0;p.chain=0;
+  p=actor(x,z,'maren',0,life());if(W.mire)p.davenCombat=true;p.realmGust=i===0?.03:i<14?.24:i<24?.34:i<36?.14:i<48?1:i<60?.8:i<72?.49:.91;p.keepsake=s.keep;p.st=breath();p.energy=100;p.inv=1.65;p.combo=0;p.chain=0;
   if(!retry&&hp&&hp>0&&!freshZone&&i!==1)p.hp=min(life(),hp);
   if(i===1||retry||i===0||freshZone||i===13||from===-1||i===15)s.draught=flasks();
   camera=z<0?PI:x>1?-PI/2:x<-1?PI/2:0;p.yaw=p.travelYaw=camera;pending=null;
@@ -8057,7 +8189,7 @@ function game(save,events){
    if(W.boss&&s.mist?.ending===1)p.song=true
   }
   if(W.mire){
-   tilt=.119;zoom=W.boss?6.55:4.17;
+   tilt=W.i===14?.094:W.i===15?.069:.119;zoom=W.boss?6.34:4.52;riverStart();
    p.passenger=0;p.flame=0;p.flareCd=0;p.fume=0;p.drown=0;
    if(i===23&&s.choices[8])p.song=true
   }
@@ -8549,7 +8681,7 @@ function game(save,events){
    let threshold=round(a.top*(a.phase===1?.68:.33));
    if(a.hp-round(damage)<=threshold){
     a.phase++;a.hp=threshold;a.veil=true;a.stun=a.attack=a.action=a.poise=a.break=0;a.cool=2.2;
-    a.x=a.phase===2?9:-9;a.z=p.z<0?9:-9;a.yaw=yawTo(a,p);p.flareCd=p.flame=0;shots=[];p.st=breath();p.energy=100;
+    a.march=2;a.x=a.phase===2?9:-9;a.z=p.z<0?9:-9;a.yaw=yawTo(a,p);p.flareCd=p.flame=0;shots=[];p.st=breath();p.energy=100;
     rain(a,'ring',7,1.27,0xa6f899);fxn('boss');tell('The sea-glass veil rises','Get within 7 m and press L to burn it away.',4.7);
     return
    }
@@ -8686,7 +8818,7 @@ function game(save,events){
   p.yaw=a?yawTo(p,a):p.run>.08?p.yaw:camera;p.guard=0;fxn(heavy?'heavy':'swing')
  }
  function undertone(){
-  if(s.i<10||s.i>13||!enough())return;
+  if(!W.mire&&(s.i<10||s.i>13||!enough()))return;
   let best,soon=Infinity;
   for(const w of shots){
    if(w.kind!=='wave'||w.hit||w.spent)continue;
@@ -8696,11 +8828,14 @@ function game(save,events){
   return best
  }
  function returnWave(w){
+  if(w.river){catchTide(w);return}
   const source=w.from;
   shots=shots.filter(a=>a!==w);
   p.pulse=.001;p.energy=min(100,p.energy+26);p.st=breath();p.inv=max(p.inv,.7);p.riposte=3.25;
   const ready=source&&!source.linked&&!source.dormant&&ring(source);
+  if(W.mire&&s.mist.lamp&&!W.double?.held)leaveDouble(p);
   if(ready){
+   if(source.veil&&W.mire)source.veil=false;
    source.stun=source.break=2.83;source.attack=source.action=source.bars=0;recoil(source,p,.86)
   }
   rain(p,'ring',5.4,.74,0x80edfa);rain(w,'answer',max(1,w.r),.49,0xffde81);
@@ -8710,6 +8845,14 @@ function game(save,events){
  function pulse(){
   if(!s.forge||p.roll||p.attack||p.stun||p.pulse)return;
   const wave=undertone();if(wave){returnWave(wave);return}
+  if(W.mire&&s.mist.lamp&&W.reach?.target){
+   const q=W.reach.target;
+   if(bindMark(q))return;
+   if(W.i===21&&W.reach.anchor&&span(p,q)<3.1){
+    tell('Wait for the red ring','F as it reaches your feet. A missed tide will return.',2.18);return
+   }
+   if(W.i===18&&W.reach.anchor&&span(p,q)<2.84){p.pulse=.001;pipeNote();return}
+  }
   let destination=W.trial?.goal();
   if(destination&&span(p,destination)<3.4&&trialHit(destination)){p.pulse=.001;return}
   if(W.echo&&s.cleared[s.i]&&!s.choices[s.i]&&W.echo.pulse(p,helpers())){p.pulse=.001;rain(p,'ring',3,.76);return}
@@ -8721,6 +8864,7 @@ function game(save,events){
   if(o&&!foes.length){if(o.type==='wake')wake(o);else strikeTone(o)}
   else if(p.energy<45){tell('Resonance low','Land strikes or wait for the amber bar.',1.6);return}
   else p.energy-=45;
+  if(W.mire&&s.mist.lamp&&!W.double?.held)leaveDouble(p);
   p.pulse=.001;p.inv=max(p.inv,.36);fxn('cast');let rad=(s.build===3?9:6)+(s.keep===3?2:0);rain(p,'ring',rad,.68,0xffd57e);flash(.055,.22);
   shots=shots.filter(b=>b.kind==='wave'||span(p,b)>rad);
   for(let a of foes.slice())if(!a.dormant&&span(a,p)<rad)impact(a,(s.build===3?44:28)*dmg(),true,true)
@@ -8851,9 +8995,9 @@ function game(save,events){
    return
   }
   if(W.mire){
-   if(s.i<16||s.i>21||s.done[s.i])return;
-   s.done[s.i]=true;s.bronze+=3;delete s.savedPuzzles[s.i];p.hp=life();p.energy=100;s.draught=flasks();fxn('open');
-   announce(s.i===18?'The root sings':s.i===21?'The lock opens':'The path is lit','TIDE MIRROR RESTORED   /   +3 BRONZE');
+   if(s.i<16||s.i>21||s.done[s.i]||!s.cleared[s.i]||!W.oldGlass)return;
+   s.done[s.i]=true;s.bronze+=4;delete s.savedPuzzles[s.i];p.hp=life();p.energy=100;s.draught=flasks();fxn('open');
+   announce(s.i===18?'The root sings':s.i===21?'The lock opens':'The path is lit','TIDE MIRROR RESTORED   /   +4 BRONZE');
    rain(p,'ring',7,.97,0x9ceece);check();
    if((s.i===18||s.i===21)&&!s.movies.river)emit('movie','river');
    return
@@ -8958,6 +9102,7 @@ function game(save,events){
     if(d<15&&abs(sin(delta)*d)<2.6&&cos(delta)>0&&a.sideCast===W.spirit)hurt(a,42);
     move(a,a.yaw,length);rain(a,'swipe',6,.34,0xff553a);fxn('boss');shake=.32
   }else if(a.move==='bolt'){
+    if(W.mire&&W.double?.charged&&span(a,W.double)<23)a.yaw=yawTo(a,W.double);
     let count=boss?(a.phase===3?5:3):a.fan&&a.march%2?3:1;
     for(let i=0;i<count;i++){
      let dir=a.yaw+(i-(count-1)/2)*.24;
@@ -9010,7 +9155,7 @@ function game(save,events){
    if(q>0&&q<rr+1.6&&abs(j)<rr&&q<d){way-=Math.sign(j||1)*1.08;break}
   }
   let x=a.x,z=a.z;move(a,way,dt*pace);a.stride+=hypot(a.x-x,a.z-z);a.run=pace/spd;
-  if(a.davenCombat&&(a.x!==x||a.z!==z))a.travelYaw=atan2(a.x-x,z-a.z)
+  if((a.davenCombat||W.mire)&&(a.x!==x||a.z!==z))a.travelYaw=atan2(a.x-x,z-a.z)
  }
  function update(dt){
   if(!(dt>0))return;
@@ -9050,7 +9195,8 @@ function game(save,events){
   if(W.rime&&(iceTick(dt)||dying))return;
   if(W.waste&&(sunTick(dt)||dying))return;
   if(W.delve){factoryTick(dt);if(dying)return}
-  if(W.mire&&typeof mistTick==='function'){mistTick(dt);if(dying)return}
+  if(W.mire&&(riverTick(dt)||dying))return;
+  if(W.mire){mistTick(dt);if(dying)return}
   if(tap.KeyQ){
    const range=W.boss?70:25;
    lock=lock?null:nearest(range,true)||nearest(range);
@@ -9133,6 +9279,7 @@ function game(save,events){
       flash(a.linked||a.bars?.029:p.counter?.096:cracked?.069:.036,p.counter?.34:p.heavy?.28:.14)
      }
     }
+    if(W.mire&&W.i===18)pipeNote();
     let o=nearby(),goal=W.trial?.goal();
     if(goal&&span(p,goal)<3.4)trialHit(goal);
     else if(allowTone&&o?.type==='tone'&&(s.cleared[s.i]||o.canticle)){strikeTone(o);rain(o,'spark',.78,.56)}
@@ -9142,7 +9289,7 @@ function game(save,events){
   }else if(!W.i&&!p.stun){
     forgeWalk(dir,moving,dt,pace)
   }else if(moving&&!p.stun){
-    let speed=p.guard?2.11:p.pulse?2.7:5.5;
+    let speed=p.guard?2.11:p.pulse?2.7:W.mire&&![14,15,19].includes(W.i)?4.96:5.5;
     let px=p.x,pz=p.z;move(p,dir,dt*speed*pace);
     let d=hypot(px-p.x,pz-p.z);
     if(!p.guard)p.yaw+=turn((lock?yawTo(p,lock):dir)-p.yaw)*min(1,dt*17);
@@ -9164,13 +9311,15 @@ function game(save,events){
    else if(W.waste&&W.boss){fxn('boss');tell('The Obsidian Titan','Space   Dodge the shock wave. L   Expose the shell.',3.5)}
    else if(W.delve&&W.boss){fxn('boss');tell('The Regent','L   Slow the mechanism. Dodge through shock waves.',2.6)}
    else if(W.delve&&s.i===26)tell('Red vents release steam','Space   Dodge or press L to cool the floor and slow enemies.',3.5);
-   else if(W.mire&&W.boss){fxn('boss');tell('The Reed Reaper','Watch the scythe. Dodge through red waves.',2.45)}
+   else if(W.mire&&W.boss){fxn('boss');tell('The Reed Reaper','F   Leave an echo to draw bolts or return a red wave.',3.55)}
+   else if(W.i===17)tell('The river repeats your pulse','F   Leave an echo to catch bolts. Dodge away from it.',4);
+   else if(W.i===20)tell('Open the bellows','L at either kiln strips nearby armour and primes K.',4)
    else if(W.boss){fxn('boss');announce('The Cantor','NO VOICE BEYOND THIS DOOR',2.1)}
   }
   W.trial?.tick(dt);
   for(let a of foes.slice())if(ring(a)){
    enemy(a,p.stop>0?dt*.14:dt);
-   if(a.davenCombat)a.moveBlend+=clip(clip(a.run)-a.moveBlend,-dt*8,dt*7)
+   if(a.davenCombat||W.mire)a.moveBlend+=clip(clip(a.run)-a.moveBlend,-dt*8,dt*7)
   }
   let beings=[p,...foes];
   for(let i=0;i<beings.length;i++)for(let j=i+1;j<beings.length;j++){
@@ -9179,9 +9328,13 @@ function game(save,events){
   }
   shots=shots.filter(a=>{
    if(a.spent)return false;
+   if(W.mire&&a.kind==='bolt'&&W.double?.charged&&span(a,W.double)<2.8){
+    rain(a,'ring',1.21,.66,0x86ffee);fxn('echoReturn',a);p.energy=min(100,p.energy+14);return false
+   }
    if(W.mire&&p.flame>0&&a.kind==='bolt'&&span(a,p)<4.95){rain(a,'spark',.74,.35,0xffcd7b);return false}
    let flight=p.stop>0?dt*.15:dt;a.t+=flight;
-   if(a.kind==='wave'){a.r=a.t*a.speed;if(abs(span(a,p)-a.r)<.56&&!a.hit){if(!W.bone||W.spirit===a.sideCast)hurt(a.from,a.damage,false);a.hit=true}return a.r<11}
+   if(a.kind==='wave'){a.r=a.t*a.speed;if(abs(span(a,p)-a.r)<.56&&!a.hit){if(a.river){tell('The tide will turn again','F   Pulse just before the wave reaches you.',1.56)}
+    else if(!W.bone||W.spirit===a.sideCast)hurt(a.from,a.damage,false);a.hit=true}return a.r<11}
    a.x+=sin(a.dir)*a.speed*flight;a.z-=cos(a.dir)*a.speed*flight;
    if(W.obst.some(b=>span(a,b)<b.r)||abs(a.x)>W.w||abs(a.z)>W.d){rain(a,'spark',.63,.38);return false}
    if(W.trial?.intercept(a))return false;
@@ -9204,7 +9357,7 @@ function game(save,events){
   }
   pressed[code]=state
  }
- function rotate(x,y){if(W?.moment||p?.forgeTouch||p?.forgeApproaching)return;if(abs(x)>.001)lock=null;camera+=x;tilt=clip(tilt+y,W.i>0&&W.i<14?-.31:.036,.91)}
+ function rotate(x,y){if(W?.moment||p?.afloat||p?.forgeTouch||p?.forgeApproaching)return;if(abs(x)>.001)lock=null;camera+=x;tilt=clip(tilt+y,W.i>0&&W.i<24?-.31:.036,.91)}
  function perk(i){
   if(!Number.isInteger(i)||i>3||i<0||s.tier[i]>=(s.zen?7:s.bone?6:s.ice?5:s.sand?4:3))return;
   let price=shops[i][1]+2*s.tier[i];if(s.bronze<price)return;
@@ -9820,19 +9973,223 @@ function game(save,events){
   }
   return false
  }
+ function riverStart(){
+  const i=W.i,m=s.mist;
+  p.wade=i===14||i===15||i===19?0:.23;
+  W.oldGlass=i===17||!!s.savedPuzzles[i];
+  W.sunrise=s.done[i]?1:0;
+  if(i===22&&!s.done[i]){
+   const next=clip(floor(m.channel||0),0,5);
+   W.ferry={x:0,y:.17,z:32,yaw:0,pace:0,steer:0,t:0,riding:false,next,buoys:W.items.filter(q=>q.type==='buoy')};
+   if(next){
+    const a=W.ferry.buoys[next-1];
+    Object.assign(W.ferry,{x:a.x,z:a.z-1});
+    Object.assign(W.items.find(q=>q.type==='skiff'),{x:a.x,z:a.z-1});
+    p.x=a.x;p.z=a.z+1.35;camera=p.yaw=p.travelYaw=0
+   }
+  }
+  if(i<16||i>21||s.done[i]||W.oldGlass)return;
+  const marks=W.items.filter(q=>q.type==='delta');
+  W.reach={marks,step:0,hold:0,lit:0,beat:0,serial:0,clock:0,guide:'',target:null};
+  if(i===18)W.reach.pattern=s.firstWard==='Bell'?[2,1,3]:[1,3,2];
+  if(i===21)W.reach.step=clip(m.gates||0,0,1);
+  riverHint()
+ }
+ function riverHint(){
+  const a=W.reach;if(!a||s.done[W.i])return;
+  const i=W.i,j=a.step,marks=a.marks;
+  a.guide='';a.target=null;
+  if(i===20){
+   if(a.lit!==3)a.target=marks[(a.lit&1)?1:0];
+   if(s.cleared[i]){a.target=null;a.guide='The kilns are quiet'}
+   return
+  }
+  if(!s.cleared[i])return;
+  if(i===16){
+   a.target=marks[a.anchor?1:0];
+   a.guide=a.anchor?'Stand on the second seal':'F   ·   Leave an echo on the seal'
+  }
+  if(i===18){
+   a.target=marks[a.anchor?a.pattern[j]:0];
+   a.guide=a.anchor?'J   ·   '+a.target.label+'    '+j+' / 3':'F   ·   Sustain the low pipe';
+  }
+  if(i===19){
+   a.target=a.escort||marks[0];
+   a.guide=a.escort?(span(p,a.escort)>4.86?'Catch up to the boatman':'Walk in his circle of light'):'L   ·   Call the boatman at the bell'
+  }
+  if(i===21){
+   a.target=marks[a.anchor?1+j:0];
+   a.guide=!a.anchor?'F   ·   Hold the floodgate':span(p,a.target)>2.8?'Reach the tide mark   '+j+' / 2':'F   ·   Return the red tide   '+j+' / 2'
+  }
+ }
+ function riverDone(){
+  const i=W.i;if(s.done[i]||!s.cleared[i])return;
+  s.done[i]=true;p.fume=p.flareCd=0;W.double=null;W.reach=null;
+  shots=shots.filter(a=>!a.river);
+  const bronze=({16:6,18:4,19:6,20:3,21:4,22:5})[i]||3;
+  s.bronze+=bronze;s.draught=flasks();p.hp=life();p.energy=100;
+  rain(p,'ring',8,1.2,0x85eee3);fxn('echoBind',p);
+  announce(({16:'The two seals lift',18:'The roots sing',19:'The boatman bows',20:'The kilns fall silent',21:'The lock opens',22:'The thirty-second fare'})[i],
+    '+'+bronze+' BRONZE     /     '+(i===22?'THE CHOIR AWAITS':'THE WATER CLEARS'),3.3);
+  message.left=0;check();
+  if((i===18||i===21)&&!s.movies.river)emit('movie','river')
+ }
+ function leaveDouble(o,held=false){
+  W.double={x:o.x,z:o.z,yaw:p.yaw,t:0,held,charged:false};
+  fxn('echoCast',o);rain(o,'ring',3.46,.76,0x73ffea)
+ }
+ function bindMark(o){
+  const a=W.reach;if(!a||!s.cleared[W.i]||a.target!==o||o.n||span(p,o)>2.85||W.i===19||W.i===20)return false;
+  p.pulse=.001;leaveDouble(o,true);a.anchor=true;riverHint();
+  if(W.i===16)tell('Your echo holds the first seal','Cross to the second. L clears the green mist.',4);
+  if(W.i===18){
+   a.beat=.05;
+   tell('Your echo sustains the bass','Follow the pipe lights. Strike each with J.',4.3)
+  }
+  if(W.i===21)tell('Hold back the flood','Stand on the marked circle. Press F as the red wave reaches you.',5.4);
+  return true
+ }
+ function pipeNote(){
+  const a=W.reach;if(W.i!==18||!a?.anchor)return false;
+  const o=a.marks.find(q=>q.n&&span(p,q)<2.84);
+  if(!o)return false;
+  if(o!==a.target){fxn('bad');tell('Listen to the low pipe','Next     ·     '+a.target.label,1.8);return true}
+  fxn('toll',o.n*2);rain(o,'ring',4,.87,0xfbca70);
+  if(++a.step===3)riverDone();else{riverHint();a.beat=.01}
+  return true
+ }
+ function catchTide(w){
+  const a=W.reach;shots=shots.filter(q=>q!==w);
+  p.pulse=.001;p.energy=100;p.st=breath();
+  if(!a||!a.anchor||span(p,a.target)>2.94)return;
+  a.clock=.0;fxn('echoBind',a.target);rain(p,'answer',6,.8,0x67faff);
+  if(++a.step===2){riverDone();return}
+  s.mist.gates=1;check();riverHint();
+  tell('One gate remains','Cross to the last ring and return the next wave.',3.7)
+ }
+ function riverTick(dt){
+  const i=W.i,a=W.reach,d=W.double;
+  if(!p.afloat){
+   const deck=W.decking?.some(b=>{
+    const x=p.x-b.x,z=p.z-b.z,c=cos(b.a),h=sin(b.a);
+    return abs(x*c+z*h)<=b.wid*.5&&abs(z*c-x*h)<=b.n*.5
+   })||i===15&&hypot(p.x,p.z)>3.88&&hypot(p.x,p.z)<6.25;
+   const depth=deck?-.024:i===19?.237:i===23?.143:.194+.072*cos(p.z*.28+p.x*.14);
+   p.wade=lerp(p.wade,depth,1-Math.exp(-dt*10));
+  }
+  W.sunrise+=((s.done[i]?1:0)-W.sunrise)*dt*.66;
+  if(d){
+   d.t+=dt;
+   if(!d.charged&&d.t>=.61){
+    d.charged=true;fxn('echoReturn',d);rain(d,'ring',4.62,.73,0x68fbed);
+    if(!d.held)for(const b of foes.slice())if(!b.veil&&span(b,d)<4.66){
+     if(b.kind!=='reaper'){b.stun=max(.74,b.stun);b.attack=0}
+     impact(b,12*dmg(),false,true)
+    }
+   }
+   if(!d.held&&d.t>4.8)W.double=null
+  }
+  if(i===22){
+   const b=W.ferry;
+   if(b){b.t+=dt;b.y=.17+.027*sin(b.t*2.51);
+    if(b.riding){rowFerry(dt,b);return true}
+   }
+  }
+  if(!a||s.done[i])return false;
+  if(i===20){
+   for(const q of a.marks)if(p.flame&&span(p,q)<3.27&&!(a.lit&(1<<q.n))){
+    a.lit|=1<<q.n;fxn('echoBind',q);rain(q,'ring',5,.91,0xf8c27b);
+    p.flareCd=0;p.fume=0;p.energy=100;p.riposte=3.25;
+    for(const b of foes)if(span(b,q)<8.6){b.stun=3.22;b.bars=b.attack=0}
+    tell('Steam strips their armour','K   Counter while the kiln is open.',2.9)
+   }
+   if(s.cleared[i])riverDone();else riverHint();
+   return false
+  }
+  riverHint();if(!s.cleared[i]||p.passenger)return false;
+  if(i===16&&a.anchor&&span(p,a.target)<2.42&&d?.charged){
+   a.hold+=dt;if(a.hold>.48)riverDone()
+  }else if(i===16)a.hold=0;
+  if(i===18&&a.anchor){
+   if((a.beat-=dt)<=0){
+    a.beat=4.1;fxn('toll',a.target.n*2);rain(a.target,'ring',2.28,1.21,0x94f8ec)
+   }
+  }
+  if(i===19){
+   if(!a.escort&&span(p,a.marks[0])<3.44&&(p.flame||tap.KeyL)){
+    a.escort={x:a.marks[0].x,z:a.marks[0].z,type:'pilot',label:'The last boatman'};
+    W.items.push(a.escort);a.step=1;fxn('echoReturn',a.escort);
+    tell('The boatman knows a path','Walk with the light. He will wait for you if you fall behind.',4.3)
+   }
+   const e=a.escort;
+   if(e){
+    const dest=a.marks[a.step],gap=span(p,e),dist=span(e,dest);
+    if(gap<5.15&&dist>.09){
+     const amount=min(1,(events('assist')?2.45:3.12)*dt/dist);
+     e.x=lerp(e.x,dest.x,amount);e.z=lerp(e.z,dest.z,amount)
+    }else if(dist<=.09&&gap<4.08){
+     fxn('toll',a.step);rain(e,'ring',3,.83,0xc7fcd1);
+     if(++a.step===5){W.items=W.items.filter(o=>o!==e);riverDone()}
+    }
+   }
+  }
+  if(i===21&&a.anchor){
+   if(span(p,a.target)<2.94){
+    if(!shots.some(v=>v.river)&&(a.clock-=dt)<=0){
+     const q=a.target;a.clock=2.57;
+     shots.push({x:q.x,z:q.z-8,kind:'wave',river:true,speed:events('assist')?3.4:4.52,t:0,r:0,damage:0});
+     fxn('water',q)
+    }
+   }else if(shots.some(v=>v.river)){shots=shots.filter(v=>!v.river);a.clock=0}
+  }
+  return false
+ }
+ function rowFerry(dt,b){
+  const x=(+!!pressed.KeyD||+!!pressed.ArrowRight)-(+!!pressed.KeyA||+!!pressed.ArrowLeft);
+  const fast=pressed.KeyW||pressed.ArrowUp,brake=pressed.KeyS||pressed.ArrowDown;
+  const o=b.buoys[b.next],tol=events('assist')?4.4:3.34;
+  b.steer+=(x-b.steer)*(1-Math.exp(-7.8*dt));
+  b.pace+=((brake?0:fast?1:.64)-b.pace)*(1-Math.exp(-4.84*dt));
+  b.yaw=.44*b.steer;
+  const current=sin(b.z*.272+b.t*.32)*(events('assist')?.26:.77);
+  b.x=clip(b.x+dt*(b.steer*6.78+current*b.pace),-7.34,7.34);
+  b.z-=dt*b.pace*5.4;
+  if(o){
+   b.z=max(b.z,o.z+1.26);
+   const gap=span(b,o);
+   if(gap<tol&&(tap.KeyL||events('assist')&&gap<3.32)){
+    b.next++;s.mist.channel=b.next;fxn('echoBind',o);rain(o,'ring',4,.73,0xfbca79);p.flame=1.52;
+    check();message.left=0
+   }else if(tap.KeyL)tell('The light is too far','Steer closer. Press L when the ring turns gold.',1.8);
+   if(b.z<=o.z+1.261)b.pace=min(.06,b.pace)
+  }
+  const stroke=floor((b.t*4.16+.62)/TAU);
+  if(stroke!==b.stroke&&b.pace>.3)fxn('water');
+  b.stroke=stroke;
+  p.x=b.x;p.z=b.z;p.lift=b.y;p.yaw=p.travelYaw=b.yaw;
+  p.moveBlend=p.run=p.fume=0;p.st=breath();p.flame=max(0,p.flame-dt);
+  camera+=(0-camera)*min(1,dt*7);tilt=lerp(tilt,.243,clip(dt*6));
+  tap={};pending=null;focus=null;
+  if(!o&&b.z<-37.42){
+   p.moveBlend=p.run=0;p.afloat=false;p.lift=0;p.flame=0;
+   W.ferry=null;p.x=0;p.z=-37.5;p.yaw=p.travelYaw=camera=0;
+   zoom=4.58;tilt=.142;reset();riverDone()
+  }
+ }
  function kindle(o){
   const m=s.mist;
   if(o.n!==litCount(s))return;
   m.beacons[s.i]=o.n+1;fxn('toll',min(6,1+o.n));rain(o,'ring',4.5,.93,0xffcf72);
   p.flareCd=0;p.fume=0;p.energy=100;
-  if(m.oath===2)p.hp=min(life(),p.hp+40);
   if(s.i===14)s.done[14]=true;
-  tell('Beacon '+(1+o.n)+' of '+wickCount(W),m.oath===2?'Warmth restored  ·  +40 life':'Lantern and pulse restored.',2);check()
+  tell('Beacon '+(1+o.n)+' of '+wickCount(W),'Lantern and pulse restored.',2);check()
  }
  function flareWard(){
   const m=s.mist;
   if(!m.lamp){tell('Take the light first','At the end of the landing.');return}
+  if(p.flame)return;
   if(p.flareCd>0){if(!p.flame)tell('The wick is cooling','Ready in '+Math.ceil(p.flareCd)+' seconds.',1.1);return}
+  if(m.oath===2)p.hp=min(life(),p.hp+20);
   p.flame=m.oath===1?7.25:5.25;p.flareCd=8.6-.22*wakeCount(s);p.fume=0;fxn('toll',4);rain(p,'ring',5.05,.75,0xffbb56);
   for(let a of foes.slice())if(span(a,p)<5&&['bogling','wisp'].includes(a.kind)){
    a.attack=a.action=0;a.stun=1.38;impact(a,24,true)
@@ -9842,12 +10199,10 @@ function game(save,events){
   let m=s.mist,i=s.i,lit=litCount(s);
   p.flareCd=max(0,p.flareCd-dt);p.flame=max(0,p.flame-dt);
   const nearbyWick=W.items.find(o=>o.type==='wick'&&o.n===lit&&span(p,o)<3.32);
-  if(nearbyWick&&s.cleared[i])p.flareCd=0;
+  if(nearbyWick&&s.cleared[i]||W.reach?.target&&[19,20].includes(i)&&span(p,W.reach.target)<3.2)p.flareCd=0;
   if(tap.KeyL)flareWard();
   if(nearbyWick&&p.flame>0)kindle(nearbyWick);
-  if(i===22&&s.cleared[i]&&!s.done[i]&&litCount(s)===wickCount(W)){
-   s.done[i]=true;check();announce('The channel opens','ALL FIVE LIGHTS ARE BURNING')
-  }
+
   if(p.flame>0)for(let a of foes)if(a.veil&&span(p,a)<=7){
    a.veil=false;a.break=a.stun=2.5;a.attack=a.action=0;p.energy=100;fxn('break');
    rain(a,'ring',5,.8,0xffd486);tell('The veil splits','K   Strike before he recovers.',2)
@@ -9860,7 +10215,8 @@ function game(save,events){
     tell(lostNames[i-16]+' is safe','+2 bronze    ·    Faster lantern recovery    ·    '+wakeCount(s)+' of 6',3.7);check()
    }else if(!p.passenger)tell('The light slipped away','Find the blue flame again to retry.')
   }
-  const shelter=p.flame>0||s.done[i]||W.boss&&s.cleared[i]||W.items.some(o=>o.type==='wick'&&o.n<litCount(s)&&span(o,p)<5.15);
+  const trail=W.reach?.escort;
+  const shelter=p.flame>0||trail&&span(p,trail)<5.6||i===20&&W.reach?.marks.some(q=>(W.reach.lit&(1<<q.n))&&span(p,q)<4)||s.done[i]||W.boss&&s.cleared[i]||W.items.some(o=>o.type==='wick'&&o.n<litCount(s)&&span(o,p)<5.15);
   const toxic=!shelter&&W.pools.find(o=>span(p,o)<o.r);
   p.fume=clip(p.fume+(toxic?.30:-.45)*dt);
   if(toxic&&p.fume>.4&&p.fume<.41&&!p.fumeWarn){p.fumeWarn=true;tell('Sickwater','L   Burn off the green mist or move away.',2)}
@@ -9869,6 +10225,19 @@ function game(save,events){
  function mistUse(o){
   const m=s.mist,i=s.i;
   switch(o.type){
+   case 'skiff':{
+    const b=W.ferry;if(!b)return true;
+    b.riding=p.afloat=true;reset();camera=0;zoom=6.86;tilt=.243;
+    p.x=b.x;p.z=b.z;p.lift=b.y;p.yaw=p.travelYaw=0;
+    p.attack=p.guard=p.flame=p.flareCd=p.pulse=p.fume=p.run=p.moveBlend=0;
+    focus=null;banner.left=0;fxn('water');
+    tell('The last crossing','A D   Steer     ·     W   Row faster     ·     S   Brake     ·     L   Catch a light',5.7);return true
+   }
+   case 'delta':
+    if(i===19||i===20){if(p.flareCd>0)p.flareCd=0;flareWard()}
+    else if(i===18&&o.n)pipeNote();
+    else if(!bindMark(o))tell('Listen to the ring',objective(),1.5);
+    return true;
    case 'lantern':
     m.lamp=true;p.flareCd=0;fxn('collect');rain(o,'ring',4,.73);check();
     tell('The ward lantern','L   Flare near the beacon. Ward off mist and incoming bolts.',6);return true;
@@ -9878,15 +10247,15 @@ function game(save,events){
     if(p.flame>0)kindle(o);return true;
    case 'child':
     if(m.heard)emit('read','Nessa at the tree','“The water keeps a little blue light for each of the six who held the boat steady. Lead them to the round mirrors. If they all come home, Father won’t have to row alone.”','Look for blue lights along each bank. Press V to find them.');
-    else emit('choice',{title:'Nessa’s offering',body:'“Father took thirty-one people across when the sky fell. The boat came back empty.” She opens her palm. “He gave me these for the way home. Which one will you take?”',one:'Long wick   /   +2s lantern light',two:'Healing oil   /   +40 life per beacon',cb:n=>{
+    else emit('choice',{title:'Nessa’s offering',body:'“Father took thirty-one people across when the sky fell. The boat came back empty.” She opens her palm. “He gave me these for the way home. Which one will you take?”',one:'Long wick   /   +2s lantern light',two:'Healing oil   /   +20 life per flare',cb:n=>{
       m.heard=true;m.oath=n;s.done[15]=true;fxn('toll',n);
       tell('Two banks, one river','M   Choose a route. Visit the anvil to temper your hammer.',5.6);check()
     }});return true;
    case 'soul':
     if(!s.cleared[i])tell('A voice below the water','Silence the drowned before you lead this soul home.');
     else if(!p.passenger){
-     p.passenger=13;p.flareCd=0;fxn('toll',6);rain(o,'ring',3,.68,0x9fe2f8);
-     tell(lostNames[i-16],'Lead the light to the round mirror in 13 seconds.',3)
+     p.passenger=events('assist')?21:13;p.flareCd=0;fxn('toll',6);rain(o,'ring',3,.68,0x9fe2f8);
+     tell(lostNames[i-16],'Lead the light to the round mirror in '+p.passenger+' seconds.',3)
     }return true;
    case 'lens':
     if(p.passenger>0)return true;
@@ -11631,7 +12000,7 @@ function aim(v,cam,G){
  for(let o of W.ways)for(let k of [-1,1])lamps.push([o.x?o.x:o.x+(W.i===1&&o.id===0?3.12:2)*k,o.x?o.z+2*k:o.z,2.18]);
  if(!W.i)for(let k of [-1,1])for(let z of [-2,3,8,-8])lamps.push([k*(z===-8?6.35:8.32),z,1.56]);
  for(let o of W.items){
-  if((o.type==='forge'&&!s.forge)||o.type==='well'&&!s.used[s.i]||G.target(o)&&!['gate','father'].includes(o.type))lamps.push([o.x,o.z,1.61,o.type==='well'?1:0])
+  if((o.type==='forge'&&!s.forge)||o.type==='well'&&!s.used[s.i]||G.target(o)&&!['gate','father','delta','pilot','skiff','buoy'].includes(o.type))lamps.push([o.x,o.z,1.61,o.type==='well'?1:0])
  }
  for(let [x,z,h,c] of lamps){
   let q=proj(x,h,z);if(q.d<1.45||q.d>44)continue;
@@ -11646,6 +12015,7 @@ function aim(v,cam,G){
   if(!G.pick(o))continue;
   let near=span(o,p),gold=G.target(o),gate=o.type==='gate',tone=o.type==='tone',showText=gate||tone||info>0||near<5||o.type==="trial";
   if(o.type==='calf'&&v.W.calf&&!gold)continue;
+  if(o.type==='delta'&&s.i===16&&o.n===1&&near<2.45)continue;
   if(!gold&&near>9&&!info&&o.type!=='calf'&&o.type!=='echo')continue;
   if(gate&&!gold&&near>8&&!info)continue;
   if(tone&&!gold&&!s.cleared[s.i]&&!o.canticle&&!info)continue;
@@ -11682,7 +12052,7 @@ function aim(v,cam,G){
   if(d>29&&!v.battle)continue;
   let a=q.x,h=b?max(q.y,193):q.y;
   if(!b){let w=clip(1160/q.d,65,125);bar(a-w/2,h,w,6,o.hp/o.top,o.bars?teal:'#d26a47')}
-  let tag=W.zenith&&o.veil?'':W.zenith&&o.attack&&!o.hit&&o.attack>=.32?'L   RETURN':W.bone&&o.veil?'BOUND':W.bone&&o.attack&&!o.hit?o.sideCast!==W.spirit?'PHASED':o.attack>.32?'L   SHIFT NOW':o.move==='reap'?'THRUST':o.move==='quake'?'QUAKE':o.move==='spin'?'SWEEP':o.move==='bolt'?'BOLTS':'WIND-UP':o.veil?(W.rime?'ECHO   /   L':W.waste?(W.charge?'DODGE':'L   MIRROR'):W.delve?'L   GOVERNOR':'L   BURN VEIL'):o.dormant?'STONE':o.stun?'STAGGERED':o.attack&&!o.hit?(o.move==='quake'?'DODGE THE WAVE':o.move==='bolt'?(o.fan&&o.march%2?'VOLLEY':'SHOT'):o.move==='spin'?'SWEEP':o.attack>.48?'PARRY':'WIND-UP'):o.linked?(W.trial?.escort?'LANTERN':'RING BELL'):o.bars?'F   BREAK SEAL':!b?(o.tag||enemyBook[o.kind][0]):'';
+  let tag=W.mire&&o.move==='quake'&&o.attack&&!o.hit?'F   RETURN OR DODGE':W.zenith&&o.veil?'':W.zenith&&o.attack&&!o.hit&&o.attack>=.32?'L   RETURN':W.bone&&o.veil?'BOUND':W.bone&&o.attack&&!o.hit?o.sideCast!==W.spirit?'PHASED':o.attack>.32?'L   SHIFT NOW':o.move==='reap'?'THRUST':o.move==='quake'?'QUAKE':o.move==='spin'?'SWEEP':o.move==='bolt'?'BOLTS':'WIND-UP':o.veil?(W.rime?'ECHO   /   L':W.waste?(W.charge?'DODGE':'L   MIRROR'):W.delve?'L   GOVERNOR':'L   BURN VEIL'):o.dormant?'STONE':o.stun?'STAGGERED':o.attack&&!o.hit?(o.move==='quake'?'DODGE THE WAVE':o.move==='bolt'?(o.fan&&o.march%2?'VOLLEY':'SHOT'):o.move==='spin'?'SWEEP':o.attack>.48?'PARRY':'WIND-UP'):o.linked?(W.trial?.escort?'LANTERN':'RING BELL'):o.bars?'F   BREAK SEAL':!b?(o.tag||enemyBook[o.kind][0]):'';
   if(tag&&!(b&&o.dormant)){let len=tag.length*9.1+17;if(b&&h<234)h=192;
    if(W.bone&&b){a=640;h=o.veil?258:223}
    if(W.zenith&&b){a=640;h=141}
@@ -11770,8 +12140,9 @@ function hud(G,v,cam,t){
    rect(305,489,670,71,fade(305,0,975,0,'#05080c00','#05080ce8','#05080ce8','#05080c00'));
    txt(message.t,640,510,23,amber,'center');txt(message.h,640,539,17,parchment,'center','Georgia, serif',580);C.restore()
  }
- if(focus&&!['veil','chain','step','passage'].includes(focus.type)&&!p.skating&&!p.sailing&&!['star','gold'].includes(focus.type)&&!p.windUp&&focus.type!=='clutch'&&(focus.type!=="trial"||W.trial?.needsHit())&&!p.dead&&(!battle||['blue','endIce'].includes(focus.type)||focus.type==='wick'||focus.type==='well'||focus.canticle||focus.back||(['trial','tone'].includes(focus.type)&&G.target(focus)))){
-  let a=['blue','endIce','wind'].includes(focus.type)?'L':['tone','trial'].includes(focus.type)?'J':['wake','confluence'].includes(focus.type)?'F':'E',b=focus.label;
+ if(focus&&!['veil','chain','step','passage','pilot','buoy'].includes(focus.type)&&!(focus.type==='delta'&&s.i===16&&focus.n)&&!p.skating&&!p.sailing&&!['star','gold'].includes(focus.type)&&!p.windUp&&focus.type!=='clutch'&&(focus.type!=="trial"||W.trial?.needsHit())&&!p.dead&&(!battle||['blue','endIce'].includes(focus.type)||focus.type==='wick'||focus.type==='delta'||focus.type==='well'||focus.canticle||focus.back||(['trial','tone'].includes(focus.type)&&G.target(focus)))){
+  let a=focus.type==='delta'?s.i===18&&focus.n?'J':[19,20].includes(s.i)?'L':'F':['blue','endIce','wind'].includes(focus.type)?'L':['tone','trial'].includes(focus.type)?'J':['wake','confluence'].includes(focus.type)?'F':'E',b=focus.label;
+  if(focus.type==='delta'&&s.i===21&&focus.n)b=G.undertone()?'Return the wave':'Wait for the red wave';
   if(focus.type==='calf'&&W.calf)b='Let the calf rest';
   if(focus.type==='father'&&s.core)b='Give him the spark';
   if(focus.type==='gate')b='Travel  ·  '+b;
@@ -11784,7 +12155,8 @@ function hud(G,v,cam,t){
  if(W.mire){
   if(s.i===14)teach=s.mist.lamp?(s.done[14]?'E    Cross the gold arch':'Approach the unlit beacon and press L'):'Walk to the lantern on the pier. Press E to take it.';
   if(s.i===15&&s.mist.heard)teach='M   Plan your route     ·     E   Use the river anvil for upgrades';
-  if(s.i>=16&&s.i<=22)teach=battle?'Q   Lock on      F   Break blue armour      L   Repel bolts      R   Heal':'L   Light nearby beacons     ·     V   Reveal objects';
+  if(s.i>=16&&s.i<=22)teach=riverTeach(v);
+  if(v.s.riverStudy&&!battle&&s.i===14&&!v.s.mist.lamp)teach+='      ·      T   River memories';
   if(W.boss&&foes.length)teach=foes[0].veil?'Stay within 7 m with the lantern burning.':'Space   Dodge red waves     ·     Q   Lock on     ·     R   Heal'
  }
  if(W.echo&&s.cleared[s.i]&&!s.choices[s.i]&&!W.echo.objective()){
@@ -11793,7 +12165,7 @@ function hud(G,v,cam,t){
  }
  if(W.boss&&foes[0]?.dormant)teach=foes.length===1?'J or F   Strike the gold bell to answer the Cantor.':'Defeat both keepers to release the bells.';
  if(W.delve&&battle&&!p.windUp)teach=foes[0]?.veil?'Approach the gold governor and press L.':'J   Strike     K   Heavy     F   Pulse     Space   Dodge     Shift   Guard     Q   Lock     R   Heal';
- if(battle&&G.undertone?.()&&!p.roll&&!p.stun&&!p.attack&&!p.pulse){
+ if((battle||W.i===21)&&G.undertone?.()&&!p.roll&&!p.stun&&!p.attack&&!p.pulse){
   rect(461,440,358,35,'#051622e0',teal);
   txt('F   ·   Return the wave',640,458,20,teal,'center')
  }
@@ -11802,8 +12174,8 @@ function hud(G,v,cam,t){
  if(W.rime&&typeof iceTeach==='function')teach=iceTeach(v);
  if(W.waste)teach=sunTeach(v);
  if(s.davenStudy&&!s.wardRun&&W.i>0&&W.i<14&&!battle)teach=gamepadActive()?'A    Interact       ·       RT    Light       ·       D-pad down    Other futures':'E    Interact       ·       L    Light       ·       H    Hide controls       ·       T    Other futures';
- if(teach&&!(message.left>0)&&(!focus||W.bone&&['veil','chain','step'].includes(focus.type))&&banner.left<=0){txt(teach,640,654,17,parchment,'center','Georgia, serif',830)}
- if(p.skating||p.sailing){}else if(v.info>0||battle||s.time<35){cap('M   MAP      TAB   JOURNAL      V   SIGHT',45,686,12,'#e6d9c4');
+ if(teach&&!(message.left>0)&&(!focus||focus.type==='pilot'||W.bone&&['veil','chain','step'].includes(focus.type))&&banner.left<=0){txt(teach,640,654,17,parchment,'center','Georgia, serif',830)}
+ if(p.skating||p.sailing||p.afloat){}else if(v.info>0||battle||s.time<35){cap('M   MAP      TAB   JOURNAL      V   SIGHT',45,686,12,'#e6d9c4');
  cap(battle?'J   STRIKE     K   HEAVY     F   PULSE     SPACE   DODGE     SHIFT   GUARD':'E   INTERACT     ←  →   TURN     Q   LOCK     ESC   MENU',1235,686,12,'#e6d9c4','right',664)}else cap('V   SIGHT    ·    M   MAP    ·    ESC   MENU',1235,684,11,'#d3c4b3','right');
  C.restore()
 }
@@ -11846,7 +12218,67 @@ const Sound = (() => {
   };
   const thud=(t,a,f)=>{part(t,.285,a,2.3*f,f*.72);hiss(t,.139,a*1.55,70,1200,.001)};
   const spray=(n,t,d,a,l,h)=>{for(let i=0;i<n;i++){const f=between(l,h),start=t+rnd()*d;part(start,between(.026,.14),a*between(.4,1),1.047*f,f,.001)}};
+  const bubbles=(n,t,d,a,lo,hi)=>{
+   for(let i=0;i<n;i++){
+    const f=between(lo,hi),u=rnd();
+    part(t+d*u*u,Math.min(.128,76/f),a*between(.33,1),f,f*between(1.06,1.29),.001);
+   }
+  };
   switch(id){
+   case 'echoCast':
+    hiss(0,.64,.51,82,984,.044);part(.005,.56,.22,376,87,.008);
+    bubbles(17,.027,.39,.062,380,1980);ring(.085,1.29,.19,226,.932);break;
+   case 'echoReturn':
+    hiss(0,.95,.44,118,1360,.18);part(.018,.64,.225,86,359,.092);
+    bubbles(19,.11,.43,.067,462,1910);ring(.168,1.65,.174,431,.934);break;
+   case 'echoBind':
+    thud(.007,.37,90);hiss(.02,.78,.4,367,3630,.099);
+    ring(.03,2.2,.31,226,.932);part(.069,1.23,.16,436,452,.085);bubbles(12,.04,.45,.053,468,1687);break;
+   case 'wing':
+    bubbles(18,0,.23,.088,446,2210);hiss(.003,.36,.39,163,3405,.035);
+    for(let j=0;j<5;j++){
+     const t=j*.335+.019*j*j,a=.8-.122*j;
+     hiss(t,.46,a,96,1300,.069);hiss(t+.042,.32,a*.32,860,4320,.045);
+     hiss(t+.172,.31,a*.43,202,1810,.057)
+    }
+    break;
+   case 'drip':
+    hiss(.003,.068,.179,580,4860);part(0,.088,.134,831,1075,.001);
+    bubbles(6,.003,.09,.059,1310,3380);bubbles(3,.158,.056,.039,770,1600);break;
+   case 'reed':
+    hiss(0,2.5,.23,330,2230,.44);hiss(.32,1.67,.146,1470,5660,.28);
+    for(let j=0;j<18;j++)hiss(.12+1.23*rnd(),between(.04,.38),.057,820,3270,.015);
+    break;
+   case 'frog':
+    for(let j=0;j<2;j++){
+     let t=j*.355;
+     for(let n=0;n<13;n++){
+      const a=.11*Math.sin(n*Math.PI/13),f=457-13*n-45*j;
+      t+=.012+n*.00125;
+      part(t,.063,a,f,f*.88);part(t,.041,a*.45,2.08*f,1.88*f);
+      hiss(t,.053,a*.71,251,784)
+     }
+    }
+    break;
+   case 'timber':
+    hiss(0,1.59,.39,82,643,.15);
+    for(let j=0;j<31;j++){
+     const u=j/30,f=163+78*Math.sin(4*u)+9*rnd(),t=u*.58+.11*u*u;
+     const a=.073*Math.sin(Math.PI*u);
+     part(t,.094,a,f,f*.96);part(t,.088,a*.47,2.3*f,2.2*f);
+     hiss(t,.084,a*1.5,138,1630)
+    }
+    thud(.79,.156,94);break;
+   case 'seep':
+    hiss(0,1.38,.36,131,1190,.16);hiss(.06,.69,.128,1680,6090,.071);
+    bubbles(22,.002,.71,.062,257,1230);break;
+   case 'board':
+    thud(.001,.175,101);hiss(.009,.136,.159,368,3910,.009);
+    part(.007,.186,.099,171+13*k,152+11*k);part(.033,.163,.033,545,433);break;
+   case 'wade':
+    thud(0,.147,71);hiss(.002,.284,.287,127,1550,.009);
+    hiss(.022,.23,.192,870,5240,.026);bubbles(17,.016,.166,.07,401,1952);
+    hiss(.128,.34,.181,274,2347,.048);bubbles(8,.135,.21,.038,726,3130);break;
    case 'inhale':
     hiss(0,.64,.43,390,1680,.14);hiss(.1,.81,.24,1410,3200,.2);
     hiss(.31,.74,.23,152,942,.16);hiss(.73,.95,.11,220,2340,.15);break;
@@ -11995,6 +12427,7 @@ const Sound = (() => {
  const pending=new Set(),unavailable=new Set(),cursor={},recency=[];
  const have=k=>typeof MEDIA!=='undefined'&&!!MEDIA[k+'.mp3']&&!unavailable.has(k);
  let bedKey='',lastFrame=-2,guide=null,footIndex=0,surface=0,enemyPan=0,echoStep=0;
+ let marsh=null;
  function need(k){
   if(!have(k)||assets[k]||pending.has(k))return;
   pending.add(k);
@@ -12077,7 +12510,7 @@ const Sound = (() => {
  function area(i,inCombat=false,chapterPhase=1){
   if(i===room&&fight===inCombat&&phase===chapterPhase)return;
   if(i!==room){
-   lastFrame=-2;guide=null;enemyPan=0;echoStep=0;
+   lastFrame=-2;guide=null;enemyPan=0;echoStep=0;marsh=null;
    if(filter)ramp(filter.frequency,19100,.08)
   }
   phase=chapterPhase;
@@ -12085,6 +12518,68 @@ const Sound = (() => {
   zone=i>=72?10:i>=60?9:i>=48?8:i>=36?7:i>=24?6:i>=14?5:i<0?-1:i===0?0:i===1?1:i<6?2:i<10?3:4;
   surface=zone<5?Math.max(0,zone):[2,6,7,5,8,9][zone-5];
   fight=!!inCombat;mix()
+ }
+ function onBoards(W,p){
+  if(W.i===15){
+   const r=Math.hypot(p.x,p.z);
+   if(r>3.88&&r<6.25)return true
+  }
+  return W.decking?.some(b=>{
+   const x=p.x-b.x,z=p.z-b.z,c=Math.cos(b.a),s=Math.sin(b.a);
+   return Math.abs(x*c+z*s)<=b.wid*.5&&Math.abs(z*c-x*s)<=b.n*.5
+  })
+ }
+ function marshListen(v,now,dist,side){
+  const {W,p,s}=v;
+  if(!marsh||marsh.W!==W)marsh={W,scatter:now+between(.68,1.33),bank:now+between(2,3.77),lastWing:-1,seen:new WeakSet};
+  const m=marsh;
+  m.p=p;m.side=side;m.dist=dist;
+  const high=[16,17,18,23].includes(room);
+  const fire=clip(p.flame||0,0,1);
+  const rush=W.marshFalls?.reduce((a,[x,z])=>Math.max(a,1/(1+.018*((x-p.x)**2+(z-p.z)**2))),0)||0;
+  const breath=Math.sin(now*1.13+room)*.5+.5*Math.sin(.46*now+room);
+  const drift=clip(1-Math.min(W.w-Math.abs(p.x),W.d-Math.abs(p.z))/9,0,1);
+  ramp(air[0].g.gain,(.065+.026*breath+.048*rush)*(fight?.55:1),.45);
+  ramp(air[1].g.gain,(.012+.028*drift+.036*rush)*(fight?.48:1),.34);
+  ramp(air[1].f.frequency,1360+410*breath+680*drift+350*fire,.34);
+  ramp(send.gain,(high?.36:room===21?.24:.153)+(p.passenger?.068:0),.27);
+  if(!vol)return;
+  function at(id,o,level,reach,rate=1){
+   const d=dist(o);
+   if(d>reach)return;
+   const k=id+'0',x=side(o)*.87,a=level/(1+3*(d/reach)**2);
+   play(cache[k]||(cache[k]=make(id)),a,rate*between(.81,1.14),x)
+  }
+  for(const bird of W.egrets||[]){
+   if(!(bird.lift>=0)||m.seen.has(bird))continue;
+   m.seen.add(bird);
+   if(now-m.lastWing>.76&&v.time-bird.lift<.68){
+    at('wing',bird,fight?.32:.64,19);m.lastWing=now
+   }
+  }
+  if(fight)return;
+  if(now>m.scatter){
+   m.scatter=now+between(1.57,3.37);
+   const x=p.x+between(-6,6),z=p.z+between(-6,6),where={x,z};
+   const poison=W.pools?.find(o=>dist(o)<o.r+2);
+   if(fire>.2&&rnd()<.54)at('coals',p,.33,3);
+   else if(poison&&!s.done?.[room]&&p.fume>0)at('seep',poison,.5,9,.79);
+   else if(room===20&&W.marshSparks?.length){
+    const [x,z]=W.marshSparks.reduce((a,b)=>dist({x:a[0],z:a[1]})<dist({x:b[0],z:b[1]})?a:b);
+    at('coals',{x,z},.75,18)
+   }
+   else if(high||rnd()<.39)at('drip',where,high?.47:.3,10);
+   else at('seep',where,.27,10)
+  }
+  if(now>m.bank){
+   m.bank=now+between(4.2,8.1);
+   const bank={x:(rnd()<.5?-1:1)*(W.w-1),z:p.z+between(-11,11)};
+   const boat=W.obst?.find(o=>o.type==='hull'&&dist(o)<13);
+   if(boat)at('timber',boat,.62,17);
+   else if(onBoards(W,p)&&rnd()<.57)at('timber',{x:p.x+between(-2,2),z:p.z+between(-4,4)},.32,10);
+   else if(high)at(rnd()<.53?'seep':'timber',bank,.42,29,.64);
+   else at(rnd()<.57?'reed':'frog',bank,.51,29)
+  }
  }
  function listen(v){
   if(!ac||!air||muted||!v?.p||!v.W)return;
@@ -12104,7 +12599,8 @@ const Sound = (() => {
   guide=near&&dist(near)<13?{type:source,pan:side(near),weight:1-dist(near)/13}:null;
   const occlude=slow?690:W.spirit?1480:W.record?4100:p.fume>.48?3300:19100;
   ramp(filter.frequency,occlude,slow?.065:.185);
-  ramp(send.gain,targets[zone]?.[4]*(1+spectral*1.84+(W.double?.48:0))||.11,.17);
+  if(zone===5&&W.mire)marshListen(v,now,dist,side);
+  else ramp(send.gain,targets[zone]?.[4]*(1+spectral*1.84+(W.double?.48:0))||.11,.17);
   if(landscape){
    let amount=1,rate=1,pan=0;
    if(zone===0){
@@ -12140,6 +12636,24 @@ const Sound = (() => {
   const key=id+k;
   let pan=id==='step'?(foot*=-1)*.13:id==='toll'?(room===0&&k===0?0:(k-3)*.1):between(-.213,.213);
   if(id==='enemy'||id==='fire'||id==='boss')pan=enemyPan;
+  if(marsh&&id==='step'){
+   const {W,p}=marsh,wood=onBoards(W,p);
+   const name=wood?'board':'wade',n=footIndex=(footIndex+1+Math.floor(rnd()*2))%4;
+   const key=name+n;
+   play(cache[key]||(cache[key]=make(name,n)),(wood?.57:.65)*(p.guard?.62:1),between(.87,1.16),pan);
+   if(wood)play(assets['journey-step'],.25,between(.94,1.04),pan,0,false,bus,(n+(foot<0?4:0))*.625,.625);
+   return
+  }
+  if(id==='echoCast'||id==='echoReturn'||id==='echoBind'){
+   const placed=marsh&&Number.isFinite(amt?.x)&&Number.isFinite(amt?.z);
+   const reflection=[16,17,18,23].includes(room);
+   if(placed)pan=marsh.side(amt)*.83;
+   const snd=cache[key]||(cache[key]=make(id));
+   const level=(id==='echoBind'?.77:.69)*(placed?1/(1+.03*marsh.dist(amt)):1);
+   play(snd,level,1,pan);
+   play(snd,level*(reflection?.25:.14),.97,-pan*.78,reflection?.184:.112);
+   return
+  }
   if(id==='step'&&assets['journey-step']){
    footIndex=(footIndex+(rnd()<.35?3:1))%8;
    play(assets['journey-step'],surface===5?.19:surface===8?.3:.425,between(.945,1.04),pan,0,false,bus,footIndex*.625,.625)
@@ -12173,7 +12687,7 @@ const Sound = (() => {
  }
  function ambience(){
   if(ac&&ac.state!=='closed')setTimeout(ambience,zone===0?between(290,1860):between(2960,8190));
-  if(!ac||ac.state!=='running'||muted||!vol||room<0||fight)return;
+  if(!ac||ac.state!=='running'||muted||!vol||room<0||fight||zone===5)return;
   const p=between(-.82,.82);
   if(guide&&guide.weight>.29&&(guide.type==='chimes'||rnd()<.5)){
    const id=guide.type==='coals'||guide.type==='wick'||guide.type==='forge'||guide.type==='shop'?'coals':guide.type==='well'||guide.type==='water'?'water':'bronze';
@@ -12237,13 +12751,13 @@ const Sound = (() => {
 const crossing=[
  ['The Last Ferry',14,23,[],[15]],
  ['The Lantern Tree',22,23,[],[16,19,22,14]],
- ['The Sunken Nave',15,32,['ll','lw','hl'],[17,15]],
- ['The Silt Archive',18,32,['wl','lhw','hh'],[18,16]],
- ['The Root Organ',19,31,['lwl','hh','whw'],[15,17]],
- ['The Widow’s Walk',13,35,['wl','llw','h'],[20,15]],
- ['The Salt Kilns',18,34,['hh','wwl','hlw'],[21,19]],
- ['The Weeping Lock',20,31,['wh','hll','hwh'],[15,20]],
- ['The Long Blackwater',14,44,['wl','hlw','hhw','hllw'],[23,15]],
+ ['The Sunken Nave',15,32,[],[17,15]],
+ ['The Silt Archive',18,32,['lw','hw'],[18,16]],
+ ['The Root Organ',19,31,['h','wl'],[15,17]],
+ ['The Widow’s Walk',13,35,[],[20,15]],
+ ['The Salt Kilns',18,34,['llw','hh','hlw'],[21,19]],
+ ['The Weeping Lock',20,31,['hw','hl'],[15,20]],
+ ['The Long Blackwater',14,44,[],[23,15]],
  ['The Drowned Choir',22,26,['r'],[15,22]]
 ];
 const ferryNotes=[
@@ -12287,10 +12801,29 @@ function mireZone(i){
      wall(k*(w*.7),-d*.55,1.5,k===1?'ruin':'root',7)
     }
     if(i!==22)wall((i%2?1:-1)*w*.36,3.5,1.31,i%2?'root':'ruin',6.8);
-    const seq=i===22?[-1,1,1,-1,1]:[[0,1],[-1,1,-1],[1,-1,0],[1,-1],[-1,0,1],[1,0,-1]][i-16];
-    seq.forEach((k,n)=>put('wick',k*w*.43,i===22?21-n*11:10-n*22/(seq.length-1),'Kindle beacon '+(n+1),{n},.43));
+    if(i===22){
+      put('skiff',0,32,'Board Tovin’s ferry',{},0);
+      for(const [n,x] of [-4,3.7,5,-5.2,.7].entries())
+        put('buoy',x,20-n*12,'Guide light '+(n+1),{n},0)
+    }
     if(i<22){
-     put('lens',0,-d+7,'Align the tide mirror',{},.89,2.35);
+     put('lens',0,-d+7,i===17?'Align the tide mirror':'The soul mirror',{},.89,2.35);
+     const mark=(x,z,label)=>put('delta',x,z,label,{n:items.filter(o=>o.type==='delta').length},0);
+     if(i===16){
+       mark(-3.42,12,'Leave an echo');mark(4.4,4,'Hold the far seal')
+     }
+     if(i===18){
+       mark(0,13,'Sound the low pipe');mark(-5,-4,'West pipe');mark(5,-4,'East pipe');mark(0,-14,'High pipe')
+     }
+     if(i===19){
+       mark(0,20,'Call the boatman');mark(3.4,11,'Stay in his light');mark(-3.5,1,'Stay in his light');mark(2.3,-10,'Stay in his light');mark(0,-21,'Reach the landing')
+     }
+     if(i===20){
+       mark(-4.8,8,'West bellows');mark(5,-4,'East bellows')
+     }
+     if(i===21){
+       mark(0,8,'Hold the floodgate');mark(-6,-4,'Return the tide');mark(6,-12,'Return the tide')
+     }
      put('soul',(i%2?-1:1)*(w-3),-6,'Listen beneath the water',{n:i-16},0);
     }else put('shop',-w+3,-d+7,'Last river anvil',{},.74)
    }else{
@@ -12299,7 +12832,10 @@ function mireZone(i){
    }
  }
  const pools=items.filter(o=>o.type==='wick'&&i!==14).map(o=>({x:o.x,z:o.z,r:i===22?5.9:4.3}));
- if(i>=16&&i<22)pools.push({x:-w*.12,z:-1,r:3.65});
+ if(i===16)pools.push({x:.49,z:8,r:2.54});
+ if(i===17||i===18||i===21)pools.push({x:-w*.12,z:-1,r:3.65});
+ if(i===19)for(const z of [12,2,-9,-18])pools.push({x:0,z,r:6.1});
+ if(i===20)for(const q of items.filter(o=>o.type==='delta'))pools.push({x:q.x,z:q.z,r:3.8});
  if(i===23)for(let k of [1,-1])pools.push({x:k*9,z:k*9,r:4.72});
  return {i,name,w,d,order,ways,items,obst,pools,code:[],mire:true,boss:i===23}
 }
@@ -12319,10 +12855,15 @@ function mistGate(W,s,o){
 }
 function mistPick(W,s,o){
  const m=s.mist;
+ if(W.ferry?.riding)return o.type==='buoy'&&o.n===W.ferry.next;
  switch(o.type){
   case 'lantern':return !m.lamp;
   case 'wick':return o.n===litCount(s);
-  case 'lens':return !s.done[s.i];
+  case 'pilot':return !!W.reach?.escort;
+  case 'skiff':return !s.done[22]&&!W.ferry?.riding;
+  case 'buoy':return !!W.ferry?.riding&&o.n===W.ferry.next;
+  case 'delta':return !s.done[s.i]&&!W.oldGlass&&W.reach?.target===o;
+  case 'lens':return !s.done[s.i]&&!!W.oldGlass;
   case 'cache':return !s.caches[s.i];
   case 'well':return !s.used[s.i];
   case 'plate':return !!s.cleared[23];
@@ -12340,6 +12881,8 @@ function mistObjective(W,s,p,foes){
  }
  if(i===23)return !foes.length?'Claim the Bell plate':foes[0].veil?'L  ·  Burn the veil within 7 m':'Defeat the Reed Reaper';
  if(s.done[i])return 'Cross to '+names[W.ways[0].id];
+ if(i===22)return W.ferry?.riding?(W.ferry.next<5?'L   ·   Catch the river lights   '+W.ferry.next+' / 5':'Row to the far arch'):'Board Tovin’s ferry';
+ if(W.reach?.guide)return W.reach.guide;
  if(foes.length)return 'Defeat the drowned   '+(s.wave[i]+1)+' / '+W.order.length;
  if(!s.cleared[i])return 'Brace for the next wave';
  if(litCount(s)<wickCount(W))return 'Light beacon '+(litCount(s)+1)+' of '+wickCount(W);
@@ -12354,6 +12897,8 @@ function mistTarget(W,s,o,foes){
  if(i===23)return o.type==='plate'&&s.cleared[i];
  if(!m.lamp)return o.type==='lantern';
  if(s.done[i])return o.type==='gate'&&!o.back;
+ if(i===22)return !W.ferry?.riding?o.type==='skiff':W.ferry.next<5?o.type==='buoy'&&o.n===W.ferry.next:o.type==='gate'&&!o.back;
+ if(W.reach?.target)return o===W.reach.target;
  if(foes.length||!s.cleared[i])return false;
  return litCount(s)<wickCount(W)?o.type==='wick'&&o.n===litCount(s):o.type==='lens'
 }
@@ -12369,7 +12914,7 @@ function marshCity(W,tri){
  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
  const tint=(rgb,k)=>min(255,round((rgb>>16)*k))<<16|min(255,round(((rgb>>8)&255)*k))<<8|min(255,round((rgb&255)*k));
  const P=(x,z,a)=>{let c=cos(a),s=sin(a);return (v,y,t=0,b)=>{let q=[x+c*v-s*t,y,z+s*v+c*t];if(b!==undefined)q.push(b);return q}};
- W.marshLights=[];W.flies=[];
+ W.marshLights=[];W.flies=[];W.decking=[];
  face([-w-56,0,d+56],[w+56,0,d+56],[w+56,0,-d-56],[-w-56,0,-d-56],0x263b36,-11);
  function root(path,col,n=6,rag=.17,mat=-13){
    let colors=[],size=[],last,normal;
@@ -12592,6 +13137,7 @@ function marshCity(W,tri){
   fronds(x,h-.08,z,21,1.33)
  }
  function deck(x,z,n,wid,a=0,rails=false){
+  W.decking.push({x,z,n,wid,a});
   let V=P(x,z,a),m=Math.ceil(n/.309);
   for(let j=0;j<m;j++){
    let b=j*(n/m)-n*.5,rn=r(),e=(r()-.5)*.135,
@@ -13096,16 +13642,321 @@ function marshCity(W,tri){
     }
    }
  }
+ W.egrets=[];W.votives=[];W.scarves=[];
+ function egret(x,z,h,dir,startle=4.9){
+   W.egrets.push({x,z,h,dir,startle,lift:-1})
+ }
+ function streamer(a,width,length,shade){
+   W.scarves.push({a,width,length,shade})
+ }
+ const jade=[0x375f4d,0x376047,0x609345,0x6d8538,0x78964a],brick=[0xa83222,0xb94328,0xe56b2e,0xd0371c,0x882e2c];
+ function blades(x,y,z,a,K,n,colors=jade){
+   for(let j=0;j<n;j++){
+    let v=P(x,z,a+u(-1.54,1.54)),q=u(.3,.75)*K,h=u(.38,.99)*q,w=u(.085,.19)*q,m=u(-.17,.17)*q;
+    let A=v(0,y),B=v(q*.43,y+h*.74,m*.31),C=v(q*.53,y+h*.64,m*.48+w),D=v(q*.52,y+h*.62,m*.58-w);
+    let E=v(q,y+h*u(.16,.86),m),c=pick(colors);
+    tri(A,B,C,c,-12);tri(B,C,E,c,-12);tri(A,B,D,tint(c,.82),-12);tri(D,E,B,tint(c,.82),-12)
+   }
+ }
+ function raceme(p,H,n,rich=1){
+   const [x,y,z]=p,seed=u(.8,1.45);
+   const line=f=>[x+.109*sin(f*3.1)*seed,y-H*f,z+.118*f*seed];
+   for(let j=0;j<3;j++)beam(line(j/3),line((j+1)/3),.012,0x664e2a,-12,.009,3);
+   for(let j=1;j<=n;j++){
+    const f=j/n,A=line(f),q=u(.136,.284)*(1-.52*f)*rich,b=pick(brick),v=P(A[0],A[2],j*2.399+seed*7),h=A[1];
+    let B=v(q*.52,h-q*.31,q*.32),C=v(q*.47,h-q*.48,-q*.28),D=v(q*.81,h-q*1.04);
+    tri(A,B,C,b,.106);tri(B,C,D,tint(b,1.27),.151);
+    if(j%2)tri(B,D,v(q*.96,h-q*.68,q*.11),0xffb145,.24)
+   }
+ }
+ function moon(a,h,R,n){
+   let [x,y,z]=a;
+   beam(a,[x,y-h,z],.017,old,-3,.018,4);
+   for(let j=0;j<n;j++){
+    let r=R*(1-.38*j);y-=h+r;
+    hoop(x,y,z,r,.035,brass,-4,false,27);
+    hoop(x-.022,y,z+.011,r*.858,.017,0xf1ba57,.55,false,27);
+    beam([x,y+r,z],[x,y+.039,z],.012,old,-4,.008,3);cone(x,y-.063,z,.021,.052,.15,0xffbf6b,6,1.31);
+    h=r;
+   }
+   streamer([x,y-R*(1-.38*(n-1)),z],.095,.7,0xa43826)
+ }
+ function bough(A,scale,blossom=1){
+   root(A,0x44352a,9,.16);let prev;
+   for(let j=0;j<A.length-1;j++){
+    const a=A[j],b=A[j+1];
+    let V=f=>[lerp(a[0],b[0],f),lerp(a[1],b[1],f),lerp(a[2],b[2],f),lerp(a[3],b[3],f)];
+    for(let m=0;m<4;m++){
+     let [x,y,z,R]=V(m*.25),f=j*3+m*.8;
+     let L=[x,y+R*sin(f),z+R*cos(f),.038*scale];
+     if(prev)root([prev,L],0x514328,4,.1);
+     prev=L;
+     blades(x,y+R*.79,z,PI*.5,scale,4);
+     if(r()<.52*blossom&&y>3.36){
+      let H=min(y-2.74,u(.42,2.06)*scale);
+      raceme([x,y-R*.66,z+R*.41],H,7+floor(6*H),scale)
+     }
+    }
+    fringe(a,b,u(.53,1.12),6)
+   }
+ }
+ function punt(x,z,k){
+   let V=P(x,z,u(-1.1,1.42)),E=(j,s,t)=>V(k*j,.014+k*(.058+t*.18+.17*j*j),k*s*(1-j*j*.79)*(.19+.19*t));
+   for(let s of [-1,1])for(let j=0;j<8;j++){
+    let a=j/4-1,b=a+.25;
+    face(E(a,s,0),E(a,s,1),E(b,s,1),E(b,s,0),pitch,-3);
+    beam(E(a,s,1),E(b,s,1),.024,old,-4,.024,4);
+    if(s===1)face(E(a,-1,0),E(a,1,0),E(b,1,0),E(b,-1,0),timber,-3)
+   }
+   for(let y of [-1,1])face(E(y,1,0),E(y,1,1),E(y,-1,1),E(y,-1,0),old,-3);
+   let wax=[];
+   for(let j=-1;j<=1;j++){
+    let [X,Y,Z]=V(j*k*.41,.06+k*.113,0),h=k*u(.142,.37);
+    cone(X,Y,Z,.065,.062,h,0xe2b874,7);
+    wax.push([X,Y+h,Z])
+   }
+   W.votives.push(wax)
+ }
+ function drift(x,z,reach,n){
+   for(let k=0;k<n;k++){
+    let a=u(0,TAU),l=u(.22,reach),X=x+l*sin(a),Z=z+l*cos(a),h=.027+r()*.021,
+      V=P(X,Z,u(0,TAU)),q=u(.034,.138),c=k%4===0?pick(brick):pick([0x9c5825,0xa98237,0x697937,0x59552f]);
+    face(V(-q,h),V(0,h+.017,q*.42),V(q,h+.024),V(0,h+.008,-q*.44),c,-12)
+   }
+ }
+ if(i===14){
+   bough([[-8,-.25,14,1.01],[-7.42,1.79,13.76,.73],[-5.91,3.23,13.3,.49],[-4.24,3.88,13.45,.36],[-2.34,4.29,13.01,.224],[-.57,4.74,12.85,.145],[1.45,4.57,12.45,.057],[2.63,4.6,12.16,.019]],1.02,1.47);
+   moon([-3.64,4.02,13.35],.61,.267,2);
+   for(let j=0;j<5;j++){
+    let A=[-7.42,1.79,13.76,.37],z=u(-1.7,1.7);
+    root([A,[-6.85,.93,13.8+z,.189],[-5.68,.7,14+z,.133],[-5.26,-.14,14+z,.15]],pick(bark),6)
+   }
+   for(let k=0;k<7;k++){
+    let x=u(-6.87,-4.72),z=u(11.61,16.81);blades(x,.035,z,0,1.4,9);reeds(x,z,9,.96)
+   }
+   for(let side of [-1,1]){
+    let x=side*1.67,z=side===1?15.88:16.87;
+    cone(x,0,z,.137,.126,.77,timber,8,-3);
+    for(let j=0;j<6;j++)hoop(x,.72-.055*j,z,.136,.035,j%2?old:timber,-3,true,15);
+    let prev;
+    for(let j=0;j<=76;j++){
+     const a=j*TAU/19,r=.092+.00274*j,A=[side*1.169+r*cos(a),.057+.012*sin(2*a)+j*.00013,z+.24+r*sin(a)];
+     if(prev)beam(prev,A,.017,0x9b724a,-3,.017,4);
+     prev=A
+    }
+    beam(prev,[x,.43,z],.017,0x977347,-3,.016,5);
+    for(let j=0;j<4;j++){
+     let zz=z-1.076-j*2.04;
+     drift(side*2.91,zz,1.34,22);blades(side*2.06,.014,zz,side===1?0:PI,.98,9);
+     if(j%2===0){beam([side*2.13,0,zz],[side*1.771,.83,zz],.022,0x876636,-12,.019,4);raceme([side*1.771,.83,zz],.77,11,.81)}
+    }
+    let v=P(side*2.42,z+.63,0);
+    for(let j=0;j<11;j++){
+     let a=j*TAU/11;
+     beam(v(.41*cos(a),-.04,.41*sin(a)),v(.28*cos(a),.572,.28*sin(a)),.017,old,-3,.022,4)
+    }
+    for(let j=0;j<8;j++)hoop(side*2.42,.572-j*.071,z+.63,.268+j*.014,.041,0xa08043,-3,true,14)
+   }
+   egret(-1.67,16.87,.77,-1,1.92);egret(3.39,5.32,.013,1,4.87)
+ }
+ if(i===15){
+   for(let side of [-1,1]){
+    bough([[side,5.03,1.22,.72],[side*2.35,4.26,2.82,.43],[side*3.57,4.02,5.43,.37],[side*5.18,4.46,6.47,.21],[side*6.09,4.82,8.71,.16],[side*7.8,5.56,10.29,.057]],1.26,1.91);
+    moon([side*4.72,4.36,6.2],1.27,.368,1);
+    for(let j=0;j<24;j++){
+     const a=u(.13,PI),X=side*cos(a)*2.8,Z=sin(a)*2.8;
+     if((j+side)%2===0)streamer([X,3.03+.41*(j%3)+.87*sin(2*(side>0?a:PI-a)+j%3),Z],.093,u(.57,1.5),pick([0xb92e1c,0xe4ad58,0x216460]))
+    }
+    for(let j=0;j<6;j++){
+     const x=(2.22+j*.54)*side,z=15.23-1.22*j;
+     blades(x,.023,z,-PI*.5,u(.71,1.35),9);
+     drift(x,z,1.07,23);lily(x+.21,.29+z,.33,true)
+    }
+   }
+   for(let j=0;j<6;j++){
+    let side=j%2?1:-1;punt(side*(2.21+.64*floor(j/2)),[13.73,12.39,9.21,10.6,7.63,7.67][j],u(.68,.83))
+   }
+   egret(2.91,14.26,.021,1,4.58);egret(-4.98,8.88,.015,-1,5.48)
+ }
+ if(i>=16){
+   for(let j=0;j<7;j++)for(let side of [-1,1]){
+    let x=side*u(3.05,7.54),z=d-6-j*(d-6)/3+u(-2.,2.);
+    drift(x,z,2,21);blades(x,.01,z,PI*.4,u(.52,1.07),6);
+    if(i===16||i===19)lily(x+.21,z-.23,.28,true);
+    if(i===17){
+     let A=P(x,z,u(0,TAU));
+     face(A(-.31,.08,-.17),A(.31,.088,-.17),A(.31,.041,.17),A(-.31,.053,.17),0xaf986e);
+     for(let n=0;n<6;n++){
+      let X=-.23+n*.087;
+      face(A(X,.082,-.094),A(X+.021,.082,-.094),A(X+.021,.066,.092),A(X,.066,.092),0x50453c)
+     }
+    }
+    if(i===20||i===21||i===23)for(let n=0;n<6;n++){
+     let k=i===20?.29:i===23?.76:.35,v=P(x,z,n*2.4),h=u(.31,1)*k;
+     beam(v(.18,-.073),v(.46,h),.111,i===20?0xc4b395:i===23?0x382e24:0x608171,i===23?-13:-2,.008,4)
+    }
+   }
+   if(i===16||i===18||i===19)for(let s of [-1,1])punt(s*3.91,d-12.1,.69);
+   if(i===16||i===17||i===19||i===22)egret((i%2?-1:1)*3.78,d-9.41,.017,i%2?-1:1,5.11)
+ }
 
+}
+function marshEgret(b,t,p,tri,artwork){
+ const {beam,face}=artwork;
+ const dist=hypot(b.x-p.x,b.z-p.z);
+ if(b.lift<0&&(dist<b.startle||p.pulse&&dist<8.4||p.flame>0&&dist<7.44))b.lift=t;
+ const age=b.lift<0?0:t-b.lift;
+ if(age>8.75||(!age&&dist>26))return;
+ const ease=x=>{x=clip(x);return x*x*(3-2*x)};
+ const launch=max(0,age-.17),travel=launch<1.?launch*launch*.5:launch-.5;
+ let crouch=sin(PI*clip(age/.31)),spread=ease((age-.023)/.43),drift=ease((age-.46)/1.25),
+     legs=ease((age-.18)/.68),lift=ease((age-.15)/.17),alert=1-ease((dist-b.startle)/2.45),turn=ease((age-.07)/.48);
+ const pulse=sin(t*2.12+b.z),glide=.47+.53*cos(2.31*launch),beat=launch*14.6,
+    x=b.x+b.dir*(.72*travel+.55*sin(travel*1.43)),z=b.z-5.1*travel-.29*lift,
+    y=b.h+.538-.147*crouch+.011*pulse+.34*lift+.41*legs+launch*.83+.062*cos(beat)*glide*legs,
+    a=-PI/2+b.dir*((1.38+.21*sin(.92*t+b.x))*(1-turn)+.214*cos(travel*1.43)*drift),
+    C=cos(a),S=sin(a),V=(f,h,d=0)=>[x+C*f-S*d,y+h,z+S*f+C*d];
+ const ivory=0xddd8bf,back=0xbcc6c0,white=0xf9f3cf,teal=0x476967,ink=0x152f30,ochre=0xd68a33;
+ const dim=hypot(x-p.x,z-p.z)>12;
+ function egg(f,h,d,L,H,R,c,n=dim?4:7){
+  let prev;
+  for(let j=0;j<=n;j++){
+   const r=(j/n-.5)*PI,q=cos(r),A=f+L*sin(r),row=[];
+   for(let k=0;k<n;k++){
+    let e=k*TAU/n;row.push(V(A,h+q*H*cos(e),d+q*R*sin(e)))
+   }
+   if(j)for(let k=0;k<n;k++){
+    let l=(k+1)%n;
+    if(j>1)tri(prev[k],prev[l],row[l],c,.013,1);
+    if(j<n)tri(prev[k],row[l],row[k],c,.013,1)
+   }
+   prev=row
+  }
+ }
+ egg(0,0,0,.277,.126,.121,ivory);
+ const listen=alert*(1-turn),sniff=.5+.5*sin(t*1.63+b.x);
+ const neck=.434+.087*listen-.062*sniff-.081*crouch-.303*legs;
+ const chin=.258+.087*sniff-.09*legs,watch=.059*(1-turn)*sin(.92*t+b.x);
+ const nape=[[.14,.018,0,.091],[.211,neck*.24,0,.075],[.155,neck*.45,watch*.23,.057],
+   [.094,neck*.72,watch*.61,.041],[chin-.1,neck*.93,watch*.85,.048],[chin-.016,neck,watch,.05]];
+ let prev;
+ const sides=dim?5:9;
+ for(let j=0;j<nape.length;j++){
+  const [x,y,d,r]=nape[j],A=nape[max(j-1,0)],B=nape[min(j+1,nape.length-1)];
+  let a=atan2(B[1]-A[1],B[0]-A[0]),row=[];
+  for(let n=0;n<sides;n++){
+   const q=n*TAU/sides,h=r*cos(q);
+   row.push(V(x+h*sin(a),y-h*cos(a),d+r*sin(q)))
+  }
+  if(j)for(let n=0;n<sides;n++){
+   const m=(n+1)%sides;
+   tri(prev[n],row[n],row[m],ivory,.042,1);tri(prev[n],row[m],prev[m],ivory,.042,1)
+  }
+  prev=row
+ }
+ egg(chin,neck,watch,.107,.069,.072,white);
+ const tip=neck-.045-.057*sniff*(1-turn);
+ beam(V(chin+.075,neck-.004,watch),V(chin+.308,tip,watch*1.32),.032,ochre,.055,.003,5);
+ beam(V(chin+.097,neck-.014,watch),V(chin+.306,tip-.003,watch*1.32),.017,0x443933,0,.002,4);
+ for(let s of [-1,1]){
+  if(!dim){
+   egg(chin+.048,neck+.013,watch+s*.063,.018,.017,.009,0xefa235,4);
+   egg(chin+.051,neck+.014,watch+s*.071,.009,.011,.004,ink,4)
+  }
+  tri(V(chin-.014,neck+.062,watch),V(chin-.049,neck+.011,watch+s*.043),V(chin-.249,neck+.017+sin(t*3.43+s)*.029,watch+s*.05),white,.014);
+  const hock=V(-.129-.223*legs,-.266+.127*legs+.091*crouch,.058*s);
+  const foot=(u,h,d)=>V(-.014-.624*legs+u*(1-1.63*legs),h-.538+.147*crouch-.011*pulse+.411*legs,.061*s+d);
+  beam(V(.017,-.051,s*.067),hock,.027,ink,0,.013,5);
+  beam(hock,foot(0,0,0),.013,0x4d4931,0,.011,4);
+  for(let k=-1;k<=1;k++)beam(foot(0,0,0),foot(.081,.014,.05*k),.009,ochre,0,.004,3);
+  if(spread<.99){
+   egg(-.074+.052*spread,.017,.087*s,.251-.18*spread,.102-.078*spread,.053,back,dim?4:6);
+  }
+  for(let n=0;n<5;n++){
+   let R=.021*n*s;
+   tri(V(-.141,.081,R),V(-.143,.049,R+s*.062),V(-.377-.056*cos(n),.046-.055*lift,R*1.52),n%2?ivory:white,.012)
+  }
+  if(spread<.97)for(let n=0;n<8;n++){
+   const q=n/7,A=(u,h,d)=>V(-.017-u*(1.-spread),.05+h*(1.-spread),s*(.094+d));
+   tri(A(.03,-.097*q,.052),A(.07,-.097*q+.039,.044),A(.388-.107*q,-.047*q,.003),n%2?white:ivory,.037,1)
+  }
+  if(spread<.008)continue;
+  const span=(u,f)=>{
+   let q=beat-.88*u-.45*f,reach=cos(q)*glide,up=max(0,sin(q)),camber=.077*(1-(f*2-1)**2);
+   let h=sin(u*PI)*.127+reach*u*.726-.21*up*u*u+camber-.068*f;
+   let wide=u*(.968-.169*reach*reach-.086*up);
+   let fore=.122+.065*sin(PI*u)-.078*up-.108*u-(.244+.13*sin(PI*u))*f;
+   return V(lerp(-.021-.247*f,fore,spread),.037+h*spread,s*(.09+wide*spread))
+  };
+  let strips=dim?5:10;
+  for(let n=0;n<strips;n++){
+   let i=n/strips,j=(n+1)/strips;
+   face(span(i,0),span(j,0),span(j,.41),span(i,.41),white,.025);
+   face(span(i,.41),span(j,.41),span(j,.83),span(i,.83),ivory,.007);
+   let primary=n>=strips*.56,ext=primary?.199:.061;
+   let A=span(i,.72),B=span(j,.72),D=span(j+ext,1.03),E=span(i+ext*.91,1.11);
+   face(A,B,D,E,primary?(n%2?teal:ink):back,.009);
+   tri(D,E,span(j+ext*1.09,1.19),primary?ink:back,.011)
+  }
+ }
+ if(age>.18&&age<1.16&&b.h<.08){
+  for(let j=0;j<12;j++){
+   let f=clip((age-.18-j*.007)*1.62),q=j*2.399;
+   if(f===1||f===0)continue;
+   const A=[b.x+f*.68*cos(q),.028+(.23+.21*sin(j))*4*f*(1-f),b.z+f*.69*sin(q)];
+   tri(A,[A[0]+.026,A[1]-.043,A[2]],[A[0]+.013,A[1]-.017,A[2]+.026],0xe9ebc4,.27)
+  }
+ }
 }
 function marshMotion(W,v,tri){
  let t=v.time||0,flies=W.flies||[];
+ const tools=art(tri),{hoop,face,beam}=tools;
+ for(let b of W.egrets||[])marshEgret(b,t,v.p,tri,tools);
+ for(const [n,S] of (W.scarves||[]).entries()){
+  let {a,width,length,shade}=S;
+  if(abs(v.p.x-a[0])+abs(v.p.z-a[2])>21)continue;
+  const cord=(f,s)=>{
+   let wave=t*2.46+n*.57-5*f,r=f*.38,wind=.33*sin(t*1.14+a[2]);
+   return [a[0]+s*width*.5*cos(f*2.74)+r*(wind+.51*sin(wave)),a[1]-length*f+.05*f*cos(wave),a[2]+r*(.52-.39*cos(wave))+s*width*.5*sin(f*2.74)]
+  };
+  for(let j=0;j<7;j++)face(cord(j/7,-1),cord(j/7,1),cord((j+1)/7,1),cord((j+1)/7,-1),j===5?0xe6aa5b:shade,.068)
+ }
+ for(const [j,wax] of (W.votives||[]).entries()){
+  const lit=v.s.mist.souls?.[W.i===15?16+j:W.i],tint=lit?0x78fce6:0xffb144;
+  for(let n=0;n<3;n++){
+   if(n!==1&&!lit)continue;
+   let [x,y,z]=wax[n],f=t*7.83+j*3.7+n;
+   let h=.121+.027*sin(f)+.013*sin(2.6*f+j),glow=1.68+.35*sin(f),q=.015*sin(t*4.73+j);
+   beam([x,y,z],[x+q,y+h,z],.037,tint,glow,.002,5);
+   beam([x,y+.013,z+.014],[x+q*.7,y+h*.57,z+.011],.022,0xffefb6,glow,.002,5)
+  }
+ }
+ if(W.i===14||W.i===15)for(let j=0;j<63;j++){
+  let side=j%2?1:-1,hub=W.i===15,drop=j%4===0;
+  let x=hub?side*(2.93+3.64*sin(j*43.12)**2):-2.21-3.56*sin(j*1.94)**2,
+    z=hub?x*side*.99+1.99:13.42-.77*cos(j*.51),h=hub?4.29:3.84;
+  if(abs(z-v.p.z)>17)continue;
+  let f=(j*.7381+t*(.125+.035*sin(j)))%1;
+  if(drop){
+   if(f<.12){
+    let Y=.061+h*(1-(f/.12)**2);
+    tri([x,Y,z],[x+.023,Y,z],[x+.009,Y+.14,z+.007],0xb8efee,.29)
+   }else if(f<.29){
+    let q=(f-.12)/.17;hoop(x,.038,z,.055+.47*q,.016*(1.-q),0x729997,.25*(1-q),true,13)
+   }
+  }else if(f<.8){
+   let spin=t*3.57+j,Y=.032+h*(1.-f/.8),X=x+.52*sin(spin*.46)*f+.48*f,Z=z+1.58*f;
+   let A=(k,m)=>[X+.043*k*cos(spin)+.023*m*sin(spin),Y+.041*m*sin(spin*.56),Z+.038*k*sin(spin)-.018*m*cos(spin)];
+   face(A(-1,0),A(0,1),A(1,0),A(0,-1),j%2?0xffb66a:0xee4836,.21)
+  }
+ }
  if(W.marshSparks){
   for(let [x,z] of W.marshSparks){
    if(abs(v.p.z-z)>24)continue;
    for(let n=0;n<27;n++){
     let f=(n*.3817+t*(.3+sin(n)*.113))%1,
        X=x+.74*cos(2*n+t),Y=.88+f*3.87,Z=z+1.12*sin(2.11*n+.57*t),a=.027*(1-f);
+    if(a<.0001)continue;
     let c=n%2?0xffb847:0xeb571e;
     tri([X,Y,Z-a],[X,Y,Z+a],[X+.06,Y+.141,Z],c,1.61);
     tri([X-a,Y,Z],[X+a,Y,Z],[X,Y+.138,Z],c,1.61)
@@ -13233,7 +14084,7 @@ function mireObjects(G,v,tri){
    if(['note','well','shop','cache'].includes(type))continue;
    const focus=G.target(o);
    if(focus)guide(x,z);
-   if(type==='child')nessaAt(tri,x,z,t,p);
+   if(type==='child')nessaAt(tri,x,z,t,p,s);
    if(type==='lantern'&&!M.lamp){
     cone(x,0,z,.47,.34,.54,iron,10,-2);cone(x,.54,z,.36,.46,.16,brass,10,-4);
     lamp(x,1.08+.042*sin(2*t),z,.211,true);
@@ -13356,6 +14207,9 @@ function mireObjects(G,v,tri){
 }
 function mireToxic({p,W,s},x,z,ward){
  if(s.done[W.i]||W.boss&&s.cleared[W.i])return 0;
+ const pilot=W.reach?.escort;
+ if(pilot&&hypot(pilot.x-x,pilot.z-z)<5.56)return 0;
+ if(W.i===20&&W.reach?.marks.some(q=>(W.reach.lit&(1<<q.n))&&hypot(x-q.x,z-q.z)<4))return 0;
  for(let o of W.items)if(o.type==='wick'&&o.n<(s.mist.beacons[W.i]||0)&&hypot(o.x-x,o.z-z)<5.15)return 0;
  return ward&&p.flame>0?1-clip(p.flame*2.17)*clip(5.55-hypot(x-p.x,z-p.z)):1
 }
@@ -13365,6 +14219,16 @@ function mireLights(G,v){
  const fire=M.lamp?2.31+.24*sin(t*9.8)+.17*cos(t*17.04)+clip(p.flame*2)*5.2:.39;
  let lights=[[X,M.lamp?1.03:1.42,Z,fire+(p.pulse||0)*5]];
  const other=(W.marshLights||[]).slice();
+ const d=W.double,e=W.reach?.escort,b=W.ferry;
+ if(d)lights.push([d.x,1.14,d.z,-4.31*clip(d.t*2)*(d.held?1:clip((4.8-d.t)*1.93))]);
+ if(e)lights.push([e.x,.87,e.z,-6.21]);
+ if(b)lights.push([b.x+2.4*sin(b.yaw),b.y+.72,b.z-2.4*cos(b.yaw),3.89]);
+ if(W.i===14)other.push([-1.86,1.87,17.55,2.75],[1.92,1.64,12.67,3.7]);
+ if(W.i===15)for(const [j,wax] of (W.votives||[]).entries()){
+  let [x,y,z]=wax[1],lit=M.souls?.[16+j],range=hypot(x-p.x,z-p.z);
+  if(range>5.5)continue;
+  other.push([x,y+.091,z,(lit?-1.45:.86)*(.95+.09*sin(7.83*t+j*3.7))*clip(5.5-range)])
+ }
  for(let o of W.ways){
   if(typeof mistGate==='function'&&!mistGate(W,s,o))continue;
   for(let k of [-1,1])other.push([o.x+(o.x?0:k*1.83),2.08,o.z+(o.x?k*1.83:0),5.24+sin(5*t+k)])
@@ -13376,6 +14240,8 @@ function mireLights(G,v){
   else if(type==='soul'&&G.pick(o)&&!p.passenger)other.push([x,1.06,z,-5.73]);
   else if(type==='well'&&G.pick(o))other.push([x,1.61,z,-3.82]);
   else if(type==='plate'&&s.cleared[23])other.push([x,1.82,z,10.41]);
+  else if(focus&&type==='delta')other.push([x,.32,z,-3.78]);
+  else if(focus&&type==='buoy')other.push([x,.78,z,4.29]);
   else if(focus)other.push([x,1.55,z,6.38+sin(3*t+.28*z)]);
   else if(type==='lens')other.push([x,1.57,z,s.done[s.i]?-5.46:-2.7]);
   else if(type==='shop')other.push([x,1.46,z,2.34])
@@ -13393,62 +14259,393 @@ function mireLights(G,v){
  return [lights.concat(other),air]
 }
 
-function nessaAt(tri,x,z,t,p){
-   const {cone,face,box,beam,hoop}=art(tri),wood=0x603826,hot=0xffdc88,gold=0xffac41;
-   const turn=(x,z,a)=>(u,y,f=0)=>[x+u*cos(a)-f*sin(a),y,z+u*sin(a)+f*cos(a)];
-   function star([x,y,z],q,c,g=1.37){
-    for(let j=0;j<4;j++){
-     let a=PI*.5*j,A=[x+q*cos(a),y,z+q*sin(a)],B=[x-q*sin(a),y,z+q*cos(a)];
-     tri(A,B,[x,y+1.65*q,z],c,g);tri(A,B,[x,y-1.65*q,z],c,g)
-    }
+const fareGestures=new WeakMap();
+function nessaAt(tri,x,z,t,p,s){
+ const {PI,cos,sin,hypot,atan2,min,max,abs,sqrt}=Math,TAU=PI*2;
+ const smooth=(a,b,x)=>{const k=min(1,max(0,(x-a)/(b-a)));return k*k*(3-2*k)};
+ const add=([x,y,z],a,b,c)=>[x+a,y+b,z+c];
+ const mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+ const distance=hypot(p.x-x,p.z-z),far=distance>8.5,near=1-smooth(1.9,5.7,distance);
+ const yaw=atan2(x-p.x,p.z-z),C=cos(yaw),S=sin(yaw);
+ const W=([u,y,f])=>[x+u*C-f*S,y,z+u*S+f*C];
+ const {tube,rod,egg,quad,facet}=bogRig(tri,W,far);
+ const m=s?.mist,home=m?.ending===1||Object.keys(m?.souls||{}).length===6;
+ if(!m?.heard)fareGestures.set(p,null);
+ else if(fareGestures.get(p)===null)fareGestures.set(p,t);
+ const answered=m?.heard?smooth(0,.89,t-(fareGestures.get(p)??t-1)):0;
+ const phase=t*2.37,breath=.0061*sin(phase)+.002*cos(1.91*phase),weight=.017*sin(.47*phase+.95);
+ const away=1-near,offer=near*(.96-.8*answered),nervous=sin(phase*.69)*.008*away;
+ const gust=.58*sin(1.84*t)+.31*sin(3.1*t+.84)+.11*sin(t*7.54);
+ const sides=[-1,1],teal=0x19696b,deep=0x103c43,sea=0x348581,pale=0x91bca2,
+   skin=0xc28a68,rose=0x9b5747,lip=0x91463a,trim=0xd7ac5e,brass=0x96653b,
+   dark=0x1c1616,hair=0x34211b,strand=0x704430,leather=0x50382e;
+ function cloth(F,rows,n,base,mat=1){
+  let prev;
+  for(const [h,r,d,f,col=base,fold=0] of rows){
+   let row=[];
+   for(let j=0;j<n;j++){
+    let q=TAU*j/n,dr=fold*(.63*sin(9*q+h*1.8)+.43*cos(5*q-h*1.5));
+    row.push(F((r+dr)*sin(q),h+.33*dr,(d+dr)*cos(q)+f))
    }
-   let a=atan2(x-p.x,p.z-z),V=turn(x,z,a),breath=.009*sin(t*3.13);
-   function oval(u,y,w,rx,ry,rz,col,mat=0,g=0,n=10){
-    let f=(j,m)=>{let b=(j/7-.5)*3.118,t=m*TAU/n;return V(u+rx*cos(t)*cos(b),y+ry*sin(b),w+rz*sin(t)*cos(b))};
-    for(let j=0;j<7;j++)for(let m=0;m<n;m++){
-     let A=f(j,m),B=f(j+1,m),C=f(j+1,m+1),D=f(j,m+1);
-     tri(A,B,C,col,g,mat);tri(A,C,D,col,g,mat)
-    }
-   }
-   const teal=0x246e6a,deep=0x1b4946,skin=0xae7551,trim=0xe5bd73;
-   for(let k of [-1,1])oval(.105*k,.113,k*.051,.088,.109,.153,wood,2);
-   let H=1.235+breath;
-   let folds=(h,r,j)=>{let b=TAU*j/28,f=.96+.075*cos(11*b+.34*h)+.091*sin(4*b-.72*h);
-    return V(r*cos(b)*f,h+.009*cos(5*b),.782*r*sin(b)*f-.027)};
-   let row;
-   for(let [h,r,c] of [[.136,.287,deep],[.183,.291,trim],[.215,.286,teal],[.434,.212,teal],[.68,.141,deep],[.732,.155,teal],[.87,.176,deep],[.804,.258,teal],[.838,.269,trim],[.856,.266,teal],[.94,.198,deep],[1.056,.143,deep]]){
-    let next=Array.from({length:28},(_,j)=>folds(h+breath*h,r,j));
-    if(row)for(let j=0;j<28;j++)face(row[j],row[(j+1)%28],next[(j+1)%28],next[j],c);
-    row=next
-   }
-   cone(x,.661,z-.027,.166,.162,.057,0x563d2c,12,-3);
-   oval(0,H,-.047,.204,.245,.205,teal,2,0,16);
-   oval(0,H+.076,-.105,.171,.189,.195,deep,2);
-   oval(0,H-.002,.062,.165,.201,.138,0x362221,4);
-   oval(0,H-.018,.104,.137,.168,.127,skin,3,0,14);
-   oval(0,H-.042,.226,.019,.021,.019,skin,3);
-   oval(0,H-.086,.222,.033,.008,.007,0x884037,3);
-   for(let k of [-1,1]){
-     for(let j=0;j<4;j++)oval(k*(.138+.012*cos(j*2)),H+.037-.043*j,.136,.033,.066,.03,0x472b23,4);
-     oval(k*.058,H-.016,.218,.032,.013,.007,0x442c28,3);
-     oval(k*.052,H-.014,.225,.005,.005,.003,0xe8dac9,0,.41,6);
-     beam(V(k*.026,H+.017,.226),V(k*.09,H+.029,.197),.007,0x54342c,0,.01,4);
-     beam(V(k*.171,.881+breath),V(k*.196,.657,.074),.085,teal,0,.077,8);
-     beam(V(k*.196,.66,.074),V(k*.064,.815+breath,.229),.074,deep,0,.064,8);
-     beam(V(k*.104,.771,.185),V(k*.083,.799,.209),.067,trim,-4,.069,8);
-     oval(k*.057,.81+breath,.231,.048,.048,.061,skin,3)
-   }
-   for(let j=0;j<20;j++){
-    let hood=q=>V(.18*cos(.2+q*2.74),H+.224*sin(.2+q*2.74)-.021,.076+.126*sin(q*PI));
-    beam(hood(j/20),hood((j+1)/20),.009,trim,-4,.009,5)
-   }
-   let fare=V(0,.861+breath,.234);
-   hoop(...fare,.046,.013,hot,1.37,false,16,a);
-   star(V(0,.978+breath,.142),.029,gold,1.25)
+   if(prev)for(let j=0,k=n-1;j<n;k=j++)quad(prev[k],row[k],row[j],prev[j],col,0,mat);
+   prev=row
+  }
  }
+ const B=(u,h,f)=>[u+weight*smooth(.12,.99,h)+.025*gust*(1-smooth(.14,.68,h)),h+breath*smooth(.69,1,h),f+.025*away*smooth(.7,1,h)];
+ for(const k of sides){
+  const foot=(u,h,f)=>B(k*.088+u,h,f+k*.048);
+  cloth(foot,[[.006,.052,.109,.047],[.029,.055,.116,.047,dark],[.062,.055,.111,.048],[.088,.052,.088,.029],[.117,.045,.06,0],[.274,.063,.067,0]],far?6:10,leather,4)
+ }
+ cloth(B,[[.127,.242,.194,-.017],[.152,.249,.199,-.014,deep,.014],[.164,.251,.201,-.01,trim,.013],
+  [.215,.244,.184,-.008,deep,.016],[.274,.222,.162,-.01,teal,.019],[.328,.216,.148,-.006,teal,.018],
+  [.523,.17,.119,.001,teal,.013],[.688,.126,.102,0,teal,.012],[.707,.137,.103,0,deep,.009],
+  [.718,.137,.103,0,brass],[.751,.133,.103,0,leather],[.762,.132,.103,0,trim],[.841,.129,.097,0,teal,.009],
+  [.969,.146,.108,0,teal,.005],[1.045,.172,.082,.008],[1.093,.103,.074,0],[1.145,.06,.047,0]],far?14:32,deep);
+ const cloak=(u,h,f)=>B(u+.009*gust,h-.045*max(0,-f),f);
+ cloth(cloak,[[.902,.216,.157,-.039],[.918,.222,.159,-.04,trim,.007],[.94,.22,.157,-.036,teal,.009],
+  [1.019,.195,.141,-.024,teal,.009],[1.072,.178,.123,-.013,sea,.01],[1.12,.133,.1,0,teal,.004],
+  [1.138,.099,.085,0,deep,.006],[1.151,.071,.06,0]],far?12:24,deep);
+ egg(cloak(0,1.003,.122),.036,.034,.012,trim,far?5:10,0,2);
+ egg(cloak(0,1.003,.129),.023,.024,.012,deep,7);
+ for(const k of sides){
+  egg(cloak(.008*k,1.003,.141),.004,.007,.003,0xffdd7c,5,.6,2);
+  if(!far){
+   tube([B(k*.08,.152,.188),B(k*.069,.319,.145),B(k*.056,.524,.121),B(k*.042,.685,.107)],[.005,.004,.003,.003],pale,4,2);
+   for(let j=0;j<6;j++){
+    let a=PI*j/6;
+    let V=(q,h,r)=>B(r*k*sin(q),h,.8*r*cos(q)-.008);
+    rod(V(a-.18,.204,.256),V(a,.174,.263),.003,.005,brass,3);
+    rod(V(a,.174,.263),V(a+.18,.204,.256),.005,.003,brass,3)
+   }
+  }
+ }
+ const crown=B(0,1.25,.023),nod=.026*sin(phase*.68)+.011*sin(phase*1.61);
+ const pitch=.4*away-.175*near+nod-(home?.035:0),tilt=.04-.084*near+.014*sin(phase*.53);
+ const turn=.109*away*cos(phase*.47)+.032*sin(phase*.82);
+ const c=cos(pitch),b=sin(pitch),cs=cos(tilt),sn=sin(tilt),ct=cos(turn),st=sin(turn);
+ function H(u,h,f){
+  let U=u*cs-h*sn,Y=h*cs+u*sn,Z=f*c+Y*b;
+  return add(crown,U*ct+Z*st,Y*c-f*b,Z*ct-U*st)
+ }
+ egg(B(0,1.147,.022),.057,.085,.058,skin,10,0,3);
+ cloth(H,[[-.113,.001,.001,.054],[-.11,.016,.023,.056],[-.105,.04,.047,.039],[-.087,.06,.067,.026],[-.054,.078,.091,.009],
+  [-.027,.087,.097,.006],[-.011,.092,.103,.002],[.009,.089,.1,.002],[.025,.091,.102,.002],
+  [.045,.096,.107,.001],[.077,.094,.095,0],[.101,.08,.084,-.011],[.124,.05,.056,-.017],[.138,.004,.005,-.012]],far?12:28,skin,3);
+ cloth(H,[[-.032,.007,.008,.106],[-.027,.014,.012,.11],[-.019,.013,.015,.11],[-.012,.01,.015,.108],[.016,.008,.01,.103],[.038,.009,.005,.102]],far?5:11,skin,3);
+ const blink=smooth(.016,.108,abs(((t+.22)%3.71)-1.88))*(1-.12*away);
+ const mood=(home?.006:-.002)+.0014*sin(.63*phase)+.001*near;
+ for(const k of sides){
+  let brow=.035+.005*near+breath*.29;
+  tube([H(.013*k,brow+.005,.109),H(.03*k,brow+.005,.105),H(.048*k,brow+.003,.096),H(.064*k,brow-.004,.083)],[.0015,.0047,.0039,.0007],hair,5,2,0,5);
+  const E=(u,h,d)=>H(u*k,h,.1046-.00692*(u/.034)**2+d);
+  if(far){
+   egg(E(.032,.008,.001),.019,.006*blink+.001,.005,dark,5,0,3);
+   rod(H(0,-.053,.104),H(k*.024,-.053+mood,.098),.004,.002,lip,4,0,3);
+   continue
+  }
+  let top=[],bottom=[],n=far?4:9;
+  for(let j=0;j<=n;j++){
+   const q=j/n,u=.013+.043*q,r=.04+.96*sin(q*PI),y=.006+.0035*q-.002*r;
+   top.push(E(u,y+.0095*blink*r,.0021*r));bottom.push(E(u,y-.0059*blink*r,.0028*r));
+   if(j&&blink>.025)quad(top[j-1],bottom[j-1],bottom[j],top[j],0xceb49c,0,3)
+  }
+  if(blink>.065){
+   const X=.033-.0011*k*cos(phase*.89),Y=.007+.0015*near;
+   egg(E(X,Y,.0037),.0078,.0074*blink,.0034,0x4e3827,8,0,3);
+   egg(E(X,Y,.0062),.0054,.005*blink,.002,dark,7,0,3);
+   if(blink>.46)egg(E(X-.002*k,Y+.0026,.0081),.0018,.0018,.0012,0xffebd3,6,.65,2)
+  }
+  tube(top,top.map((_,i)=>.0012+.00135*sin(PI*i/n)),dark,4,1,0,5);
+  if(!far){
+   tube(bottom,bottom.map(()=>.0011),rose,4,1,0,3);
+   egg(H(k*.01,-.028,.119),.0048,.002,.0043,rose,6,0,3);
+   for(let j=0;j<3;j++){
+    let u=.035+j*.009+.003*k;
+    egg(H(u*k,-.017-.008*sin(j+k),.105-.0084*(u/.035)**2),.00134,.0012,.0015,0x975c44,5,0,3)
+   }
+  }
+  tube([H(0,-.052,.104),H(.007*k,-.05,.104),H(.017*k,-.052+.4*mood,.102),H(.025*k,-.054+mood,.097)],
+   [.0024,.0036,.0032,.001],lip,5,2,0,3);
+  tube([H(0,-.057,.104),H(.013*k,-.056+.31*mood,.102),H(.025*k,-.054+mood,.097)],[.004,.0036,.001],0xbb715d,5,2,0,3)
+ }
+ const arc=(u,k)=>{
+  let q=-.56+(PI+1.12)*u,c=cos(q),h=sin(q);
+  return H(.147*c*(1+.043*sin(9*q)),.167*h-.004-.075*k,
+    .049+.092*max(0,h)+.023*max(0,-h)-k*(.188+.021*sin(6*q)))
+ };
+ let prev=[],n=far?12:28;
+ const rows=far?3:6;
+ for(let j=0;j<=rows;j++){
+  let next=[],k=j/rows;
+  for(let i=0;i<=n;i++){
+   const u=i/n,raw=arc(u,k),q=u*PI;
+   let drape=[.132*cos(q)+weight+.016*gust,1.034+.019*sin(q),-.036-.151*sin(q)];
+   next.push(mix(raw,drape,smooth(.58,1,k)));
+   if(j&&i)quad(prev[i-1],prev[i],next[i],next[i-1],j===1?sea:teal)
+  }
+  if(!j)tube(next,next.map(()=>.0056),trim,5,1);
+  if(j===1)tube(next,next.map(()=>.0028),pale,4,1);
+  prev=next
+ }
+ const lining=(u,h,f)=>H(u,h,f-.071*smooth(-.052,.071,f)*(1-smooth(.066,.14,h)));
+ cloth(lining,[[-.174,.054,.057,-.053],[-.135,.119,.104,-.051],[-.077,.149,.134,-.052],[-.012,.15,.146,-.061],[.067,.141,.142,-.062],[.111,.115,.125,-.05],[.146,.083,.103,-.044],[.163,.045,.067,-.035],[.168,.002,.002,-.029]],far?10:23,teal);
+ tube([H(0,.158,-.072),H(0,.112,-.176),H(0,.049,-.204),H(0,-.017,-.209),H(0,-.099,-.187)], [.004,.004,.005,.005,.004],deep,4,2);
+ for(const k of sides){
+  for(let j=0;j<(far?1:4);j++){
+   let r=j*.011,d=.012*sin(t*2.57+j+k);
+   const lock=[H(k*(.007+r),.104+r*.22,.081-r),H(k*(.041+r),.082+r*.57,.089-r*.82),H(k*(.081+r),.045,.063-r),H(k*(.092+r*.67),-.016,.047-r),H(k*(.095+r*.62)+d,-.082-r,.041-r)];
+   tube(lock,[.016,.022,.02,.016,.002],j%2?0x462b20:hair,6,2,0,5);
+   if(!far)tube(lock.map(l=>add(l,0,.002,.018)),[.002,.003,.0019,.0011,.0002],strand,4,2,0,5)
+  }
+  let tail=H(.098*k,-.037,.027);
+  if(far){rod(tail,[weight+.122*k,1.004,.125],.021,.011,hair,5,0,5);continue}
+  for(let j=1;j<8;j++){
+   const f=j/7,plait=[weight+.122*k+.013*sin(2.3*t-f*1.2+k),1.004,.125];
+   let q=add(mix(H(.098*k,-.037,.027),plait,f),.007*cos(j*PI),0,.022*sin(PI*f));
+   rod(tail,q,.015,.013,hair,5,0,5);
+   egg(q,.018,.019,.016,j===6?trim:j%2?hair:0x503026,6,0,j===6?2:5);
+   tail=q
+  }
+ }
+ const rise=.012*sin(.8*phase)+nervous;
+ const palm=B(.009*sin(.41*phase),.874+rise+.082*offer+.072*answered,.218+.185*offer-.061*answered);
+ let ang=.76-.58*near+.067*cos(.82*phase);
+ const coin=(u,h,f=0)=>add(palm,u,.045+h*cos(ang)+f*sin(ang),f*cos(ang)-h*sin(ang));
+ const radius=.038;
+ for(let i=0,n=far?9:18;i<n;i++){
+  const A=TAU*i/n,Q=TAU*(i+1)/n;
+  const R=(a,r,d)=>coin(r*cos(a),r*sin(a),d);
+  quad(R(A,radius,0),R(Q,radius,0),R(Q,radius,.006),R(A,radius,.006),brass,0,2);
+  quad(R(A,radius,.006),R(Q,radius,.006),R(Q,radius-.006,.006),R(A,radius-.006,.006),0xffd372,.37+.35*offer,2);
+  facet(R(A,radius-.006,.005),R(Q,radius-.006,.005),coin(0,0,.005),brass,.24*offer,2);
+  facet(R(A,radius,0),R(Q,radius,0),coin(0,0,0),brass,0,2)
+ }
+ for(let k of sides){
+  egg(coin(.012*k,0,.006),.0055,.0055,.0025,dark,6);
+  for(let j=0;j<4;j++){
+   const theta=PI*(j+.52)/4;
+   rod(coin(k*.019*cos(theta),k*.019*sin(theta),.006),coin(k*.026*cos(theta),k*.026*sin(theta),.006),.0017,.0012,trim,4,.3,2)
+  }
+  const shoulder=B(.16*k,1.013,-.001),hand=add(palm,.037*k,0,.002*k),
+   wrist=add(hand,.032*k,-.027,-.052),elbow=mix(shoulder,wrist,.5);
+  const arm=hypot(...wrist.map((q,j)=>q-shoulder[j])),flex=sqrt(max(.0004,.222**2-.25*arm*arm));
+  elbow[0]+=k*flex*.42;elbow[1]-=flex*.85;elbow[2]-=flex*.28;
+  tube([shoulder,mix(shoulder,elbow,.18),mix(shoulder,elbow,.78),elbow,mix(elbow,wrist,.34),mix(elbow,wrist,.77),wrist],
+    [.068,.081,.065,.07,.073,.051,.045],teal,10,2);
+  rod(mix(elbow,wrist,.7),wrist,.059,.048,deep,9);
+  for(let j of [.76,.92])rod(mix(elbow,wrist,j),mix(elbow,wrist,j+.055),.061-.023*(j-.7),.061-.023*(j-.645),trim,9);
+  tube([wrist,hand,add(hand,-.008*k,.003,.025)],[.032,.039,.029],skin,9,2,0,3,.55,[0,1,0]);
+  if(far)continue;
+  for(let j=0;j<4;j++){
+   let U=add(hand,(j-1.5)*.012*k,-.005,.014),reach=.039-.005*abs(j-1.13);
+   tube([U,add(U,-k*.007,.001,reach*.64),add(U,-k*.014,.008,reach)],[.008,.007,.005],skin,5,2,0,3)
+  }
+  tube([hand,add(hand,.003*k,.023,.011),add(hand,-.015*k,.034,.012)],[.016,.011,.007],skin,6,2,0,3)
+ }
+}
 
 ;
-const [bogCast,bogLantern]=(()=>{
+function ferryFigure(v,tri){
+ const F=v.W.ferry;if(!F)return;
+ const {x,z,y,yaw,pace,steer,t}=F,c=cos(yaw),s=sin(yaw);
+ const lift=.019*sin(t*2.37)*pace-.053*steer,trim=.011*sin(t*1.81+.4);
+ const world=([u,h,d])=>[x+c*u-s*d,y+h+lift*u+trim*d,z+s*u+c*d];
+ const emit=(a,b,d,k,g=0)=>tri(world(a),world(b),world(d),k,g);
+ const {face,beam,cone,box}=art(emit);
+ const pitch=0x37231e,oak=0x76452c,brass=0xc8924b,patina=0x447267;
+ const count=Object.keys(v.s.mist.souls||{}).length;
+ const sheer=q=>.29+q*q*(q<0?.35:.145),width=q=>1.115*(1-.96*Math.pow(abs(q),2.7));
+ function plank(dir,q,u){
+  return [dir*width(q)*(.54+.46*Math.sqrt(u)),(sheer(q)+.29)*u-.29,2.7*q]
+ }
+ for(let j=-10;j<=10;j++){
+  const a=(j-.48)/10.6,b=(j+.48)/10.6;
+  const end=(q,k)=>[k*width(q)*.875,0,2.7*q];
+  face(end(a,-1),end(a,1),end(b,1),end(b,-1),[0x935d37,0x75442b,0x835235,0x875737][(j+12)%4],-3);
+ }
+ for(const dir of [-1,1]){
+  for(let j=-8;j<8;j++){
+   const a=j/8,b=(j+1)/8,P=(q,u)=>plank(dir,q,u);
+   for(let n=0;n<4;n++){
+    const h=n/4,l=(n+1)/4;
+    face(P(a,h),P(a,l),P(b,l),P(b,h),[pitch,0x523025,oak,0x875339][n],-3)
+   }
+   beam(P(a,1),P(b,1),.047,pitch,-3,.047,4);
+   beam(P(a,.84),P(b,.84),.013,brass,-4,.013,3);
+   if(j%2===0)beam(P(a,.28),P(a,1),.052,j%4?pitch:patina,-4,.066,4)
+  }
+  const q=.52*dir;
+  box(0,.157,2.7*q-.124,width(q)*1.87,.081,.258,0x945e39,-3);
+  for(const a of [-1,1])beam([a*.7,.008,2.7*q],[a*.72,.162,2.7*q],.062,pitch,-3,.061,4);
+  const h=dir<0?.95:.52;
+  beam([0,-.21,dir*2.55],[0,h,dir*2.73],.096,oak,-3,.058,6);
+  beam([0,h-.15,dir*2.705],[0,h+.024,dir*2.74],.078,brass,-4,.09,6);
+  if(dir<0){
+   beam([0,h,-2.73],[0,h+.11,-2.4],.041,brass,-4,.025,5);
+   beam([0,h+.11,-2.4],[0,h-.09,-2.4],.013,pitch,-4,.013,4);
+   cone(0,h-.33,-2.4,.086,.106,.24,0xffc362,6,1.63);
+   cone(0,h-.11,-2.4,.15,.024,.092,brass,6,-4);
+  }
+  for(let j=0;j<3;j++){
+   const q=[-.665,-.272,.626][j],u=dir*width(q),d=q*2.7,h=sheer(q);
+   cone(u,h-.043,d,.112,.103,.107,brass,6,-4);
+   if(2*j+(dir>0?1:0)>=count)continue;
+   const glow=1.43+.16*sin(4.13*t+q*11+dir);
+   cone(u,h+.06,d,.078,.081,.185,0x9cedd7,6,glow);
+   cone(u,h+.234,d,.123,.023,.087,patina,6,-4);
+   for(let k of [-1,1])beam([u+.078*k,h+.05,d],[u+.078*k,h+.25,d],.009,brass,-4,.009,3)
+  }
+  const phase=t*4.16+.16*dir*steer,drive=cos(phase);
+  const arc=sin(phase)*(.7-.28*dir*steer)*pace;
+  const pitchAngle=.225+pace*(.108+.213*drive);
+  const a=cos(arc),b=sin(arc),up=cos(pitchAngle),down=sin(pitchAngle);
+  const feather=(1-drive)*.69,roll=sin(feather),rise=cos(feather);
+  const pivot=[1.09*dir,.407,.172];
+  const shaft=(r,w=0)=>{
+   const u=r*up+down*rise*w;
+   return [pivot[0]+dir*(a*u-b*roll*w),pivot[1]-r*down+up*rise*w,pivot[2]+b*u+a*roll*w]
+  };
+  beam([1.093*dir,.203,.172],pivot,.073,patina,-4,.056,6);
+  beam(shaft(-.39),shaft(1.18),.041,oak,-3,.034,6);
+  beam(shaft(-.1),shaft(.114),.063,brass,-4,.062,6);
+  beam(shaft(-.395),shaft(-.3),.061,brass,-4,.052,5);
+  for(let edge of [-1,1]){
+   const a=shaft(.96,edge*.041),b=shaft(1.21,edge*.128),c=shaft(1.67,edge*.147),d=shaft(1.75,edge*.095);
+   face(shaft(.96),a,b,shaft(1.21),oak,-3);
+   face(shaft(1.21),b,c,shaft(1.67),edge===1?0x936038:0x7d452c,-3);
+   face(shaft(1.67),c,d,shaft(1.75),brass,-4)
+  }
+  if(pace<.02)continue;
+  const wet=(u,h,d)=>[u,h-y-lift*u-trim*d,d];
+  for(let j=0;j<51;j++){
+   const f=(.619*j+.81*t)%1,off=.021+.17*(1+sin(j*9.33))*f;
+   const d=-2.56+f*7.31,u=dir*(.267+1.03*(1-Math.exp(-f*9))+f*f*.63+off);
+   const h=.014+.019*sin(j*3+t*1.32),w=(.033+.095*(1-f))*pace;
+   emit(wet(u,h,d),wet(u+dir*w,h+.007,d+.129),wet(u+dir*w*.57,h+w*(.34+.29*cos(7*j)),d+.28),j%3?0x82afa3:0xc1ded0,.21)
+  }
+  const end=shaft(1.46),contact=world(end)[1];
+  if(contact<.043){
+   for(let j=0;j<16;j++){
+    const f=(.618*j+2.6*t)%1,l=.01+.12*(1-f),u=end[0]+.31*sin(j*5)*f,d=end[2]+f*.81;
+    const h=.015+f*(1-f)*pace*(.85+.42*cos(j));
+    emit(wet(u,h,d),wet(u+l*.27,h-.013,d+.086),wet(u,h+l*.36,d+.068),0xb3dece,.36)
+   }
+  }
+ }
+}
+
+function fenMarks(v,tri){
+ const {W,p,time:t}=v,{hoop,beam,face,cone,box}=art(tri);
+ const gold=0xffcd77,ice=0x71f6eb,brass=0x957444,teak=0x342523;
+ const a=W.reach,b=W.ferry,d=W.double;
+ if(d&&!v.conversation){
+  const rise=lifeEase(d.t/.65),strength=d.held?1:clip((4.8-d.t)*1.93);
+  const pose={lod:1,forgeMade:true,guardBlend:.69,moveBlend:0,yaw:d.yaw,look:.22*sin(t),pulse:clip((d.t-.14)*1.13,0,.995)*strength,scale:1,travelYaw:d.yaw};
+  if(d.t>1)pose.pulse=0;
+  if(rise>.036&&span(d,p)>.53){
+    cast((x,y,z)=>tri(x,y,z,0x7cfae7,-54,1),'maren',d.x,-1.88+(1.72*rise*strength),d.z,d.yaw,t,pose)
+  }
+  for(let k=0;k<20;k++){
+   const u=(k*.618+t*.24)%1,angle=k*2.21+u*2.45,r=.49+.34*u,
+     x=d.x+r*cos(angle),z=d.z+r*sin(angle),y=.07+u*1.98*rise*strength;
+   tri([x-.011,y,z],[x+.012,y,z],[x+.021,y+.144,z-.035],ice,.94)
+  }
+  hoop(d.x,.049,d.z,.72+.15*sin(1.5*t),.015,ice,1.2,true,40)
+ }
+ if(b){
+  ferryFigure(v,tri);
+  for(const q of b.buoys){
+   if(q.n<b.next||q.n>b.next+2)continue;
+   const up=.24+.071*sin(3*t+q.x),lit=q.n===b.next,c=lit&&span(q,b)<3.34?gold:ice;
+   const x=q.x,z=q.z;
+   cone(x,up-.27,z,.46,.29,.27,teak,12,-3);
+   cone(x,up,z,.33,.36,.072,brass,12,-4);
+   for(let j=0;j<6;j++){
+    const u=j*PI/3;
+    beam([x+.31*cos(u),up,z+.31*sin(u)],[x+.19*cos(u),up+.73,z+.19*sin(u)],.022,brass,-4,.015,4)
+   }
+   cone(x,up+.061,z,.204,.134,.63,c,8,lit?1.58:.8);
+   cone(x,up+.68,z,.31,.049,.214,brass,8,-4);
+   hoop(x,.037,z,lit?1.55:.78,.027,c,lit?1:.56,true,40)
+  }
+ }
+ if(!a)return;
+ for(const q of a.marks){
+  if(W.i===19&&(a.escort||q.n))continue;
+  const on=a.target===q,lit=(q.n===0&&a.anchor&&W.i!==20)||(W.i===20&&a.lit&(1<<q.n))||(W.i===18&&a.pattern.slice(0,a.step).includes(q.n))||(W.i===21&&q.n&&q.n<=a.step);
+  const c=lit?ice:on?gold:0x95acaa,x=q.x,z=q.z;
+  if(W.i===20){
+   cone(x,-.03,z,.91,.74,.36,teak,14,-2);cone(x,.33,z,.76,.96,.19,brass,14,-4);
+   for(let j=0;j<21;j++){
+    const h=TAU*j/21,y=(t*1.45+.578*j)%1;
+    beam([x,.415,z],[x+.9*sin(h),.55,z+.9*cos(h)],.044,brass,-4,.028,5);
+    if(lit||span(p,q)<6)cone(x+.58*cos(h),.56+y*(lit?2.58:.38),z+.58*sin(h),.045*(1-y),.003,.25,c,4,.81)
+   }
+  }
+  if(W.i===18&&q.n){
+   for(let m=-1;m<=1;m++){
+    const h=1.2+.48*q.n-.48*abs(m)+(lit?.68:on?.17+.038*sin(5*t):0);
+    cone(x+.367*m,-.16,z,.17,.166,h,brass,10,-4);
+    cone(x+.367*m,h-.18,z,.168,.228,.13,c,10,on?1.37:lit?.84:-4);
+    cone(x+.367*m,h-.05,z,.169,.167,.01,teak,10,0)
+   }
+  }
+  const R=W.i===20?2.81:W.i===21&&q.n?2.7:2.12;
+  hoop(x,.064,z,R,.017,c,on?1.38:.61,true,52);
+  if(!q.n&&W.i!==20||on)hoop(x,.063,z,R-.155,.046,brass,-4,true,52);
+  for(let j=0;j<16;j++){
+   const u=j*PI/8+t*(on?.087:.0),k=R+.06;
+   beam([x+k*sin(u),.062,z+k*cos(u)],[x+(k-.32)*sin(u),.072,z+(k-.32)*cos(u)],.028,c,on?1:.46,.008,4)
+  }
+ }
+ if(a.escort){
+  const e=a.escort,j=a.marks[a.step],yaw=yawTo(e,j),c=cos(yaw),h=sin(yaw),y=.035*sin(3*t);
+  const P=(u,v,w)=>[e.x+u*c+w*h,v+y,e.z+u*h-w*c];
+  const r=4.91+.1*sin(t*2);
+  hoop(e.x,.067,e.z,r,.024,ice,.88,true,64);
+  for(let k=0;k<16;k++){
+   const sleeve=(angle,m)=>P((.48-.18*m)*cos(angle),.08+1.28*m,
+      (.43-.24*m)*sin(angle)-.59*(1-m)**2+.055*cos(angle*3+t*3));
+   for(let n=0;n<5;n++){
+    const u=TAU*k/16,v=TAU*(k+1)/16;
+    face(sleeve(u,n/5),sleeve(v,n/5),sleeve(v,(n+1)/5),sleeve(u,(n+1)/5),k%3?0x31585b:0x386365,.45)
+   }
+  }
+  cone(e.x,1.36+y,e.z,.18,.128,.36,0x294448,10,.21);
+  cone(e.x,1.65+y,e.z,.437,.067,.24,0x547274,14,.41);
+  const u=sin(t*2.72),A=P(-.39,1.08,.35),B=P(.49,1.38,.24);
+  beam(P(-.25,1.33,0),A,.109,0x4a7676,.51,.078);beam(P(.25,1.33,0),B,.102,0x446a68,.51,.064);
+  beam(P(.63,-.17,.47*u),P(.37,2.41,-.28*u),.041,0x89663d,-3,.026);
+  cone(A[0],A[1]-.48,A[2],.12,.103,.41,ice,8,1.67);
+  for(let j=0;j<22;j++){
+   const f=(.38*t+j*.618)%1,q=P(.267*sin(j*3),.03+f*.91,-1.52*f);
+   tri(q,[q[0]+.031,q[1]-.025,q[2]],[q[0],q[1]+.061,q[2]+.075],ice,1.24)
+  }
+ }
+}
+
+function fenSpray(v,tri){
+ const {W,p,time:t}=v;
+ if(p.afloat||p.wade<.048)return;
+ const f=(p.stride||0)/1.31,yaw=p.travelYaw??p.yaw;
+ for(let k=-1;k<=1;k+=2){
+  const a=PI*f+(k<0?PI:0);
+  const shift=.27*sin(a)*p.moveBlend;
+  const x=p.x+k*.133*cos(yaw)+shift*sin(yaw),z=p.z+k*.133*sin(yaw)-shift*cos(yaw);
+  art(tri).hoop(x,.016,z,.119+.04*sin(4*t),.009,0x759e99,.42,true,14);
+  if(p.run<.16&&!p.roll)continue;
+  for(let j=0;j<29;j++){
+   const dir=j*2.84+k,age=(f*.86+j*.319+3)%1;
+   const power=p.roll?1.38:(.31+.69*max(0,cos(a)))*p.moveBlend;
+   const r=.096+age*power*(.44+.21*cos(j)),h=.012+power*age*(1-age)*(.87+.33*sin(j));
+   const X=x+cos(dir)*r-.26*sin(yaw)*age,Z=z+sin(dir)*r+.26*cos(yaw)*age,s=.005+.016*(1-age);
+   tri([X-s,h,Z],[X+s,h+.016,Z+.021],[X+.04*cos(dir),h+s*2.28,Z+.03*sin(dir)],j%2?0x82b2ad:0xd2e2d4,.58)
+  }
+ }
+}
+
+;
+const [bogCast,bogLantern,bogRig]=(()=>{
  'use strict';
  const {sin,cos,sqrt,abs,PI,min,max,floor}=Math,T=2*PI,sides=[-1,1];
  const add=(a,x=0,y=0,z=0)=>[a[0]+x,a[1]+y,a[2]+z];
@@ -13526,18 +14723,19 @@ const [bogCast,bogLantern]=(()=>{
  }
  function beasts(tri,a,t,v){
   const dead=ease(0,.96,a.dead||0),hit=sat((a.hurt||0)*4),fall=sin(PI*dead),attack=a.attack||0,phase=a.phase||1,
-   warn=ease(.03,.55,attack)*(1-ease(.646,.744,attack)),drive=ease(.505,.724,attack)*(1-ease(.755,1,attack)),
-   daze=sat((a.stun||0)*4),wind=warn*(1-drive),run=sat(a.run||0)*(1-dead),step=a.stride||0,
+   warn=ease(.03,.55,attack)*(1-ease(.646,.744,attack)),drive=ease(.515,.7,attack)*(1-ease(.752,1,attack)),
+   daze=sat((a.stun||0)*4),wind=warn*(1-drive),run=sat(a.moveBlend??a.run??0)*(1-dead),step=a.stride||0,
    spin=a.move==='spin',quake=a.move==='quake',bolt=a.move==='bolt',
    yaw=(a.yaw||0)+(spin?T*ease(.41,.9,attack):0),S=sin(yaw),C=cos(yaw),far=!!a.lod,
    scale=a.scale||1,sink=(a.kind==='reaper'?3.85:a.kind==='wisp'?1.7:1.28)*dead+ease(.64,1,dead)*(a.kind==='reaper'?2.55:a.kind==='husk'?2.2:.86);
   const world=o=>[a.x+scale*(C*o[0]+S*o[2]+fall*.34),o[1]*scale-sink,a.z+scale*(S*o[0]-C*o[2])];
   const {tube,rod,egg,quad,facet}=surface(tri,world,far,a.hurt||0,dead);
+  const travel=(a.travelYaw??yaw)-yaw,sideStep=sin(travel),forwardStep=cos(travel);
   const pulse=t*2.18+1.723*(a.id||0),breathe=sin(pulse),blue=a.bars||a.linked||a.veil,
     flare=blue?cyan:phase>=3?danger:phase===2?ember:venom,
     eye=warn>.35?danger:flare,glow=.97+.21*sin(t*3.95)+warn*.62;
   function beard(o,h,i,r=.023,color=weed){
-   let d=.052*sin(t*1.8+i*.36)+.08*run;
+   let d=.052*sin(t*1.8+i*.36)+.08*run+.128*sin(attack*T-.71)*sin(PI*attack)+.072*drive;
    tube([o,add(o,-d*.32,-h*.3,-d*.25),add(o,d,-h*.76,-d*.75),add(o,d*.48,-h,-d-.07*run)],[r,r*.62,r*.43,.001],color,3)
   }
   function bend(o,e,knee,l,u){
@@ -13547,7 +14745,23 @@ const [bogCast,bogLantern]=(()=>{
   }
   function stride(period,q,stance,lift){
    let f=(step/period+q)%1,u=sat((f-stance)/(1-stance));
-   return [(stance*.5-f+ease(0,1,u))*period*run,sin(PI*u)**2*lift*run]
+   const span=(stance*.5-f+ease(0,1,u))*period*run;
+   return [span*forwardStep,sin(PI*u)**2*lift*run,span*sideStep,f]
+  }
+  function splash(foot,f,k,weight=run){
+   if(f<0||f>.268||weight<.05||dead||far)return;
+   const q=f/.268,amp=(1-q)*weight,rr=k*(.23+q*1.03),lip=.025+.069*amp;
+   let last;
+   for(let i=0;i<=9;i++){
+    const u=i*.55+k,pt=add(foot,rr*cos(u),lip-foot[1],rr*sin(u));
+    if(i)facet(last,pt,add(mix(last,pt,.5),.088*k*cos(u-.3),-.012,.088*k*sin(u-.3)),0x88b7ae,.19*amp);
+    last=pt;
+    const life=.67+.33*sin(3.37*i)**2;
+    if(q>life)continue;
+    const arc=4*k*.75*q*(life-q),R=k*(.16+.79*q);
+    const drop=add(foot,R*sin(u),.036-foot[1]+arc,R*cos(u));
+    rod(drop,add(drop,.031*k*sin(u),.12*k*(life-2*q),.033*k*cos(u)),.035*k*amp,.001,0x9eced2,3,.33*amp)
+   }
   }
   function signal(o,r){
    if(warn<.1)return;
@@ -13560,7 +14774,8 @@ const [bogCast,bogLantern]=(()=>{
   }
   if(a.kind==='reaper'){
    let sw=sin(step*1.22)*run,rise=.117*breathe-.109*abs(sw)+.38*wind-1.63*daze-.18*hit-.43*drive-1.7*fall;
-   let h=3.37+rise,reach=.34*drive-.14*hit-.08*wind;
+   const impact=attack>.7?sin((attack-.7)*PI*7.9)*(1-ease(.7,1,attack)):0;
+   let h=3.37+rise-.115*impact,reach=.34*drive-.14*hit-.08*wind+.071*impact;
    const b=(x,y,z)=>[x+.103*sw+.14*sin(pulse*.42),h+y+(.028*breathe+.14*wind-.19*drive-.27*daze)*z,z+reach];
    let rump=b(0,-.44,-1.63),mid=b(0,.01,-.68),chest=b(0,.06,.53),neck=b(0,.04,1.09);
    tube([add(rump,0,0,-.62),rump,mid,chest,neck,b(0,-.29,1.66)],[.043,.36,.533,.64,.39,.264],0x2a302d,12,3,0,1,1.21,up);
@@ -13582,9 +14797,10 @@ const [bogCast,bogLantern]=(()=>{
     }
     for(let j=0;j<2;j++){
      const front=j===0,d=front?1:-1,anchor=b(.472*s,front?-.078:-.27,d*(front?.13:1.53)),
-       [advance,lift]=stride(5.15,(s>0?.5:0)+(front?.5:0),.64,.534),
-       foot=[s*(front?1.18:1.52)+sw*.11+s*.38*fall,.019+lift,(front?1.16:-2.28)+advance],
+       [advance,lift,lateral,plant]=stride(5.15,(s>0?.5:0)+(front?.5:0),.64,.534),
+       foot=[s*(front?1.18:1.52)+lateral+s*.38*fall,.019+lift,(front?1.16:-2.28)+advance],
        knee=bend(anchor,foot,[s*.8,.09,d],1.81,2.35);
+     splash(foot,plant,.58);
      let haunch=mix(anchor,knee,.26),joint=mix(knee,foot,.47);
      tube([anchor,haunch,mix(anchor,knee,.76),knee,joint,mix(foot,joint,.4),foot,add(foot,0,-.12,.06)],[.201,.236,.102,.136,.071,.062,.088,.005],0x483d32,8,2);
      egg(knee,.152,.172,.151,horn,8);
@@ -13625,9 +14841,34 @@ const [bogCast,bogLantern]=(()=>{
    }
    tube([H(0,.412,-.04),H(0,.432,.124),H(0,.3,.377),H(0,.134,.716)],[.021,.043,.027,.004],bronze,5,2);
    if(bolt&&warn>.005){let f=H(0,-.306,.899);egg(f,.193*warn,.215*warn,.22*warn,danger,10,glow);signal(f,.772)}
-   let jewel=b(0,-.534,.966);
+   let keel=b(0,-.43,.474),angle=.23*sin(2.47*t)+sw*.37+.28*impact;
+   let jewel=add(keel,.27*sin(angle),-.583-.08*cos(angle),.337-.31*drive+.105*wind);
+   for(let s of sides){
+    let top=add(keel,.355*s,0,.124);
+    tube([top,add(mix(top,jewel,.5),.036*s,-.072,.021),add(jewel,.091*s,.171,0)],[.024,.026,.021],bronze,5,2,0,2)
+   }
+   for(let i=0;i<6;i++){
+    let u=T*i/6,w=T*(i+1)/6;
+    const F=(a,y,r)=>add(jewel,r*sin(a),y,r*cos(a));
+    tube([F(u,.293,.045),F(u,.175,.194),F(u,-.165,.194),F(u,-.285,.035)],[.014,.013,.013,.017],bronze,5,1,0,2);
+    for(let y of [-.17,.17])rod(F(u,y,.202),F(w,y,.202),.024,.024,gold,4,0,2)
+   }
+   egg(add(jewel,0,0,.061),.109,.19,.14,ivory,7,glow);
+   if(!far){
+    for(let s of sides){
+     let pin=H(s*1.255,.711,-.465),D=.53+.23*sin(phase+s);
+     let tag=add(pin,D*(.285*sin(t*2.74+s)+.38*sw+.32*spin*wind),-D,D*(.411*wind-.69*drive+.39*impact-.414*run));
+     tube([pin,add(mix(pin,tag,.51),.053*sin(t),0,.03),tag],[.015,.014,.012],mud,4,2);
+     const twist=.89*sin(2*t+s),token=(w,h,d)=>add(tag,w*cos(twist)-d*sin(twist),h,w*sin(twist)+d*cos(twist));
+     egg(tag,.103,.108,.017,bronze,10,.08,2,0,-twist);
+     for(let j of sides){
+      egg(token(.035*j,0,.016),.016,.021,.009,ink,5,0,2,0,-twist);
+      rod(token(.084*j,0,.011),token(.045*j,-.073,.013),.01,.009,gold,4,.08,2)
+     }
+    }
+   }
    egg(jewel,.187,.27,.174,flare,10,.84+.2*breathe);
-   for(let d of sides)tube([b(.24*d,-.343,.861),b(.181*d,-.685,1.03),b(0,-.88,1.122)],[.071,.045,.011],bronze,5,2);
+   
    for(let s of sides){
     const active=spin||quake||s===((a.march||0)%2?-1:1),f=bolt?.14:active?1:.17;
     let stretch=f*wind,lunge=f*drive,atk=active&&attack&&!bolt,shoulder=b(s*.49,.102,.655);
@@ -13637,6 +14878,13 @@ const [bogCast,bogLantern]=(()=>{
     tube([add(shoulder,.055*s,.152,0),add(joint,.109*s,0,-.038),add(wrist,s*.07,0,0)],[.09,.062,.043],horn,6,2);
     egg(wrist,.146,.178,.119,horn);
     let tip=add(wrist,s*(-.2-.345*lunge-.24*stretch),-2.18+.28*sw*s+1.95*stretch+(quake?-.47:.968)*lunge,.75+.37*lunge+1.21*stretch);
+    const brace=max(0,.044-tip[1]);
+    tip[0]+=s*.49*brace;tip[1]+=brace;tip[2]+=.69*brace;
+    if(quake&&active){
+     const strike=ease(.59,.7,attack)*(1-ease(.759,.942,attack));
+     tip[1]=tip[1]*(1-strike)-.034*strike;
+     if(attack>=.7)splash(tip,attack-.7,1.15,1)
+    }
     let arc=[wrist,add(mix(wrist,tip,.22),s*.019,.1,.264),add(mix(wrist,tip,.47),.026*s,.081,.315),add(mix(wrist,tip,.78),.043*s,.06,.171),tip];
     tube(arc,[.098,.176,.147,.083,.002],0xaf9264,8,3,0,2,.34,side);
     tube(arc.map((p,i)=>add(p,s*.053,0,[.074,.162,.138,.064,0][i])),[.055,.036,.032,.022,.001],atk&&warn>.35?danger:ivory,5,3,atk?warn*1.326:.08);
@@ -13769,8 +15017,9 @@ const [bogCast,bogLantern]=(()=>{
      egg(B(s*h*cos(theta),.057+h*sin(theta),.27-.871*q),.039,.052,.048,i%4===0?venom:peat,6,i%4===0?.74:.06)
     }
     for(let hind of [0,1]){
-     let [f,air]=stride(2.23,(s>0?.5:0)+hind*.5,.49,.251),z=hind?-.34:.54;
-     let A=B(s*(hind?.247:.32),hind?-.12:-.056,z-.29),foot=[s*(hind?.678:.526),.051+air+(hind?0:.58*wind+.636*drive),(hind?-.35:.764)+f+(hind?0:1.51*drive-.62*wind)];
+     let [f,air,lateral,plant]=stride(2.23,(s>0?.5:0)+hind*.5,.49,.251),z=hind?-.34:.54;
+     let A=B(s*(hind?.247:.32),hind?-.12:-.056,z-.29),foot=[s*(hind?.678:.526)+lateral,.051+air+(hind?0:.58*wind+.636*drive),(hind?-.35:.764)+f+(hind?0:1.51*drive-.62*wind)];
+     if(foot[1]<.142)splash(foot,plant,.326);
      let joint=bend(A,foot,[s*.85,.48,hind?.89:-1],hind?.634:.567,hind?.618:.589);
      tube([A,mix(A,joint,.41),mix(A,joint,.76),joint,mix(joint,foot,.26),mix(joint,foot,.78),foot],[.121,hind?.242:.172,.147,.071,.107,.037,.062],skin,8,2);
      tube([add(joint,.074*s,.061,0),add(mix(joint,foot,.42),.065*s,.034,0),add(foot,s*.03,.031,0)],[.068,.058,.012],peat,6,2);
@@ -13811,8 +15060,9 @@ const [bogCast,bogLantern]=(()=>{
    egg(add(seal,0,0,.038),.117,.132,.046,iron,9,0,2);
    egg(add(seal,0,0,.064),.045,.097,.031,trim,8,glint+.144);
    for(let s of sides){
-    let [f,air]=stride(2.71,s>0?.5:0,.62,.26),hip=B(.222*s,0,0),heel=[s*(.342+.139*drive),.135+air,.091*s+f],
+    let [f,air,lateral,plant]=stride(2.71,s>0?.5:0,.62,.26),hip=B(.222*s,0,0),heel=[s*(.342+.139*drive)+lateral,.135+air,.091*s+f],
      knee=bend(hip,heel,[.41*s,.036,1],.572,.601);
+    splash(heel,plant,.43);
     tube([hip,mix(hip,knee,.37),knee,mix(knee,heel,.41),heel],[.176,.193,.159,.118,.093],mud,8,2);
     tube([heel,mix(heel,knee,.49),mix(heel,knee,.75),knee],[.119,.157,.179,.153],[iron,tarnish,stain],8,1,0,2);
     egg(add(knee,0,0,.082),.183,.205,.137,ox,8,0,2);
@@ -13849,6 +15099,7 @@ const [bogCast,bogLantern]=(()=>{
     if(large)continue;
     let angle=.93+.11*walk-1.375*wind+(quake?1.472:.21)*drive,
      P=(x,y,z)=>add(wrist,x,y*cos(angle)-z*sin(angle),y*sin(angle)+z*cos(angle));
+    if(quake&&attack>=.7)splash(P(0,1.3,0),attack-.7,.943,1);
     rod(P(0,-.52,0),P(0,1.26,0),.05,.075,mud,8);
     for(let j=0;j<5;j++){
      let y=[-.536,-.232,.21,.63,1.16][j];
@@ -13881,11 +15132,14 @@ const [bogCast,bogLantern]=(()=>{
  function lantern(tri,a,t,v){
   if(!v.s.mist?.lamp)return;
   const s=sin(a.yaw),c=cos(a.yaw),fire=sat((a.flame||0)*3),run=sat(a.moveBlend??a.run??0),
-   step=.013*sin(t*2.25)+.081*sin((a.stride||0)*2.4)*run,glow=.87+.42*fire+.164*sin(t*9.8)+.112*cos(t*17.04),
+   step=.017*sin(t*2.25)+.175*sin((a.stride||0)*2.4-.37)*run,glow=.87+.42*fire+.164*sin(t*9.8)+.112*cos(t*17.04),
    hook=a.wardHook||[a.x-.163*c-.12*s,1.045-.319*sin(PI*(a.roll||0)),a.z-.163*s+.12*c],
    world=([x,y,z])=>[hook[0]+x*c+z*s,hook[1]+y,hook[2]+x*s-z*c],{tube,rod,egg}=surface(tri,world,!!a.lod);
   const origin=[0,0,0],top=[-.10-.028*run,-.056,-.151-.075*run],
-   P=(x,y,z)=>add(top,x+y*step,y,z-.059+y*(.27+step+run*.36));
+   swing=step-.25*max(-1,min(1,(a.turnSpeed||0)*.13))+.13*sin(PI*(a.attack||0)),
+   pitch=.17+.284*run+.138*sin((a.stride||0)*4.8)*run+.65*sin(PI*(a.roll||0)),
+   U=cos(swing),V=sin(swing),A=cos(pitch),B=sin(pitch),
+   P=(x,y,z)=>add(top,x*U+(y*A-z*B)*V,(y*A-z*B)*U-x*V,z*A+y*B-.059);
   tube([origin,[-.043,.02,-.094],top,P(0,.037,0),P(-.062,-.036,0)],[.008,.012,.013,.01,.009],bronze,5,2,0,2);
   tube([P(-.061,-.073,0),P(-.062,-.032,0),P(0,.037,0),P(.062,-.032,0),P(.062,-.073,0)],[.009,.007,.009,.007,.009],gold,5,2,0,2);
   let cap=(y,a,b,h,col)=>rod(P(0,y,0),P(0,y+h,0),a,b,col,8,0,2);
@@ -13894,7 +15148,16 @@ const [bogCast,bogLantern]=(()=>{
   cap(-.292,.073,.106,.043,steel);cap(-.265,.115,.117,.018,bronze);cap(-.251,.118,.118,.006,gold);
   cap(-.316,.014,.074,.027,bronze);cap(-.334,.004,.024,.021,gold);
   egg(P(0,-.174,0),.084,.123,.084,ember,10,glow);
-  egg(P(0,-.18,-.054),.052,.079,.042,0xffe192,8,glow);
+  egg(P(.011*sin(t*8.65)-step*.059,-.18,-.054),.052,.079+.008*cos(t*9.82),.042,0xffe192,8,glow);
+  if(!a.lod){
+    for(let i=0;i<8;i++){
+     let u=T*(i+.5)/8,q=T*(i+1.5)/8;
+     for(let k of [u,q])rod(P(.11*cos(k),-.109,.11*sin(k)),P(.113*cos((q+u)/2),-.139,.113*sin((u+q)/2)),.006,.004,gold,4,.11,2);
+    }
+    let tag=P(-.035*step,-.387,.015+.014*run);
+    rod(P(0,-.312,0),tag,.004,.005,bronze,4,0,2);
+    egg(tag,.026,.031,.011,gold,7,.15,2,0,swing)
+  }
   for(let i=0;i<8;i++){
     let u=T*(i+.5)/8,x=cos(u),z=sin(u);
     tube([P(.098*x,-.094,.098*z),P(.106*x,-.176,.106*z),P(.099*x,-.251,.099*z)],[.009,.006,.011],steel,4,1,0,2);
@@ -13906,7 +15169,7 @@ const [bogCast,bogLantern]=(()=>{
     rod(point,add(point,.012*cos(b),.029,0),.0063*(1-u)*fire,.0002,0xffc562,4,1.46)
   }
  }
- return [beasts,lantern]
+ return [beasts,lantern,surface]
 })();
 
 ;
@@ -14436,7 +15699,7 @@ function ferryMap(){
   if(s.mist.souls[i])circle(x+20,y-7,4,teal)
  }
  cap('West bank',161,199,12,amber,'center');cap('East bank',562,199,12,amber,'center');
- cap(wakeCount(s)+' / 6   souls     •     '+[16,17,18,19,20,21].filter(n=>s.done[n]).length+' / 6   mirrors',355,654,12,teal,'center');
+ cap(wakeCount(s)+' / 6   souls     •     '+[16,17,18,19,20,21].filter(n=>s.done[n]).length+' / 6   reaches',355,654,12,teal,'center');
  line(674,171,674,633,'#524a3a');
  let k=min(426/(2*W.w),340/(2*W.d)),u=938,v=383;
  rect(u-W.w*k,v-W.d*k,2*W.w*k,2*W.d*k,'#112626','#84714c');
@@ -14482,19 +15745,105 @@ function ferryEnd(s){
  makeButton(565,589,139,48,'Title',()=>switchChapter(true));
  cap('Beyond the Mire    /    The Deep Delve of the Brass-Kin',78,673,12,amber)
 }
+function riverTeach(v){
+ const {W,p,s,battle}=v,i=W.i,a=W.reach;
+ if(p.afloat)return gamepadActive()?'Left stick   Steer and row     ·     RT   Catch the light':'A D   Steer      W   Row      S   Brake      L   Catch the light';
+ if(p.passenger)return 'Carry the blue light to the round mirror';
+ if(s.done[i])return 'E   Cross the arch     ·     V   Find anything left behind';
+ if(i===22)return 'E   Board the ferry     ·     M   Chart';
+ if(a&&i===20)return 'L   Steam the bellows near a foe     ·     K   Counter';
+ if(battle)return 'Q   Lock on      F   Echo or return a wave      L   Repel bolts      R   Heal';
+ if(a&&i===16)return a.anchor?'Let your reflection stay behind. Walk onto the second ring.':'Stand on the gold seal and press F. Your echo will hold it.';
+ if(a&&i===18)return a.anchor?'Listen for the answer. Strike the gold pipe with J.':'F   Sustain the bass at the gold circle';
+ if(a&&i===19)return a.escort?'Follow his light through the sickwater. He waits if you fall behind.':'L   Raise your lantern on the gold circle';
+ if(a&&i===21)return a.anchor?'Stand in the gold ring. Press F just before the red tide touches your feet.':'F   Hold the gate with your echo';
+ return 'V   Reveal objects      ·      L   Clear sickwater'
+}
 function mireHud(G,v){
  let {s,p,W,foes}=v;
  if(!s.mist.lamp)return;
+ if(p.afloat){
+  const b=W.ferry,q=b.buoys[b.next];
+  cap('Passengers   /   '+wakeCount(s)+' of 6',48,136,12,teal);
+  if(q){
+   for(let i=0;i<5;i++)gem(1110+i*26,120,6,i<b.next?amber:'#081711',i===b.next?teal:'#8f825e');
+   const near=span(q,p)<(settings.assist?4.4:3.34);
+   if(near||p.z<=q.z+1.3){
+    rect(469,579,342,42,'#081112db',near?amber:teal);
+    txt(near?'L   ·   Draw in the light':q.x<p.x?'←    Steer left':'Steer right    →',640,600,19,near?amber:teal,'center')
+   }
+  }
+  return
+ }
  let lit=p.flame>0,n=lit?p.flame:p.flareCd;
  let col=lit?'#ffdc8a':n>0?'#a9bcc3':amber;
  cap('L    '+(lit?'Burning  '+n.toFixed(1)+'s':n?'Cooling  '+n.toFixed(1)+'s':'Lantern ready'),48,133,12,col);
  bar(48,149,185,4,lit?n/(s.mist.oath===1?7.25:5.25):1-n/(8.6-.22*wakeCount(s)),col);
+ if(W.double){
+  const d=W.double;
+  cap(d.held?'Echo holding':d.t<.61?'Echo forming':'Echo   /   '+max(.0,4.8-d.t).toFixed(1)+' s',48,221,11,teal);
+  bar(48,237,156,3,d.held?1:1-d.t/4.8,teal)
+ }
+ if(W.i===21&&W.reach?.anchor&&W.reach.target&&span(p,W.reach.target)<2.9){
+  const w=v.shots.find(r=>r.river&&!r.hit);
+  if(w){
+   const x=clip(1-(span(p,w)-w.r)/8),ready=G.undertone();
+   rect(509,479,262,7,'#12171cc9','#c09d62');
+   rect(510,480,260*x,5,ready?teal:'#dd6352');
+   rect(720,477,3,11,amber)
+  }
+ }
  if(p.fume>.05){
   cap('Sickwater   /   L to clear',48,179,11,'#d9f495');bar(48,195,185,5,p.fume,'#c6eb74')
  }
  if(p.passenger>0)cap('Lead the soul to the mirror    '+p.passenger.toFixed(1)+' s',1232,115,12,teal,'right');
  else if(W.i>=16&&W.i<=21&&s.cleared[s.i]&&!s.mist.souls[s.i])cap('Optional   /   V to find a lost soul',1232,115,11,teal,'right');
  else if(W.i===15&&s.mist.heard)cap('West     '+(s.done[18]?'lit':'dark')+'    •    East     '+(s.done[21]?'lit':'dark'),1232,115,11,teal,'right')
+}
+
+const fareClock=new WeakMap();
+function nessaChoice(t){
+ const frame=G.frame(),a=currentChoice,o=frame.W.items.find(q=>q.type==='child');
+ if(!fareClock.has(a))fareClock.set(a,t);
+ const elapsed=max(0,t-fareClock.get(a)),time=frame.time+elapsed;
+ const f=settings.shake?1-Math.exp(-elapsed*.57):1;
+ const range=1.068-.092*f,az=.32+.061*f,yaw=az+.383,tilt=.367;
+ const eye=[o.x-range*sin(az),1.455-.033*f,o.z+range*cos(az)];
+ const c=cos(yaw),u=sin(yaw),q=cos(tilt),r=sin(tilt);
+ const cam={eye,yaw,tilt,mat:[c,u*r,u*q,0,q,-r,u,-c*r,-c*q],lens:range*.91};
+ const p={...frame.p,x:o.x,z:o.z+1.83,flame:0,pulse:0,moveBlend:0,run:0};
+ const v={...frame,p,time,focus:o,conversation:true,fx:[],shots:[]};
+ const talk={...G,target:()=>false};
+ const [lights,air]=lighting(talk,v),{x,z}=o;
+ const lamps=[[x-.48,1.62,z+.74,.78],[x+.42,1.6,z-.42,-1.29],
+   [x+.029,1.117,z+.58,.19+.018*sin(t*4.96)],...lights.filter(l=>hypot(l[0]-x,l[2]-z)>2.7)];
+ renderer(v.W,cam,lamps,[p,o],air,t,tri=>entities(talk,v,tri));
+ rect(0,0,1280,720,fade(0,0,0,720,'#01131370','#01090c00','#030a0f8c'));
+ rect(317,0,963,720,fade(317,0,1280,0,'#050d1100','#08131963','#071219f2','#061115fc','#051013ff'));
+ const X=683,w=514;
+ circle(X+11,114,11,'#15282c',amber);circle(X+7,114,1.9,amber);circle(X+15,114,1.9,amber);
+ cap('The Lantern Tree',X+39,114,13,amber);
+ line(X+222,114,X+w,114,fade(X+222,0,X+w,0,'#c4995570','#c4995500'));
+ txt(a.title,X-2,175,47,parchment,'left','Georgia, serif',w);
+ const y=lines(a.body,X,241,w,22,31,'#e1e6dc');
+ const pad=gamepadActive();
+ const choose=n=>{if(mode!=='choice'||currentChoice!==a)return;setMode('play');a.cb(n);G.check()};
+ const rowY=min(401,max(389,y+19));
+ for(let j=0;j<2;j++){
+  const top=rowY+98*j,mid=top+41;
+  const hot=pad?gamepadFocused(j):mouse.x>=X&&mouse.x<X+w&&mouse.y>=top&&mouse.y<top+82;
+  const [gift,effect]=(j?a.two:a.one).split(/\s+\/\s+/);
+  buttons.push({x:X,y:top,w,h:82,action:()=>choose(j+1)});
+  rect(X,top,w,82,hot?'#69421de0':fade(X,0,X+w,0,'#183134e3','#12262ba3'),hot?'#f5c57e':'#607574');
+  if(hot)rect(X,top,3,82,amber);
+  const ink=hot?'#ffdda2':amber;
+  if(pad){gem(X+40,mid,17,'',ink);gem(X+40,mid,hot?8:4,ink)}
+  else{circle(X+40,mid,18,'',ink);txt(String(j+1),X+40,mid-1,19,ink,'center')}
+  txt(gift,X+82,mid-12,24,parchment,'left','Georgia, serif',w-132);
+  if(effect)txt(effect,X+82,mid+15,16,hot?'#ffdfaf':'#a5d5cc','left','Arial, sans-serif',w-125);
+  line(X+w-34,mid-6,X+w-28,mid,ink,1.5);line(X+w-28,mid,X+w-34,mid+6,ink,1.5)
+ }
+ cap(pad?'D-pad    Choose      /      A    Accept':'Choose a gift     /     1   or   2',X,rowY+225,12,fog);
 }
 
 ;
@@ -24811,7 +26160,7 @@ function zenProps(G,v,tri){
   cast(tri,'father',0,0,-1,PI+.1*sin(t),t,{scale:1,stone:false,run:0,attack:0});
   for(let o of W.items)if(o.type==='visitor'&&G.pick(o)){
    let {x,z,n}=o,near=span(p,o)<7,yaw=near?yawTo(o,p):yawTo(o,{x:0,z:2});
-   if(!n)nessaAt(tri,x,z,t,p);
+   if(!n)nessaAt(tri,x,z,t,p,s);
    else if(n===1)brassCast(tri,{x,z,kind:'mason',yaw,lod:!near},t,v);
    else if(n===2)sandCast(tri,{x,z,kind:'sailor',yaw,lod:!near},t,v);
    else if(n===3)iceKeeper(tri,x,z,t,yaw);
@@ -25134,6 +26483,7 @@ const Campaign=(()=>{
  }
  function pressStart(){start(primary)}
  function look(j){leaf=(j+7)%7;entry=-1}
+ function crossingMap(){setMode('title');openScreen('realms');look(1)}
  function hit(x,y,w,h,action){
   buttons.push({x,y,w,h,action});return mouse.x>=x&&mouse.x<=x+w&&mouse.y>=y&&mouse.y<=y+h
  }
@@ -25198,6 +26548,7 @@ const Campaign=(()=>{
   txt(realm[leaf],71,324,53,parchment);tabs(406);
   lines(lore[leaf],76,484,625,22,31,parchment);
   cap('←   →     Change realm',76,659,12,amber);
+  if(leaf===1)makeButton(372,625,279,48,'River memories   /   T',()=>riverStudy(0),'tiny');
   let prior=side[leaf];
   makeButton(792,469,407,55,prior?'Resume replay':'Play this realm',()=>start(prior||builders[leaf](),true),'primary');
   if(prior){
@@ -25329,6 +26680,7 @@ const Campaign=(()=>{
    if(code==='Enter')items[menu][1]();
    return true
   }
+  if(mode==='realms'&&leaf===1&&code==='KeyT'){riverStudy(0);return true}
   if(mode==='end'&&code==='Enter'){next();return true}
   if(mode==='play'&&code==='KeyB'){openScreen('journal');entry=-2;return true}
   if(mode==='journal'&&code==='KeyB'){if(entry===-2)resume();else entry=-2;return true}
@@ -25343,7 +26695,7 @@ const Campaign=(()=>{
   }
   return false
  }
- return {get active(){return active},get practice(){return practice},get primary(){return primary},boot,folios,save,onMode,collect,importSave,paint:panel,key:input,music,valid,start,chapter,count}
+ return {get active(){return active},get practice(){return practice},get primary(){return primary},boot,folios,save,onMode,collect,importSave,paint:panel,key:input,music,valid,start,chapter,count,crossingMap}
 })();
 
 ;
@@ -25619,7 +26971,7 @@ const {gamepadFrame,gamepadAxes,gamepadActive,gamepadFocused,gamepadOverlay,game
 })();
 
 ;
-let studyIndex=0,witness=null;
+let studyIndex=0,witness=null,riverMenu=false,riverPage=0;
 const studies=[
  ['Father’s first breath','Watch the stone break in Founders’ Square.'],
  ['Bring them home','Find Oren at his bread stall and Elin among the swifts.'],
@@ -25630,7 +26982,40 @@ const studies=[
  ['The missing second','Bring a family, a miller and a chorister back to life.'],
  ['Two roads from Daven','Choose a ward and play through to the Cantor.']
 ];
+const crossingsMenu=[
+ ['The Last Ferry','Step onto the landing and take the ward lantern.',14],
+ ['A fare for Nessa','Meet the ferryman’s daughter beneath the Lantern Tree.',15],
+ ['A second shadow','Learn to leave an echo in the Sunken Nave.',16],
+ ['The boatman','Follow his light through the rain at Widow’s Walk.',19],
+ ['The Weeping Lock','Hold one gate with an echo and turn back two tides.',21],
+ ['The Long Blackwater','Steer Tovin’s ferry across the flood.',22],
+ ['The Reed Reaper','Face the keeper of the first plate.',23]
+];
+function riverStudy(n=riverPage){
+ riverPage=n;showStudy();riverMenu=true
+}
+function visitMire(n){
+ riverPage=n;
+ const s=voyage(),i=crossingsMenu[n][2];
+ s.i=i;s.davenStudy=s.riverStudy=true;s.movies={crossing:true};
+ s.bronze=10;s.tier=[2,2,2,2];s.build=1;s.done[5]=s.done[9]=true;
+ for(let j=14;j<i;j++)if(i>=22||j<=15||j>=19&&j<i)s.done[j]=s.cleared[j]=true;
+ if(i>14)s.mist.lamp=true;
+ if(i>15){s.mist.heard=true;s.mist.oath=1}
+ if(i===21)s.cleared[i]=true;
+ if(i>=22){s.movies.river=true;for(let j=16;j<=21;j++)s.mist.souls[j]=true}
+ if(i===23)s.movies.stag=true;
+ Campaign.start(s,true);
+ const {p,banner}=G.frame();
+ banner.left=0;
+ if(i===16){p.x=-3.4;p.z=16.6}
+ if(i===15){p.z=13.45}
+ if(i===21)p.z=13;
+ if(i===19)p.z=25;
+ if(i===23)G.tell('The Reed Reaper','F   Return waves    ·    L   Scorch the veil    ·    K   Counter',4.9)
+}
 function showStudy(){
+ riverMenu=false;
  witness=null;setMode('title');openScreen('study')
 }
 function chooseStudy(n){
@@ -25667,30 +27052,34 @@ function chooseStudy(n){
 }
 function studyKey(code){
  if(code==='Escape')return setMode('title');
- if(code==='Enter'||code==='Space')return chooseStudy(studyIndex);
+ if(code==='Enter'||code==='Space')return riverMenu?visitMire(riverPage):chooseStudy(studyIndex);
  const direction=['ArrowDown','ArrowRight','Tab'].includes(code)?1:['ArrowUp','ArrowLeft'].includes(code)?-1:0;
- studyIndex=(studyIndex+direction+studies.length)%studies.length
+ if(riverMenu)riverPage=(riverPage+direction+crossingsMenu.length)%crossingsMenu.length;
+ else studyIndex=(studyIndex+direction+studies.length)%studies.length
 }
 function paintStudy(t){
- const img=artwork[Campaign.folios[0]];
+ const rows=riverMenu?crossingsMenu:studies;
+ const img=artwork[Campaign.folios[riverMenu?1:0]];
  const k=max(1280/img.width,720/img.height);
  C.drawImage(img,1280-img.width*k,(720-img.height*k)*.32,img.width*k,img.height*k);
  rect(0,0,1280,720,fade(0,0,1190,0,'#05090efc','#060c14ee','#070c12a5','#04070805'));
  rect(0,519,1280,201,fade(0,519,0,720,'#05090e00','#03070bef'));
- stamp(91,76,24);cap('Chapter I       /       Possible futures',143,77,13,amber);
- txt('Return to Daven',72,149,55,'#ffedcf');
- for(let j=0;j<studies.length;j++){
-  const y=205+54*j,active=j===studyIndex;
+ stamp(91,76,24);cap(riverMenu?'Chapter II       /       River memories':'Chapter I       /       Possible futures',143,77,13,amber);
+ txt(riverMenu?'The Mire of Drowned Echoes':'Return to Daven',72,149,riverMenu?47:55,'#ffedcf');
+ for(let j=0;j<rows.length;j++){
+  const y=205+54*j,active=j===(riverMenu?riverPage:studyIndex);
   const over=!gamepadActive()&&mouse.x>=67&&mouse.x<657&&abs(mouse.y-y)<27;
-  buttons.push({x:67,y:y-27,w:590,h:54,action:()=>chooseStudy(j)});
+  buttons.push({x:67,y:y-27,w:590,h:54,action:()=>riverMenu?visitMire(j):chooseStudy(j)});
   if(active||over)rect(65,y-27,631,54,fade(65,0,696,0,'#e69f4b20','#dda26413','#dea96600'));
   line(69,y-27,657,y-27,fade(69,0,657,0,active?'#d3ac67aa':'#9b8c654c','#d9a95d00'));
   gem(89,y,active?6:3,active?'#ffcf83':'#a18e70');
   if(active)gem(89,y,11,'','#d39d53');
-  txt(studies[j][0],120,y-9,22,active||over?'#ffdf9e':parchment);
-  txt(studies[j][1],120,y+13,16,'#c1c8cc')
+  txt(rows[j][0],120,y-9,22,active||over?'#ffdf9e':parchment);
+  txt(rows[j][1],120,y+13,16,'#c1c8cc')
  }
- cap('Includes chapter spoilers     /     Your saves stay untouched',74,633,11,amber);
+ if(riverMenu)cap('Temporary scenes     /     T to return     /     Play the realm to save',74,612,11,amber);
+ else cap('Includes chapter spoilers     /     Your saves stay untouched',74,633,11,amber);
+ makeButton(899,642,147,42,riverMenu?'Play the realm':'Visit the Mire',()=>riverMenu?Campaign.crossingMap():riverStudy(0),'tiny');
  cap(gamepadActive()?'D-pad    Select       /       A    Choose       /       B    Return':'↑  ↓    Select       /       Enter    Choose       /       Esc    Return',74,673,12,fog);
  makeButton(1060,642,152,42,gamepadActive()?'B    Return':'Esc    Return',()=>setMode('title'),'tiny')
 }
@@ -25984,7 +27373,7 @@ function title(t){
 function titleHelp(){
  heading('How to play','The bellfounder’s hands');
  if(gamepadActive())return gamepadHelp();
- const entries=selectZen?[...keyPages,['Sun feather','L','Ride an updraft or return an attack during the gold interval.']]:selectBone?[...keyPages,['Coin','L','Change between Flesh and Spirit to cross curtains and escape blows.']]:selectIce?[...keyPages,['Echo','L','Record or replay on blue ice. Repeat your last blows in battle.']]:selectSun?[...keyPages,['Shell','L','Reveal stones, stagger guards or lure the Titan.']]:selectDeep?[...keyPages,['Hour brake','L','Lock moving spans, stop steam and slow the watch.']]:selectMire?[...keyPages,['Lantern','L','Light beacons, dispel green mist and stop flying bolts.']]:keyPages;
+ const entries=selectZen?[...keyPages,['Sun feather','L','Ride an updraft or return an attack during the gold interval.']]:selectBone?[...keyPages,['Coin','L','Change between Flesh and Spirit to cross curtains and escape blows.']]:selectIce?[...keyPages,['Echo','L','Record or replay on blue ice. Repeat your last blows in battle.']]:selectSun?[...keyPages,['Shell','L','Reveal stones, stagger guards or lure the Titan.']]:selectDeep?[...keyPages,['Hour brake','L','Lock moving spans, stop steam and slow the watch.']]:selectMire?[...keyPages,['Lantern','L','L clears mist. F leaves an echo or turns back a red tide.']]:keyPages;
  for(let [i,row] of entries.entries()){
   let y=179+i*38.4;if(i%2===0)rect(68,y-18,1140,38,'#a6bbd007');
   txt(row[0],92,y,19,parchment);cap(row[1],275,y,13,amber,'left',200);txt(row[2],511,y,18,fog)
@@ -26042,10 +27431,13 @@ function pauseScreen(){
  for(let j=0;j<a.length;j++){
   let [s,n]=a[j];makeButton(75+j%2*245,243+floor(j/2)*75,231,58,s,()=>setMode(n),j===0?'primary':'normal')
  }
- if(s.davenStudy)makeButton(75,480,231,50,'Return to Daven',showStudy);
+ if(s.davenStudy)makeButton(75,480,231,50,s.riverStudy?'River memories':'Return to Daven',s.riverStudy?()=>riverStudy():showStudy);
  else makeButton(75,480,231,50,'Export checkpoint',downloadSave);
  makeButton(320,480,231,50,'Return to title',()=>{G.check();G=null;setMode('title');Sound.hush(true)});
- if(s.davenStudy){
+ if(s.riverStudy){
+  cap('Chapter II    /    River memories',76,570,13,amber);
+  lines('T returns to the scene list. This visit ends when you leave. Choose Play the realm to use a separate replay checkpoint.',77,606,505,17,24,fog)
+ }else if(s.davenStudy){
   cap('Chapter I     /     A possible future',76,570,13,amber);
   lines('Explore the square and the two wards. T returns to your other choices. Your journey and replay checkpoints stay untouched.',77,606,505,17,24,fog)
  }else{
@@ -26084,7 +27476,7 @@ function pauseScreen(){
  if(s.mist){
   C.drawImage(artwork.crossing,0,68,1672,695,620,236,578,241);
   txt('The ferryman’s debt',630,530,27);makeButton(950,508,239,43,'Run report',()=>openScreen('run'),'tiny');
-  lines('L burns away sickwater, lights beacons and stops bolts. After a fight, find the blue soul with V. Guide it to the mirror. All six can change the last crossing.',630,576,547,19,28,fog);
+  lines('F leaves an echo that holds seals and catches bolts. L clears sickwater. Use V to find blue souls, then carry each to its mirror. Six passengers can change the ending.',630,576,547,19,28,fog);
   return
  }
  C.drawImage(artwork.forge,620,236,578,241);
@@ -26187,6 +27579,7 @@ function shop(){
  }
 }
 function otherPanels(){
+ if(mode==='choice'&&G.frame().W.i===15&&typeof renderer==='function')return nessaChoice(age);
  if(mode==='replaceZen'||mode==='replaceBone'||mode==='replaceIce'||mode==='replaceSun'||mode==='replaceDeep'||mode==='replaceMire'||mode==='replaceDaven'){
   const zen=mode==='replaceZen',ash=mode==='replaceBone',r=mode==='replaceIce',w=mode==='replaceSun',d=mode==='replaceDeep',m=mode==='replaceMire',prior=zen?zenSave:ash?boneSave:r?iceSave:w?sunSave:d?deepSave:m?mireSave:davenSave;
   heading('Local save   /   '+(zen?'The Zenith Foundry':ash?'The Ossuary Plain':r?'The Rime-Bound Reaches':w?'The Singing Wastes':d?'The Deep Delve':m?'The Mire':'Daven'),'Replace this checkpoint?');
@@ -26276,7 +27669,7 @@ function key(code,down=true,repeat=false){
  if(code==='F3'){monitorFrames.toggle();return}
  if(mode==='study'){studyKey(code);return}
  if(mode==='witness'){if(code==='Escape'||code==='Space'||code==='Enter')finishWitness();return}
- if(mode==='play'&&code==='KeyT'&&G.frame().s.davenStudy)return showStudy();
+ if(mode==='play'&&code==='KeyT'&&G.frame().s.davenStudy)return G.frame().s.riverStudy?riverStudy():showStudy();
  if(mode==='play'&&G.frame().W.moment){
   if(code==='Space'||code==='Escape'||code==='Enter'){G.press('Space',true);G.press('Space',false)}
   return
@@ -26534,7 +27927,10 @@ async function boot(){
   await Promise.all(['journey',...Campaign.folios].map(k=>artFor(k,k==='journey'?'high':'auto')));
   controls();loaded=true;
   const shortcut=['#river-gate','#missing-second','#ward-run'].indexOf(location.hash);
-  if(shortcut>=0){
+  const river=['#last-ferry','#lantern-tree','#sunken-nave','#widows-walk','#weeping-lock','#blackwater','#reed-reaper'].indexOf(location.hash);
+  if(location.hash==='#mire')Campaign.crossingMap();
+  else if(river>=0)riverStudy(river);
+  else if(shortcut>=0){
    studyIndex=5+shortcut;
    showStudy()
   }notice.style.display='none';requestAnimationFrame(animate)
