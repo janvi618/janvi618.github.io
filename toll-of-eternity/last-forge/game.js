@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const MEDIA={"aether.mp3":"../media/aether.mp3","anvil.mp3":"../media/anvil.mp3","atlas.png":"../media/atlas.png","bay.mp3":"../media/bay.mp3","beacon.mp4":"../media/beacon.mp4","breath.mp4":"../media/breath.mp4","breeze.mp4":"./media/breeze.mp4","bronze.mp3":"../media/bronze.mp3","cinder.png":"../media/cinder.png","crossing.mp4":"./media/crossing.mp4","crossing.png":"../media/crossing.png","dawn.mp4":"../media/dawn.mp4","descent.mp4":"./media/descent.mp4","dirge.mp3":"../media/dirge.mp3","drive.mp3":"../media/drive.mp3","eclipse.png":"../media/eclipse.png","father.mp4":"../media/father.mp4","father.png":"../media/father.png","ferryman.mp4":"../media/ferryman.mp4","floe.mp4":"../media/floe.mp4","folio-daven.jpg":"../media/folio-daven.jpg","folio-delve.jpg":"../media/folio-delve.jpg","folio-mire.jpg":"../media/folio-mire.jpg","folio-plain.jpg":"../media/folio-plain.jpg","folio-reaches.jpg":"../media/folio-reaches.jpg","folio-wastes.jpg":"../media/folio-wastes.jpg","folio-zenith.jpg":"../media/folio-zenith.jpg","forge.mp4":"../media/forge.mp4","forge.png":"../media/forge.png","foundry.png":"../media/foundry.png","freedom.mp3":"../media/freedom.mp3","furnace.png":"../media/furnace.png","giant.mp4":"../media/giant.mp4","glass.mp4":"../media/glass.mp4","grate.mp4":"../media/grate.mp4","heaven.png":"../media/heaven.png","home.mp3":"../media/home.mp3","horizon.mp4":"./media/horizon.mp4","ice.mp3":"../media/ice.mp3","intro.mp4":"../media/intro.mp4","journey-battle.mp3":"../media/journey-battle.mp3","journey-daven.mp3":"../media/journey-daven.mp3","journey-delve.mp3":"../media/journey-delve.mp3","journey-hearth.mp3":"../media/journey-hearth.mp3","journey-hollow.mp3":"../media/journey-hollow.mp3","journey-mire.mp3":"../media/journey-mire.mp3","journey-reaches.mp3":"../media/journey-reaches.mp3","journey-siege.mp3":"../media/journey-siege.mp3","journey-step.mp3":"../media/journey-step.mp3","journey-updraft.mp3":"../media/journey-updraft.mp3","journey-wastes.mp3":"../media/journey-wastes.mp3","journey.png":"../media/journey.png","king.mp4":"../media/king.mp4","lament.mp3":"../media/lament.mp3","laststand.mp4":"../media/laststand.mp4","legion.mp3":"../media/legion.mp3","leviathan.mp4":"./media/leviathan.mp4","march.mp4":"../media/march.mp4","maren.png":"./media/maren.png","minute.mp4":"../media/minute.mp4","mire.png":"../media/mire.png","morning.mp4":"../media/morning.mp4","names.mp4":"../media/names.mp4","north.png":"../media/north.png","obol.mp4":"../media/obol.mp4","pall.mp4":"../media/pall.mp4","pinion.mp4":"../media/pinion.mp4","prelude.mp3":"../media/prelude.mp3","procession.mp3":"../media/procession.mp3","reclaim.mp4":"../media/reclaim.mp4","regent.png":"../media/regent.png","returning.mp4":"../media/returning.mp4","river.mp4":"../media/river.mp4","rupture.mp4":"../media/rupture.mp4","sail.mp4":"./media/sail.mp4","sky.png":"../media/sky.png","sovereign.mp4":"../media/sovereign.mp4","span.mp4":"../media/span.mp4","stag.mp4":"../media/stag.mp4","thaw.mp4":"../media/thaw.mp4","throne.png":"../media/throne.png","toll.mp4":"../media/toll.mp4","trailer.mp4":["../media/trailer/part0.bin","../media/trailer/part1.bin","../media/trailer/part2.bin","../media/trailer/part3.bin"],"trial.mp4":"../media/trial.mp4","vesper.png":"../media/vesper.png","vow.mp4":"./media/vow.mp4","warden.mp3":"../media/warden.mp3","waste.mp3":"../media/waste.mp3","whalefall.png":"../media/whalefall.png","wind.mp3":"../media/wind.mp3","wings.png":"../media/wings.png","winterbell.mp4":"../media/winterbell.mp4","wrath.mp3":"../media/wrath.mp3","zenith.mp4":"../media/zenith.mp4"};
+const MEDIA={"aether.mp3":"../media/aether.mp3","anvil.mp3":"../media/anvil.mp3","atlas.png":"../media/atlas.png","bay.mp3":"../media/bay.mp3","beacon.mp4":"./media/beacon.mp4","breath.mp4":"../media/breath.mp4","breeze.mp4":"./media/breeze.mp4","bronze.mp3":"../media/bronze.mp3","cinder.png":"../media/cinder.png","crossing.mp4":"./media/crossing.mp4","crossing.png":"../media/crossing.png","dawn.mp4":"../media/dawn.mp4","descent.mp4":"./media/descent.mp4","dirge.mp3":"../media/dirge.mp3","drive.mp3":"../media/drive.mp3","eclipse.png":"../media/eclipse.png","father.mp4":"../media/father.mp4","father.png":"../media/father.png","ferryman.mp4":"../media/ferryman.mp4","floe.mp4":"./media/floe.mp4","folio-daven.jpg":"../media/folio-daven.jpg","folio-delve.jpg":"../media/folio-delve.jpg","folio-mire.jpg":"../media/folio-mire.jpg","folio-plain.jpg":"../media/folio-plain.jpg","folio-reaches.jpg":"../media/folio-reaches.jpg","folio-wastes.jpg":"../media/folio-wastes.jpg","folio-zenith.jpg":"../media/folio-zenith.jpg","forge.mp4":"../media/forge.mp4","forge.png":"../media/forge.png","foundry.png":"../media/foundry.png","freedom.mp3":"../media/freedom.mp3","furnace.png":"../media/furnace.png","giant.mp4":"./media/giant.mp4","glass.mp4":"../media/glass.mp4","grate.mp4":"../media/grate.mp4","heaven.png":"../media/heaven.png","home.mp3":"../media/home.mp3","horizon.mp4":"./media/horizon.mp4","ice.mp3":"../media/ice.mp3","intro.mp4":"../media/intro.mp4","journey-battle.mp3":"../media/journey-battle.mp3","journey-daven.mp3":"../media/journey-daven.mp3","journey-delve.mp3":"../media/journey-delve.mp3","journey-hearth.mp3":"../media/journey-hearth.mp3","journey-hollow.mp3":"../media/journey-hollow.mp3","journey-mire.mp3":"../media/journey-mire.mp3","journey-reaches.mp3":"../media/journey-reaches.mp3","journey-siege.mp3":"../media/journey-siege.mp3","journey-step.mp3":"../media/journey-step.mp3","journey-updraft.mp3":"../media/journey-updraft.mp3","journey-wastes.mp3":"../media/journey-wastes.mp3","journey.png":"../media/journey.png","king.mp4":"../media/king.mp4","lament.mp3":"../media/lament.mp3","laststand.mp4":"../media/laststand.mp4","legion.mp3":"../media/legion.mp3","leviathan.mp4":"./media/leviathan.mp4","march.mp4":"../media/march.mp4","maren.png":"./media/maren.png","minute.mp4":"../media/minute.mp4","mire.png":"../media/mire.png","morning.mp4":"../media/morning.mp4","names.mp4":"../media/names.mp4","north.png":"../media/north.png","obol.mp4":"../media/obol.mp4","pall.mp4":"../media/pall.mp4","pinion.mp4":"../media/pinion.mp4","prelude.mp3":"../media/prelude.mp3","procession.mp3":"../media/procession.mp3","reclaim.mp4":"../media/reclaim.mp4","regent.png":"../media/regent.png","returning.mp4":"../media/returning.mp4","river.mp4":"../media/river.mp4","rupture.mp4":"./media/rupture.mp4","sail.mp4":"./media/sail.mp4","sky.png":"../media/sky.png","sovereign.mp4":"../media/sovereign.mp4","span.mp4":"../media/span.mp4","stag.mp4":"../media/stag.mp4","thaw.mp4":"./media/thaw.mp4","throne.png":"../media/throne.png","toll.mp4":"../media/toll.mp4","trailer.mp4":["../media/trailer/part0.bin","../media/trailer/part1.bin","../media/trailer/part2.bin","../media/trailer/part3.bin"],"trial.mp4":"../media/trial.mp4","vesper.png":"../media/vesper.png","vow.mp4":"./media/vow.mp4","warden.mp3":"../media/warden.mp3","waste.mp3":"../media/waste.mp3","whalefall.png":"../media/whalefall.png","wind.mp3":"../media/wind.mp3","wings.png":"../media/wings.png","winterbell.mp4":"../media/winterbell.mp4","wrath.mp3":"../media/wrath.mp3","zenith.mp4":"../media/zenith.mp4"};
 const FILM_CC = {
   intro: [
     [0, 2.2, "[A bell tolls. A child laughs.]"],
@@ -457,11 +457,14 @@ const cast=(()=>{
     const roll=sin(dodge*PI),dead=smooth(m.dead||0),gone=sin(dead*PI);
     const factor=(M?1:F?1.055:A?1.055:G?1.074:B?1.36:1.61)*(m.scale||1);
     const width=M?1:F?1.26:A?.92:G?1.15:B?1.58:1.38;
-    const stride=(m.stride||0)/(factor*(atForge?1.51:M?2.62:2.61)),step=stride*TAU+(M?1.5*PI:0),
+    const flight=m.skating?sat((m.jump||0)/1.64):0,
+      carve=m.skating?max(-1,min(1,yaw*1.67)):0,
+      stride=(m.stride||0)/(m.skating?7.76:factor*(atForge?1.51:M?2.62:2.61)),
+      step=stride*TAU+(M?1.5*PI:0),
       walk=run*(1-ramp(0,.19,dodge))*(1-.74*strike)*(1-dead)*(1-ramp(.75,1,align)*Number(rite>0));
     const delta=M||duel?(m.travelYaw??yaw)-yaw:0,turn=M?max(-1,min(1,(m.turnSpeed||0)*.27)):0,
       sideStep=sin(delta)*walk,forwardStep=cos(delta)*walk,
-      cycle=sin(step)*walk*(atForge?.56:1),bob=walk*(M?
+      cycle=sin(step)*walk*(atForge?.56:1),bob=m.skating?-.018+.028*cos(step*2)-.031*flight:walk*(M?
         atForge?-.036-.024*cos(2*step+.36):-.066-.046*cos(2*step-.65):.035*cos(2*step)-.045);
     const sway=M?(.009*sin(.96*clock)+.005*sin(clock*2.1))*(1-walk)*(1-strike)*(1-leanIn):0;
     const look=M?max(-.55,min(.55,(m.look||0)*.45))*(1-strike)*(1-roll):0;
@@ -572,15 +575,15 @@ const cast=(()=>{
         prev=next;
       }
     }
-    const lean=(m.skating?.277+.04*cycle:0)+(m.sailing?.201+.018*sin(t*4.3):0)+(M?.078:B?.21:C?.05:F?.155-.048*alive-.066*inhale:.135)+forwardStep*(atForge?.027:.153)+walk*(atForge?.015:.042)+attention*.037+.233*leanIn-.142*balance+hit*-.31+shell*.105+touch*.13+
+    const lean=(m.skating?.246+.062*abs(cycle)+.18*flight:0)+(m.sailing?.201+.018*sin(t*4.3):0)+(M?.078:B?.21:C?.05:F?.155-.048*alive-.066*inhale:.135)+forwardStep*(atForge?.027:.153)+walk*(atForge?.015:.042)+attention*.037+.233*leanIn-.142*balance+hit*-.31+shell*.105+touch*.13+
        .094*carryHit-.052*rise-(reaction?.164*buckle*reaction.front:0)+swing*(ranged?.29:heavy?.5:.24)-wind*(heavy?.34:.16)+pulse*.34+.58*roll+.44*daze+(M?.007*beat-.03*contact:F?-.008*beat:.014*sin(clock*2.4+.4));
-    const dip=(m.skating?.155+.05*abs(cycle):0)+(m.sailing?.167+.019*sin(t*4.3):0)+.108*shell+.108*wind+(heavy?(B?.278:.29):.14)*swing+.20*pulse+.045*hit+.065*touch+.023*leanIn+.011*shock-.013*balance;
+    const dip=(m.skating?.123+.042*abs(cycle)+.047*abs(carve):0)+(m.sailing?.167+.019*sin(t*4.3):0)+.108*shell+.108*wind+(heavy?(B?.278:.29):.14)*swing+.20*pulse+.045*hit+.065*touch+.023*leanIn+.011*shock-.013*balance;
     const torsoY=.923-.049*carryHit-.043*buckle-.029*load+.016*rise+bob+beat*.004-dip-.47*roll+.173*roll**5-.702*dead+gone*.09-.146*daze+(A?.065+.09*sin(clock*2.7):0);
     const root=spin([[shiftX+.028*cycle*cos(delta)+sway-.018*leanIn+.019*balance,torsoY,shiftZ-.026*cycle*sin(delta)+.113*leanIn+.017*lift],side,up,fore],TAU*smooth(dodge)-dead*PI*.49,
        0,-roll*.37+dead*.09-.105*sideStep-turn*.094);
     const twist=(atForge?.094+.077*leanIn-.045*attention-.224*gather+.174*balance:M?.19:G?.29:A?-.33:F?.142-.078*respond:.13)+2.7*sway-(atForge?.103:.209)*sin(step+.265)*walk*cos(delta)+.124*sideStep+.22*look+shell*.21+
       .31*lateral-(heavy?.08:.208)*carryHit*armSide+(G&&!spinning?.18*load:0)+wind*(heavy?.22:backhand?-.94:.97)-swing*(heavy?.32:backhand?-.78:finisher?1.3:1.04)-touch*.43;
-    const body=spin(root,lean,twist,.043*cycle+hit*.18+wind*.115+.13*lateral-.052*plant*armSide);
+    const body=spin(root,lean,twist,.043*cycle+hit*.18+wind*.115+.13*lateral-.052*plant*armSide+(m.skating?.178*cycle-.222*carve:0));
     const torso=spin(body,0,0,0,width,1,E?1+.5*(width-1):1);
     const head=spin(loc(body,0,.622+(M?.002:.009)*beat,.025),-.64*lean+.119*attention+.163*leanIn+.093*balance-.059*contact+.034*shock+hit*.39-.036+wind*.14+(F?.225-.131*alive-.122*inhale-.024*beat:0)+.78*roll,
       -(atForge?1.04:.77)*twist+((F?.018*steady:.042)*sin(clock*1.41)+look+turn*.11)*(1-.84*attention)*(1-leanIn)-.044*leanIn+.024*balance,-.058*leanIn-.036*cycle+.021*gather-.08*hit+.053*sideStep-.17*lateral+(F?.043-.069*respond:0),
@@ -599,7 +602,8 @@ const cast=(()=>{
         heel=1-ramp(0,.09,min(phase,1-phase));
       const strideLift=duel&&a?sin(PI*ramp(impact*.21,impact*.99,a)):0;
       const toePush=duel&&s>0?.215*plant:0;
-      const footPitch=toePush+(M?((atForge?.51:.98)*toe-(atForge?.19:.135)*heel):.76*raised*(.77-.45*forward)-.14*max(0,forward))*walk+.32*roll;
+      const skatePush=m.skating?.5+.5*sin(step)*s:0;
+      const footPitch=m.skating?.195*ramp(.71,1,skatePush)+.32*flight:toePush+(M?((atForge?.51:.98)*toe-(atForge?.19:.135)*heel):.76*raised*(.77-.45*forward)-.14*max(0,forward))*walk+.32*roll;
       const toeLift=max(0,footPitch)*.17+max(0,-footPitch)*.074;
       const planted=M?1-ramp(.017,.535,air):1-ramp(0,.7,raised);
       const heelRise=ramp(.3,.9,-forward)*.023*walk;
@@ -621,8 +625,9 @@ const cast=(()=>{
         }else target[2]+=.049*plant
       }
       if(m.skating){
-        let push=clip(.5+.5*s*sin(m.stride*.91));
-        target=[s*(.115+.308*push),.135+.08*push**3,.137-.461*push];
+        const push=skatePush,load=ramp(.61,.99,push),recover=load*sat(.5-.5*s*cos(step));
+        const glide=[s*(.082+.289*push)-.062*carve,.145+.11*recover+.046*load,.159-.518*push+.076*recover];
+        target=mix(glide,[s*.157,.398+s*.075,-.181+s*.198],flight)
       }
       if(m.sailing)target=[s*.143,.117,-s*.293];
       target[1]-=torsoY;
@@ -633,9 +638,13 @@ const cast=(()=>{
       knees.push(k);ankles.push(end);
       let calfWidth=M?1:F?1.15:B?1.44:C?1.22:1.03;
       const thigh=along(k,sub(start,k),root[3]),shin=along(end,sub(k,end),root[3]),
-        foot=spin([end,...root.slice(1)],footPitch,s*.17+.314*sideStep,0,calfWidth,1,P?1:1.14);
+        foot=spin([end,...root.slice(1)],footPitch,m.skating?s*(.032+.352*skatePush):s*.17+.314*sideStep,m.skating?-.141*carve:0,calfWidth,1,P?1:1.14);
       if(!A){
-        if(m.skating){lathe(foot,[[-.136,.018,.225,.051],[-.112,.023,.207,.058],[-.093,.033,.091,.067]],8,steel,0,2)}
+        if(m.skating){
+          lathe(foot,[[-.145,.008,.177,.051],[-.138,.011,.215,.058,0,0xb9e4ef],[-.126,.011,.216,.059],[-.111,.012,.173,.067]],10,steel,0,2);
+          for(let n of [-1,1])box(loc(foot,0,-.109,.054+n*.083),.032,.014,.024,brass);
+          link(p(foot,0,-.134,.253),p(foot,0,-.089,.286),.009,edge,6)
+        }
         if(!m.skating&&!dodge&&!dead&&walk){
           const dz=.062*foot[3][1],rise=.1*foot[2][1]+sqrt((.143*foot[3][1])**2+(.07*foot[1][1])**2)-dz;
           foot[0][1]+=(max(0,rise-foot[0][1])+min(0,rise-foot[0][1])*planted)*walk
@@ -1931,8 +1940,9 @@ const cast=(()=>{
         target=mix(target,mix(home,heldOrigin,held),free)
       }
       if(m.skating){
-        target=[s*(.45+.18*(m.jump||0)),.04+.17*(m.jump||0),-.1-s*.37*sin(m.stride*.91)];
-        weapon=[.64,-.31,-.73]
+        const swing=s*sin(step+.19);
+        target=[s*(.39+.29*flight+.13*abs(carve)),.129+.243*flight+.145*s*carve,-.052+.514*swing*(1-flight)];
+        weapon=[.697,-.164+.431*flight,-.762+.146*swing]
       }
       if(m.sailing){
         target=right?[.529,.37,.452]:[-.558,.211+.067*turn,-.14];
@@ -2264,6 +2274,22 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
    sky+=vec3(1.,.96,.76)*(.95+gap)*(1.-smoothstep(.025,.030,radius));
    return mix(fogColor,sky,smoothstep(-.19,.074,ray.y));
  }
+ vec3 polarLight(float az,float el,float t){
+   vec3 glow=vec3(0.);
+   for(int i=0;i<2;i++){
+     float j=float(i),x=az+.038*sin(az*6.+.31*t)+.025*t+.73*j;
+     float arc=.197+.104*j+.079*sin(x*4.-.17*t)+.028*sin(11.*x+.35*t)+.012*cos(x*23.-t*.21);
+     float h=el-arc;
+     float stream=x*79.+2.4*sin(x*26.+.47*t)+.43*sin(7.*h);
+     float thread=.736+.128*sin(stream)+.102*cos(2.17*stream)+.091*sin(4.16*stream);
+     float rim=exp(-abs(h)*53.)*.53;
+     float fold=smoothstep(-.024,.026,h)*exp(-max(0.,h)*9.)*thread;
+     vec3 tone=mix(vec3(.019,.98,.61),vec3(.272,.137,.617),smoothstep(.0,.148,h));
+     float billow=.49+.38*sin(3.*x+.18*t)+.109*cos(12.*x);
+     glow+=mix(tone,tone.bgr,.27*j)*(rim+fold)*(.288+.32*billow)*(1.-.39*j);
+   }
+   return glow*smoothstep(.058,.156,el);
+ }
  vec2 zenSun(){
    return vec2(zen==1.?-.15:zen==2.?.21:zen==3.?-.32:zen==4.||zen==8.||zen==6.?.0:zen==5.?.23:zen==7.?-.13:zen==9.?.39:zen==12.?-.26:.0,
                zen==10.?.213:zen==2.? .118:zen==11.? .216:zen==1.?.187:.148);
@@ -2369,7 +2395,13 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
     float x=sin(rot*7.+skyTime*.17)*.016+cos(rot*16.+skyTime*.22)*.004;
     loc=vec2(u+curtain*.008*sin(skyTime*.063+4.*rot),height+x*curtain);
     vec3 north=texture(img,loc).rgb;
-    north*=1.+curtain*.13*sin(skyTime*.42+rot*15.);
+    north*=vec3(.62,.71,.86)*(1.+curtain*.13*sin(skyTime*.42+rot*15.));
+    float elevation=atan(h);
+    north+=polarLight(phi,elevation,skyTime)*(coast>1.?.27:.92);
+    vec2 night=vec2(sin(phi),elevation)*283.;
+    float starKey=fract(sin(dot(floor(night),vec2(12.996,47.32)))*18765.4);
+    float stars=1.-smoothstep(.055,.293,length(fract(night)-.5));
+    north+=vec3(.93,.92,1.)*stars*step(.986,starKey)*smoothstep(.12,.29,elevation)*(.56+.31*sin(117.*starKey+skyTime*.89));
     north=mix(north,north.gbr*vec3(.96,.81,1.),.43*max(0.,-coast));
     if(coast>1.)north=mix(north,north.rbg*vec3(1.,.77,.82)+vec3(1.,.36,.084)*exp(-max(0.,h)*2.),coast-1.);
     col=vec4(mix(air,north,smoothstep(-.09,.11,h))*(1.-.075*dot(nd,nd)),1.);return;
@@ -3328,7 +3360,9 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
      float f=smoothstep(.42,.76,noise(b*.119+vec2(1.12,0.))+.053*noise(b*2.7));
      vec3 skyReflection=texture(skyIce,vec2(.5-.462*V.x,.804-.93*V.y+.013*brine)).rgb;
      vec3 below=vec3(.011,.059,.143)+(.11+.38*ice)*vec3(.11,.76,.82)*(.4+brine);
-     vec3 mountain=skyReflection*.51+vec3(.015,.054,.118);
+     vec3 mountain=skyReflection*.39+vec3(.014,.059,.108);
+     float elevation=asin(clamp(V.y,-1.,1.));
+     mountain+=polarLight(atan(-V.x,V.z),elevation+.019*brine,time)*.61;
      if(quality>.5&&mirror>0.){
        vec2 screen=gl_FragCoord.xy*pixel;
        vec4 ref=textureLod(pool,clamp(screen+.007*N.xz,.002,.998),.33+.56*brine);
@@ -3337,7 +3371,14 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
      float shine=clamp(.83-.52*V.y-.32*f,.26,.82);
      c=mix(below,c,.27)+vec3(.11,.29,.42)*(.64*ice+.17*fracture);
      c=mix(c,mountain,shine);
-     c+=vec3(.2,.29,.4)*f*(.14+noise(b*3.43)*.38);
+     vec2 wind=mat2(.91,.414,-.414,.91)*b;
+     float crust=noise(.196*b+.061*brine)+.24*noise(wind*vec2(.41,2.37)+brine);
+     float spindrift=noise(wind*vec2(.67,7.14)+vec2(-time*.41,0.));
+     float powder=smoothstep(.72,1.04,crust+.135*spindrift+.13*smoothstep(7.,21.,abs(b.x))-.17*(1.-smoothstep(1.,6.,abs(b.x))));
+     vec3 frost=vec3(.44,.73,.95)*(.383+.31*lit+.23*noise(b*4.76)+.11*hash(floor(b*37.)));
+     c=mix(c,frost,powder*.85);
+     c+=vec3(.17,.26,.39)*f*(.078+noise(b*3.43)*.29);
+     c+=vec3(.62,.87,1.)*pow(max(0.,spindrift),5.)*smoothstep(.49,1.,crust)*.192;
      c*=.47+.53*occ;
      if(iceZone==11.)c+=vec3(1.,.186,.029)*ice*.81;
      if(iceZone==12.)c+=vec3(.36,.15,.069)*(.38+edge);
@@ -3725,9 +3766,9 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
      dye=vec3(1.,.784,.481);
      slope=4.07;size=.097;alpha=.436;
    }else if(realm==4){
-     velocity=vec3(.59+.3*wind.y,-.76,-.341);
-     dye=vec3(.918,.981,1.);slope=1.44;
-     size=.046;alpha=.825;
+     velocity=vec3(.42+.57*wind.y,-.45-.74*wind.x,-.29);
+     dye=mix(vec3(.582,.78,1.),vec3(1.,.962,.886),wind.y);slope=1.35+wind.z*.65;
+     size=.023+.043*wind.x;alpha=.51+.32*wind.z;
    }else if(realm==5){
      velocity=vec3(-.365,-.543,.141);
      slope=1.59;size=.033;
@@ -3743,6 +3784,11 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
    vec3 box=vec3(32.,11.,32.);
    vec3 path=velocity*t*(.65+.54*wind.x)+vec3(.32*gust,.15*sin(t+phase),.37*cos(phase+.33*t));
    vec3 off=mod(seed*box+path-eye,box)-.5*box;
+   if(realm==4){
+     off.x+=.63*sin(t*.74+seed.y*3.)+.24*cos(t*1.64+phase);
+     off.y+=.26*cos(t*.94+phase);
+     if(seed.x>.84){off.y=.094+.64*seed.z+.093*gust-eye.y;off.x+=2.33*gust;slope=4.1;alpha*=.53;}
+   }
    if(realm==3)off.y=.11+.135*gust+5.2*seed.y*seed.y-eye.y;
    vec3 fade=1.-smoothstep(.34*box,.5*box,abs(off));
    float visibility=fade.x*fade.z*(realm==3?1.:fade.y)*smoothstep(0.,.45,off.y+eye.y);
@@ -3909,7 +3955,9 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
     c+=vec3(.075,.035,.021)*pow(max(.0,flare.r-.65*flare.b),2.);
     c+=vec3(.042,.063,.095)*max(0.,flare.b-flare.r);
   }else if(realm==4){
-    shadow=vec3(.008,.019,.044);tint=vec3(.976,1.023,1.019);chroma=.787;light=.931;
+    shadow=vec3(.008,.019,.044);tint=vec3(.976,1.023,1.019);chroma=.864;light=.922;
+    vec3 flare=textureLod(frame,uv,4.26).rgb;
+    c+=vec3(.12,.068,.031)*max(0.,flare.r-flare.b);
   }else if(realm==5){
     shadow=vec3(.019,.013,.026);tint=vec3(1.039,.987,.961);chroma=.779;light=.873;
   }else if(realm==6){
@@ -4119,7 +4167,7 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
      climate[2]=world.sirocco??.4;
      climate[3]=[0,.19,-.35,.29,.09,-.91,.5,.68,0,-.56,0,0][world.i-36]
    }
-   const sx=town?-.174:world.waste?-sin(climate[3]+.43):world.delve?-.692:tide?-.33+.071*cos(world.i*2.74):-.51,sy=town?.288:world.waste?.422:world.delve?.705:tide?.294+.174*light:.87,sz=town?1:world.waste?-cos(climate[3]+.43):tide?-1:-.72;
+   const sx=town?-.174:world.waste?-sin(climate[3]+.43):world.delve?-.692:tide?-.33+.071*cos(world.i*2.74):-.51,sy=town?.288:world.waste?.422:world.rime?world.i===59?.244:.455:world.delve?.705:tide?.294+.174*light:.87,sz=town?1:world.waste?-cos(climate[3]+.43):tide?-1:-.72;
    const len=hypot(sx,sy,sz);
    if(town)setPaving();
    const markCount=trackSteps(people[0],world,time,scene!==world);
@@ -7234,7 +7282,7 @@ function entities(G,v,tri){
    }
    if(W.zenith&&a!==p)zenActor(tri,a,t);
    else if(W.bone&&a!==p)boneActor(tri,a,t);
-   else if(W.rime&&a!==p){if(typeof iceActor==='function')iceActor(tri,a,t)}
+   else if(W.rime&&a!==p){if(typeof iceActor==='function')iceActor(tri,a,t,v)}
    else if(W.waste&&a!==p){if(typeof sandCast==='function')sandCast(tri,a,t,v)}
    else if(W.delve&&a!==p){if(typeof brassCast==='function')brassCast(tri,a,W.gearTime,v)}
    else if(W.mire&&a!==p){if(typeof bogCast==='function')bogCast(tri,a,t,v)}
@@ -8290,7 +8338,7 @@ function game(save,events){
   if(i!==1&&spawn&&!spawn.back&&!retry&&s.cleared[i])z=-W.d+4;
   if((W.zenith||W.bone||W.rime||W.mire||W.delve||W.waste)&&spawn&&!retry){x=spawn.x*.78;z=spawn.z*.77}
   let hp=p?.hp;
-  p=actor(x,z,'maren',0,life());if(W.mire||W.delve||W.waste)p.davenCombat=true;p.realmGust=i===0?.03:i<14?.24:i<24?.34:i<36?.14:i<48?1:i<60?.8:i<72?.49:.91;p.keepsake=s.keep;p.st=breath();p.energy=100;p.inv=1.65;p.combo=0;p.chain=0;
+  p=actor(x,z,'maren',0,life());if(W.mire||W.delve||W.waste||W.rime)p.davenCombat=true;p.realmGust=i===0?.03:i<14?.24:i<24?.34:i<36?.14:i<48?1:i<60?.8:i<72?.49:.91;p.keepsake=s.keep;p.st=breath();p.energy=100;p.inv=1.65;p.combo=0;p.chain=0;
   if(!retry&&hp&&hp>0&&!freshZone&&i!==1)p.hp=min(life(),hp);
   if(i===1||retry||i===0||freshZone||i===13||from===-1||i===15)s.draught=flasks();
   camera=z<0?PI:x>1?-PI/2:x<-1?PI/2:0;p.yaw=p.travelYaw=camera;pending=null;
@@ -8307,8 +8355,11 @@ function game(save,events){
    if(i===68&&!s.done[i]){p.z=75;p.x=0;camera=p.yaw=p.travelYaw=0}
   }
   if(W.rime){
+   polarBasin(W,s);
    if(i===56||i===48||i===58||!spawn?.back&&i!==49&&from===-1){p.z=W.d-5;p.x=0;p.yaw=p.travelYaw=camera=0}
-   tilt=W.boss?.166:.135;zoom=W.boss?8.6:5.74;p.echoCd=0;p.jump=0;p.skating=false;
+   tilt=W.boss?.037:i===48?.049:i===49?.064:.096;zoom=W.boss?9.61:5.74;
+   if(from===-1&&W.polar?.step&&!s.done[i]){let q=W.polar.marks[W.polar.step-1];p.x=q.x;p.z=q.z+1.1}
+   p.echoCd=0;p.jump=0;p.skating=false;
    if(i===49||i===59)s.draught=flasks();
    if(!s.ice.first&&[50,52,54].includes(i))s.ice.first=i
   }
@@ -8346,6 +8397,7 @@ function game(save,events){
   if(!Number.isInteger(s.wave[i])||s.wave[i]<0||!s.cleared[i]&&s.wave[i]>=W.order.length)s.wave[i]=0;
   if(W.order.length&&!s.cleared[i])spawnWave();
   announce(W.name,W.zenith?(i===83?'CODA    /    THE FIRST MORNING':'CHAPTER   VII     /     THE ZENITH FOUNDRY'):W.bone?'CHAPTER   VI     /     THE OSSUARY PLAIN':W.rime?'CHAPTER   V     /     THE RIME-BOUND REACHES':W.waste?'CHAPTER   IV     /     THE SINGING WASTES':W.delve?'CHAPTER   III     /     THE DEEP DELVE OF THE BRASS-KIN':W.mire?'CHAPTER   II     /     THE MIRE OF DROWNED ECHOES':i===0?'DAVEN     /     THE FIRST BREATH':i===1?'THE COMMONS':W.mill?'THE MILL WARD':W.bell?'THE BELL WARD':W.boss?'SANCTUM':'THE ASCENT',3.1);
+  if(W.polar&&!s.done[i]&&!W.order.length)tell(W.name,i===52?'Move on blue. When the stag looks at you, stand still.':'Press L to hear where the ice is thinning.',4.2);
   if(W.windTrial&&!s.done[i]&&!W.order.length)tell(W.name,i===40?'F at the wreck. Lead the boat to three lanterns.':'Give the first drum an echo with F. The other one is yours.',4.4);
   if(i===1&&enough()&&s.found&&!s.core&&!s.done[10]&&[5,9].includes(from)){
    announce('The undertone','WATER AND VOICE   /   A NEW COUNTER',4.9);
@@ -8799,7 +8851,7 @@ function game(save,events){
   if(!ring(a))return;
   if((W.zenith||W.bone)&&a.veil)return;
   if(W.bone&&p.charge>0&&!force){damage*=s.bone.gift===2?2.6:1.78;p.charge=0;fxn('brake');rain(a,'ring',4,.53,0x8effef)}
-  if(W.rime&&a.veil){if(!message.left)tell('Strike with your echo',objective(),1.7);return}
+  if(W.rime&&a.veil){if(!message.left)tell(a.phase===3?'A heartbeat':'Strike with your echo',objective(),1.7);return}
   if(W.waste&&a.veil){if(!message.left)tell('The shell holds',objective(),1.6);return}
   if(W.delve&&a.veil){tell('The governor shields him',objective(),2.4);return}
   if(W.mire&&a.veil){tell('The Mire armours him','L   Raise the lantern within 7 m of the Reaper.',1.9);return}
@@ -8863,7 +8915,7 @@ function game(save,events){
       W.storm=[];if(W.boss){fxn('toll',0);shake=.44}
      }
      if(W.bone){if(W.i===69)s.done[69]=true;W.brands=[];if(W.boss){fxn('toll',0);shake=.47}}
-     if(W.rime&&W.i===57)s.done[57]=true;
+     if(W.rime){if(W.i===57)s.done[57]=true;W.history=[];W.double=null}
      if(W.waste&&W.i===45)s.done[45]=true;
      if(W.delve){resetBrake();W.double=null;W.burn=[];if(W.i===33)s.done[33]=true}
      if(W.mire){p.flareCd=0;p.fume=0}
@@ -8968,7 +9020,7 @@ function game(save,events){
   p.yaw=a?yawTo(p,a):p.run>.08?p.yaw:camera;p.guard=0;fxn(heavy?'heavy':'swing')
  }
  function undertone(){
-  if(!W.waste&&!W.mire&&!W.delve&&(s.i<10||s.i>13||!enough()))return;
+  if(!W.rime&&!W.waste&&!W.mire&&!W.delve&&(s.i<10||s.i>13||!enough()))return;
   let best,soon=Infinity;
   for(const w of shots){
    if(w.kind!=='wave'||w.hit||w.spent)continue;
@@ -9000,6 +9052,7 @@ function game(save,events){
  function pulse(){
   if(!s.forge||p.roll||p.attack||p.stun||p.pulse)return;
   const wave=undertone();if(wave){returnWave(wave);return}
+  if(W.rime&&polarCommand('F'))return;
   if(W.waste&&windPulse())return;
   if(W.delve&&foundryPulse())return;
   if(W.mire&&s.mist.lamp&&W.reach?.target){
@@ -9134,9 +9187,9 @@ function game(save,events){
    rain(p,'ring',9,.88,0xffcc85);check();tell('The dead remember their names','+3 bronze    ·    '+objective(),4);return
   }
   if(W.rime){
-   if(s.i<50||s.i>55||!s.cleared[s.i]||s.done[s.i]||echoPair(W,s,foes))return;
+   if(W.polar&&!W.polar.done||s.i<50||s.i>55||!s.cleared[s.i]||s.done[s.i]||echoPair(W,s,foes))return;
    s.done[s.i]=true;s.bronze+=3;delete s.savedPuzzles[s.i];p.hp=life();p.energy=100;s.draught=flasks();fxn('win');
-   rain(p,'ring',9,.88,0x82ffff);check();tell(s.i%2?'The lighthouse answers':'A light in the north','+3 bronze    ·    '+objective(),4);return
+   rain(p,'ring',9,.88,0x82ffff);check();tell(({51:'The bells ring noon',52:'A lantern between the antlers',53:'Six white blossoms',54:'The herd answers'})[s.i]||'The lighthouse answers','+3 bronze    ·    '+objective(),4);return
   }
   if(W.waste){
    if(s.i<38||s.i>43||s.done[s.i]||W.windTrial&&!W.windTrial.finished)return;
@@ -9313,7 +9366,7 @@ function game(save,events){
    if(q>0&&q<rr+1.6&&abs(j)<rr&&q<d){way-=Math.sign(j||1)*1.08;break}
   }
   let x=a.x,z=a.z;move(a,way,dt*pace);a.stride+=hypot(a.x-x,a.z-z);a.run=pace/spd;
-  if((a.davenCombat||W.mire||W.delve||W.waste)&&(a.x!==x||a.z!==z))a.travelYaw=atan2(a.x-x,z-a.z)
+  if((a.davenCombat||W.mire||W.delve||W.waste||W.rime)&&(a.x!==x||a.z!==z))a.travelYaw=atan2(a.x-x,z-a.z)
  }
  function update(dt){
   if(!(dt>0))return;
@@ -9431,7 +9484,7 @@ function game(save,events){
     }
    }else if(p.attack<.42&&nearest(4.6)&&!nearest(2.1))move(p,p.yaw,dt*1.8);
    if(p.attack>=.48&&!p.hit){
-    if(W.rime&&battle)W.history.push({...imprint(),hit:p.heavy?47:29,radius:4.87});
+    if(W.rime&&battle&&!foes[0]?.veil)W.history.push({...imprint(),hit:p.heavy?47:29,radius:4.87});
     const allowTone=s.cleared[s.i]||singing();
     if(p.davenCombat)p.contactPose=.48;
     p.hit=true;p.chain=.94;rain(p,'arc',p.heavy?3.6:2.8,.33,p.counter?0xbdefff:0xffbc58);
@@ -9450,6 +9503,10 @@ function game(save,events){
     if(W.mire&&W.i===18)pipeNote();
     if(W.delve)coupledStrike();
     if(W.waste)windStrike();
+    if(W.rime&&W.i===51&&W.polar?.step&&!W.polar.done&&span(p,W.polar.goal)<3.4){
+     if(p.heavy){fxn('calve',p);polarWin(W.polar)}
+     else tell('The ice holds','Use K for a heavier strike.',1.3)
+    }
     let o=nearby(),goal=W.trial?.goal();
     if(goal&&span(p,goal)<3.4)trialHit(goal);
     else if(allowTone&&o?.type==='tone'&&(s.cleared[s.i]||o.canticle)){strikeTone(o);rain(o,'spark',.78,.56)}
@@ -9490,7 +9547,7 @@ function game(save,events){
   W.trial?.tick(dt);
   for(let a of foes.slice())if(ring(a)){
    enemy(a,p.stop>0?dt*.14:dt);
-   if(a.davenCombat||W.mire||W.delve||W.waste)a.moveBlend+=clip(clip(a.run)-a.moveBlend,-dt*8,dt*7)
+   if(a.davenCombat||W.mire||W.delve||W.waste||W.rime)a.moveBlend+=clip(clip(a.run)-a.moveBlend,-dt*8,dt*7)
   }
   let beings=[p,...foes];
   for(let i=0;i<beings.length;i++)for(let j=i+1;j<beings.length;j++){
@@ -9528,7 +9585,7 @@ function game(save,events){
   }
   pressed[code]=state
  }
- function rotate(x,y){if(W?.moment||p?.afloat||p?.forgeTouch||p?.forgeApproaching)return;if(abs(x)>.001)lock=null;camera+=x;tilt=clip(tilt+y,W.i>0&&W.i<36?-.31:.036,.91)}
+ function rotate(x,y){if(W?.moment||p?.afloat||p?.forgeTouch||p?.forgeApproaching)return;if(abs(x)>.001)lock=null;camera+=x;tilt=clip(tilt+y,W.rime?-.54:W.i>0&&W.i<36?-.31:.036,.91)}
  function perk(i){
   if(!Number.isInteger(i)||i>3||i<0||s.tier[i]>=(s.zen?7:s.bone?6:s.ice?5:s.sand?4:3))return;
   let price=shops[i][1]+2*s.tier[i];if(s.bronze<price)return;
@@ -9693,8 +9750,142 @@ function game(save,events){
   W.double={combat,elapsed:0,cursor:0,samples,body:{...samples[0]},duration:max(.1,samples.at(-1).t-t0)};
   s.ice.echoes++;fxn('brake');rain(p,'ring',3.4,.83,0x99ffff)
  }
+ function freeKeeper(f){
+  W.shock=W.double=null;f.veil=false;f.break=f.stun=5.36;f.cool=1.52;
+  flash(.115,.4);lock=f;camera=yawTo(p,f);p.energy=100;p.st=breath();
+  p.hp=min(life(),p.hp+14+4*iceYoung(s));rain(f,'spark',6,1.38,0xcdfaff);
+  fxn('calve',f);tell('A hand opens inside the bell','Break the last shell. Bring Edrin home.',3.34)
+ }
+ function polarWin(a){
+  a.done=true;a.goal=null;a.bloom=0.01;W.spark=1;W.guide=null;p.stop=0;
+  const land=W.i;
+  (s.ice.north??={})[land]=a.marks.length;
+  fxn(land===53?'sigh':land===54?'mother':'tine',p);
+  solve()
+ }
+ function polarNext(a){
+  let q=a.goal;
+  rain(q,'ring',4.9,.81,0xffcf78);
+  if(++a.step===a.marks.length){polarWin(a);return}
+  a.goal=a.marks[a.step];a.near=false;a.hold=0;
+  if(W.i===52||W.i===54){
+   (s.ice.north??={})[W.i]=a.step;check()
+  }
+ }
+ function polarCommand(key){
+  const a=W.polar,i=W.i,f=foes[0];
+  if(i===58&&f?.veil&&f.phase===3){
+   if(key==='F'&&W.shock?.ready){
+    W.shock=null;f.heart++;W.spark=1;p.pulse=.001;
+    rain(p,'answer',7,.71,0x8ceaff);fxn('keeperTap',f);W.pulseIn=1.66;
+    if(f.heart===2)freeKeeper(f);
+    else tell('One tap for good night','He’s still awake. Answer him again.',2.73)
+   }else if(!message.left)tell('Someone is inside','Stay in reach. F when the red ring meets you.',2.57);
+   return true
+  }
+  if(!a||a.done||W.calf||!s.cleared[i])return false;
+  if(i===51){
+   if(key==='L'&&!a.step&&a.ready&&span(p,a.goal)<3.3){
+    a.step=1;a.goal=a.marks[1];a.phase=0;
+    a.hold=events('assist')?10:s.deep?.oil===1?6.7:5.4;fxn('brake');
+    tell('The clapper hangs still','Run to the gold end and strike with K.',2.48)
+   }else tell('Noon',a.step?'Strike the frozen end with K.':'Press L in the hub as the bell crosses gold.',1.9);
+   return true
+  }
+  if(i===52){
+   a.scan=5.8;fxn('tine',a.goal);rain(a.goal,'ring',4,.69,0x83efff);
+   tell('The lantern stag','Walk when it looks away. Stand still when its eyes turn red.',2.7);
+   return true
+  }
+  if(i===53){
+   if(key==='F'&&!a.step&&span(p,a.goal)<3.32){
+    W.guide={...imprint(),x:a.goal.x,z:a.goal.z,guardBlend:1};p.pulse=.001;
+    a.heat=1;polarNext(a);fxn('sigh',p);
+    tell('Your echo tends the fire','Carry the ember to both copper bowls. Hold Shift against the wind.',3.34)
+   }else if(key==='E'&&a.step===3&&span(p,a.goal)<3.28){
+    polarWin(a);rain(p,'ring',5,.93,0xffac56)
+   }else tell('The last pear tree',a.step?'Shelter the ember with Shift. Each bowl restores its heat.':'F at the kiln leaves your echo at the fire.',2.4);
+   return true
+  }
+  if(i===54){
+   if(key==='L'){
+    if(!a.scan)a.clock=0;
+    a.scan=events('assist')?20:13;fxn('mother',a.goal);
+    rain(a.goal,'ring',6,.74,0x91ffff);
+    tell('A call underfoot','Stand at the blowhole. F as the whale breathes.',2.3)
+   }else if(key==='F'&&a.scan&&a.near&&a.ready){
+    fxn('blow',a.goal);p.pulse=.001;a.scan=0;a.ready=false;polarNext(a);
+    if(!a.done)tell('The herd turns north','L   Listen for the next breath.',2.64)
+   }else tell('The long dive',polarHint(W,p),1.46);
+   return true
+  }
+  return false
+ }
+ function polarTick(dt){
+  const a=W.polar,i=W.i;
+  if(!a||!s.cleared[i]||W.calf)return;
+  if(a.done){if(a.bloom)a.bloom=min(4,a.bloom+dt);return}
+  a.clock+=dt;a.wait=max(0,a.wait-dt);a.scan=max(0,a.scan-dt);
+  a.near=span(p,a.goal)<3.28;
+  const assist=events('assist');
+  if(i===51){
+   if(a.step){
+    if((a.hold-=dt)<=0){
+     a.step=0;a.goal=a.marks[0];a.clock=0;a.hold=0;fxn('fissure',a.goal);
+     tell('The bell slips free','Back to the hub. Wait for the next swing.',2.6)
+    }
+   }else{
+    a.phase=sin(a.clock*(assist?.84:1.26)-1.5);
+    let ok=abs(a.phase)<(assist?.58:.39);
+    if(ok&&!a.ready&&a.near)fxn('tine',p);
+    a.ready=ok
+   }
+  }
+  if(i===52){
+   const duration=assist?8.6:6.8;
+   a.phase=(a.clock%duration)/duration;
+   const prev=a.look;
+   a.look=a.phase>.715;a.warning=a.phase>.58&&!a.look;
+   if(!prev&&a.look)fxn('tine',a.goal);
+   if(a.look&&(a.step||p.z<32)&&(p.run>.08||p.roll||p.attack)){
+    a.hold+=dt;
+    if(!a.wait&&a.hold>(assist?.61:.32)){
+     let last=a.marks[a.step-1]||{x:0,z:39};
+     p.x=last.x;p.z=last.z;p.roll=p.attack=0;a.hold=0;a.clock=0;a.wait=1.4;
+     rain(p,'ring',3,.74);fxn('fissure',p);a.look=false;
+     tell('The stag heard you','The ice rewound a few steps. Stop moving on red.',2.46);return
+    }
+   }else a.hold=0;
+   if(!a.look&&a.near){
+    a.clock=0;a.wait=.69;fxn('sigh',a.goal);polarNext(a);
+    if(!a.done)tell('A track in the snow','Move while the antlers glow blue. Stop on red.',2.3)
+   }
+  }
+  if(i===53&&a.step){
+   a.phase=.5+.5*sin(a.clock*1.42);const guarded=p.guard||pressed.ShiftLeft||pressed.ShiftRight;
+   a.heat-=dt*(assist?.52:1)*(guarded?.027:.117+.16*a.phase**3);
+   if(a.heat<=0){
+    a.step=0;a.goal=a.marks[0];a.heat=0;W.guide=null;
+    fxn('fissure',p);tell('The ember goes out','Try the kiln again. Shift shields the ember from a gust.',2.9)
+   }else if(a.near&&a.step<3){
+    fxn('tine',a.goal);polarNext(a);a.heat=1;
+    tell('The copper holds the heat',a.step===3?'Plant the pip with E under the glass tree.':'Bring the ember to the next bowl.',2.16)
+   }
+  }
+  if(i===54){
+   a.phase=(a.clock%4.2)/4.2;
+   const ready=a.scan&&a.phase>(assist?.42:.61)&&a.phase<.96;
+   if(ready&&!a.ready)fxn('blow',a.goal);
+   a.ready=!!ready
+  }
+ }
  function echoCommand(){
-  if(W.calf){tell('The calf is listening','Lead it to the astrolabe. E at its side lets it rest.');return}
+  if(polarCommand('L'))return;
+  if(W.calf){
+   let c=W.calf;
+   if(c.lost){p.x=c.body.x;p.z=c.body.z+1.1;c.lost=false;fxn('littleOne',c.body);rain(p,'ring',2.5)}
+   tell('The calf is listening','Lead it to the astrolabe. E at its side lets it rest.');return
+  }
   let q=echoPair(W,s,foes),d=s.ice;
   if(!d.fork){tell('The ice is listening','Take the tuning fork with E.');return}
   if(q){
@@ -9726,6 +9917,11 @@ function game(save,events){
   a.hp=edge;a.phase++;a.veil=true;a.stun=a.attack=a.action=a.poise=a.break=0;
   a.x=0;a.z=-2;a.cool=1.7;shots=[];p.st=breath();p.energy=100;p.echoCd=0;
   W.history=[];W.double=null;W.shock=null;W.pulseIn=3.5;lock=null;
+  if(a.phase===3){
+   a.heart=0;W.pulseIn=1.61;camera=yawTo(p,a);fxn('keeperTap',a);
+   tell('Two taps from inside','F   Answer each wave as it reaches your feet.',4.17);
+   rain(a,'ring',4,1,0xffcd7a);return true
+  }
   let q=echoPair(W,s,foes);camera=yawTo(p,q.start);
   rain(a,'ring',11,1.5,0x57e6ff);tell('A wall of ice','L   Record the stars. Reach gold with your echo to crack the armour.',4.1);
   fxn('boss');return true
@@ -9763,6 +9959,7 @@ function game(save,events){
      tell('The armour shatters','Close in. Strike the exposed heart.',2.66)
     }else{
      let n=s.ice.duets[s.i]=q.start.n+1;if(s.i===48)s.done[48]=true;
+     if(s.i===50)(s.ice.north??={})[50]=1;
      let next=echoPair(W,s,foes)?.start||W.items.find(o=>o.type==='optic')||W.ways[0];
      camera=yawTo(p,next);p.yaw=camera;
      tell('Two footsteps, one chord',n+' / '+W.pairs.length+'   ·   '+objective(),3)
@@ -9778,20 +9975,23 @@ function game(save,events){
  }
  function skateTick(dt){
   const b=W.skate,d=s.ice;
-  let leap=tap.Space;tap={};pending=null;camera=0;tilt=.17;
-  if(b.recover>0){b.recover-=dt;return}
+  let leap=tap.Space;pending=null;camera=0;tilt=.126;
+  if(b.recover>0){b.recover-=dt;tap={};return}
   b.age+=dt;
   let steer=+!!(pressed.KeyD||pressed.ArrowRight)-!!(pressed.KeyA||pressed.ArrowLeft);
-  b.speed=lerp(b.speed,pressed.KeyS?7:pressed.KeyW?21:13.6,clip(2.8*dt));
+  b.slow=max(0,(b.slow||0)-dt);b.speed=lerp(b.speed,b.slow?6.45:pressed.KeyS?7:pressed.KeyW?21:13.6,clip(2.8*dt));
   b.vx=lerp(b.vx,steer*13.7,clip((b.hop?2.6:6.6)*dt));
+  if(tap.KeyL&&b.breath>0){b.slow=2.3;b.breath=0;fxn('brake');rain(p,'ring',5,.73,0x8af1ff)}
   if(leap&&!b.hop){b.hop=.86;fxn('dodge');rain(p,'spark',1,.53,0xadffff)}
+  tap={};
   b.hop=max(0,b.hop-dt);p.jump=1.64*sin(PI*b.hop/.86);
   p.x=clip(p.x+b.vx*dt,-21,21);p.z-=b.speed*dt;p.stride+=dt*10;
   p.run=1;p.moveBlend=.78;p.yaw=p.travelYaw=atan2(b.vx,b.speed)*.62;
   if(!b.hop&&floor(b.age*14)!==floor((b.age-dt)*14))rain({x:p.x,z:p.z,y:.018},'spark',.37,.39,0xb6f6ff);
   let c=W.leads[b.j];
   if(c&&p.z<=c.z+1.12){
-   if(p.jump>.26||!c.g&&abs(p.x-c.x)<c.wide){
+   if(b.slow>0||p.jump>.26||!c.g&&abs(p.x-c.x)<c.wide){
+    if(!b.hop&&!c.g){b.breath=1;fxn('sigh',p)}
     fxn('collect');b.j++;if(!b.mistake)b.clean++;b.mistake=false;
     rain(p,'ring',1.9,.46,0x85eaff)
    }else{
@@ -9823,13 +10023,34 @@ function game(save,events){
    if(W.clock-r.samples.at(-1).t>.062)r.samples.push(imprint());
    if(W.clock-r.samples[0].t>24){W.record=null;tell('The trace faded','Return to the blue ring and record a shorter path.')}
   }
-  if(battle&&!q){
+  if(battle&&!q&&!a?.veil){
    if(!W.history.length||W.clock-W.history.at(-1).t>.058)W.history.push(imprint());
    while(W.history.length&&W.history[0].t<W.clock-4)W.history.shift();
   }
+  polarTick(dt);
   if(tap.KeyL&&!p.stun)echoCommand();
   if(W.double)doubleTick(dt,q);
-  if(a?.veil){
+  if(a?.veil&&a.phase===3){
+   W.pulseIn-=dt;
+   if(W.pulseIn<=0&&!W.shock){
+    W.shock={x:a.x,z:a.z,r:0,t:0};
+    W.pulseIn=3.65;fxn('keeperTap',a)
+   }
+   const b=W.shock;
+   if(b){
+    const dist=span(b,p);
+    b.t+=dt;
+    if(!b.speed)b.speed=clip(dist/2,2.4,9.6);
+    b.r=b.t*b.speed;
+    const dtToRing=(dist-b.r)/b.speed;
+    b.ready=dtToRing<=(events('assist')?.91:.52)&&dtToRing>=-.18;
+    if(dtToRing<-.18||b.t>8){
+     W.shock=null;W.pulseIn=.99;
+     if(!p.roll)hurt(a,8,false);
+     tell('The keeper knocks again','Watch the red wave. Press F as it meets your feet.',2.2)
+    }
+   }
+  }else if(a?.veil){
    W.pulseIn-=dt;
    if(W.pulseIn<=0){
     W.pulseIn=6.6;W.shock={x:a.x,z:a.z,r:.04,hit:false};fxn('boss')
@@ -9858,6 +10079,11 @@ function game(save,events){
  }
  function iceUse(o){
   let d=s.ice,i=s.i;
+  if(o.type==='winterMark'){
+   if(i===51&&W.polar.step)tell('A heavy blow','K   Strike the clapper before the hand slips.',1.7);
+   else polarCommand(i===51?'L':i===53&&W.polar.step===3?'E':i===54&&W.polar.scan?'F':i===53?'F':'L');
+   return true
+  }
   if(o.type==='fork'){
    d.fork=true;check();fxn('collect');tell('The ice remembers your steps','Enter the blue ring. Press L to begin a trace.',5);return true
   }
@@ -9870,6 +10096,7 @@ function game(save,events){
    return true
   }
   if(o.type==='calf'){
+   if(W.polar?.step&&W.i===53){tell('Carry the seed first');return true}
    if(W.record||W.double){tell('Finish your trace','Come back for the calf once the two rings are lit.');return true}
    if(!W.calf){
     W.calf={body:o,home:W.items.find(u=>u.type==='optic')};
@@ -12596,7 +12823,7 @@ function aim(v,cam,G){
   if(d>29&&!v.battle)continue;
   let a=q.x,h=b?max(q.y,193):q.y;
   if(!b){let w=clip(1160/q.d,65,125);bar(a-w/2,h,w,6,o.hp/o.top,o.bars?teal:'#d26a47')}
-  let tag=(W.mire||W.delve||W.waste)&&o.move==='quake'&&o.attack&&!o.hit?'F   RETURN OR DODGE':W.zenith&&o.veil?'':W.zenith&&o.attack&&!o.hit&&o.attack>=.32?'L   RETURN':W.bone&&o.veil?'BOUND':W.bone&&o.attack&&!o.hit?o.sideCast!==W.spirit?'PHASED':o.attack>.32?'L   SHIFT NOW':o.move==='reap'?'THRUST':o.move==='quake'?'QUAKE':o.move==='spin'?'SWEEP':o.move==='bolt'?'BOLTS':'WIND-UP':o.veil?(W.rime?'ECHO   /   L':W.waste?(W.charge?'DODGE':'L   MIRROR'):W.delve?o.phase===3&&!W.coupled?'F   WEST GOVERNOR':'L   GOVERNOR':'L   BURN VEIL'):o.dormant?'STONE':o.stun?'STAGGERED':o.attack&&!o.hit?(o.move==='quake'?'DODGE THE WAVE':o.move==='bolt'?(o.fan&&o.march%2?'VOLLEY':'SHOT'):o.move==='spin'?'SWEEP':o.attack>.48?'PARRY':'WIND-UP'):o.linked?(W.trial?.escort?'LANTERN':'RING BELL'):o.bars?'F   BREAK SEAL':!b?(o.tag||enemyBook[o.kind][0]):'';
+  let tag=(W.rime||W.mire||W.delve||W.waste)&&o.move==='quake'&&o.attack&&!o.hit?'F   RETURN OR DODGE':W.zenith&&o.veil?'':W.zenith&&o.attack&&!o.hit&&o.attack>=.32?'L   RETURN':W.bone&&o.veil?'BOUND':W.bone&&o.attack&&!o.hit?o.sideCast!==W.spirit?'PHASED':o.attack>.32?'L   SHIFT NOW':o.move==='reap'?'THRUST':o.move==='quake'?'QUAKE':o.move==='spin'?'SWEEP':o.move==='bolt'?'BOLTS':'WIND-UP':o.veil?(W.rime?'ECHO   /   L':W.waste?(W.charge?'DODGE':'L   MIRROR'):W.delve?o.phase===3&&!W.coupled?'F   WEST GOVERNOR':'L   GOVERNOR':'L   BURN VEIL'):o.dormant?'STONE':o.stun?'STAGGERED':o.attack&&!o.hit?(o.move==='quake'?'DODGE THE WAVE':o.move==='bolt'?(o.fan&&o.march%2?'VOLLEY':'SHOT'):o.move==='spin'?'SWEEP':o.attack>.48?'PARRY':'WIND-UP'):o.linked?(W.trial?.escort?'LANTERN':'RING BELL'):o.bars?'F   BREAK SEAL':!b?(o.tag||enemyBook[o.kind][0]):'';
   if(tag&&!(b&&o.dormant)){let len=tag.length*9.1+17;if(b&&h<234)h=192;
    if(W.bone&&b){a=640;h=o.veil?258:223}
    if(W.zenith&&b){a=640;h=141}
@@ -12684,7 +12911,7 @@ function hud(G,v,cam,t){
    rect(305,489,670,71,fade(305,0,975,0,'#05080c00','#05080ce8','#05080ce8','#05080c00'));
    txt(message.t,640,510,23,amber,'center');txt(message.h,640,539,17,parchment,'center','Georgia, serif',580);C.restore()
  }
- if(focus&&focus.type!=='pilotFlag'&&!(focus.type==='station'&&(!focus.key||W.i===29&&W.job?.step||W.i===27&&W.job?.step||!G.target(focus)))&&!['veil','chain','step','passage','pilot','buoy'].includes(focus.type)&&!(focus.type==='delta'&&s.i===16&&focus.n)&&!p.skating&&!p.sailing&&!['star','gold'].includes(focus.type)&&!p.windUp&&focus.type!=='clutch'&&(focus.type!=="trial"||W.trial?.needsHit())&&!p.dead&&(!battle||['blue','endIce'].includes(focus.type)||focus.type==='wick'||focus.type==='delta'||focus.type==='well'||focus.canticle||focus.back||(['trial','tone'].includes(focus.type)&&G.target(focus)))){
+ if(focus&&focus.type!=='winterMark'&&focus.type!=='pilotFlag'&&!(focus.type==='station'&&(!focus.key||W.i===29&&W.job?.step||W.i===27&&W.job?.step||!G.target(focus)))&&!['veil','chain','step','passage','pilot','buoy'].includes(focus.type)&&!(focus.type==='delta'&&s.i===16&&focus.n)&&!p.skating&&!p.sailing&&!['star','gold'].includes(focus.type)&&!p.windUp&&focus.type!=='clutch'&&(focus.type!=="trial"||W.trial?.needsHit())&&!p.dead&&(!battle||['blue','endIce'].includes(focus.type)||focus.type==='wick'||focus.type==='delta'||focus.type==='well'||focus.canticle||focus.back||(['trial','tone'].includes(focus.type)&&G.target(focus)))){
   let a=focus.type==='station'?focus.key:focus.type==='delta'?s.i===18&&focus.n?'J':[19,20].includes(s.i)?'L':'F':['blue','endIce','wind'].includes(focus.type)?'L':['tone','trial'].includes(focus.type)?'J':['wake','confluence'].includes(focus.type)?'F':'E',b=focus.label;
   if(focus.type==='delta'&&s.i===21&&focus.n)b=G.undertone()?'Return the wave':'Wait for the red wave';
   if(focus.type==='calf'&&W.calf)b='Let the calf rest';
@@ -12718,7 +12945,7 @@ function hud(G,v,cam,t){
  if(W.rime&&typeof iceTeach==='function')teach=iceTeach(v);
  if(W.waste)teach=sunTeach(v);
  if(s.davenStudy&&!s.wardRun&&W.i>0&&W.i<14&&!battle)teach=gamepadActive()?'A    Interact       ·       RT    Light       ·       D-pad down    Other futures':'E    Interact       ·       L    Light       ·       H    Hide controls       ·       T    Other futures';
- if(teach&&!(message.left>0)&&(!focus||focus.type==='pilot'||focus.type==='pilotFlag'||W.bone&&['veil','chain','step'].includes(focus.type))&&banner.left<=0){txt(teach,640,654,17,parchment,'center','Georgia, serif',830)}
+ if(teach&&!(message.left>0)&&(!focus||focus.type==='pilot'||focus.type==='pilotFlag'||focus.type==='winterMark'||W.bone&&['veil','chain','step'].includes(focus.type))&&banner.left<=0){txt(teach,640,654,17,parchment,'center','Georgia, serif',830)}
  if(p.skating||p.sailing||p.afloat){}else if(v.info>0||battle||s.time<35){cap('M   MAP      TAB   JOURNAL      V   SIGHT',45,686,12,'#e6d9c4');
  cap(battle?'J   STRIKE     K   HEAVY     F   PULSE     SPACE   DODGE     SHIFT   GUARD':'E   INTERACT     ←  →   TURN     Q   LOCK     ESC   MENU',1235,686,12,'#e6d9c4','right',664)}else cap('V   SIGHT    ·    M   MAP    ·    ESC   MENU',1235,684,11,'#d3c4b3','right');
  C.restore()
@@ -12769,6 +12996,96 @@ const Sound = (() => {
    }
   };
   switch(id){
+   case 'fissure':
+    hiss(.001,.047,.41,2850,10023);
+    for(let j=0;j<4;j++){
+     const t=j*.029,d=.73/(1+.34*j),f=168+j*87;
+     part(t,d,.125,3000-306*j,f,.001);
+     part(t+.007,d*.9,.093,2080-229*j,f*.968,.004)
+    }
+    thud(.031,.159,73);hiss(.048,.325,.432,97,1293,.01);break;
+   case 'calve':
+    hiss(0,.33,.8,238,6530,.007);
+    part(.001,.65,.284,1350,33);
+    thud(.034,.482,61);thud(.142,.28,42);
+    hiss(.04,2.82,1.46,49,450,.157);
+    hiss(.09,2.05,.58,373,3182,.129);
+    for(let i=0;i<28;i++){
+     const u=rnd()**1.8,t=u*1.13,f=between(83,272);
+     hiss(t,.2,.43*(1-u*.8),509,3176);
+     part(t,.36,.123*(1-u*.8),f*2,f*.53)
+    }
+    spray(44,.08,1.11,.043,1323,6710);break;
+   case 'tine':
+    hiss(0,.063,.27,2943,7670);
+    for(const f of [732,735,1531,2716,4687])
+     part(.001,1260/f,.113,f*1.008,f,.001);
+    part(.012,.7,.072,627,322,.022);break;
+   case 'sigh':
+    hiss(0,1.07,.39,1299,4369,.119);
+    hiss(.134,2.49,.46,106,1398,.18);
+    for(let j=0;j<12;j++){
+     const f=409+between(-7,7),a=.059*Math.sin(j*.267);
+     part(j*.08,.897,a,f*.64,f,.088)
+    }
+    break;
+   case 'mother':case 'littleOne':{
+    const pup=id==='littleOne',d=pup?1.29:2.84;
+    let p=0,flutter=0,air=0,prev=0;
+    end=Math.floor(d*rate);
+    for(let j=0;j<end;j+=3){
+     const u=j/end,t=j/rate;
+     const hz=(pup?203:76)*(1+.84*Math.sin(3.91*u**.79)+.09*Math.sin(12*u)+.013*Math.sin(33*t));
+     p+=3*TAU*hz/rate;flutter+=3*TAU*(pup?17+48*u:11+14*u)/rate;
+     const a=Math.sin(u*Math.PI)**1.25*(.86+.136*Math.sin(flutter));
+     air+=.63*(rnd()*2-1-air);
+     const next=a*(.237*Math.sin(p)+.156*Math.sin(2*p+.14)+.082*Math.sin(3*p+.8)+.051*Math.sin(5*p+air)+
+      .022*Math.sin(9*p+.41)+.025*air);
+     arr[j]=(2*prev+next)/3;arr[j+1]=(prev+2*next)/3;arr[j+2]=next;prev=next
+    }
+    hiss(.01,d*.79,.21,377,1298,.122);
+    if(pup)for(let j=0;j<8;j++)part(.012+.023*j,.027,.063,637,1487);
+    break}
+   case 'blow':
+    part(.004,.495,.153,120,74,.043);
+    hiss(.01,1.17,.81,139,1150,.037);
+    hiss(.033,1.59,.46,520,4221,.119);
+    hiss(.279,1.94,.49,118,1460,.213);
+    bubbles(42,.169,.74,.045,610,2490);break;
+   case 'keeperTap':
+    for(const t of [0,.274]){
+     hiss(t,.073,.229,360,2281,.004);
+     thud(t,.182,101);
+     for(const f of [223,491,787,1523])part(t+.005,.97,.098,f,f*.986)
+    }
+    break;
+   case 'snowboot':
+    thud(.004,.143,63+k*11);
+    hiss(.003,.263,.385,387,3766,.026);
+    hiss(.082,.298,.233,980,6712,.057);
+    for(let j=0;j<49;j++)hiss(.004+rnd()**1.57*.193,.018,.13,858,7600,.001);
+    part(.032,.155,.043,365+21*k,508,.015);
+    break;
+   case 'iceboot':
+    thud(0,.17,87+k*12);hiss(.002,.089,.306,762,6186);
+    part(.012,.26,.149,421+k*26,241,.004);
+    part(.007,.31,.072,941+k*26,513,.002);
+    thud(.109,.077,85);hiss(.113,.16,.149,1300,4389);
+    break;
+   case 'blade':
+    hiss(.001,.401,.41,401,2409,.03);hiss(.033,.369,.296,1792,8673,.036);
+    for(let j=0;j<20;j++){
+     let t=.012+.012*j;
+     hiss(t,.034,.097,2060,7211,.002);
+     part(t,.044,.017,810+.2*j,432+6*j)
+    }
+    break;
+   case 'iceMass':
+    part(0,.815,.49,148,29,.005);
+    hiss(.003,1.21,.91,77,776,.009);
+    thud(.04,.25,78);hiss(.04,.52,.24,830,4823,.043);
+    for(let j=0;j<8;j++)part(.019+.013*j,.56,.081,between(310,730),between(110,209));
+    spray(17,.048,.38,.041,1105,3704);break;
    case 'shard':
     hiss(0,.069,.247,2140,7970);thud(.002,.072,165);
     for(const f of [710,713,1767,2201,3551])part(.004,1470/f,.095,f*1.003,f,.003);
@@ -13144,7 +13461,7 @@ const Sound = (() => {
  const pending=new Set(),unavailable=new Set(),cursor={},recency=[];
  const have=k=>typeof MEDIA!=='undefined'&&!!MEDIA[k+'.mp3']&&!unavailable.has(k);
  let bedKey='',lastFrame=-2,guide=null,footIndex=0,surface=0,enemyPan=0,echoStep=0;
- let marsh=null,works=null,desert=null;
+ let marsh=null,works=null,desert=null,polar=null;
  const machineFX={
   clamp:[.76,1,30,.18],releaseGear:[.72,1,32,.14],rivet:[.83,1,29,.22],
   steam:[.68,1,28,.11],thirdBell:[.87,1,56,.38]
@@ -13231,8 +13548,8 @@ const Sound = (() => {
  function area(i,inCombat=false,chapterPhase=1){
   if(i===room&&fight===inCombat&&phase===chapterPhase)return;
   if(i!==room){
-   lastFrame=-2;guide=null;enemyPan=0;echoStep=0;marsh=works=desert=null;
-   if((zone===6||zone===7)&&landscape?.p)ramp(landscape.p.pan,0,.15);
+   lastFrame=-2;guide=null;enemyPan=0;echoStep=0;marsh=works=desert=polar=null;
+   if((zone===6||zone===7||zone===8)&&landscape?.p)ramp(landscape.p.pan,0,.15);
    if(filter)ramp(filter.frequency,19100,.08)
   }
   phase=chapterPhase;
@@ -13240,13 +13557,15 @@ const Sound = (() => {
   zone=i>=72?10:i>=60?9:i>=48?8:i>=36?7:i>=24?6:i>=14?5:i<0?-1:i===0?0:i===1?1:i<6?2:i<10?3:4;
   surface=zone<5?Math.max(0,zone):[2,6,7,5,8,9][zone-5];
   fight=!!inCombat;mix();
-  if(ac&&(zone===6||zone===7))primeArea(zone)
+  if(ac&&(zone===6||zone===7||zone===8))primeArea(zone)
  }
  const primed=new Set;
  function primeArea(n){
   if(primed.has(n))return;
   primed.add(n);
-  const queue=n===6?['tooth','clamp','releaseGear','chain','step','rivet','steam','grate','ratchet',
+  const queue=n===8?['iceboot','snowboot','mother','sigh','tine','fissure','blade','keeperTap',
+   'littleOne','blow','calve','iceMass','wing','timber','ratchet','skid','drip']:
+   n===6?['tooth','clamp','releaseGear','chain','step','rivet','steam','grate','ratchet',
    'kin','glassTick','reservoir','shackle','crucible','thirdBell']:
    ['answer','sandFoot','shell','shard','gull','heel','cloth','sandRush','glassBreak','mirage',
     'skid','tremor','carapace','saucer','titanFoot'];
@@ -13724,6 +14043,160 @@ const Sound = (() => {
   [.42,.359,112,1290],[.81,.189,340,2810],[1.18,.109,293,3310],
   [.68,.289,146,1520],[.88,.274,102,2280],[.29,.146,244,1950]
  ];
+ const iceAir=[
+  [1.02,.153,144,2290],[.56,.16,217,1760],[.32,.52,82,875],
+  [.83,.44,231,1953],[.47,.21,389,2380],[.23,.36,198,1330],
+  [.94,.13,137,2347],[.67,.28,227,1868],[1.11,.09,201,2810],
+  [.58,.25,111,943],[.45,.42,99,1980],[.34,.17,177,1998]
+ ];
+ const iceFX={
+  calve:[.76,1,59,.18],fissure:[.79,1,39,.21],sigh:[.86,1,32,.26],
+  mother:[.88,1,94,.21],littleOne:[.68,1,40,.19],blow:[.92,1,63,.18],
+  keeperTap:[.9,1,44,.3],tine:[.75,1,43,.28]
+ };
+ function polarAt(id,o,level,speed=1,reach=40,tail=0){
+  if(!vol)return;
+  const m=polar,placed=m&&Number.isFinite(o?.x)&&Number.isFinite(o?.z);
+  const r=placed?m.dist(o):0,h=placed&&Number.isFinite(o.y)?o.y-1.5:0;
+  const d=Math.hypot(r,h);
+  if(d>=reach)return;
+  const pan=placed?.94*m.side(o)*Math.max(2,r)/Math.max(2,d):0;
+  const g=level*clip((reach-d)/(.32*reach),0,1)/(1+3.25*(d/reach)**2);
+  const buffer=cache[id+'0']||(cache[id+'0']=make(id));
+  const direct=play(buffer,g,speed,pan);
+  if(tail&&direct){
+   const width=m?.W.w||22;
+   play(buffer,g*tail,speed*.976,-pan*.76,.022+width*.0053)
+  }
+  return direct
+ }
+ function polarListen(v,now,dist,side,nearest){
+  const {W,p,s={},foes=[],camera=0,time:t=0}=v;
+  if(!polar||polar.W!==W)polar={W,call:now+1.15,weather:now+2.8,detail:now+.38,
+   cue:now+.84,beat:0,runners:0,contacts:new WeakMap,turn:0,near:0,who:0};
+  const m=polar,at=polarAt;
+  m.p=p;m.s=s;m.dist=dist;m.side=side;
+  const [exposure,reverb,low,high]=iceAir[room-48];
+  const skating=p.skating&&W.skate,speed=skating?clip((skating.speed||0)/21,0,1):0;
+  const echo=W.record||W.double&&!W.double.combat,heart=room===58&&foes[0]?.veil;
+  const end=room===58&&s.cleared?.[58];
+  const gust=.77+.24*Math.sin(t*.674+room)+.12*Math.cos(t*1.47-.051*p.x)+.13*Math.sin(t*.248+.064*p.z);
+  const strength=gust*exposure*(echo?.49:heart?.71:end?.25:fight?.73:1);
+  m.wind=strength*(1+.98*speed);
+  m.rate=.69+.26*gust+.39*speed;
+  m.level=.79*strength+.26*speed;
+  m.pan=.25*Math.cos(camera)*Math.sin(t*.32);
+  ramp(air[0].f.frequency,low*(.8+gust*.34+speed*.46),.21);
+  ramp(air[1].f.frequency,high*(.7+gust*.36+speed*.47),.18);
+  ramp(air[0].g.gain,strength*(.105+.043*speed),.24);
+  ramp(air[1].g.gain,strength*(.014+.022*speed),.19);
+  ramp(send.gain,echo?.48:reverb,.18);
+  if(score&&scoreKey===theme()){
+   const r=end?.19:room===59?.42:echo?.48:heart?.59:W.calf?.67:room===48&&!s.ice?.fork?.61:fight?.93:1;
+   ramp(score.g.gain,scoreVolume*scoreGains[scoreKey]*r,scoreVolume?(r<.8?.18:.43):.04)
+  }
+  if(!vol)return;
+  if(skating){
+   const b=skating,airborne=!!(b.hop||p.jump),turn=clip((b.vx||0)/13.7,-1,1);
+   if(b.recover>0){m.next=null;m.airborne=false;return}
+   const c=W.leads?.[b.j];
+   if(c&&c!==m.next&&p.z-c.z<Math.max(9,1.16*b.speed)){
+    const q={x:c.g?p.x:c.x,z:c.z};
+    at(c.g?'fissure':'tine',q,c.g?.81:.73,c.g?.82:1.08,48,.12);
+    m.next=c
+   }
+   if(m.airborne&&!airborne){at('iceboot',p,.92,.82);at('blade',p,.43,1.42)}
+   m.airborne=airborne;
+   if(!airborne&&now>=m.runners){
+    const a=m.edge=-(m.edge||1),x=p.x+1.6*turn+.63*a;
+    at('blade',{x,z:p.z-.71},.48+.27*Math.abs(turn),.74+.47*speed+.056*a);
+    m.runners=now+.25-.113*speed
+   }
+   return
+  }
+  if(W.double?.body){
+   const b=W.double.body,n=Math.floor((b.stride||0)/1.31);
+   if(m.actor!==W.double){m.actor=W.double;m.foot=n;at('sigh',b,.78,1.14,44,.32)}
+   if(m.foot!==n){at('iceboot',b,.58,1.41,34,.31);m.foot=n}
+  }
+  if(W.record&&now>=m.cue){
+   const pair=W.pairs?.[W.boss?(foes[0]?.phase||2)-2:s.ice?.duets?.[room]||0];
+   const star=pair?.stars?.[W.record.next]||pair?.end;
+   if(star&&dist(star)>3)at('tine',star,.38,1.11,26,.28);
+   m.cue=now+1.74
+  }
+  if(room===58&&heart){
+   if(!m.veil&&now-(recent.keeperTap??-1)>.8)at('keeperTap',foes[0],.93,.82,65,.31);
+   if(W.shock&&W.shock!==m.shock){m.shock=W.shock;at('fissure',W.shock,.79,.64,54,.34)}
+  }
+  if(m.veil&&!heart&&room===58&&now-(recent.calve??-1)>.6)at('calve',foes[0],.68,.96,55,.24);
+  m.veil=!!heart;
+  if(fight){
+   const a=nearest(foes);
+   if(!a)return;
+   const boss=a.kind==='colossus',owl=a.kind==='owl',hart=a.kind==='hart';
+   let f=m.contacts.get(a);
+   if(!f){f={};m.contacts.set(a,f)}
+   const step=Math.floor((a.stride||0)/(boss?2.95:hart?1.995:1.36));
+   if(f.step!==step&&a.run>.14&&!a.veil&&now>=m.near){
+    at(boss?'iceMass':owl?'wing':hart?'iceboot':'snowboot',a,boss?.81:.54,boss?.93:owl?.7:hart?.81:1.2,boss?54:21,boss?.17:0);
+    m.near=now+(boss?.32:.19)
+   }
+   f.step=step;
+   if(a.attack&&!f.attack)at(boss?'fissure':owl?'wing':hart?'tine':'skid',a,boss?.78:.58,boss?.76:.95,36,.17);
+   f.attack=a.attack;
+   return
+  }
+  const calf=W.items?.find(o=>o.type==='calf'&&!s.ice?.calves?.[room]);
+  if(calf){
+   if((W.calf?.lost&&!m.lost)||now>=m.cue&&dist(calf)<29){
+    if(room===54)at('blade',calf,.52,.7,31);
+    else at('littleOne',calf,W.calf?.lost?.67:.51,room===50?1.16:.92,39,.22);
+    m.cue=now+(W.calf?.lost?3.76:between(6,10))
+   }
+   m.lost=!!W.calf?.lost
+  }
+  if(m.calf&&!calf&&s.ice?.calves?.[room]){
+   at(room===54?'blow':'mother',{x:m.calf.x,y:8,z:m.calf.z},.91,.89,74,.21)
+  }
+  m.calf=calf;
+  if(room===59&&!m.cradle){
+   const cradle=W.items?.find(o=>o.type==='cradle');
+   if(cradle&&dist(cradle)<14){at('keeperTap',cradle,.94,.82,55,.26);m.cradle=true}
+  }
+  const migration=W.mother||[48,54,56,59].includes(room);
+  if(migration){
+   const angle=t*TAU/45;
+   const whale=W.mother||{x:(room===54?14:23)*Math.sin(angle),y:11.5,z:(room===54?4:-3)-7*Math.cos(angle)};
+   if(now>=m.call&&now-(recent.mother??-8)>5){
+    const breath=m.who++%3===1;
+    m.voice=at(breath?'blow':'mother',whale,breath?.91:.79,between(.8,1.02),102,.24);
+    m.call=now+between(9,15)
+   }
+   if(m.voice?.p&&now-m.voice.begin<3.5)ramp(m.voice.p.pan,.81*side(whale),.11)
+  }
+  if(now>=m.weather&&!echo&&room!==59){
+   const source={x:Math.sign(Math.sin(t))*(W.w-2),y:5,z:p.z+12*Math.cos(t)};
+   if([48,50,54,56].includes(room))at(rnd()<.29?'calve':'fissure',source,.69,between(.58,1.05),57,.24);
+   else if(room===52)at('timber',source,.67,.76,51,.27);
+   else at('draft',source,.61,.86,41,.18);
+   m.weather=now+between(8,16)
+  }
+  if(now<m.detail||echo)return;
+  m.detail=now+between(3.4,7.38);
+  const point=arr=>nearest(arr?.map(([x,y,z])=>({x,y,z})));
+  if(room===51&&W.cloches?.length){
+   const bell=point(W.cloches);
+   at('keeperTap',bell,.69,.74,54,.32)
+  }else if(room===55&&W.planets?.length)at('ratchet',point(W.planets),.41,.71,52,.28);
+  else if(room===49||room===53||room===57){
+   const hearth=nearest(W.items?.filter(o=>o.type==='well'||o.type==='shop'));
+   if(hearth&&dist(hearth)<12)at('coals',hearth,.62,.94,20);
+   else if(room===53)at('drip',{x:6*Math.sin(t),z:p.z-3},.55,1.15,28,.32);
+   else if(W.chimneys?.length)at('timber',point(W.chimneys),.63,.8,45,.23)
+  }else if(room===50)at('tine',{x:W.w*.62*Math.sin(t),y:7,z:p.z-8},.36,.61,49,.41);
+  else if(end&&!m.last){at('keeperTap',{x:0,z:-19},.86,.82,51,.34);m.last=true}
+ }
  function listen(v){
   if(!ac||!air||muted||!v?.p||!v.W)return;
   const now=time();
@@ -13745,6 +14218,7 @@ const Sound = (() => {
   if(zone===5&&W.mire)marshListen(v,now,dist,side);
   else if(zone===6&&W.delve)foundryListen(v,now,dist,side,nearest);
   else if(zone===7&&W.waste)desertListen(v,now,dist,side,nearest);
+  else if(zone===8&&W.rime)polarListen(v,now,dist,side,nearest);
   else ramp(send.gain,targets[zone]?.[4]*(1+spectral*1.84+(W.double?.48:0))||.11,.17);
   if(landscape){
    let amount=1,rate=1,pan=0;
@@ -13758,7 +14232,7 @@ const Sound = (() => {
     amount=slow?.23:room===35?.27:works?.level??1;pan=works?.pan||0
    }
    if(zone===7&&desert){rate=desert.rate;amount=desert.level;pan=desert.pan}
-   if(zone===8){rate=1+speed*.32;amount=1+speed*.57}
+   if(zone===8&&polar){rate=polar.rate;amount=polar.level;pan=polar.pan}
    if(zone===9){rate=1-.33*spectral;amount=1+.74*spectral}
    if(zone===10){rate=1+.28*speed;amount=slow?.08:1+.8*speed}
    ramp(landscape.src.playbackRate,rate,.14);
@@ -13766,10 +14240,10 @@ const Sound = (() => {
    if(landscape.p)ramp(landscape.p.pan,pan,.14)
   }
   if(wind){
-   ramp(wind.g.gain,(targets[zone]?.[5]||.3)*(desert?.wind??(slow?.05:1+speed*1.55)),.18);
-   ramp(wind.src.playbackRate,(targets[zone]?.[6]||1)*(desert?.rate??(1+.38*speed)),.24)
+   ramp(wind.g.gain,(targets[zone]?.[5]||.3)*(desert?.wind??polar?.wind??(slow?.05:1+speed*1.55)),.18);
+   ramp(wind.src.playbackRate,(targets[zone]?.[6]||1)*(desert?.rate??polar?.rate??(1+.38*speed)),.24)
   }
-  if(W.double?.body){
+  if(!polar&&W.double?.body){
    const body=W.double.body,beat=Math.floor((body.stride||0)/1.31);
    if(beat!==echoStep){
     const k=zone===6?6:zone===7?7:5;
@@ -13787,6 +14261,22 @@ const Sound = (() => {
   const key=id+k;
   let pan=id==='step'?(foot*=-1)*.13:id==='toll'?(room===0&&k===0?0:(k-3)*.1):between(-.213,.213);
   if(id==='enemy'||id==='fire'||id==='boss')pan=enemyPan;
+  if(zone===8&&Object.prototype.hasOwnProperty.call(iceFX,id)){
+   const [level,speed,reach,tail]=iceFX[id];
+   polarAt(id,amt,level,speed*between(.967,1.034),reach,tail);return
+  }
+  if(polar&&id==='step'){
+   const {p,W}=polar;if(p.skating||p.jump)return;
+   const powder=W.powder?.(p.x,p.z)??(room===52||Math.abs(p.x)>W.w-4);
+   const n=footIndex=(footIndex+1+Math.floor(rnd()*2))%4;
+   const name=powder?'snowboot':'iceboot',k=name+n,g=p.guard?.42:1;
+   play(cache[k]||(cache[k]=make(name,n)),g*.75,between(.91,1.09),pan);
+   play(assets['journey-step'],g*(powder?.29:.17),between(.93,1.1),pan,0,false,bus,(n+(foot<0?4:0))*.625,.625);
+   if(room===48&&!W.record&&!W.double&&!polar.s.done?.[48]){
+    play(cache.iceboot0||(cache.iceboot0=make('iceboot')),.27,1.4,-pan*2.7,.172)
+   }
+   return
+  }
   const distant=Object.prototype.hasOwnProperty.call(desertFX,id)&&desertFX[id];
   if(distant){
    const [level,speed,reach,tail]=distant;
@@ -13837,7 +14327,7 @@ const Sound = (() => {
    return
   }
   if(id==='echoCast'||id==='echoReturn'||id==='echoBind'){
-   const space=marsh||works||desert,placed=space&&Number.isFinite(amt?.x)&&Number.isFinite(amt?.z);
+   const space=marsh||works||desert||polar,placed=space&&Number.isFinite(amt?.x)&&Number.isFinite(amt?.z);
    const reflection=[16,17,18,23].includes(room);
    if(placed)pan=space.side(amt)*.83;
    const snd=cache[key]||(cache[key]=make(id));
@@ -13869,6 +14359,12 @@ const Sound = (() => {
    else if(id==='echo'&&now-(recent.shell??-1)>.13)desertAt('shell',desert.p,.43,.94,23,.19);
    else if(id==='dodge')desertAt('skid',desert.p,.45,.91)
   }
+  if(polar){
+   if(id==='echo'&&polar.W.double?.body)polarAt('tine',polar.W.double.body,.56,.86,38,.42);
+   else if(id==='hit')play(cache.tine0||(cache.tine0=make('tine')),.38,.71,enemyPan,.017);
+   else if(id==='dodge'&&!polar.p.skating)polarAt('blade',polar.p,.56,.93);
+   else if(id==='break'&&polar.p.skating)polarAt('fissure',polar.p,.7,.73,32,.16)
+  }
   const layer=(name,v,s,t=0)=>play(assets[name],v,s,pan*.59,t);
   switch(id){
    case 'echo':layer('bronze',.5,1.27);break;
@@ -13890,7 +14386,7 @@ const Sound = (() => {
  }
  function ambience(){
   if(ac&&ac.state!=='closed')setTimeout(ambience,zone===0?between(290,1860):between(2960,8190));
-  if(!ac||ac.state!=='running'||muted||!vol||room<0||fight||zone===5||zone===6||zone===7)return;
+  if(!ac||ac.state!=='running'||muted||!vol||room<0||fight||zone===5||zone===6||zone===7||zone===8)return;
   const p=between(-.82,.82);
   if(guide&&guide.weight>.29&&(guide.type==='chimes'||rnd()<.5)){
    const id=guide.type==='coals'||guide.type==='wick'||guide.type==='forge'||guide.type==='shop'?'coals':guide.type==='well'||guide.type==='water'?'water':'bronze';
@@ -23051,7 +23547,7 @@ function iceZone(i){
 }
 const iceKeys=s=>[51,53,55].filter(i=>s.done[i]).length;
 const iceYoung=s=>[50,52,54].filter(i=>s.ice.calves[i]).length;
-const echoPair=(W,s,foes)=>W.boss?(foes[0]?.veil?W.pairs[foes[0].phase-2]:null):W.pairs[s.ice.duets[s.i]||0];
+const echoPair=(W,s,foes)=>W.boss?(foes[0]?.veil&&foes[0].phase===2?W.pairs[foes[0].phase-2]:null):W.pairs[s.ice.duets[s.i]||0];
 function iceGate(W,s,o){
  if(o.back)return true;
  if(W.i===49)return !!s.ice.pact&&(o.id!==56||iceKeys(s)===3);
@@ -23064,7 +23560,8 @@ function icePick(W,s,p,o,foes){
  case 'fork':return !d.fork;
  case 'blue':case 'endIce':case 'star':case 'gold':return !!q&&d.fork&&o.n===q.start.n&&(W.record?o===(q.stars[W.record.next]||q.end):W.double?o===q.gold:o===q.start);
  case 'calf':return !d.calves[s.i];
- case 'optic':return !!W.calf||!s.done[s.i];
+ case 'optic':return !!W.calf||!W.polar&&!s.done[s.i];
+ case 'winterMark':return !W.calf&&s.cleared[W.i]&&o===W.polar.goal&&(W.i!==54||!!W.polar.scan);
  case 'skates':return !s.done[56];
  case 'cache':return !s.caches[s.i];
  case 'well':return !s.used[s.i];
@@ -23083,6 +23580,10 @@ function iceGoal(W,s,p,foes,o){
   return iceKeys(s)===3?'Cross the north-east arch':'Relight the three towers   '+iceKeys(s)+' / 3'
  }
  if(i===59)return o?o.type==='cradle':'Ring the keeper’s bell';
+ if(W.polar&&!W.polar.done&&s.cleared[i]){
+  return o?o===W.polar.goal&&(i!==54||!!W.polar.scan):polarHint(W,p)
+ }
+ if(foes[0]?.veil&&foes[0].phase===3)return o?false:'F   Answer Edrin   '+foes[0].heart+' / 2';
  if(q){
   if(o)return ['blue','gold','star','endIce'].includes(o.type)&&icePick(W,s,p,o,foes);
   if(W.double)return span(p,q.gold)<2.4?'Hold still as the echo arrives':'Stand in the gold ring';
@@ -23095,6 +23596,46 @@ function iceGoal(W,s,p,foes,o){
  if(W.boss&&!d.plate)return o?o.type==='plate':'Lift the fourth plate';
  if(i>=50&&i<=55&&!s.done[i])return o?o.type==='optic':'Align the astrolabe';
  return o?o.type==='gate'&&!o.back:'Travel to '+W.ways[0].label
+}
+
+function polarBasin(W,s){
+ const i=W.i;
+ if(i<50||i>55)return;
+ if(s.savedPuzzles[i]){
+  W.pairs=[];W.items=W.items.filter(o=>!['blue','star','gold','endIce'].includes(o.type));return
+ }
+ if(s.ice.duets[i]&&!s.ice.north?.[i])return;
+ if(i===55)return;
+ if(i===50){
+  W.pairs.length=1;
+  W.items=W.items.filter(o=>!['blue','star','gold','endIce'].includes(o.type)||!o.n);
+  W.pairs[0].stars.push({type:'star',n:0,x:5,z:24,label:'Catch the high note'});
+  W.items.push(W.pairs[0].stars[1]);W.pairs[0].stars.reverse();
+  return
+ }
+ const marks=[];
+ const point=(x,z,label)=>{
+  const o={x,z,n:marks.length,type:'winterMark',label};marks.push(o);W.items.push(o);
+ };
+ W.items=W.items.filter(o=>!['blue','star','gold','endIce'].includes(o.type));
+ W.pairs=[];
+ const lamp=W.items.find(o=>o.type==='optic');
+ lamp.label='The calf’s refuge';
+ if(i===51){point(0,-4,'Catch the clapper');point(6.6,-4,'Break the ice')}
+ if(i===52){point(3,25,'Approach the stag');point(-7,0,'Find its tracks');point(6,-26,'Take the lantern')}
+ if(i===53){point(-9,13,'Hold the kiln');point(6,5,'Warm the pip');point(-6,-8,'Light the roots');point(6,-22,'Plant the pip')}
+ if(i===54){point(-9,25,'Sound the first lead');point(10,1,'Sound the second lead');point(-5,-24,'Sound the last lead')}
+ const stored=s.ice.north?.[i];
+ const step=(i===52||i===54)&&Number.isInteger(stored)&&stored>0&&stored<marks.length?stored:0;
+ W.polar={marks,step,goal:s.done[i]?null:marks[step],lamp,clock:0,phase:0,heat:0,fade:0,hold:0,scan:0,wait:0,done:!!s.done[i]}
+}
+function polarHint(W,p){
+ const a=W.polar;
+ if(W.i===51)return a.step?'K   Strike the frozen clapper':'L   Catch the brass bell on gold';
+ if(W.i===52)return a.look?'Freeze   ·   The stag is watching':a.step===2?'Follow the stag to its lantern':'Follow the hoofprints   '+a.step+' / 3';
+ if(W.i===53)return !a.step?'F   Leave an echo at the kiln':a.step===3?'E   Plant the warm seed':a.heat<.3?'Shift   Shield the flame':'Carry the ember   '+(a.step-1)+' / 2';
+ if(!a.scan)return 'L   Find a whale beneath the ice';
+ return a.near?a.ready?'F   Catch the breath':'Wait for the whale to surface':'Reach the blowhole   '+a.step+' / 3'
 }
 
 ;
@@ -23836,7 +24377,205 @@ const [iceCity,iceMotion,iceLights]=(()=>{
     }
    }
   }
+  function driftBanks(){
+   const low=typeof settings!=='undefined'&&settings.low;
+   const seed=seedRand(23171+277*k),noise=(a,b)=>a+(b-a)*seed();
+   const stretch=long?1.4:1;
+   const drift=(f,z)=>{
+    const gate=k===1?clip((abs(z)-3)*.183):1;
+    const front=.5+.5*cos(.53*k+f*1.76+.179*z/stretch+.37*cos(.37*z));
+    return gate*(1.5+front*4.5+.72*sin(z*.59)+.71*sin(z*.341+f*k)+.36*sin(z*.94))
+   };
+   const banks=[];
+   W.powder=(x,z)=>{
+    if(abs(x)>w-drift(x<0?-1:1,z))return true;
+    for(let [X,Z,c,s,r,R] of banks){
+     let a=x-X,b=z-Z;
+     if(((c*a+s*b)/r)**2+((c*b-s*a)/R)**2<.9)return true
+    }
+    return false
+   };
+   function lip(x,z,r,b,angle,h=.036){
+    let V=local(x,z,angle),n=low?10:17;
+    banks.push([x,z,cos(angle),sin(angle),r,b]);
+    const P=(t,s)=>{
+     let u=2*t-1,mid=sin(t*PI),q=.83+.12*sin(t*12.31+x)+.11*sin(t*32.81+z);
+     return V(u*r,(mid*(1-s*s)*q)*h-.004,b*(s*mid**.66*q+.18*sin(PI*2.2*t)))
+    };
+    for(let j=0;j<n;j++)for(let side of sides){
+     const a=j/n,m=(j+1)/n;
+     face(P(a,0),P(m,0),P(m,side),P(a,side),side===1?0x769eb6:0xc4defa,S);
+     if(!low&&j%3!==1){
+      let e=side*(1.04+.15*cos(j));
+      tri(P(a,e),P(m,e),P(a+.4/n,1.44*e),snow,S)
+     }
+    }
+   }
+   function ridge(f,z,t){
+    const D=drift(f,z),worn=.74+.12*cos(z*.78)+.14*sin(z*1.36+f);
+    const rise=max(0,t-.69);
+    return [f*(w-D*(1-t)+max(0,t-.84)*6.71),
+     -.019+worn*(.088*t+.44*rise*rise*41)*(k===1?clip((abs(z)-2)/5):1),z]
+   }
+   for(let f of sides){
+    const N=Math.ceil(2*d/(low?1.19:.72)),rows=[0,.231,.476,.68,.83,.92,1];
+    for(let j=0;j<N;j++){
+     let z=2*d*j/N-d,Z=2*d*(j+1)/N-d;
+     for(let l=1;l<rows.length;l++){
+      let a=rows[l-1],b=rows[l];
+      face(ridge(f,z,a),ridge(f,Z,a),ridge(f,Z,b),ridge(f,z,b),l<3?0xb3cce2:snow,S)
+     }
+    }
+    let passes=long?13:8;
+    for(let j=0;j<passes;j++){
+     let z=d-2*d*(j+noise(.22,.8))/passes;
+     if(k===1&&abs(z)<8)continue;
+     let X=f*(w+noise(.87,2.2)),V=local(X,z,-PI*.5*f+noise(-.241,.241));
+     let L=noise(3.5,7.2),H=noise(2.2,k===1||final?4.7:11.9);
+     if(!final&&k!==1&&k!==9){
+      let cols=low?7:15;
+      let ridge=(m,t,b=0)=>{
+       let q=m/cols,U=(2*q-1)*L,a=cos(3.62*q+.8*z);
+       let height=.59+.25*cos(q*6.15+z)+.14*sin(q*11.8+X)+.064*cos(m*4.76+f);
+       return V(U+t*(1.3*a+.619*cos(U*.54)),t*H*height-.28,
+         -.52+.71*a+.35*sin(q*11.21)+.26*sin(9*m+2*X)+.49*sin(t*6.13-U*.21)+b)
+      };
+      for(let n=0;n<cols;n++){
+       let frost=noise(.822,.963),tone=seed()>.46?0x24608a:0x1e4975;
+       for(let [a,b,c] of [[0,.24,0x153254],[.24,.53,tone],[.53,.84,0x508ab3],[.84,1,0x86cce4]]){
+        face(ridge(n,a),ridge(n,b),ridge(n+1,b),ridge(n+1,a),c,G);
+        let T=(n,j)=>ridge(n,j+.023*cos(n+z),-.042);
+        if(a>.23)face(T(n,a),T(n+1,a),T(n+1,a+.036),T(n,a+.023),lily,G)
+       }
+       let l=n+1;
+       face(ridge(n,frost,-.05),ridge(l,frost,-.05),ridge(l,1,-.29),ridge(n,1,-.29),lily,S);
+       face(ridge(n,1,-.29),ridge(l,1,-.29),ridge(l,.983,2.42),ridge(n,.983,2.42),snow,S);
+       if(!low&&n%4!==1){
+        let p=ridge(n,.98,-.21);
+        beam(p,[p[0]-.07*f,p[1]-noise(.27,1.67),p[2]],noise(.04,.157),lily,G,.009,4)
+       }
+      }
+     }
+     for(let n=0;n<(low?4:11);n++){
+      let B=z+noise(-4,4);
+      let [x,,b]=ridge(f,B,noise(.72,.92));
+      let r=noise(.081,.78);
+      let V=local(x,b,noise(0,6.28),r);
+      for(let m=0;m<5;m++){
+       let L=(n,h)=>V(cos(n*TAU/5)*(1.3-.5*h)+h*.56,.694*h-.017,.73*sin(n*TAU/5));
+       face(L(m,0),L(m+1,0),L(m+1,1),L(m,1),n%2?blue:rock,n%2?G:R);
+       tri(L(m,1),L(m+1,1),V(.51,.83),snow,S)
+      }
+     }
+    }
+    const n=long?33:23;
+    for(let j=0;j<n;j++){
+     let z=noise(-d+3,d-3),x=f*(w-drift(f,z)-noise(-.6,4.8));
+     if((k===1&&abs(z)<7)||W.items.some(q=>hypot(q.x-x,q.z-z)<4.21))continue;
+     let a=noise(-.62,.25),r=noise(1.74,5.86),b=noise(.29,1.12);
+     lip(x,z,r,b,a);
+     if(!low)lip(x-1.27,z+b*1.31,r*.57,b*.24,a-.09,.021)
+    }
+   }
+   function whaler(x,z,a,r){
+    const V=local(x,z,a,r),N=16;
+    const hull=(q,f,h)=>{
+     let b=1-q*q,peak=q**4;
+     return V(q*5.19+.366*q*h,.16+h*(1.08+.814*peak)+.24*peak,
+       f*((.54+.91*h)*b+.09*abs(q)))
+    };
+    for(let f of sides){
+     for(let j=0;j<N;j++){
+      let a=j*2/N-1,b=a+2/N;
+      const plank=(l,h,c,m)=>face(hull(a,f,l),hull(b,f,l),hull(b,f,h),hull(a,f,h),c,m);
+      plank(-.19,.54,black,-3);plank(.54,.81,brun,-3);plank(.81,.88,gold,M);plank(.88,1,red,-3);
+      face(hull(a,0,.73),hull(b,0,.73),hull(b,f,.86),hull(a,f,.86),northern,S);
+      beam(hull(a,f,1),hull(b,f,1),.084,snow,S,.085,4);
+      if(j%2===0)beam(hull(a,f,.1),hull(a,f,1.11),.07,brun,-3,.046,4)
+     }
+     let top=V(.62,8.05),foot=hull(f*.93,0,.94);
+     beam(foot,top,.03,brun,-3,.022,4);
+     const P=(u,t)=>V(.18+.405*t+f*u*3.64*(1-t),2.27+t*4.71+.54*u*(1-t),.56*sin(u*PI)*sin(PI*(t+.04)));
+     for(let n=0;n<6;n++)for(let l=0;l<7;l++)face(P(n/6,l/7),P(n/6,(l+1)/7),P((n+1)/6,(l+1)/7),P((n+1)/6,l/7),l===1||n===5?brun:l===2?gold:red,.076)
+    }
+    beam(V(0,1),V(.641,8.67),.172,brun,-3,.086,6);
+    flags.push([...V(.641,8.67),.48,2.51,red]);
+    lantern(...V(-4,2.19),.431,false);
+    lamps.push([...V(-4,2.19),11.26])
+   }
+   const northern=0xc4d9ee;
+   if(k===1)for(let f of sides){
+    whaler(13.61*f,-d-1.51,.25*f,.95);
+    whaler(14.51*f,d+.98,-.51*f,.79);
+    whaler((w+1.14)*f,15,.5*PI+.11*f,.984);
+    for(let m=0;m<11;m++){
+     let x=f*(7.3+2.36*m),z=-d-1;
+     if(abs(x-22)<4.36)continue;
+     let h=noise(.71,2.54);box(x,0,z,1.937,h,2.46,brun,-3);
+     box(x,h,z,2.06,.144,2.62,snow,S);
+     for(let n of sides)box(x+n*.718,0,z,.134,h,2.51,brass,M)
+    }
+   }
+   if(k===0||k===6||k===8){
+    for(let f of sides){
+     let count=long?8:4;
+     for(let n=0;n<count;n++){
+      let z=d-(long?18:12)-n*(long?24:21)+f*1.81;
+      let h=noise(13,25),lean=noise(8,17);
+      let V=(s,q,g=0)=>{
+       let b=.83+.38*cos(q*3+s*4.8),a=1.39*s;
+       return [f*(w+2.29-lean*(1-cos(a))+.84*width(s)*cos(q)+g),h*sin(a)+b*sin(q)*s,z-.18*h*s+width(s)*b*sin(q)]
+      };
+      function width(s){return 1.55-1.47*s**3}
+      for(let j=0;j<15;j++){
+       let a=j/15,b=a+1/15;
+       for(let l=0;l<6;l++){
+        let u=l*PI/3,v=u+PI/3;
+        face(V(a,u),V(a,v),V(b,v),V(b,u),l===2?0x4783a4:l===3?0x294563:lily,l===1?S:G)
+       }
+       if(j>2){
+        let A=V(a,PI,-.03),B=V(b,PI,-.03);
+        beam(A,B,.036,opal,.71,.021,4)
+       }
+       if(j>7&&j%2)for(let m=0;m<4;m++){
+        let p=V(a+.012*m,PI);
+        beam(p,[p[0],p[1]-noise(.34,2.68),p[2]],noise(.065,.29),lily,G,.004,4)
+       }
+      }
+     }
+    }
+   }
+   if(k===0){
+    for(let j=0;j<33;j++){
+     let z=d-3.7-.61*j,x=1.92+sin(j*.236)*.926+(j%2?.11:-.11),V=local(x,z,.35*cos(j*.236));
+     for(let [b,r] of [[-.024,.071],[.077,.045]]){
+      for(let n=0;n<8;n++){
+       let F=m=>V(.051*cos(TAU*m/8),.012,b+r*sin(TAU*m/8));
+       if(j%2||n!==5||b<0)tri(F(n),F(n+1),V(0,.013,b),0xacecf3,.58)
+      }
+     }
+    }
+   }
+   if([0,1,6,8,10,11].includes(k))for(let f of sides){
+    let count=long?9:5;
+    for(let n=0;n<count;n++){
+     let z=d-2*d*(n+.37)/count,x=f*(w+1.1);
+     if(k===1&&abs(z)<8)continue;
+     let y=1.91+noise(-.21,.26);
+     cone(x,-.1,z,.83,.38,y+.13,rock,7,R);
+     cone(x,y-.21,z,.51,.59,.167,copper,8,M);
+     lantern(x,y+.54,z,.536,false);lamps.push([x,y+.54,z,10.84]);
+     if(k!==1&&k!==8)continue;
+     let P=local(x,z,PI*.5*f);
+     for(let m=0;m<6;m++){
+      let a=P(m-3,.41),b=P(m-3,.41,3.16);
+      beam(a,b,.43,brun,-3,.41,6);beam(P(m-3,.791),P(m-3,.791,3.16),.162,lily,S,.1,5)
+     }
+    }
+   }
+  }
   snowbelt();
+  driftBanks();
   for(let o of W.obst)if(o.type==='pillar')pole(o.x,o.z,o.h,o.r*.763,true,o.x>0?PI:0);
   if(!final)for(let f of sides){
    let m=long?29:11;
@@ -24046,9 +24785,49 @@ const [iceCity,iceMotion,iceLights]=(()=>{
    let end=k===11,road=k===6,A=t*TAU/45;
    let z=end?-4:road?4:-3,H=end?10.2:11.5;
    let X=(road?14:23)*sin(A),Z=z-7*cos(A);
-   swimmer(X,H+1.13*sin(2*A),Z,atan2(7*sin(A),(road?14:23)*cos(A)),end?23:29,t*1.29+.63,.096+.084*sin(t*.67),false);
+   W.mother={x:X,y:H+1.13*sin(2*A),z:Z,yaw:atan2(7*sin(A),(road?14:23)*cos(A)),length:end?23:29};
+   swimmer(X,W.mother.y,Z,W.mother.yaw,W.mother.length,t*1.29+.63,.096+.084*sin(t*.67),false);
    let B=A-.914;
    swimmer((road?15:29)*sin(B),H+4.08+1.30*sin(2*B),z-14*cos(B),atan2(14*sin(B),27*cos(B)),10.31,t*1.74+.74,-.163+.14*cos(t*.66),true)
+  }
+  const low=typeof settings!=='undefined'&&settings.low;
+  if(W.mother&&!low){
+   let {x,y,z,yaw,length}=W.mother,F=local(x,z,yaw,length/29,y);
+   for(let j=0;j<172;j++){
+    let q=(t*.24+j*.758329)%1,h=sin(PI*q),a=2.418*j;
+    let f=1+j%5,f0=(q+.33)*f;
+    let P=F(-6-19*q+f0*cos(a),-1-.77*q-3.16*q*q+f0*sin(a),f0*cos(a*4.18));
+    let r=h*(j%3?.037:.061);
+    tri([P[0]+r,P[1],P[2]],[P[0]-r*2.62,P[1]+.77*r,P[2]+r], [P[0]-.281*r,P[1]-r,P[2]],j%4?opal:gold,.61+h)
+   }
+   let a=(t*.125+.16)%1;
+   if(a<.43)for(let j=0;j<118;j++){
+    let q=a/.43,n=j*2.34,h=sin(PI*q);
+    let r=.059*h,spread=.18+q*3.1*(.56+.44*sin(n*.57)),
+      [X,Y,Z]=F(7.73+spread*cos(n)-q*4.68,3.46+q*(9.1+3*sin(j*1.38))-q*q*4,spread*sin(n));
+    tri([X-r,Y,Z],[X+1.7*r,Y,Z+r],[X,Y+4*r,Z-r],lily,.71+.46*h)
+   }
+  }
+  if(k===10){
+   for(let n=0;n<36;n++){
+    let a=t*.17+n*TAU/36,r=8.2+.42*cos(4*a+2*t),z=-W.d-20.6;
+    let Q=(r,s,h)=>[r*cos(a+s),15+r*sin(a+s),z+h];
+    let A=Q(r-1.9,0,.3),B=Q(r,-.077,.02),C=Q(r,.077,.02),D=Q(r+.81,0,.55);
+    tri(A,B,D,n%3?brun:copper,-4);
+    tri(A,C,D,n%3?copper:gold,.79);
+    tri(Q(6.21,0,.48),Q(6.73,.021,.58),Q(6.52,-.02,.54),gold,1.9)
+   }
+  }
+  if(k===11||k===1){
+   for(let n=0;n<(low?24:53);n++){
+    let q=(.028*t+n*.419442)%1,s=sin(PI*q),a=n*2.4+q*.61,f=n%2?1:-1;
+    let X=f*(6.06+abs(cos(a))*W.w*.67)+q*3.41,Z=-W.d+18*sin(n*3.67)+1.2*cos(t*.41+n),Y=q*31+2.01;
+    let r=(.1+.181*abs(sin(n*1.741)))*sqrt(s);
+    cone(X,Y,Z,r*.62,r,r*.46,copper,5,-4);
+    cone(X,Y+.46*r,Z,r,.86*r,1.47*r,n%3?gold:lamp,5,1.54);
+    cone(X,Y+1.93*r,Z,.899*r,.46*r,.36*r,red,5,.74);
+    tri([X-r*.29,Y,Z],[X+r*.31,Y,Z],[X-r*sin(t+n),Y-2.21*r,Z+.41*r],red,.29)
+   }
   }
  }
  function lights(G,v){
@@ -24056,6 +24835,13 @@ const [iceCity,iceMotion,iceLights]=(()=>{
   let list=(W.fires||[]).slice(),lead=[p.x+.43*cos(p.yaw),1.48,p.z+.43*sin(p.yaw),1.41+.12*sin(t*3.01)+(p.pulse||0)*8];
   for(let o of W.items)if(G.pick(o))list.push([o.x,1.55,o.z,(o.type==='well'?-1:1)*(G.target(o)?6.23:2.81)]);
   for(let o of W.ways)list.push([o.x,2.5,o.z,5.01]);
+  if(W.mother)list.push([W.mother.x,W.mother.y*.54,W.mother.z,-14]);
+  if(W.i===58)for(let f of sides){
+   list.push([f*(W.w-2),2.3,p.z,13+2.4*sin(3.1*t+f)])
+  }
+  if(W.i===59)list.push([0,1.8,-9,11.4+1.93*sin(1.14*t)]);
+  for(let m of W.pairs||[])if(m.start&&G.target(m.start))list.push([m.start.x,1,m.start.z,-6.82]);
+  if(W.i===49)list.push([-1.51,1.18,11.47,3.81+.69*sin(2*t)]);
   let dist=([x,y,z])=>hypot(x-p.x,y*.67,z-p.z);
   list.sort((a,b)=>dist(a)-dist(b));
   return [[lead,...list],[[.199,.361,.514],[.434,.341,.446],[.117,.267,.527],[.304,.343,.563],[.24,.41,.456],[.276,.42,.492],
@@ -24129,16 +24915,19 @@ const [iceActor,iceKeeper]=(()=>{
  const night=0x13192c,indigo=0x262843,pelt=0x405580,blue=0x236fa2,glaze=0x5ccce6,ice=0x9ce3fa,
   white=0xdaf4ff,cream=0xf8ead1,brass=0xb56b35,gold=0xe5ae54,rim=0xffda93,coal=0x10101c,
   garnet=0x8d2031,fire=0xff7e30,cyan=0x39fbff;
- function person(tri,a,t){
+ function person(tri,a,t,v){
   const far=!!a.lod,dead=rise(0,1,a.dead||0),stun=clamp((a.stun||0)*4),
    boss=a.kind==='colossus',bird=a.kind==='owl',stag=a.kind==='hart',keeper=a.kind==='keeper',
-   f=a.attack||0,phase=max(1,(a.phase||1)-(boss&&a.veil?1:0)),flip=a.move==='spin',slam=a.move==='quake',bolt=a.move==='bolt',
+   f=a.contactPose||a.attack||0,phase=max(1,(a.phase||1)-(boss&&a.veil?1:0)),flip=a.move==='spin',slam=a.move==='quake',bolt=a.move==='bolt',
    ready=rise(.01,.53,f)*(1-rise(.551,.692,f)),hit=rise(.536,.7,f)*(1-rise(.737,.988,f)),
    yaw=(a.yaw||0)+(flip?T*rise(.4,.909,f):0),c=cos(yaw),s=sin(yaw),k=a.scale||1,
    sink=dead*(boss?9.7:stag?5.5:bird?3:2),run=clamp(a.run||0)*(1-stun),
    step=(a.stride||0)*T/(boss?5.9:stag?3.99:2.72),beat=sin(step)*run,
    clock=(boss?1.38:2.45)*t+(+a.id||0)*2.37,breath=sin(clock),
-   glow=stun?rim:ready>.27||hit>.2?0xff4819:a.veil||a.bars?cyan:boss&&phase===3?fire:0x55ffe1,
+   heard=a.veil&&a.phase===3?clamp((a.heart||0)*.5):0,
+   wake=rise(28,8,v?.p?hypot(a.x-v.p.x,a.z-v.p.z):8),
+   hurt=clamp((a.hurt||0)*4),
+   glow=stun?rim:ready>.27||hit>.2?0xff4819:a.veil||a.bars?cyan:boss&&phase===3?fire:0x73dceb,
    fl=stun?.59:1.32+.24*cos(clock*2)+ready,
    world=o=>[a.x+k*(o[0]*c+o[2]*s),o[1]*k-sink+(a.altitude||0),a.z+k*(o[0]*s-o[2]*c)],
    {path,orb,face,rod,ring}=toolkit(tri,world,far,a.hurt||0,dead);
@@ -24164,19 +24953,19 @@ const [iceActor,iceKeeper]=(()=>{
   if(keeper){
    const H=spin(base([.011*cos(clock*.6),1+.009*breath,0]),.053+breath*.012,.032*sin(clock*.41)),
     B=spin(shift(H,0,.517,.112),-.052+.031*cos(clock*.743),.144*sin(clock*.519)),
-    wine=0x79203c,saffron=0xce5724,linen=0xf8dbb3,skin=0xb87552;
+    wine=0x5b1c30,saffron=0xce5724,linen=0xf8dbb3,skin=0xc58d70;
    for(let i of S){
     path(base([i*.115,0,0]),[[.01,.083,.154,.055],[.052,.087,.159,.057],[.119,.076,.13,.033],[.174,.08,.091],[.273,.087,.093,0,brass],[.34,.093,.097]],night,10,0,1,3);
    }
    path(H,[[-.83,.327,.278,-.036],[-.779,.334,.288,-.05,brass],[-.76,.345,.289,-.046,gold],[-.67,.333,.275,-.036,garnet],[-.597,.314,.27,-.022,wine],[-.581,.308,.27,-.018,saffron],[-.427,.27,.234],[-.275,.216,.196],[-.151,.211,.164],[-.041,.192,.161,0,night],[0,.197,.162,0,brass],[.162,.232,.174,.037],[.31,.245,.147,.036],[.397,.112,.132,.032]],0x145266,24,0,1,3,.035);
    for(let i of S){
     path(shift(H,i*.042,0,.014),[[-.764,.048,.016,.231],[-.601,.053,.029,.226,gold],[-.578,.054,.028,.223,garnet],[-.314,.052,.034,.17],[-.01,.05,.026,.162],[.21,.056,.029,.187],[.338,.06,.036,.137]],wine,8,0,1,3);
-    let A=p(H,i*.188,.291,.02),U=p(H,i*.305,.037+(i>0?(a.signal||0)*.317:0),.162),
-     F=p(H,i===1?.426:-.121,.177+.039*i+.015*breath+(i>0?(a.signal||0)*.486:0),i===1?.407:.259);
+    let A=p(H,i*.188,.291,.02),U=p(H,i*.305,.037+(i>0?(a.signal||0)*.18:0),.162),
+     F=p(H,i===1?.426:-.121,.177+.039*i+.015*breath+(i>0?(a.signal||0)*.289:0),i===1?.407:.259);
     bone(A,U,.11,.095,indigo,brass);bone(U,F,.101,.068,wine,rim);
     orb(U,.089,.093,.084,wine);orb(F,.068,.078,.07,0x502b29,9,0,1);
     if(i!==1)continue;
-    const L=spin(base(F),-.07+.072*cos(clock*.74),.19*cos(clock*.64),.091*sin(clock));
+    const L=spin(base(F),-.07+.072*cos(clock*.74),.19*cos(clock*.64),.14*sin(clock*.78));
     for(let j of S)rod(F,p(L,j*.088,-.157,0),.009,rim,6);
     path(L,[[-.527,.019],[-.481,.071],[-.453,.125,undefined,0,rim],[-.424,.116],[-.402,.101,undefined,0,night],[-.36,.086,undefined,0,fire,1.43],[-.264,.099,undefined,0,0xffcf80,1.65],[-.223,.084,undefined,0,fire,1.63],[-.211,.104],[-.185,.133,undefined,0,gold],[-.123,.059],[-.109,.041,undefined,0,rim]],brass,8,0,2,3);
     for(let j=0;j<8;j++){let q=spin(L,0,j*PI/4);rod(p(q,0,-.425,.1),p(q,0,-.201,.115),.009,gold,5)}
@@ -24184,33 +24973,86 @@ const [iceActor,iceKeeper]=(()=>{
    for(let j=0;j<5;j++)orb(p(H,0,-.296+.12*j,.212-.034*sin(j*.821)),.018,.024,.026,gold,7);
    path(H,[[.187,.282,.18,.047],[.216,.292,.192,.046,brass],[.247,.294,.193,.042],[.325,.263,.171,.055,wine],[.416,.186,.138,.065,linen]],garnet,18,0,1,3);
    path(shift(H,0,.416,.054),[[-.154,.164,.166,.024],[-.124,.251,.185,.038],[-.084,.249,.194,.042,brass],[-.041,.221,.19,.057,0x197689],[.015,.184,.14,.039,0x19445c]],indigo,20,0,1,3);
-   for(let i of S)for(let j=0;j<5;j++){
-    let l=(.76+.462*j)*i,e=spin(shift(H,0,.416,.072),0,l);
-    spear(p(e,0,.044,.146),p(e,0,-.116,.284),.075,0x8b8092,0xe4d6c4)
-   }
+   
    jewel(shift(H,0,.24,.216),.058,0x54fae8,.73);
-   path(B,[[-.086,.107,.112,-.051],[-.01,.145,.147,-.037],[.104,.159,.169,-.051],[.183,.146,.16,-.062],[.242,.111,.154,-.054],[.263,.043,.084,-.041,brass]],wine,16,0,1,3);
-   path(B,[[-.036,.041,.046,.073],[-.002,.075,.085,.054],[.054,.103,.11,.031],[.111,.104,.114,.018],[.146,.106,.117,.013],[.18,.083,.099,.021],[.202,.049,.054]],skin,18,0,3,3);
-   orb(p(B,0,.055,.145),.018,.031,.021,skin,9,0,3);
    for(let i of S){
-    orb(p(B,i*.044,.081,.131),.024,.009,.009,0xeec691,10,0,3);
-    orb(p(B,i*.042,.081,.139),.008,.007,.004,0x181f2c,9);
-    orb(p(B,i*.04,.085,.143),.002,.002,.002,rim,6,.42);
-    rod(p(B,i*.023,.084,.141),p(B,i*.063,.09,.121),.0029,0x391723);
-    rod(p(B,i*.024,.051,.141),p(B,i*.041,.016,.119),.003,0x96533e);
-    rod(p(B,i*.023,.018,.142),p(B,i*.029,.019,.136),.003,0x682334);
-    rod(p(B,i*.022,.104,.134),p(B,i*.073,.102,.112),.006,0x856c62);
-    rod(p(B,i*.021,.065,.136),p(B,i*.064,.058,.119),.003,0x874432);
-    for(let j=0;j<7;j++)orb(p(B,i*(.039+.071*sin(.41*j)),.194-j*.019,.131-j*.007),.038,.035,.037,0xaba8bc,8,0,5);
-    for(let j=0;j<9;j++)orb(p(B,i*(.102+.013*sin(j*2.14)),.083-j*.036,.079+.017*j),.024,.031,.028,j%4===2?gold:0xaba8bc,6,0,j%4===2?2:5);
+    let last;
+    for(let j=0;j<=13;j++){
+     const q=j/13,row=[];
+     for(let n=0;n<=12;n++){
+      const u=n/12,angle=.91+u*2.24,hem=q*q,pleat=sin(u*37+q*1.3),snap=sin(t*2.84-q*4+i*.4+u*6);
+      let w=.268+.145*q+.108*hem+.017*pleat-.046*rise(0,.21,q)+.028*hem*snap,
+       b=p(H,i*w*sin(angle)+hem*(.074+.064*snap),.338-q*(1.065-.33*(1-u)**2)-.027*hem*pleat,w*.814*cos(angle)-.195*hem);
+      row.push(b);
+      if(n&&j)face(last[n-1],last[n],b,row[n-1],n===1||j===12?0xd8ab62:j===11||n===2?0x8a2939:j===13?0x572538:pleat>.65?0x256378:0x174757,0,1)
+     }
+     last=row
+    }
+    for(let n=0;n<13;n++){
+     const q=n*.241,from=p(H,i*.189*sin(q),.385,.072+.13*cos(q)),to=p(H,i*.277*sin(q),.257+.036*sin(n),.057+.178*cos(q));
+     rod(from,to,.052,n%2?0xdfceb1:0xb9a691,6,0,.008,0,1)
+    }
    }
-   orb(p(B,0,.014,.14),.026,.006,.009,0x712233,8);
-   jewel(shift(B,0,.218,.126),.042,fire,.91);
+   path(B,[[-.084,.102,.116,-.062],[-.02,.146,.143,-.055],[.104,.155,.163,-.076],[.179,.138,.154,-.07],[.24,.093,.124,-.044],[.251,.037,.097,-.045,0x4a1427]],wine,20,0,1,3);
+   path(B,[[-.029,.025,.034,.076],[-.018,.044,.062,.055],[.013,.074,.088,.035],[.056,.089,.101,.021],[.078,.09,.096,.019],[.106,.087,.103,.018],[.139,.088,.107,.011],[.173,.08,.092,.012],[.204,.045,.045]],skin,24,0,3,3);
+   const lids=1-.965*rise(.111,.014,abs((t+1.87)%4.69-2.35)),gaze=.0039*sin(t*1.05);
+   path(B,[[.036,.011,.008,.121],[.044,.016,.014,.125],[.052,.012,.018,.127],[.074,.009,.011,.118],[.102,.007,.006,.114]],skin,10,0,3,3);
+   orb(p(B,0,.009,.122),.021,.005,.006,0x984f50,9,0,3);
+   for(let i of S){
+    const E=spin(shift(B,i*.036,.078,.11),-.03,.418*i,.065*i),point=(x,y,z)=>p(E,x*i,y,z);
+    path(E,[[-.018,.015,.012,-.005],[-.009,.032,.018,-.007],[.001,.031,.012,-.006],[.013,.031,.017,-.005],[.021,.022,.011,-.004]],0x955d49,10,0,3,3);
+    orb(point(0,0,.008),.023,.008*lids,.007,0xe0c2a1,9,0,3);
+    orb(point(gaze*i,0,.014),.0073,.008*lids,.004,0x213132,8);
+    if(lids>.55)orb(point((gaze-.002)*i,.003,.018),.0014,.0016,.0016,cream,4,.34);
+    for(let e of S){
+     let prev;
+     for(let j=0;j<=6;j++){
+      const x=j/3-1,m=1-x*x,pt=point(.023*x,.0015*x+e*(.0006+m*lids*(e>0?.0078:.0059)),.011+.007*m);
+      if(j)rod(prev,pt,e>0?.0018:.0012,e>0?0x341c25:0x8c4837,5,0,.0013,0,1);
+      prev=pt
+     }
+    }
+    for(let n=0;n<4;n++){
+     const brow=s=>point((s/4-.43)*.056,.016+.007*sin(s*.72),.01-.004*abs(s-1));
+     rod(brow(n),brow(n+1),.0042-.00061*n,0x583c3e,6,0,.0038-.00061*n,0,1)
+    }
+    orb(p(B,i*.013,.045,.129),.008,.006,.007,skin,8,0,3);
+    rod(p(B,i*.003,.013,.127),p(B,i*.022,.012,.118),.0037,0x814044,6,0,.0013);
+    rod(p(B,0,.011,.128),p(B,i*.021,.012,.119),.0013,0x542530,6);
+    const silver=[0xe4ddcc,0x918d97,0x62596a,0xbdb4b2];
+    for(let j=0;j<(far?4:10);j++){
+     let last;
+     for(let n=0;n<=8;n++){
+      const q=n/8,bend=sin(q*1.64),cur=p(B,i*(.003+.087*bend+.0019*j),.175+.004*j-.095*q*q+.012*sin(q*PI),.114+.003*j-.065*q*q);
+      if(n)rod(last,cur,j%3?.0057:.014,silver[(j+2)%4],5,0,j%3?.005:.014,1,5);
+      last=cur
+     }
+    }
+    for(let strand=0;strand<(far?2:3);strand++){
+     let prev;
+     for(let j=0;j<=18;j++){
+      const q=j/18,k=strand*T/3+j*1.18,drift=.024*q*q*sin(t*1.58-3*q+i),
+       cur=p(B,i*(.098+cos(k)*.011-.027*rise(.73,1,q))+drift,.092-.355*q,.058+.17*rise(0,.96,q)+sin(k)*.01);
+      if(j)rod(prev,cur,.015-.005*q,j===15?gold:silver[strand],5,0,.014-.005*q,1,j===15?2:5);
+      prev=cur
+     }
+    }
+    for(let j=0;j<13;j++){
+     const theta=.125*j;
+     let q=p(B,i*.14*sin(theta),.089+.14*cos(theta),.084-.056*sin(theta));
+     orb(q,.025,.023,.027,j%3?0xd6c2aa:0xa5958f,6,0,1);
+     if(!far)for(let n=0;n<4;n++){
+      let tip=add(q,i*(.044+.017*cos(j*3+n))*(sin(theta)-.24),.032*cos(theta)-.008*n,.041+.013*sin(n+j*1.81));
+      rod(q,tip,.012,n%2?0xdac7a8:0xf4e7d8,4,0,.001,0,1)
+     }
+    }
+   }
+   jewel(shift(B,0,.223,.109),.028,fire,.71);
    return
   }
   if(bird){
    const flap=4.15*t+(+a.id||0),stroke=sin(flap),fold=cos(flap-.39),
-     B=spin(base([0,1.59+.138*stroke+.377*ready-.246*hit-.98*stun,.61*hit]),.28+.14*run-.37*ready+.621*stun,0,.113*sin(flap*.53)),
+     B=spin(base([0,1.59+.138*sin(flap-1.08)+.377*ready-.246*hit-.89*stun,.61*hit]),.28+.14*run-.37*ready+.621*stun,0,.113*sin(flap*.53)),
      H=spin(shift(B,0,.323,.27),-.171+.38*ready-.25*hit,.25*cos(clock*.73)*(1-hit),.116*sin(clock));
    path(B,[[-.517,.089,.12,-.247],[-.47,.18,.196,-.139],[-.326,.24,.273,-.056,indigo],[-.154,.326,.32],[.022,.326,.323,.021],[.221,.276,.257,.048,ice],[.302,.158,.189,.105]],white,14,0,1,3);
    path(H,[[-.277,.131,.194],[-.171,.292,.256],[0,.35,.293],[.156,.312,.252],[.243,.222,.187],[.292,.103,.107]],ice,16,0,1,3);
@@ -24219,6 +25061,16 @@ const [iceActor,iceKeeper]=(()=>{
     path(axial(E),[[-.098,.173,.175],[.039,.183,.176],[.058,.179,.183,0,white],[.075,.143,.16,0,pelt],[.096,.096,.093,0,night],[.118,.076,.084,0,glow,fl],[.125,.039,.043,0,night]],white,14,0,1,3);
     spear(p(H,i*.049,.111,.325),p(H,i*.411,.293,.074),.059,white,cream);
     spear(p(H,i*.258,.167,0),p(H,i*.386,.457,-.088),.076,blue,ice);
+    if(!far)for(let n=0;n<18;n++){
+      const k=T*n/18,root=p(E,.118*sin(k),.113*cos(k),.068),
+       tip=p(E,.171*sin(k),.17*cos(k),.063-.026*cos(k));
+      rod(root,tip,.019,n%2?0xd9e6ef:0xa8c4db,4,0,.002,0,1)
+    }
+    orb(p(E,-.028,.026,.127),.017,.018,.013,white,6,1.4);
+    for(let n=0;n<6;n++){
+     const k=.061*n+.023,stem=p(B,i*.095,-k+.18,.276),tip=p(B,i*(.296-.024*n),-.066-k,.298-.031*n);
+     rod(stem,tip,.039,n%3?0xd3e7ea:0x618795,4,0,.005,0,1)
+    }
     const shoulder=p(B,i*.213,.098,.011),
      elbow=add(shoulder,.529*i,.44*stroke+.577*ready-.325*hit,.191*fold-.228),
      wrist=add(elbow,i*(.488-.153*stroke),.497*sin(flap-.652)+.398*ready-.35*hit,.366+.287*fold+.57*hit);
@@ -24228,7 +25080,13 @@ const [iceActor,iceKeeper]=(()=>{
       s=flap-f*1.27,tip=add(root,i*(.123+f*f*.959),.39*sin(s-.213)*(f+.16)+.354*f*ready-.57*hit*f,-.978+.404*f+.205*cos(s)-.237*sin(PI*f)+.610*hit);
      let A=frame(root,dif(tip,root),Y),len=mag(dif(tip,root)),w=far?.182:.111;
      path(A,[[0,w*.7,.04],[len*.32,w,.044],[len*.65,w*.87,.039,0,j%2===0?ice:white],[len*.736,w*.755,.03,-.025,j%3===0?brass:pelt],[len*.82,w*.693,.024,-.037,j%3===0?glow:glaze,.721],[len,.005,.005,-.089,white]],indigo,4,0,1);
-     if(!far)rod(add(root,0,.036),add(tip,0,.031),.012,j%3===0?rim:cream,4,0,.002)
+     if(!far)rod(add(root,0,.036),add(tip,0,.031),.012,j%3===0?rim:cream,4,0,.002);
+     if(j%2===0||!far){
+      const leading=add(root,.037*i,.016,.093),spread=sin(PI*f),
+       end=add(leading,i*(.192+.857*f*f),-.414*spread-.264+.316*stroke*f-.142*hit+.171*ready,-.478+.194*f);
+      let u=frame(leading,dif(end,leading),Z),h=mag(dif(end,leading)),b=far?.178:.097;
+      path(u,[[0,b*.57,.032],[h*.29,b,.059],[h*.74,.61*b,.037,0,j%3?0xbfd9e5:0x597087],[h,.003,.003,0,j%3?0xf4eadd:0x8cadc2]],white,4,0,1)
+     }
     }
     let foot=p(B,i*.151,-.423,.046+.27*hit);
     rod(p(B,i*.125,-.236,-.08),foot,.035,gold,7);
@@ -24241,14 +25099,14 @@ const [iceActor,iceKeeper]=(()=>{
   }
   if(!boss){
    const h=stag?1.39:.846,z=stag?.76:.523,
-    lift=.012*breath+.078*run*sin(2*step)-.104*ready-.328*stun+(stag?-.092:.153)*hit,
+    lift=.022*breath+.072*run*sin(2*step-.31)+(stag&&slam?.041:-.132)*ready-.304*stun+(stag?-.133:.117)*hit,
     lung=(stag?1.029:.79)*hit-.29*ready,
-    B=spin(base([0,h+lift,lung]),(stag?.168:.04)*hit+(stag?-.146:.113)*ready+.086*stun,.07*beat,.047*beat);
+    B=spin(base([0,h+lift,lung]),(stag?.168:.04)*hit+(stag?slam?-.34:-.146:.113)*ready+.086*stun,.07*beat,.047*beat);
    path(axial(B),[[-z*1.41,.144,.226,.008],[-z*1.1,.291,.308,-.009],[-z*.61,.287,.355,-.022],[-z*.24,.236,.321,-.024],[z*.14,.274,.383,.039],[z*.65,.353,.456,.072],[z,.324,.426,.084],[z*1.168,.193,.292]],stag?night:indigo,14,0,1,3);
    for(let i of S){
     for(let front of S){
      const theta=step+(i*front>0?PI:0),sc=stag?1.44:1,
-      knees=max(0,sin(theta))*.28*run*sc+(front>0?.33*ready+.235*hit:0),
+      knees=max(0,sin(theta))*.28*run*sc+(front>0?(stag&&slam?.68:.33)*ready+(stag?0:.235)*hit:0),
       hip=p(B,i*(front===1?.262:.218),-.058,z*front),
       paw=[i*(.274+.029*cos(theta)*run+.165*stun),.099+knees,front*z+.57*cos(theta)*sc*run+
           lung+(front===1?.249*hit-.105*ready:-.239*hit)-.13*stun*front],
@@ -24260,7 +25118,17 @@ const [iceActor,iceKeeper]=(()=>{
      if(!far)for(let j of S)spear(add(paw,j*.054,0,.12),add(paw,j*.071,-.063,.234),.039,brass,rim);
      orb(hip,.173,.233,.226,pelt,8);
      spear(add(hip,i*.012,-.08,-.152),add(hip,i*.113,.317,-.434),.127,glaze,ice);
+     if(!far){
+      for(let n=0;n<6;n++){
+       let q=n/5,tuft=add(knee,i*.051,.059*q-.053,.082*q);
+       rod(tuft,add(tuft,i*.036,-.17+.049*q,-.047*front),.022,n%2?0x516f86:0x779cb0,4,0,.001,0,1)
+      }
+     }
      if(front<0)continue;
+     for(let n=0;n<5;n++){
+       let o=p(B,i*(.249+.033*cos(n*1.45)),.109*sin(n*1.87),z*(.311-.22*n));
+       orb(o,.02,.024,.023,n%3?glaze:ice,5,.32+.17*sin(t*2.87+.83*n))
+     }
      let shield=spin(base(hip),.076,1.14*i,.311*i);
      path(axial(shield),[[-.19,.269,.22],[.05,.28,.312],[.122,.247,.291,0,gold],[.157,.212,.254],[.191,.096,.196,0,blue]],night,10,0,2,3);
      jewel(shift(shield,0,0,.193),.11)
@@ -24280,7 +25148,7 @@ const [iceActor,iceKeeper]=(()=>{
    path(axial(jaw),[[0,.114,.113],[.121,.166,.089],[stag?.415:.269,.113,.047]],indigo,8,0,1,3);
    for(let i of S){
     let E=spin(shift(H,i*.165,.081,.165),.08,i*.611,-.293*i);
-    path(axial(E),[[-.091,.139,.118],[.034,.121,.079],[.052,.077,.042,brass],[.06,.056,.029,0,glow,fl]],night,8,fl*.019,1,3);
+    path(axial(E),[[-.091,.139,.118],[.034,.121,.079],[.052,.077,.042,0,brass],[.06,.056,.029,0,glow,fl]],night,8,fl*.019,1,3);
     orb(p(E,0,0,.067),.011,.024,.016,coal,6);
     spear(p(E,0,.061,.034),p(E,i*.13,.135,-.179),.058,blue,glaze);
     spear(p(H,i*.163,.143,-.046),p(H,i*(stag?.411:.282),stag?.26:.456,-.183),.113,night,ice);
@@ -24291,8 +25159,22 @@ const [iceActor,iceKeeper]=(()=>{
       rod(u,w,.004,indigo,4,0,.002)
      }
      path(shift(H,i*.134,-.097,.232),[[-.346,.006,.004,.129],[-.251,.019,.034,.054],[-.146,.032,.048,.014],[0,.044,.071],[.035,.053,.076,0,gold]],cream,7,0,2,3);
+     if(!far)for(let j=0;j<9;j++){
+      const q=j/8,o=p(H,i*(.154+.041*cos(3*q)),.249,-.071+.024*q);
+      rod(o,add(o,i*(.077-.088*q),.221+.108*sin(q*PI)+.046*cos(t*2.55+q*6),-.12-.086*q),.011,j%2?0x152138:0x678393,4,0,.001,0,1)
+     }
      spear(p(H,i*.194,.251,-.057),p(H,i*.233,.574,-.265),.041,indigo,blue);
      continue
+    }
+    for(let strip=0;strip<2;strip++){
+     let last;
+     for(let j=0;j<=10;j++){
+      let q=j/10,x=i*(.364+.176*q+.113*strip+.15*q*sin(t*2.3-q*5)),
+       b=p(H,x,.592-.844*q+.127*q*strip+.143*q*sin(2.117*t-4.12*q),-.248-.153*strip-q*(.477+.47*run+.47*hit)),
+       u=add(b,i*(.056-.036*q),.006,-.087+.071*q);
+      if(last)face(last[0],last[1],u,b,j===8?gold:strip===1?0x6c1c2c:0xb4362d,0,1);
+      last=[b,u]
+     }
     }
     let u=p(H,i*.123,.18,-.112);
     for(let j=0;j<6;j++){
@@ -24309,6 +25191,11 @@ const [iceActor,iceKeeper]=(()=>{
      u=v
     }
    }
+   if(!far)for(let n=0;n<34;n++){
+    const q=n/34,h=T*.381966*n,x=sin(h),y=cos(h),r=.24+.061*sin(PI*q);
+    const start=p(H,r*x,r*y,-.04-.066*q),tip=p(H,x*r*1.22,y*r*1.21-.147*q,-.331-.172*q+.046*cos(t*4.57+n));
+    rod(start,tip,.053,n%3?0xb1c6cc:0xe1e8e6,4,0,.003,0,1)
+   }
    jewel(shift(H,0,.137,.197),.068);
    let from=p(B,0,.018,-z*1.21);
    for(let j=0;j<(stag?4:7);j++){
@@ -24319,19 +25206,41 @@ const [iceActor,iceKeeper]=(()=>{
   }
   const wind=flip?.36*ready:.18*ready-.29*hit,
    reach=hit*(slam?.51:1.136)-.316*ready,
-   pelvis=[.19*beat,3.121-.101*run*cos(step*2)+.069*breath-1.099*stun-.35*hit,reach*.427],
+   pelvis=[.19*beat,3.126-.115*run*cos(step*2)+.055*breath-.82*stun-.24*hit-.19*heard-.32*(1-wake)-.68*dead,reach*.427],
    P=spin(base(pelvis),.137*stun,.173*beat,.033*beat),
-   B=spin(shift(P,0,1.588,reach*.6),.064+.324*hit+.319*stun-.29*ready,-.239*beat+wind,.081*beat-.157*stun),
-   H=spin(shift(B,0,1.23,.325),.126+.089*breath+.264*stun+.2*hit,.127*sin(clock*.647),-.127*breath);
+   B=spin(shift(P,0,1.588,reach*.6), .088+.256*hit+.329*stun-.23*ready-.13*hurt+.061*heard+.124*(1-wake)+.47*dead,-.239*beat+wind,.081*beat-.157*stun),
+   H=spin(shift(B,0,1.23,.325),.143+.038*breath+.314*stun+.222*hit-.133*ready+.52*(1-wake)+.191*heard-.18*hurt,.08*sin(clock*.647)+.29*heard,-.061*breath+.151*heard);
   path(P,[[-.675,.748,.491],[-.116,1.061,.684],[.177,1.091,.645,0,brass],[.301,.992,.61],[.38,.878,.566,0,glow,.382],[.528,1.082,.581],[.826,1.24,.629,0,blue]],night,16,0,2,3,.07);
   path(B,[[-.898,1.102,.616,-.186],[-.625,1.347,.746,-.221],[.163,1.515,.76,-.261],[.622,1.622,.701,-.298],[.917,1.302,.718,-.114,indigo],[1.086,.89,.646],[1.257,.51,.513,0,brass]],night,16,0,2,3,.091);
   const bell=spin(shift(B,0,.618,.628),.132*breath+.16*ready,.123*beat,.139*sin(clock*1.36)+.517*hit);
   path(bell,[[-1.437,.722],[-1.35,.805,undefined,0,gold],[-1.247,.782,undefined,0,rim,.24],[-1.161,.662],[-1.059,.642,undefined,0,glow,.701],[-.969,.589],[-.631,.519],[-.312,.486,undefined,0,gold],[-.242,.453,undefined,0,rim],[-.093,.313],[-.061,.141,undefined,0,fire,.926],[.094,.13]],brass,18,0,2,2,.06);
-  const gem=shift(bell,0,-.661,.54);
-  jewel(gem,.254,phase===3?fire:glow,1.66);
+  const sternum=shift(bell,0,-.729,.563),pulse=(t*1.11+.25)%1,
+   throb=Math.exp(-166*(pulse-.19)**2)+.57*Math.exp(-212*(pulse-.43)**2),
+   ember=phase===1&&!a.veil?0x3b8398:0xf47a32;
+  const heart=1+.052*throb;
+  path(axial(sternum),[[-.074,.45,.54],[.014,.447,.534],[.063,.393,.491,0,0x85522e],[.091,.361,.473,0,rim,.24],[.082,.322,.413,0,coal],[.091,.302*heart,.408*heart,0,ember,.47+.67*throb+.44*heard]],brass,24,0,2,2);
+  for(let n=0;n<(far?8:16);n++){
+   const f=T*n/(far?8:16);
+   rod(p(sternum,.386*cos(f),.486*sin(f),.057),p(sternum,.36*cos(f),.457*sin(f),.092),.024,n%4?brass:glow,5,n%4?0:.51,.013,2)
+  }
+  let soul=spin(shift(sternum,0,-.021+.013*breath,.129),.046*breath,.11*breath,.141*breath);
+  orb(p(soul,0,.223,.002),.059,.079,.059,night,8);
+  path(soul,[[-.215,.108,.042],[-.04,.069,.048],[.115,.102,.051],[.167,.045,.032]],night,9,0,1,3);
+  for(let i of S){
+   let arm=p(soul,i*.086,.093),palm=p(soul,i*.241,.093+(.043*breath+.21*heard)*i);
+   rod(arm,palm,.028,night,6,0,.017,2);rod(p(soul,i*.049,-.139),p(soul,i*.061,-.33),.032,coal,6,0,.016,2)
+  }
+  orb(p(soul,0,.069,.058),.033*heart,.041*heart,.022,0xffdb78,8,1.15+throb);
+  for(let j=0;j<16;j++){
+   const ang=j*PI/8;
+   let C=spin(bell,0,ang);
+   rod(p(C,0,-1.305,.767),p(C,0,-1.101,.667),.031,night,5,0,.006);
+   if(!far)orb(p(C,0,-1.298,.777),.034,.034,.034,j%2?brass:rim,5)
+  }
   orb(p(bell,.133*breath,-1.418,0),.186,.251,.186,fire,12,1.65);
   if(a.veil){
    for(let j=0;j<3;j++){
+    if(j<2*heard)continue;
     let a=spin(axial(B,0,-.11,1.59+j*.181),0,(j%2?-t:t)*(.79+.341*j),.32*cos(t+j));
     let l=.96+j*.321;
     ring(a,l,.033,.014,j===1?ice:glow,.91,far?12:24);
@@ -24346,20 +25255,50 @@ const [iceActor,iceKeeper]=(()=>{
    rod(p(bell,.488*sin(f),-.396,.488*cos(f)),p(bell,.564*sin(f),-.982,.564*cos(f)),.027,night,5);
    spear(p(P,.645*sin(f),-.179,.632*cos(f)),p(P,1.387*sin(f),-1.239+.16*sin(3*f),.952*cos(f)),.42,indigo,j%2&&phase===1?glaze:blue)
   }
+  for(let j=0;j<32;j++){
+   const angle=j*PI/16,A=spin(axial(B,0,.44,-.976),0,angle),tail=spin(A,0,.153);
+   let inner=2.78+.11*sin(j*3.67),outer=inner+.32+(j%4?.0:.25);
+   if(j%9===0||j>9&&j<22)continue;
+   face(p(A,0,0,inner),p(A,0,0,outer),p(tail,0,0,outer),p(tail,0,0,inner),j%4?0x324451:0x956034,-4,0);
+   rod(p(A,0,0,inner),p(tail,0,0,inner),.031,rim,4);
+   const q=spin(A,0,.079);
+   rod(p(q,0,.028,inner+.068),p(q,0,.028,outer-.048),.027,j%4?glow:rim,5,.42+.324*cos(t*2.1-j*.52))
+  }
   for(let j=0;j<12;j++){
    let a=spin(axial(B,0,-.033,-.742),0,T*j/12),r=(j%3?2.26:2.66);
    spear(p(a,0,0,1.349),p(a,0,0,r),.117,gold,glow,.55)
   }
   for(let r of [1.566,1.819])ring(axial(B,0,-.029,-.732),r,.057,.049,gold,.083,far?18:36);
   path(H,[[-.561,.243,.226,.132],[-.428,.39,.349,.11],[-.089,.487,.425],[.251,.572,.504],[.52,.412,.389,0,blue],[.632,.193,.204,0,brass]],night,12,0,2,3);
-  for(let j=-2;j<=2;j++)spear(p(H,.196*j,.314,0),p(H,.402*j,1.457-.147*abs(j),-.225),.172,phase===1?blue:gold,phase===1?ice:rim);
+  path(H,[[.097,.599,.538],[.143,.62,.556,.013,0x9a6e43],[.192,.592,.549,.014,rim],[.223,.562,.51,.014,coal],[.34,.509,.479,.01,0x2a4250],[.439,.482,.441,.015,brass]],coal,16,0,2,0,.05);
+  for(let n=0;n<11;n++){
+    let l=spin(H,0,n*T/11),h=.948-.172*sin(2.37*n)+.186*cos(n*T/11);
+    path(shift(l,0,.0,.405),[[.257,.163,.143],[.374,.154,.13,.04,0x314450],[.532,.139,.125,.094,brass],[h-.089,.079,.089,.17,phase<3?0x2b5969:0x87552e],[h,.018,.034,.176,rim]],night,5,0,2,2);
+    rod(p(l,0,.361,.584),p(l,0,h-.091,.646),.018,n%3?rim:glow,4,.33,.008)
+  }
+  path(shift(H,0,-.041,.463),[[-.265,.022,.099,.116],[-.184,.097,.104,.074,0xac794a],[.056,.062,.069,.049],[.228,.089,.06,.028,0x885638]],brass,6,0,2,3);
   jewel(shift(H,0,.316,.482),.154);
   for(let i of S){
    const eye=spin(shift(H,i*.203,.027,.414),.074,i*.452,i*.263);
    path(axial(eye),[[0,.229,.131],[.069,.171,.081,0,brass],[.119,.126,.049,0,glow,fl]],coal,8,0,2,3);
    for(let j=0;j<3;j++)spear(p(H,i*(.099+.112*j),-.088,.427-.074*j),p(H,i*(.083+.163*j),-.847+.19*j,.524-.117*j),.093,j?blue:brass,j?white:rim);
-   let hip=p(P,.705*i,-.038,.015),ankle=[i*.995,.411+run*.433*max(0,i*cos(step)),.761*beat*i+.072*i],
+   let gait=step+(i<0?PI:0),swing=max(0,cos(gait)),settle=.32*stun+.18*hit;
+   let hip=p(P,.705*i,-.038,.015),ankle=[i*(.995+.093*swing*run),.411+run*.383*swing*swing,run*(.89*sin(gait)+.076*sin(gait*3))+.12*i+settle*i],
     knee=hinge(hip,ankle,[i*.482,0,1],1.56,1.483);
+   for(let u of [-1,1]){
+    let last;
+    for(let j=0;j<=12;j++){
+     const q=j/12,hem=q*q,arr=[];
+     for(let n=0;n<=8;n++){
+      let y=n/8,theta=.202+.959*y,fold=.061*cos(y*17+q*2),
+       cloth=p(P,i*(1.07+.28*q+fold)*sin(theta)+.33*hem,.13-q*(1.87+.53*(1-y)+.098*cos(y*11+u*3))+.22*hem*sin(t*1.67-q*3),
+          u*((.827+.36*q+fold)*cos(theta)+q*(.25+.21*(1-i*beat)))+.146*hem*sin(2.63*t+2.3*y-5*q)-.392*hem);
+      arr.push(cloth);
+      if(n&&j)face(last[n-1],last[n],cloth,arr[n-1],n===1||j===11?0xc28b53:j===12?0x3b2431:fold>0?0x622633:0x4a202b,0,1)
+     }
+     last=arr
+    }
+   }
    bone(hip,knee,.534,.491,indigo,gold);
    bone(knee,ankle,.596,.344,blue,brass,glow);
    orb(knee,.482,.467,.451,night,8);
@@ -24371,8 +25310,24 @@ const [iceActor,iceKeeper]=(()=>{
     shoulder=p(B,i*1.684,.599,-.047),
     wrist=p(B,i*(2.377+1.825*flip*hit-(slam||bolt?1.216:.644)*hit),-2.57+power*(4.74*ready+(bolt?1.927:slam?-.567:.267)*hit)+i*.387*beat+.574*stun,.728+.36*i*beat+power*(2.598*hit+1.526*ready)),
     elbow=hinge(shoulder,wrist,[i,.139,-.437],1.828,1.92);
+   if(hit||stun||heard){
+    wrist[1]=max(wrist[1],1.345);
+    elbow=hinge(shoulder,wrist,[i,.139,-.437],1.828,1.92)
+   }
+   if(heard>0&&i===1){
+    wrist=mix(wrist,p(B,1.547,-.508,1.91),heard);
+    elbow=hinge(shoulder,wrist,[i,-.1,-.437],1.828,1.92)
+   }
    bone(shoulder,elbow,.583,.51,indigo,brass);bone(elbow,wrist,.734,.436,blue,gold,glow);
    orb(elbow,.565,.565,.54,night,9);orb(shoulder,.859,.819,.938,night,11);
+   const fore=frame(wrist,dif(elbow,wrist)),height=mag(dif(elbow,wrist));
+   for(let n=0;n<8;n++){
+    let d=spin(fore,0,n*PI/4),e=spin(d,0,.69),q=(m,y,r)=>p(m,0,height*y,r),
+     A=q(d,.08,.511),B=q(e,.08,.511),C=q(e,.714,.734),D=q(d,.714,.734);
+    face(A,B,C,D,n%2?0x384153:0x263043,-4,0);
+    rod(A,D,.032,n%4?0x956b3d:glow,5,n%4?0:.76,.048);
+    if(!far)rod(B,D,.039,0x6f503b,5,0,.015)
+   }
    let W=spin(base(wrist),-.123-.79*ready+.26*hit,-.25*i,i*.21);
    path(W,[[-.619,.44,.641,.027],[-.241,.546,.738],[.071,.573,.678],[.194,.594,.671,0,brass],[.246,.602,.67,0,rim],[.427,.526,.575,0,night]],indigo,12,0,2,3);
    for(let j=-1;j<=2;j++){
@@ -24380,15 +25335,25 @@ const [iceActor,iceKeeper]=(()=>{
     bone(palm,tip,.167,.142,night,brass);spear(tip,add(tip,i*-.257,-.157,.072),.143,gold,cream)
    }
    spear(p(W,-i*.384,-.146,.527),p(W,-i*.514,-.827,.671),.213,gold,rim);
+   for(let j=0;j<(far?6:15);j++){
+    let theta=.61+j*2.423,rad=.86+.116*cos(4.96*j),m=add(shoulder,i*rad*cos(theta),.214+.204*sin(4.51*j),rad*sin(theta));
+    rod(m,add(m,.063,-.214-.589*(.5+.5*sin(j*4.173)),.038),.038+.057*abs(cos(3*j)),0xa8deed,5,-22,.002,0,0)
+   }
    if(phase<3){
     for(let j=0;j<4;j++)spear(add(wrist,i*.247,-.184,j*.247-.221),add(elbow,i*(.65+.231*j),.99-.247*j,.261*j-.11),.359,blue,glaze,.248);
     for(let j=0;j<5;j++){
      let F=spin(shift(B,i*(1.147+j*.247),.627,-.06),.21,0,-i*(.35+.179*j));
-     path(F,[[-.527,.353,.655],[.269,.512,.714],[.821,.512,.627,0,j%2?glaze:blue],[1.598-.046*j,.372,.344,-.114,ice],[2.564-.216*j,.01,.02,-.34,white,.131]],blue,6,0,2,1)
+     const peak=2.369-.144*j+.303*sin(j*4.601+i);
+     path(F,[[-.527,.353,.655],[.269,.512,.714],[.706,.518,.691,0,0x2a5363],[.795,.503,.641,0,brass,0],[1.073,.483,.582,-.008,0x245d71,-22],[peak*.82,.288,.31,-.114,0x5790a0,-22],[peak,.01,.02,-.34,0xafd1dc,-22]],0x24404e,7,0,0,1);
+     let prev=p(F,0,.788,.637);
+     for(let n=1;n<=5;n++){
+      let u=n/5,cur=p(F,.09*sin(3*n+j)*(1-u),.789+u*(peak-.809),.645-.964*u*u);
+      rod(prev,cur,.018,n===2?rim:ice,4,.39,.012);prev=cur
+     }
     }
    }else for(let j=0;j<3;j++)spear(add(shoulder,i*.155,.384,-.485+j*.45),add(shoulder,i*(.87-.12*j),1.156,-.551+.455*j),.28,brass,rim);
    for(let j=0;j<4;j++){
-    let r=phase===1?.25:phase===2?.648:.965;
+    let r=phase===1?.37:phase===2?.758:1.044;
     const o=p(B,i*1.31,.517-.337*j,.417),
      tip=p(B,i*(r+.099*j),.004-.27*j,1.279-.058*j);
     let mid=mix(o,tip,.617);
@@ -24399,6 +25364,15 @@ const [iceActor,iceKeeper]=(()=>{
    if(i===1){
     let l=shift(W,.418,.257,.218);
     ring(l,.337,.073,.026,0x7f3132);
+    for(let j=0;j<2;j++){
+     let prev,seed=1.19*j;
+     for(let n=0;n<=12;n++){
+      const u=n/12;
+      let q=p(l,.337+.147*sin(u*2.37)+.147*u*cos(t*1.72-u*3+seed),-.194*u-.225*u*u,.26-j*.29+.146*sin(t*2-u*4+seed));
+      if(prev)face(prev,add(prev,0,.137,0),add(q,0,.137,0),q,n===11?rim:0x9f2634,0,1);
+      prev=q
+     }
+    }
     let bell=spin(shift(l,.312,0,.112),.37*cos(clock*1.5)+hit*.99,0,.331*breath+ready*1.21);
     rod(bell[0],p(bell,0,-.145,0),.029,gold);
     path(bell,[[-.395,.153],[-.361,.161,undefined,0,rim,.29],[-.244,.102],[-.152,.088,undefined,0,gold],[-.131,.021]],brass,9,0,2,2);
@@ -24407,7 +25381,11 @@ const [iceActor,iceKeeper]=(()=>{
    if(!far)chain(p(B,i*.705,.962,.471),add(shoulder,i*.113,.121,1.196),8);
   }
  }
- return [person,(tri,x,z,t,yaw=PI)=>person(tri,{x,z,yaw,kind:'keeper'},t)]
+ return [person,(tri,x,z,t,yaw=PI,v)=>{
+  const d=v?.p?hypot(v.p.x-x,v.p.z-z):2;
+  const signal=(.55+.45*sin(t*1.42))*(.21+.79*rise(10,2,d));
+  person(tri,{x,z,yaw,kind:'keeper',signal,lod:d>11||typeof settings!=='undefined'&&settings.low},t)
+ }]
 })();
 
 ;
@@ -24934,7 +25912,7 @@ function iceProps(G,v,tri){
  for(let o of W.items){
   let {x,z,type}=o;
   if(type==='keeper'){
-   if(typeof iceKeeper==='function')iceKeeper(tri,x,z,t,PI+.103*sin(t*.53));
+   if(typeof iceKeeper==='function')iceKeeper(tri,x,z,t,yawTo(o,p),v);
    continue
   }
   if(type==='calf'&&G.pick(o)){
@@ -25031,6 +26009,124 @@ function iceProps(G,v,tri){
    }
   }
  }
+ const enemy=foes[0],a=W.polar;
+ if(W.i===58&&enemy?.veil&&enemy.phase===3){
+  const q=W.shock;
+  if(q){
+   const k=q.ready?amber:0xff6657;
+   hoop(q.x,.091,q.z,q.r,.18,k,1.51,true,86);
+   hoop(q.x,.104,q.z,q.r+.31,.044,k,.89,true,86);
+   hoop(p.x,.055,p.z,.83,.06,q.ready?gold:blue,1.13,true)
+  }
+  for(let j=0;j<2;j++)star(enemy.x+1.19*(2*j-1),3.6+.09*sin(t*3+j),enemy.z+1.33,.24,j<enemy.heart?gold:blue);
+ }
+ if(W.skate?.slow>0){
+   for(const c of W.leads)if(c.j===W.skate.j){
+    box(p.x,.066,c.z-1,7,.05,4,0x81ecff,.64);
+    for(let j=0;j<9;j++)beam([p.x-3.4,.15,c.z-1+j*.47],[p.x+3.4,.15,c.z-1+j*.47],.032,blue,1.03)
+   }
+ }
+ if(!a)return;
+ const seen=s.cleared[W.i],hot=0xff7032,moon=0x89fffe;
+ function flame(x,y,z,intensity=1){
+  for(let j=0;j<9;j++){
+   const u=(.84*t+j*.271)%1,r=.093*(1-u)*intensity;
+   const X=x+.16*sin(j*7+t*2)*u,Z=z+.16*cos(j*1.9+t)*u;
+   cone(X,y+.58*u*intensity,Z,r,.002,.21*intensity,j%3?amber:hot,5,1.66)
+  }
+ }
+ if(!d.calves[W.i]&&[52,54].includes(W.i)&&!W.calf){
+  const o=a.lamp;
+  cone(o.x,0,o.z,.76,.42,.82,bronze,10,-4);
+  hoop(o.x,1.63,o.z,.81,.04,moon,.91,false,34,t*.37);
+  star(o.x,1.6,o.z,.24,blue)
+ }
+ if(!seen)return;
+ if(a.goal&&!W.calf&&(W.i!==54||a.scan))mark(a.goal,amber,2.68);
+ if(W.i===51){
+  const [hub,tip]=a.marks,x=tip.x+4.25*a.phase,z=tip.z;
+  for(let f of [-1,1]){
+   const X=tip.x+6*f;
+   cone(X,0,z-2.2,.65,.29,9.4,iron,8,-4);
+   for(let h of [1,5,8.84])cone(X,h,z-2.2,.62,.45,.31,bronze,8,-4)
+  }
+  beam([tip.x-6,9.3,z-2.2],[tip.x+6,9.3,z-2.2],.34,bronze,-4);
+  const H=1.28+1.27*a.phase*a.phase;
+  for(let k of [-1,1])beam([tip.x+k*.3,9.28,z-2.2],[x+k*.31,H+2.66,z-2.2],.074,bronze,-4);
+  gong(x,H+.76,z-2.2,1.55,bronze,a.done?.96:.34);
+  if(!a.done)for(let j=0;j<13;j++){
+   let m=j*TAU/13;
+   cone(x+1.52*cos(m),H-.43+.37*cos(j*1.66),z-2.2+1.52*sin(m),.015,.21,1.31,0x66bee7,5,-22)
+  }
+  for(let j=0;j<26;j++)box(tip.x-4.5+j*.36,.016,z-1,.063,.038,j%5?.62:1.24,brassOrLight(j),.67);
+  function brassOrLight(j){return abs(j-12.5)<4.75?amber:blue}
+  hoop(hub.x,.038,hub.z,2.98,.058,a.ready?gold:blue,1,true)
+ }
+ if(W.i===52&&!a.done){
+  const before=a.marks[a.step-1]||{x:0,z:39},q=a.goal;
+  const u=clip(a.clock*.52),v0=u*u*(3-2*u);
+  let X=lerp(before.x,q.x,v0),Z=lerp(before.z,q.z-2.4,v0),red=a.look?0xff3921:a.warning?amber:moon;
+  if(!a.step){X=q.x;Z=q.z-2.4}
+  const turn=clip((a.phase-.57)*7),az=yawTo({x:X,z:Z},p);
+  iceActor((A,B,D,k,e,m)=>tri(A,B,D,e>.48?red:k,e,m),
+   {kind:'hart',x:X,z:Z,scale:1.19,yaw:az+PI*(1-turn),stride:a.clock*8,run:a.step&&u<1?.94:0,lod:span(p,q)>17},t,v);
+  hoop(X,3.51,Z,1.48,.034,red,1.39,false,48,az);
+  for(let j=0;j<11;j++)star(X+cos(PI*j/10)*1.47*cos(az),3.55+sin(PI*j/10)*1.47,Z+cos(PI*j/10)*1.47*sin(az),.067,red);
+  for(let j=1;j<30;j++){
+   const h=j/30;
+   box(lerp(before.x,q.x,h)+(j%2?1:-1)*.18,.024,lerp(before.z,q.z,h),.126,.017,.27,red,a.scan?1.32:.44)
+  }
+ }
+ if(W.i===53){
+  for(let q of a.marks){
+   let {x,z,n}=q;
+   const lit=n===0||a.step>n;
+   if(n<3){
+    cone(x,.02,z-1.64,.67,.27,1.03,iron,10,-4);
+    cone(x,1,z-1.64,.29,.76,.41,bronze,12,-4);
+    hoop(x,1.41,z-1.64,.731,.043,lit?amber:blue,.81,true,24);
+    if(lit)flame(x,1.42,z-1.64)
+   }else{
+    let life=a.bloom?clip(a.bloom*.68):a.done?1:0;
+    for(let j=0;j<6;j++){
+     let m=j*2.4,r=1.52+.46*sin(2*j+1),Y=2.38+j*.43,
+      A=[x,.03,z-1.98],B=[x+.26*cos(m),Y*.69,z-2],D=[x+r*cos(m),Y,z-2+r*sin(m)];
+     beam(A,B,.16,0x542d29,-3,.099);beam(B,D,.094,bronze,-4,.021);
+     if(life>.04)for(let k=0;k<5;k++){
+      let ang=k*TAU/5;
+      beam(D,[D[0]+.37*life*cos(ang),D[1]+.21*life,D[2]+.37*life*sin(ang)],.061,0xffefd6,1.23,.14*life)
+     }
+    }
+   }
+  }
+  if(W.guide){
+   const b=W.guide;
+   cast((A,B,C)=>tri(A,B,C,0x99ecff,-23),'maren',b.x+.45,.02,b.z-.66,b.yaw,t,{...b,hasScarf:false,lod:1});
+   flame(p.x-.39*cos(p.yaw),1.17,p.z-.39*sin(p.yaw),.34+a.heat*.77);
+   hoop(p.x,.036,p.z,1.37,.042,amber,.9,true)
+  }
+ }
+ if(W.i===54){
+  for(const m of a.marks){
+   const active=a.goal===m&&a.scan,lit=a.step>m.n;
+   if(!active&&!lit)continue;
+   const puls=active?sin(a.phase*PI):0;
+   for(let j=0;j<21;j++){
+    const theta=j*TAU/21;
+    const pt=k=>[m.x+1.94*cos(k),.058,m.z+1.94*sin(k)];
+    tri([m.x,.054,m.z],pt(theta),pt(theta+TAU/21),lit?0x39aebe:0x042143,.22);
+    const [X,Y,Z]=pt(theta);
+    cone(X,Y,Z,.24,.04,.12+.083*cos(j*12)+.38*puls,0x99d5fe,5,-22);
+   }
+   if(!active&&!lit)continue;
+   hoop(m.x,.13,m.z,1.62,.062,active&&a.ready?gold:moon,1.2,true,42);
+   if(active)for(let j=0;j<34;j++){
+    const u=(t*.86+j*.317)%1,r=(1-u)*.118;
+    const X=m.x+sin(j*1.44)*(.53+u),Z=m.z+cos(j*1.71)*(.54+u);
+    cone(X,.18+u*(a.ready?4.9:1.22),Z,r,.002,.35,a.ready?gold:moon,4,1.2)
+   }
+  }
+ }
 }
 
 ;
@@ -25078,7 +26174,15 @@ function iceTeach(v){
  let {W,s,p,foes,battle}=v,q=echoPair(W,s,foes);
  if(p.skating)return '';
  if(!s.ice.fork)return 'W A S D   Walk     ·     E   Take the fork     ·     Drag or use the arrows to turn';
- if(W.calf)return W.calf.lost?'Return to within nine metres of the calf':'Lead the calf to the astrolabe. Slow down with Shift if it falls behind.';
+ if(W.calf)return W.calf.lost?'L    Return to the calf':'Lead the calf to the astrolabe. Slow down with Shift if it falls behind.';
+ const a=W.polar;
+ if(a&&!a.done&&s.cleared[W.i]){
+  if(W.i===51)return a.step?'Strike the clapper with K before the bell moves.':'Press L at the hub as the swinging bell crosses gold.';
+  if(W.i===52)return 'Walk on blue. Stop when the stag turns. L lights its tracks.';
+  if(W.i===53)return a.step===3?'E   Plant the seed at the foot of the tree':a.step?'Hold Shift to keep the ember warm. Each bowl rekindles it.':'F    Leave your echo at the kiln';
+  return 'L   Call the herd     ·     F   Answer at the blowhole when the spray turns gold'
+ }
+ if(foes[0]?.veil&&foes[0].phase===3)return 'Two taps for Vey. Press F each time the red ring reaches you.';
  if(q){
   if(W.double)return 'Your echo holds blue. Wait in the gold ring.';
   if(W.record)return 'Walk through the stars in order. Press L inside the last blue ring.';
@@ -25096,16 +26200,56 @@ function iceHud(G,v){
   const a=W.skate,c=W.leads[a.j],range=c?p.z-c.z:0;
   rect(405,567,470,93,'#051828d6','#ccab72');
   for(let j=0;j<7;j++)gem(500+j*46,591,j===a.j?9:6,j<a.j?teal:'#091729',j===a.j?amber:parchment,1.6);
-  cap('A D    Steer     •     Space    Jump     •     S    Slow down',640,636,12,parchment,'center');
+  cap(a.slow?'Frozen wake   /   '+a.slow.toFixed(1)+'s':a.breath?'L    Freeze a crossing     •     Space    Jump':'A D   Steer     •     Space   Jump     •     S   Slow',640,636,12,parchment,'center');
   cap(round(a.speed*3.6)+' km/h      •      '+a.clean+' clean',48,137,13,teal);
   if(c&&range<1.89*a.speed){
    let now=range<.79*a.speed&&range>2.1;
-   let txt=c.g?now?'Space   /   Jump now':'Ready to jump':abs(p.x-c.x)<c.wide?'White ice   /   Stay straight':now?'Jump now':c.x>p.x?'Steer right or jump':'Steer left or jump';
+   let txt=a.slow?'Ice bridge forming':c.g?now?'Space   /   Jump now':'Ready to jump':abs(p.x-c.x)<c.wide?'White ice   /   Stay straight':now?'Jump now':c.x>p.x?'Steer right or jump':'Steer left or jump';
    rect(478,155,324,38,'#051425e1',now?amber:teal);cap(txt,640,174,14,now?amber:teal,'center');
   }
   return
  }
  if(!s.ice.fork)return;
+  const a=W.polar;
+ if(a&&!a.done&&s.cleared[W.i]&&!W.calf){
+  const i=W.i,warning='#ff8056';
+  let text='',fraction=1,c=teal;
+  if(i===51){
+   if(a.step){fraction=clip(a.hold/(settings.assist?10:s.deep?.oil===1?6.7:5.4));text='K    Heavy strike   /   '+a.hold.toFixed(1)+'s';c=amber}
+   else if(a.near){
+    let zone=settings.assist?.58:.39;
+    rect(492,566,296,54,'#08101fd9','#967453');
+    rect(512,582,256,3,fog);rect(640-128*zone,579,256*zone,9,amber);
+    gem(640+128*a.phase,583,8,a.ready?teal:parchment,'#051523',1.55);
+    cap(a.ready?'L   Stop the bell':'Wait for gold',640,606,12,parchment,'center')
+   }
+  }
+  if(i===52){
+   c=a.look?warning:a.warning?amber:teal;
+   text=a.look?'Stay still':a.warning?'It is turning':'Move   /   Follow the tracks';
+   fraction=a.look?(1-a.phase)/.285:1-a.phase/.715
+  }
+  if(i===53&&a.step){
+   fraction=a.heat;c=a.heat<.34?warning:amber;
+   text=p.guard?'Sheltered':a.phase>.72?'Gust    /    Hold Shift':'Ember warmth'
+  }
+  if(i===54&&a.scan){
+   fraction=a.phase;c=a.ready?amber:teal;
+   text=a.near?a.ready?'F   Answer the whale':'Listen for the breath':'Call fades in   '+Math.ceil(a.scan)+'s'
+  }
+  if(text){
+   rect(479,569,322,51,'#071222db','#998164');
+   bar(497,583,286,4,clip(fraction),c);cap(text,640,605,12,c,'center')
+  }
+ }
+ if(W.i===58&&foes[0]?.veil&&foes[0].phase===3){
+  const b=W.shock,ok=b?.ready;
+  rect(464,568,352,55,'#081321ee',ok?amber:'#aa7f59');
+  if(b)bar(484,579,312,4,clip(b.r/max(.01,span(b,p))),ok?teal:'#f5815a');
+  cap(ok?'F   Answer now':b?'Wait for the ring':'Listen for the knock',640,598,13,ok?amber:parchment,'center');
+  for(let n=0;n<2;n++)gem(621+n*38,616,5,n<foes[0].heart?amber:'#081321',amber,1.4);
+  return
+ }
  if(q&&!W.calf){
   let l=W.record?clip(1-(W.clock-W.record.samples[0].t)/24):W.double?clip(W.double.elapsed/W.double.duration):1;
   let k=W.record?amber:teal;
@@ -25182,7 +26326,7 @@ function iceMap(){
  cap('North   /   '+W.name,u,183,13,amber,'center');
  txt(G.objective(),u,588,22,parchment,'center','Georgia, serif',480);
  cap('White   You    •    Gold   Goal    •    Red   Foe',u,626,11,fog,'center');
- cap('Blue   Trace    •    Gold   Goal    •    L   Echo',u,652,11,teal,'center')
+ cap(W.polar?'Gold    Goal    •    Blue    Refuge':'Blue   Trace    •    Gold   Goal    •    L   Echo',u,652,11,teal,'center')
 }
 
 ;
@@ -29716,6 +30860,7 @@ const Campaign=(()=>{
   txt(realm[leaf],71,324,53,parchment);tabs(406);
   lines(lore[leaf],76,484,625,22,31,parchment);
   cap('←   →     Change realm',76,659,12,amber);
+  if(leaf===4)makeButton(372,625,279,48,'Whale paths   /   T',()=>iceStudy(0),'tiny');
   if(leaf===3)makeButton(372,625,279,48,'Wind roads   /   T',()=>windStudy(0),'tiny');
   if(leaf===2)makeButton(372,625,279,48,'Night shift   /   T',()=>shiftStudy(0),'tiny');
   if(leaf===1)makeButton(372,625,279,48,'River memories   /   T',()=>riverStudy(0),'tiny');
@@ -29850,6 +30995,7 @@ const Campaign=(()=>{
    if(code==='Enter')items[menu][1]();
    return true
   }
+  if(mode==='realms'&&leaf===4&&code==='KeyT'){iceStudy(0);return true}
   if(mode==='realms'&&leaf===3&&code==='KeyT'){windStudy(0);return true}
   if(mode==='realms'&&leaf===2&&code==='KeyT'){shiftStudy(0);return true}
   if(mode==='realms'&&leaf===1&&code==='KeyT'){riverStudy(0);return true}
@@ -30163,6 +31309,35 @@ const crossingsMenu=[
  ['The Long Blackwater','Steer Tovin’s ferry across the flood.',22],
  ['The Reed Reaper','Face the keeper of the first plate.',23]
 ];
+let icePage=0;
+const thawMenu=[
+ ['The First Footprint','Follow a smaller pair of boots under the sky whales.',48],
+ ['Lantern Sound','Take Vey’s lantern oath and learn who is missing.',49],
+ ['The Hanging Bells','Stop a bell at noon and break its frozen clapper.',51],
+ ['Forest of Antlers','Follow the stag without being seen.',52],
+ ['The Glasshouse','Shelter the last seed of spring from the wind.',53],
+ ['The Whale Road','Locate the blowholes and answer the herd.',54],
+ ['The Breaking Sea','Carve across the leads and freeze a path over open water.',56],
+ ['The White Furnace','Free the keeper trapped inside the Colossus.',58]
+];
+function iceStudy(n=icePage){icePage=n;showStudy();riverMenu=4}
+function visitIce(n){
+ icePage=n;
+ const s=crossingIce(),i=thawMenu[n][2];
+ s.i=i;s.davenStudy=s.iceStudy=true;s.movies={floe:i!==48,beacon:i!==49};
+ s.tier=[5,5,5,5];s.build=1;s.ice.fork=i>48;s.ice.pact=i>49?1:0;
+ for(let k=48;k<i;k++)s.done[k]=s.cleared[k]=true;
+ if(i===51||i===53)s.cleared[i]=true;
+ Campaign.start(s,true);
+ const {p,banner}=G.frame();banner.left=0;
+ if(i===49)p.z=17;
+ if(i===51){p.z=2;G.tell('Noon','Stand at the foot of the bell. Catch the hand on gold with L.',4)}
+ if(i===52)p.z=38;
+ if(i===53){p.x=-9;p.z=19;G.tell('The last pear tree','Leave an echo at the kiln with F. Shield its ember with Shift.',4)}
+ if(i===54){p.x=-9;p.z=33}
+ if(i===56){p.z=100;film('rupture')}
+ if(i===58){p.z=17;film('giant')}
+}
 let windPage=0;
 const windMenu=[
  ['Shore of Glass','Watch the new arrival and listen for the sea.',36],
@@ -30283,26 +31458,27 @@ function chooseStudy(n){
 }
 function studyKey(code){
  if(code==='Escape')return setMode('title');
- if(code==='Enter'||code==='Space')return riverMenu===3?visitWind(windPage):riverMenu===2?visitDelve(shiftPage):riverMenu?visitMire(riverPage):chooseStudy(studyIndex);
+ if(code==='Enter'||code==='Space')return riverMenu===4?visitIce(icePage):riverMenu===3?visitWind(windPage):riverMenu===2?visitDelve(shiftPage):riverMenu?visitMire(riverPage):chooseStudy(studyIndex);
  const direction=['ArrowDown','ArrowRight','Tab'].includes(code)?1:['ArrowUp','ArrowLeft'].includes(code)?-1:0;
- if(riverMenu===3)windPage=(windPage+direction+windMenu.length)%windMenu.length;
+ if(riverMenu===4)icePage=(icePage+direction+thawMenu.length)%thawMenu.length;
+ else if(riverMenu===3)windPage=(windPage+direction+windMenu.length)%windMenu.length;
  else if(riverMenu===2)shiftPage=(shiftPage+direction+shiftMenu.length)%shiftMenu.length;
  else if(riverMenu)riverPage=(riverPage+direction+crossingsMenu.length)%crossingsMenu.length;
  else studyIndex=(studyIndex+direction+studies.length)%studies.length
 }
 function paintStudy(t){
- const wind=riverMenu===3,shift=riverMenu===2,rows=wind?windMenu:shift?shiftMenu:riverMenu?crossingsMenu:studies;
- const img=artwork[Campaign.folios[wind?3:shift?2:riverMenu?1:0]];
+ const polar=riverMenu===4,wind=riverMenu===3,shift=riverMenu===2,rows=polar?thawMenu:wind?windMenu:shift?shiftMenu:riverMenu?crossingsMenu:studies;
+ const img=artwork[Campaign.folios[polar?4:wind?3:shift?2:riverMenu?1:0]];
  const k=max(1280/img.width,720/img.height);
  C.drawImage(img,1280-img.width*k,(720-img.height*k)*.32,img.width*k,img.height*k);
  rect(0,0,1280,720,fade(0,0,1190,0,'#05090efc','#060c14ee','#070c12a5','#04070805'));
  rect(0,519,1280,201,fade(0,519,0,720,'#05090e00','#03070bef'));
- stamp(91,76,24);cap(wind?'Chapter IV       /       Wind roads':shift?'Chapter III       /       The night shift':riverMenu?'Chapter II       /       River memories':'Chapter I       /       Possible futures',143,77,13,amber);
- txt(wind?'The Singing Wastes':shift?'The Deep Delve of the Brass-Kin':riverMenu?'The Mire of Drowned Echoes':'Return to Daven',72,149,riverMenu?47:55,'#ffedcf');
+ stamp(91,76,24);cap(polar?'Chapter V       /       The whale paths':wind?'Chapter IV       /       Wind roads':shift?'Chapter III       /       The night shift':riverMenu?'Chapter II       /       River memories':'Chapter I       /       Possible futures',143,77,13,amber);
+ txt(polar?'The Rime-Bound Reaches':wind?'The Singing Wastes':shift?'The Deep Delve of the Brass-Kin':riverMenu?'The Mire of Drowned Echoes':'Return to Daven',72,149,riverMenu?47:55,'#ffedcf');
  for(let j=0;j<rows.length;j++){
-  const y=205+54*j,active=j===(wind?windPage:shift?shiftPage:riverMenu?riverPage:studyIndex);
+  const y=205+54*j,active=j===(polar?icePage:wind?windPage:shift?shiftPage:riverMenu?riverPage:studyIndex);
   const over=!gamepadActive()&&mouse.x>=67&&mouse.x<657&&abs(mouse.y-y)<27;
-  buttons.push({x:67,y:y-27,w:590,h:54,action:()=>wind?visitWind(j):shift?visitDelve(j):riverMenu?visitMire(j):chooseStudy(j)});
+  buttons.push({x:67,y:y-27,w:590,h:54,action:()=>polar?visitIce(j):wind?visitWind(j):shift?visitDelve(j):riverMenu?visitMire(j):chooseStudy(j)});
   if(active||over)rect(65,y-27,631,54,fade(65,0,696,0,'#e69f4b20','#dda26413','#dea96600'));
   line(69,y-27,657,y-27,fade(69,0,657,0,active?'#d3ac67aa':'#9b8c654c','#d9a95d00'));
   gem(89,y,active?6:3,active?'#ffcf83':'#a18e70');
@@ -30310,9 +31486,9 @@ function paintStudy(t){
   txt(rows[j][0],120,y-9,22,active||over?'#ffdf9e':parchment);
   txt(rows[j][1],120,y+13,16,'#c1c8cc')
  }
- if(riverMenu)cap('Temporary scenes     /     T to return     /     Play the realm to save',74,wind?627:612,11,amber);
+ if(riverMenu)cap('Temporary scenes     /     T to return     /     Play the realm to save',74,polar||wind?627:612,11,amber);
  else cap('Includes chapter spoilers     /     Your saves stay untouched',74,633,11,amber);
- makeButton(899,642,147,42,riverMenu?'Play the realm':'Visit the Mire',()=>riverMenu?Campaign.crossingMap(wind?3:shift?2:1):riverStudy(0),'tiny');
+ makeButton(899,642,147,42,riverMenu?'Play the realm':'Visit the Mire',()=>riverMenu?Campaign.crossingMap(polar?4:wind?3:shift?2:1):riverStudy(0),'tiny');
  cap(gamepadActive()?'D-pad    Select       /       A    Choose       /       B    Return':'↑  ↓    Select       /       Enter    Choose       /       Esc    Return',74,673,12,fog);
  makeButton(1060,642,152,42,gamepadActive()?'B    Return':'Esc    Return',()=>setMode('title'),'tiny')
 }
@@ -30548,7 +31724,7 @@ function finishFilm(natural=false){
  if(k==='king')G.tell('The Seat of Bone','Change sides with L just before the sword lands. Q locks on.',5);
  if(k==='floe')G.tell('Follow the footprints','W A S D   Walk     ·     Drag or use arrows to turn     ·     E   Take the tuning fork',5);
  if(k==='beacon')G.tell('Three roads through the ice','Relight the towers in any order. Look for lost calves along the way.',5);
- if(k==='rupture')G.tell('The Breaking Sea','E   Lace up    ·    Space   Jump    ·    A D   Steer    ·    S   Slow down',5);
+ if(k==='rupture')G.tell('The Breaking Sea','E   Lace up    ·    Space   Jump    ·    Glide on white to store a freeze with L',5);
  if(k==='giant')G.tell('The White Furnace','Q   Lock on    ·    L   Replay your strikes     ·    Space   Dodge',4);
  if(k==='horizon')G.tell('The sea has turned to glass','W A S D   Walk    ·    Drag or ← → to turn    ·    E   Take the shell    ·    Esc   Controls',5);
  if(k==='vow')G.tell('One wind restored','Take the gold arch back to Kaia. M opens the chart.',4);
@@ -30665,11 +31841,11 @@ function pauseScreen(){
  for(let j=0;j<a.length;j++){
   let [s,n]=a[j];makeButton(75+j%2*245,243+floor(j/2)*75,231,58,s,()=>setMode(n),j===0?'primary':'normal')
  }
- if(s.davenStudy)makeButton(75,480,231,50,s.windStudy?'Wind roads':s.shiftStudy?'Night shift':s.riverStudy?'River memories':'Return to Daven',s.windStudy?()=>windStudy():s.shiftStudy?()=>shiftStudy():s.riverStudy?()=>riverStudy():showStudy);
+ if(s.davenStudy)makeButton(75,480,231,50,s.iceStudy?'Whale paths':s.windStudy?'Wind roads':s.shiftStudy?'Night shift':s.riverStudy?'River memories':'Return to Daven',s.iceStudy?()=>iceStudy():s.windStudy?()=>windStudy():s.shiftStudy?()=>shiftStudy():s.riverStudy?()=>riverStudy():showStudy);
  else makeButton(75,480,231,50,'Export checkpoint',downloadSave);
  makeButton(320,480,231,50,'Return to title',()=>{G.check();G=null;setMode('title');Sound.hush(true)});
- if(s.riverStudy||s.shiftStudy||s.windStudy){
-  cap(s.windStudy?'Chapter IV    /    Wind roads':s.shiftStudy?'Chapter III    /    Night shift':'Chapter II    /    River memories',76,570,13,amber);
+ if(s.riverStudy||s.shiftStudy||s.windStudy||s.iceStudy){
+  cap(s.iceStudy?'Chapter V    /    Whale paths':s.windStudy?'Chapter IV    /    Wind roads':s.shiftStudy?'Chapter III    /    Night shift':'Chapter II    /    River memories',76,570,13,amber);
   lines('T returns to the scene list. This visit ends when you leave. Choose Play the realm to use a separate replay checkpoint.',77,606,505,17,24,fog)
  }else if(s.davenStudy){
   cap('Chapter I     /     A possible future',76,570,13,amber);
@@ -30904,7 +32080,7 @@ function key(code,down=true,repeat=false){
  if(code==='F3'){monitorFrames.toggle();return}
  if(mode==='study'){studyKey(code);return}
  if(mode==='witness'){if(code==='Escape'||code==='Space'||code==='Enter')finishWitness();return}
- if(mode==='play'&&code==='KeyT'&&G.frame().s.davenStudy)return G.frame().s.windStudy?windStudy():G.frame().s.shiftStudy?shiftStudy():G.frame().s.riverStudy?riverStudy():showStudy();
+ if(mode==='play'&&code==='KeyT'&&G.frame().s.davenStudy)return G.frame().s.iceStudy?iceStudy():G.frame().s.windStudy?windStudy():G.frame().s.shiftStudy?shiftStudy():G.frame().s.riverStudy?riverStudy():showStudy();
  if(mode==='play'&&G.frame().W.moment){
   if(code==='Space'||code==='Escape'||code==='Enter'){G.press('Space',true);G.press('Space',false)}
   return
@@ -31165,7 +32341,10 @@ async function boot(){
   const river=['#last-ferry','#lantern-tree','#sunken-nave','#widows-walk','#weeping-lock','#blackwater','#reed-reaper'].indexOf(location.hash);
   const shift=['#chain-lift','#night-shift','#counterweight','#glassworks','#choir-engine','#span-of-cinders','#regent'].indexOf(location.hash);
   const wind=['#shore-of-glass','#first-wind','#salt-armada','#palace-of-mirrors','#buried-choir','#sundials','#skyway','#hollow-sun'].indexOf(location.hash);
-  if(location.hash==='#wastes'||location.hash==='#singing-wastes')Campaign.crossingMap(3);
+  const polar=['#first-footprint','#lantern-sound','#hanging-bells','#forest-of-antlers','#glasshouse','#whale-road','#breaking-sea','#white-furnace'].indexOf(location.hash);
+  if(location.hash==='#reaches'||location.hash==='#rime-bound-reaches')Campaign.crossingMap(4);
+  else if(polar>=0)iceStudy(polar);
+  else if(location.hash==='#wastes'||location.hash==='#singing-wastes')Campaign.crossingMap(3);
   else if(wind>=0)windStudy(wind);
   else if(location.hash==='#delve')Campaign.crossingMap(2);
   else if(shift>=0)shiftStudy(shift);
