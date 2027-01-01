@@ -1025,17 +1025,29 @@ const cast=(()=>{
       }
       if(M){
         const breath=.00056+.0013*(.5+.5*beat)*(1-prepared)+.001*rebound;
-        const shades=[0xb47a5d,0x97574b,0x8b4c40,0x62332e,0x4b2924,0x834137,0xb76a54,0xb86c57,0xae6851];
+        const shades=[0xb5795b,0xab6753,0x9a5146,0x914739,0x853d36,0x70342e,0x502722,
+          0x73332c,0xa24c40,0xb46050,0xb46454,0xad5a49,0xa65a48,0xad6d50];
         let last;
-        const segments=far?12:30;
+        const segments=far?16:40;
         for(let i=0;i<=segments;i++){
-          const u=2*i/segments-1,t=abs(u),f=.012+.988*(1-u*u),ridge=Math.exp(-((t-.27)**2)/.019);
-          const x=u*.0264,z=.1079-.0082*t*t,
-            y=-.0051-.0019*t*t-.0015*prepared*t*t-.00054*ridge,
-            bow=.0049+.0021*ridge,part=breath*f;
-          const row=[[bow+.004,-.0038],[bow,-.0002],[.003,.0022],[.00086,.0031],[.00016,.0026],[-part-.00034,.0024],[-part-.0013,.0037],[-part-.0047,.0039],[-part-.0077,.0008],[-part-.0113,-.0052]].map(
-            ([v,h])=>p(H,x,y+v*f,z+h*f));
-          if(last)for(let j=0;j<shades.length;j++)quad(last[j],last[j+1],row[j+1],row[j],shades[j]);
+          const u=2*i/segments-1,t=abs(u),f=.012+.988*(1-u*u);
+          const ridge=Math.exp(-((t-.247)**2)/.021),centre=Math.exp(-t*t/.019);
+          const x=u*.0264,z=.1079-.00869*t*t,
+            y=-.0051-.0019*t*t-.0015*prepared*t*t-.00037*centre+.00016*ridge,
+            bow=.00525+.00209*ridge-.00037*centre,part=breath*f;
+          const seam=1138+6*t*t,upper=57+16*ridge-8*centre;
+          const row=[[bow+.0035,-.0035,1.55],[bow+.0008,.00017,1.12],[bow,.00084,1],
+            [bow*.78,.00192,.78],[bow*.46,.0029,.46],[bow*.21,.00322,.21],
+            [.00017,.00265,.059],[-part-.00024,.00238,-.058],
+            [-part-.00125,.00339,-.16],[-part-.00276,.00404,-.32],
+            [-part-.00455,.00397,-.55],[-part-.00651,.00303,-.8],
+            [-part-.00814,.00124,-1],[-part-.0091,-.00066,-1.13],
+            [-part-.01145,-.0062,-1.46]].map(([v,h,zone])=>{
+              const vertex=world(p(H,x,y+v*f,z+h*f));
+              if(!stone)vertex.lip=[(.514+.126*u),(seam-zone*f*(zone>0?upper:95))/1536,zone];
+              return vertex
+            });
+          if(last)for(let j=0;j<shades.length;j++)qd(last[j],last[j+1],row[j+1],row[j],shades[j]);
           last=row
         }
       }else{
@@ -2202,7 +2214,8 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
  bool moss=abs(cd.a+12.)<.1;
  bool water=abs(cd.a+11.)<.1;
  bool wood=abs(cd.a+3.)<.1||bark;
- bool portraitSkin=skin&&cd.a< -30.;
+ bool lip=skin&&abs(cd.a+34.)<.1;
+ bool portraitSkin=skin&&abs(cd.a+31.)<.1;
  vec3 albedo=portraitSkin?vec3(.715,.443,.325):cd.rgb,baseN=N;
  float wet=0.,occ=1.,gloss=steel?.68:hair?.45:skin?.18:actor?.16:.11;
  vec3 an=abs(N);
@@ -2257,6 +2270,20 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
    N=normalize(N+across*(.143*locks+.15*fibres+.09*groups));
    lustre=clamp(1.+textureLock*1.26+.152*roll,.25,1.85);
    gloss=.211;
+ }else if(lip){
+   float v=cd.b;
+   float level=clamp(log2(max(.001,d*1254.*4.8*pixel.y)),0.,4.);
+   vec3 tissue=textureLod(skinMap,cd.rg,level).rgb;
+   float detail=tissue.g-textureLod(skinMap,cd.rg,level+1.72).g;
+   float sides=smoothstep(.078,.128,abs(cd.r-.514));
+   float weight=(1.-smoothstep(.69,1.097,abs(v)))*(1.-.34*sides);
+   float seam=(1.-smoothstep(.013,.113,abs(v)))*(1.-.43*sides);
+   float lower=exp(-18.*(v+.399)*(v+.399));
+   vec3 rose=tissue*vec3(1.,1.048,1.036)+detail*.48;
+   vec3 warmth=vec3(.695,.406,.295)+detail*.56;
+   albedo=mix(warmth,rose,.74*weight+.074);
+   albedo=mix(albedo,vec3(.25,.116,.099),.76*seam);
+   gloss=.122+.059*weight+.182*lower-.087*seam;
  }else if(actor){
    albedo*=1.+grit*(skin?.21:hair?.54:.74);
    if(heroPart&&mirror>0.&&d<9.){
@@ -2312,7 +2339,7 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
    albedo*=max(.1,lum*2.13)*(.72+.4*haze);
    if(cd.a< -4.5)albedo=mix(albedo,cd.rgb,.52);
  }else albedo*=clamp(1.+grit*1.29,.31,1.46);
- if(mirror>0.&&d<39.&&!portraitSkin&&!groom){
+ if(mirror>0.&&d<39.&&!portraitSkin&&!groom&&!lip){
    vec2 eps=vec2(.00116,0.);
    vec2 bump=vec2(textureGrad(wall,coords+eps.xy,dx,dy).g-lum,
                   textureGrad(wall,coords+eps.yx,dx,dy).g-lum);
@@ -3216,6 +3243,8 @@ function pipeline(gl,skyImage,atlas,foundry,swamp,furnace,eclipse,north,cinder,h
    buf[i++]=x;buf[i++]=y;buf[i++]=z;
    if(m===3&&a.head){
      buf[i++]=a.head[0];buf[i++]=a.head[1];buf[i++]=a.head[2];buf[i++]=-31
+   }else if(m===3&&a.lip){
+     buf[i++]=a.lip[0];buf[i++]=a.lip[1];buf[i++]=a.lip[2];buf[i++]=-34
    }else if(m===5&&a.fibre){
      buf[i++]=a.fibre[0];buf[i++]=a.fibre[1];buf[i++]=r;buf[i++]=-33
    }else{buf[i++]=r;buf[i++]=v;buf[i++]=b;buf[i++]=g}
