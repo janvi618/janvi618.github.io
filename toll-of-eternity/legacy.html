@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#080c11"><link rel="icon" href="data:,"><link rel="preload" as="image" href="./media/journey.png"><title>Toll of Eternity · The Seven Realms</title>
+<style>
+*{box-sizing:border-box}html,body{background:#020508;color:#f6dfb6;font:17px Georgia,serif;margin:0;overflow:hidden;width:100%;height:100%;user-select:none}body{display:grid;place-items:center}#stage{width:min(100vw,177.778vh);aspect-ratio:16/9;position:relative;isolation:isolate;background:#090d14;overflow:hidden;touch-action:none}canvas,video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#hud{outline:none}video{background:#000;display:none;pointer-events:none}#status{background:#070b12e8;position:absolute;inset:0;display:grid;place-content:center;text-align:center;letter-spacing:1px;line-height:1.7;padding:8%;pointer-events:none}#status small{color:#d0a671;letter-spacing:4px}#restore{display:none}
+</style></head><body>
+<main id="stage" aria-label="Toll of Eternity game">
+<canvas id="world" width="1280" height="720"></canvas>
+<video id="story" playsinline preload="auto" aria-label="Chapter film"></video>
+<canvas id="hud" width="1280" height="720" aria-label="Press Enter to begin. WASD to walk, arrow keys to turn, E interact, Escape for controls." tabindex="0"></canvas>
+<div id="status" role="status"><small>TOLL OF ETERNITY</small><br>Lighting the last forge …<br><noscript>Enable JavaScript and reload this page in a desktop browser.</noscript></div>
+<input type="file" id="restore" accept=".json,application/json">
+</main>
+<script src="./game.js" defer onerror="document.getElementById('status').textContent='Unable to load the game. Please refresh this page.'"></script></body></html>
