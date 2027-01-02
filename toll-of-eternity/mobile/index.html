@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#070d12"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Toll of Eternity">
+<title>Toll of Eternity · Mobile</title>
+<link rel="preload" href="../media/journey.png?v=8b49b5b37996" as="image" fetchpriority="high"><link rel="icon" href="bell.svg" type="image/svg+xml">
+<link rel="stylesheet" href="mobile.css?v=736efd5cd81d">
+</head><body data-view="load">
+<main id="stage" aria-label="Toll of Eternity">
+<canvas id="world" width="768" height="432"></canvas>
+<video id="story" playsinline webkit-playsinline preload="auto" aria-label="Story film"></video>
+<canvas id="hud" width="1280" height="720" tabindex="-1"></canvas>
+</main>
+<div id="mobile"></div>
+<div id="status" role="status"><img src="bell.svg" width="72" height="72" alt=""><div>Toll of Eternity</div><small>Lighting the forge…</small><noscript>Open this page in Safari or Chrome with JavaScript enabled.</noscript></div>
+<input type="file" id="restore" accept=".json,application/json" hidden>
+<script src="campaign.js?v=1b1504ad465c" defer onerror="document.getElementById('status').innerHTML='The game could not load.<button onclick=&quot;location.reload()&quot;>Retry</button>'"></script>
+</body></html>
