@@ -10,4 +10,29 @@
 <div id="status" role="status"><small>TOLL OF ETERNITY</small><br>Lighting the forge …<br><noscript>Enable JavaScript and reload this page in a desktop browser.</noscript></div>
 <input type="file" id="restore" accept=".json,application/json">
 </main>
-<script src="./game.js?v=b47cb43317f8" defer onerror="document.getElementById('status').textContent='Unable to load the game. Please refresh this page.'"></script></body></html>
+<script>
+(() => {
+  const here = new URL(location.href);
+  const phone = navigator.userAgentData?.mobile ||
+    /iPhone|iPod|Android.*\bMobile\b|Windows Phone|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+    (navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches &&
+     Math.min(screen.width, screen.height) < 600);
+
+  if (phone && here.searchParams.get('desktop') !== '1') {
+    // Resolve against the original link, since the desktop base points to last-forge.
+    const mobile = new URL('./mobile/', here);
+    mobile.search = here.search;
+    mobile.hash = here.hash;
+    location.replace(mobile.href);
+    return;
+  }
+
+  // Only download the desktop engine if this visitor will use it.
+  const game = document.createElement('script');
+  game.src = './game.js?v=b47cb43317f8';
+  game.onerror = () => {
+    document.getElementById('status').textContent = 'Unable to load the game. Please refresh this page.';
+  };
+  document.body.appendChild(game);
+})();
+</script></body></html>
