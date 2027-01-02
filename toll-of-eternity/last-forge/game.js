@@ -1,235 +1,1009 @@
-(function(){
-"use strict";
-const MEDIA={"aether.mp3":"../media/aether.mp3","anvil.mp3":"../media/anvil.mp3","atlas.png":"../media/atlas.png","bay.mp3":"../media/bay.mp3","beacon.mp4":"./media/beacon.mp4?v=eb24febed6d1","breath.mp4":"../media/breath.mp4","breeze.mp4":"./media/breeze.mp4?v=0394f49a5b3f","bronze.mp3":"../media/bronze.mp3","cinder.png":"../media/cinder.png","crossing.mp4":"./media/crossing.mp4?v=5a3b17a2691a","crossing.png":"../media/crossing.png","dawn.mp4":"../media/dawn.mp4","descent.mp4":"./media/descent.mp4?v=8f48cd4c341f","dirge.mp3":"../media/dirge.mp3","drive.mp3":"../media/drive.mp3","eclipse.png":"../media/eclipse.png","father.mp4":"../media/father.mp4","father.png":"../media/father.png","ferryman.mp4":"./media/ferryman.mp4?v=99e70045a13c","floe.mp4":"./media/floe.mp4?v=2d78fc501716","folio-daven.jpg":"../media/folio-daven.jpg","folio-delve.jpg":"../media/folio-delve.jpg","folio-mire.jpg":"../media/folio-mire.jpg","folio-plain.jpg":"../media/folio-plain.jpg","folio-reaches.jpg":"../media/folio-reaches.jpg","folio-wastes.jpg":"../media/folio-wastes.jpg","folio-zenith.jpg":"../media/folio-zenith.jpg","forge.mp4":"../media/forge.mp4","forge.png":"../media/forge.png","foundry.png":"../media/foundry.png","freedom.mp3":"../media/freedom.mp3","furnace.png":"../media/furnace.png","giant.mp4":"./media/giant.mp4?v=86f9e4f06860","glass.mp4":"../media/glass.mp4","grate.mp4":"../media/grate.mp4","heaven.png":"../media/heaven.png","home.mp3":"../media/home.mp3","horizon.mp4":"./media/horizon.mp4?v=45bde3a960c8","ice.mp3":"../media/ice.mp3","intro.mp4":"../media/intro.mp4","journey-battle.mp3":"../media/journey-battle.mp3","journey-daven.mp3":"../media/journey-daven.mp3","journey-delve.mp3":"../media/journey-delve.mp3","journey-hearth.mp3":"../media/journey-hearth.mp3","journey-hollow.mp3":"../media/journey-hollow.mp3","journey-mire.mp3":"../media/journey-mire.mp3","journey-reaches.mp3":"../media/journey-reaches.mp3","journey-siege.mp3":"../media/journey-siege.mp3","journey-step.mp3":"../media/journey-step.mp3","journey-updraft.mp3":"../media/journey-updraft.mp3","journey-wastes.mp3":"../media/journey-wastes.mp3","journey.png":"../media/journey.png","king.mp4":"./media/king.mp4?v=fe503964a3ae","lament.mp3":"../media/lament.mp3","laststand.mp4":"./media/laststand.mp4?v=1229933d85c8","legion.mp3":"../media/legion.mp3","leviathan.mp4":"./media/leviathan.mp4?v=1aff71e7f17f","march.mp4":"./media/march.mp4?v=c35513563677","maren.png":"./media/maren.png","minute.mp4":"./media/minute.mp4?v=85ef43df4e2f","mire.png":"../media/mire.png","morning.mp4":"./media/morning.mp4?v=e72107eb079e","names.mp4":"../media/names.mp4","north.png":"../media/north.png","obol.mp4":"./media/obol.mp4?v=f2a7cd3a9de9","pall.mp4":"./media/pall.mp4?v=8aad9f5dfb0a","pinion.mp4":"./media/pinion.mp4?v=2a1042fc4ea5","prelude.mp3":"../media/prelude.mp3","procession.mp3":"../media/procession.mp3","reclaim.mp4":"../media/reclaim.mp4","regent.png":"../media/regent.png","returning.mp4":"../media/returning.mp4","river.mp4":"../media/river.mp4","rupture.mp4":"./media/rupture.mp4?v=c6f906ecdd30","sail.mp4":"./media/sail.mp4?v=543d998282d1","sky.png":"../media/sky.png","sovereign.mp4":"./media/sovereign.mp4?v=0763a5b34efa","span.mp4":"../media/span.mp4","stag.mp4":"../media/stag.mp4","thaw.mp4":"./media/thaw.mp4?v=8fdc12bc102b","throne.png":"../media/throne.png","toll.mp4":"./media/toll.mp4?v=a3b68dfc7158","trailer.mp4":["../media/trailer/part0.bin","../media/trailer/part1.bin","../media/trailer/part2.bin","../media/trailer/part3.bin"],"trial.mp4":"./media/trial.mp4?v=d8e962b5297a","vesper.png":"../media/vesper.png","voices.mp3":"./media/voices.mp3","vow.mp4":"./media/vow.mp4?v=e350b5db5c7c","warden.mp3":"../media/warden.mp3","waste.mp3":"../media/waste.mp3","whalefall.png":"../media/whalefall.png","wind.mp3":"../media/wind.mp3","wings.png":"../media/wings.png","winterbell.mp4":"../media/winterbell.mp4","wrath.mp3":"../media/wrath.mp3","zenith.mp4":"./media/zenith.mp4?v=d5f5e46dec9f"};
-const FILM_CC = {
-  intro: [
-    [0, 2.2, "[A bell tolls. A child laughs.]"],
-    [2.22, 4, "[Stone crackles]"],
-    [4, 5.86, "[Sudden silence]"],
-    [6.06, 8.1, "MAREN   ·   The day the Bell went silent,"],
-    [8.13, 10.06, "the world went still."],
-    [13.03, 16.02, "When the war ended, Lucian made us a promise."],
-    [16.05, 19.42, "LUCIAN   ·   No one will ever suffer again."],
-    [19.98, 23.03, "MAREN   ·   The Vesper Bell kept every heart beating."],
-    [24, 25.94, "So he stopped it."],
-    [26, 30.72, "[The Bell shatters with a shriek]"],
-    [31.04, 31.94, "[Silence]"],
-  ],
-  forge: [
-    [0.04, 1.16, "[A heartbeat]"],
-    [1.18, 3.85, "MAREN   ·   One piece found me, still beating."],
-    [3.97, 6.17, "It’s why I’m still breathing."],
-    [6.31, 7.98, "[A lone cello swells]"],
-  ],
-  father: [
-    [0.04, 3.25, "MAREN   ·   My father is right where that day left him."],
-    [4.04, 6.85, "The one who did it called it mercy."],
-  ],
-  reclaim: [
-    [0.435, 2.433, "[The core rings out]"],
-  ],
-  breath: [
-    [0.03, 1.99, "MAREN   ·   The first time I got it right…"],
-    [2, 3.94, "[A hammer rings out. Stone cracks.]"],
-    [4, 5.45, "[Her father draws breath]"],
-    [5.5, 8.03, "I heard my father take a breath."],
-    [8.12, 11.39, "[A choir rises over birdsong]"],
-    [12.03, 13.93, "MAREN   ·   Seven pieces fell."],
-    [15.52, 17.56, "I’m bringing them home."],
-    [18.44, 20.74, "[A metallic chime gives way to drums]"],
-  ],
-  crossing: [
-    [0.42, 3.07, "NESSA   ·   If you hear him call, don't answer."],
-    [3.63, 5.29, "MAREN   ·   Who's calling me?"],
-  ],
-  river: [
-    [0.12, 2.8, "Thirty-one fares in the ledger."],
-    [2.88, 5.92, "One more, in a child’s hand."],
-  ],
-  stag: [
-    [0.1, 2.46, "Something in the reeds knows my name."],
-    [2.53, 5.07, "It calls in my father’s voice."],
-  ],
-  returning: [
-    [0.28, 3.32, "[A low note rings through the water]"],
-    [3.73, 6.25, "The first plate sings."],
-    [6.41, 9.27, "Deep under the river, something answers."],
-  ],
-  descent: [
-    [0.41, 6.03, "IRI   ·   First bell, below. Second, to work. Do you hear a third?"],
-  ],
-  minute: [
-    [1.37, 4.24, "IRI   ·   One minute an hour. We danced."],
-  ],
-  span: [
-    [0.35, 3.2, "A spark, falling up."],
-    [3.27, 6.19, "Somewhere under that bridge, my hammer is answering itself."],
-  ],
-  sovereign: [
-    [1.26, 4.19, "REGENT   ·   I volunteered for one shift. One."],
-  ],
-  dawn: [
-    [0.33, 2.65, "[The third bell sounds]"],
-    [2.9, 6.22, "For the first time in three hundred years, the lift goes up."],
-  ],
-  horizon: [
-    [1.45, 2.93, "MAREN   ·   Where's the water?"],
-    [3.48, 6.07, "KAIA   ·   You're standing on it. Watch your feet."],
-  ],
-  vow: [
-    [1.44, 4.64, "KAIA   ·   One knot a day. I ran out of thread."],
-  ],
-  sail: [
-    [1.08, 3.51, "KAIA   ·   Easy. She remembers the water."],
-  ],
-  leviathan: [
-    [0.13, 2.15, "I can hear them now."],
-    [2.26, 5.04, "A thousand voices inside a single shell."],
-  ],
-  breeze: [
-    [0.29, 2.87, "[Wind rises over the glass]"],
-    [2.99, 6.17, "The wind carries the smell of salt. And snow."],
-  ],
-  floe: [
-    [0.84, 2.66, "MAREN   ·   Those are my footprints."],
-    [3.38, 6.93, "VEY   ·   Step in them. The ice remembers the way back."],
-  ],
-  beacon: [
-    [1.43, 3.82, "VEY   ·   My brother lit the way every spring."],
-  ],
-  rupture: [
-    [3.23, 5.74, "VEY   ·   Run! The sea is waking up!"],
-  ],
-  giant: [
-    [0.27, 3.27, "A bell in its chest. A hand on the clapper."],
-    [3.53, 7.06, "Somebody inside is trying to get out."],
-  ],
-  thaw: [
-    [0.34, 3.48, "[A whale calls across the valley]"],
-    [3.64, 7.19, "The first sound of spring is a drop of water."],
-  ],
-  pall: [
-    [0.56, 3.81, "CORVIN   ·   Back of the line. Even if you're only visiting."],
-    [4.31, 5.68, "MAREN   ·   One for the crossing."],
-  ],
-  ferryman: [
-    [2.12, 4.53, "CORVIN   ·   My first passenger still waits."],
-  ],
-  march: [
-    [3.42, 5.96, "CORVIN   ·   Move, and it knows you're alive."],
-  ],
-  king: [
-    [0.34, 2.43, "LORD OF THE OSSUARY   ·   Who taught my dead to speak?"],
-    [3.12, 4.29, "MAREN   ·   They taught me."],
-  ],
-  obol: [
-    [0.24, 3.33, "A thousand names drift across the water."],
-    [3.52, 7.07, "I listen for hers until the boat is gone."],
-  ],
-  zenith: [
-    [0.14, 4.04, "MAREN   ·   Dad? If you can hear me... I haven't forgotten."],
-    [4.39, 7.82, "LUCIAN   ·   Two taps. You still expect him to answer."],
-  ],
-  pinion: [
-    [0.24, 3.39, "Father used to hold the iron for me."],
-    [3.85, 7.37, "One day he let go. I didn’t notice."],
-  ],
-  trial: [
-    [0.0, 0.98, "[Wings snap open]"],
-    [1.01, 2.88, "LUCIAN   ·   I ended hunger."],
-    [3.07, 4.92, "I ended war."],
-    [5.11, 7.25, "I ended suffering."],
-    [7.41, 9.87, "What would you give them in return?"],
-    [10.94, 12.53, "[A chime, then a heavy footstep]"],
-    [12.62, 14.9, "MAREN   ·   Every breath you stole."],
-    [14.99, 16.02, "[A rush of air]"],
-    [16.04, 18.08, "[Hammer and sword collide]"],
-    [18.12, 20.0, "[A roar swells, then cuts out]"],
-  ],
-  laststand: [
-    [0.66, 2.71, "MAREN   ·   Did she ask you to stop the world?"],
-    [3.19, 7.34, "LUCIAN   ·   She asked me to sit with her. I was busy saving her."],
-  ],
-  toll: [
-    [0.12, 1.76, "[The hammer falls]"],
-    [1.84, 4.57, "[A single bronze note]"],
-    [4.77, 8.33, "The first sound to come back was a baby crying."],
-  ],
-  morning: [
-    [0.36, 4.23, "FATHER   ·   Still got that nail. East gate. Third plank up."],
-    [4.55, 6.49, "MAREN   ·   I thought you'd thrown it away."],
-    [6.99, 11.22, "FATHER   ·   Holds the door better. Crooked nails fight back."],
-  ],
-  trailer: [
-    [0, 2.2, "[A bell tolls. A child laughs.]"],
-    [2.22, 4, "[Stone crackles]"],
-    [4, 5.86, "[Sudden silence]"],
-    [6.06, 8.1, "MAREN   ·   The day the Bell went silent,"],
-    [8.13, 10.06, "the world went still."],
-    [13.04, 16.25, "My father is right where that day left him."],
-    [17.04, 19.85, "The one who did it called it mercy."],
-    [20.03, 23.02, "When the war ended, Lucian made us a promise."],
-    [23.05, 26.42, "LUCIAN   ·   No one will ever suffer again."],
-    [26.98, 30.03, "MAREN   ·   The Vesper Bell kept every heart beating."],
-    [31, 32.94, "So he stopped it."],
-    [33, 37.72, "[The Bell shatters with a shriek]"],
-    [39.04, 40.16, "[A heartbeat]"],
-    [40.18, 42.85, "MAREN   ·   One piece found me, still beating."],
-    [42.97, 45.17, "It’s why I’m still breathing."],
-    [45.31, 46.98, "[A lone cello swells]"],
-    [47.03, 48.99, "MAREN   ·   The first time I got it right…"],
-    [49, 50.94, "[A hammer rings out. Stone cracks.]"],
-    [51, 52.45, "[Her father draws breath]"],
-    [52.5, 55.03, "I heard my father take a breath."],
-    [55.12, 58.39, "[A choir rises over birdsong]"],
-    [59.03, 60.93, "MAREN   ·   Seven pieces fell."],
-    [62.52, 64.56, "I’m bringing them home."],
-    [65.44, 67.74, "[A metallic chime gives way to drums]"],
-    [67.9, 70.38, "[A beast roars. Water crashes.]"],
-    [72.17, 73.79, "[A sharp metallic ring]"],
-    [73.87, 76.5, "[Metal slams and grinds]"],
-    [76.92, 77.94, "[A chime rings out]"],
-    [77.99, 79.38, "[Wind rises]"],
-    [79.41, 81.24, "[Glass shatters. A chime rings out.]"],
-    [81.84, 83.99, "[A hammer strikes. Ice splinters.]"],
-    [84.24, 86.1, "[A chime over the rumbling ice]"],
-    [86.34, 89.85, "[Bones clatter over a low rumble]"],
-    [91.82, 93.33, "[A high note rings out]"],
-    [93.44, 94.76, "[A hammer hits the anvil]"],
-    [94.85, 96.54, "[A deep bronze note resonates]"],
-    [96.61, 99.65, "[Brass and voices swell over birdsong]"],
-    [101.43, 102.48, "[Wings snap open]"],
-    [102.51, 104.38, "LUCIAN   ·   I ended hunger."],
-    [104.57, 106.42, "I ended war."],
-    [106.61, 108.75, "I ended suffering."],
-    [108.91, 111.37, "What would you give them in return?"],
-    [112.44, 114.03, "[A chime, then a heavy footstep]"],
-    [114.12, 116.4, "MAREN   ·   Every breath you stole."],
-    [116.49, 117.52, "[A rush of air]"],
-    [117.54, 119.58, "[Hammer and sword collide]"],
-    [119.62, 121.5, "[A roar swells, then cuts out]"],
-    [122.51, 126.15, "[A great bell tolls and fades]"],
-  ],
-  grate: [
-    [0.05, 1.13, "[Metal grinds]"],
-    [1.18, 3.58, "[A chime rises above the furnace]"],
-  ],
-  glass: [
-    [0.12, 1.47, "[Wind rises]"],
-    [1.54, 2.76, "[Glass shatters]"],
-    [2.81, 4.95, "[A chime fades into the wind]"],
-  ],
-  winterbell: [
-    [0.423, 2.573, "[A hammer strikes. Ice splinters.]"],
-    [2.823, 4.683, "[A chime over the rumbling ice]"],
-  ],
-  names: [
-    [0.21, 2.12, "[A low rumble]"],
-    [2.38, 4.63, "[A clear note rises from the bronze]"],
-  ],
+window.TollMedia={"aether.mp3":"../media/aether.mp3?v=3e6e0e4cd333","anvil.mp3":"../media/anvil.mp3?v=eb3a648e54a9","atlas.png":"../media/atlas.png?v=9b1c89cfc152","bay.mp3":"../media/bay.mp3?v=7b025130c5a0","beacon.mp4":"media/beacon.mp4?v=a873f5f6e70c","breath.mp4":"media/breath.mp4?v=814aa6c29881","breeze.mp4":"media/breeze.mp4?v=3f22eee320c8","bronze.mp3":"../media/bronze.mp3?v=3dc55ed68629","cinder.png":"../media/cinder.png?v=bfe79ea918db","crossing.mp4":"media/crossing.mp4?v=6c469f9feb54","crossing.png":"../media/crossing.png?v=4f7efd193e83","dawn.mp4":"media/dawn.mp4?v=6272655eda4d","descent.mp4":"media/descent.mp4?v=c5418a08561c","dirge.mp3":"../media/dirge.mp3?v=851aa1fafc0a","drive.mp3":"../media/drive.mp3?v=6a1a500fece1","eclipse.png":"../media/eclipse.png?v=9bf36eedcfef","father.mp4":"media/father.mp4?v=5eb06fc137e8","father.png":"../media/father.png?v=3a0f53bef1f7","ferryman.mp4":"media/ferryman.mp4?v=550b57349425","floe.mp4":"media/floe.mp4?v=ee9a84cb6a1b","folio-daven.jpg":"../media/folio-daven.jpg?v=43d5f47a5267","folio-delve.jpg":"../media/folio-delve.jpg?v=41938d4d6a2b","folio-mire.jpg":"../media/folio-mire.jpg?v=4c014481a876","folio-plain.jpg":"../media/folio-plain.jpg?v=39c918c206b9","folio-reaches.jpg":"../media/folio-reaches.jpg?v=6c94214e3fb6","folio-wastes.jpg":"../media/folio-wastes.jpg?v=29665b666f06","folio-zenith.jpg":"../media/folio-zenith.jpg?v=e85a7dea6b43","forge.mp4":"media/forge.mp4?v=492a8f19c7ab","forge.png":"../media/forge.png?v=df4596247e70","foundry.png":"../media/foundry.png?v=e5eaf4f3feed","freedom.mp3":"../media/freedom.mp3?v=29835826b444","furnace.png":"../media/furnace.png?v=d24cba004e68","giant.mp4":"media/giant.mp4?v=2b9e61376ae7","glass.mp4":"../media/glass.mp4?v=98ab0a106880","grate.mp4":"media/grate.mp4?v=130057349b4b","heaven.png":"../media/heaven.png?v=367cb9e6f52e","home.mp3":"../media/home.mp3?v=0b14e99c7d58","horizon.mp4":"media/horizon.mp4?v=11d5e450b850","ice.mp3":"../media/ice.mp3?v=a0f76ff87419","intro.mp4":"media/intro.mp4?v=3030cc8c6f24","journey-battle.mp3":"../media/journey-battle.mp3?v=5308d60641c1","journey-daven.mp3":"../media/journey-daven.mp3?v=4b46a3427688","journey-delve.mp3":"../media/journey-delve.mp3?v=53d005ddb5bf","journey-hearth.mp3":"../media/journey-hearth.mp3?v=190680d6f288","journey-hollow.mp3":"../media/journey-hollow.mp3?v=b795b49211f7","journey-mire.mp3":"../media/journey-mire.mp3?v=d3d86158ddd3","journey-reaches.mp3":"../media/journey-reaches.mp3?v=7161dc7934b1","journey-siege.mp3":"../media/journey-siege.mp3?v=a1c80c45ae68","journey-step.mp3":"../media/journey-step.mp3?v=992ad4ce8619","journey-updraft.mp3":"../media/journey-updraft.mp3?v=1b15bb5dd2d0","journey-wastes.mp3":"../media/journey-wastes.mp3?v=95e3215fa988","journey.png":"../media/journey.png?v=8b49b5b37996","king.mp4":"media/king.mp4?v=fe503964a3ae","lament.mp3":"../media/lament.mp3?v=dd0916340f77","laststand.mp4":"media/laststand.mp4?v=7fb3bd4f5ed6","legion.mp3":"../media/legion.mp3?v=c7c47465ed60","leviathan.mp4":"media/leviathan.mp4?v=0c0c29ca7ae2","march.mp4":"media/march.mp4?v=d98c5e5f58e9","maren.png":"media/maren.png?v=5cb401c8ed95","minute.mp4":"media/minute.mp4?v=60969a44aea2","mire.png":"../media/mire.png?v=233df4472fc3","morning.mp4":"media/morning.mp4?v=cd70663f2a1e","names.mp4":"../media/names.mp4?v=89eacf60033c","north.png":"../media/north.png?v=da503890ee51","obol.mp4":"media/obol.mp4?v=85cad7261d86","pall.mp4":"media/pall.mp4?v=43d3bec1bb77","pinion.mp4":"media/pinion.mp4?v=7327fd6b8e98","prelude.mp3":"../media/prelude.mp3?v=9fca5e96de94","procession.mp3":"../media/procession.mp3?v=a2954cad9352","reclaim.mp4":"../media/reclaim.mp4?v=50626f0b8def","regent.png":"../media/regent.png?v=1279128008a5","returning.mp4":"media/returning.mp4?v=d65961d1d680","river.mp4":"media/river.mp4?v=cb2ca5c32c7d","rupture.mp4":"media/rupture.mp4?v=268ffd5b44c2","sail.mp4":"media/sail.mp4?v=bf6707dcc2f9","sky.png":"../media/sky.png?v=6d49141bcd92","sovereign.mp4":"media/sovereign.mp4?v=0763a5b34efa","span.mp4":"media/span.mp4?v=ad5ae816576c","stag.mp4":"media/stag.mp4?v=43c7ec3e6830","thaw.mp4":"media/thaw.mp4?v=6246dfefdf57","throne.png":"../media/throne.png?v=bdd7f794740f","toll.mp4":"media/toll.mp4?v=b5c23dd776a4","trailer.mp4":["media/trailer/part0.bin?v=ab3829f1387d","media/trailer/part1.bin?v=5d2d89037ca8","media/trailer/part2.bin?v=fb5f7b1f8875","media/trailer/part3.bin?v=0d4820e98c8f"],"trial.mp4":"media/trial.mp4?v=638f5d8be277","vesper.png":"../media/vesper.png?v=9bec2456506c","voices.mp3":"media/voices.mp3?v=d1b40eb9ceac","vow.mp4":"media/vow.mp4?v=39ef5851d000","warden.mp3":"../media/warden.mp3?v=f973cd491484","waste.mp3":"../media/waste.mp3?v=9d990f5e8afe","whalefall.png":"../media/whalefall.png?v=67dccce8aed7","wind.mp3":"../media/wind.mp3?v=4cfd3703b219","wings.png":"../media/wings.png?v=9cfc751e4018","winterbell.mp4":"../media/winterbell.mp4?v=b7123ae77691","wrath.mp3":"../media/wrath.mp3?v=7ef21eab11a2","zenith.mp4":"media/zenith.mp4?v=583b3c957794"};
+window.TollDialogue = {
+  "father.nail": ["Keep that one for me.",0.35,1.73333,"158dfec953468beedb746adedccca646cedddddcba9887642110"],
+  "father.why": ["A bent nail bites, lass. The door will hold.",2.38333,3.46667,"2bfecbeedc8439dedddcccba9adcccc95566548cdddddcb9866766531000000028eecadfeddddcbcccb978cdddba987765431100"],
+  "father.twice": ["Two strokes upon the door, lass, that I may know thee home.",6.15,3.8,"379efdb8745ceeda7567ab758dddcccb97beddcccb999abcdcba97666631100000003bdeeeeeedcccdddccccbaaccbb98beedca98765432100"],
+  "father.breath": ["Maren, I must tell thee. Thy hammer rings flat.",10.25,3.4,"29efedddddddca758ceedddca85247aedccbaaba98631100000029dddecacdcdddccbbbcddddddc9754337cdcb974224532110"],
+  "father.stay": ["I heard thee, lass. Even the words thou didst take back.",13.95,4.13333,"29deffedfffecbaabddcccbcccdcca98666665310000000003aefecdddddcccccddddcccba8646cccccb976beeb9765221146ceda6323adca97421232110"],
+  "father.door": ["Thy nail still holds. East gate. Third plank up.",18.38333,3.96667,"29dfeeefeddccccba7645bedcccbdedcbaa99888764210000017dffec85323aeeddca855321100001235dffeedcb8546cedccb76cedb96322332110"],
+  "maren.bent": ["Bent again, Father.",22.65,1.46667,"267aeffea79bc8addccccb855bdccc87ab9755321100"],
+  "maren.straight": ["But I have a dozen straight as pins.",24.41667,2.06667,"13aedeeecbccacea54cfeb8addc98877bddb879a75248ccccbaa9765431100"],
+  "maren.answer": ["And one from thee, that I may know thee there.",26.78333,2.56667,"268adecabefffd866accb7bedba986311127ba9bddddddccddccccc847a9858bbba9876432100"],
+  "maren.still": ["Father? I hearken still.",29.65,1.66667,"1345beeffc9deb77769cdc99cda56bdc9888cddcbaa9632110"],
+  "maren.flat": ["All that time in stone, and thou wouldst mend my hammer?",31.61667,3.0,"03cfffe9cdb64778bccddccba9888bccbaaa9874111139deabdddddc9bc78856cdccca77aaa8668abb98775210"],
+  "maren.nailhome": ["I thought thou hadst cast it away.",34.91667,2.06667,"15cfe85cffd76bddec9779cddda77877656ab97769a8bcbcddcbaaa8531100"],
+  "maren.bread": ["When didst thou last eat, Oren?",37.28333,1.93333,"16aeffffd9deb788638ccccdccccba76646ab974657abbbba998632100"],
+  "maren.share": ["The first loaf is thine. Feed the square with the rest.",39.51667,3.16667,"17bd955aefec876beefeb745ab975adddcbaaaa9521111101236dffea7cb9747deeddcaca45abacddb8645654552100"],
+  "maren.night": ["I shall tell the infirmary. Eat thy fill.",42.98333,2.66667,"13beedcbdc887bdeebdedddc9669deeeecbbaaa842221100003bec74439ccca656bddcbaa9852100"],
+  "maren.early": ["Didst thou catch thy little thief?",45.95,2.06667,"279efec988545beeeeb5569cb857964accddddda68bb7435cdba8544332110"],
+  "maren.gate": ["How far will thy voice carry?",48.31667,1.8,"1469dfeb7546ceededcacda7bccda68deda97358abaaaa98742110"],
+  "maren.sing": ["Sing in the square. Let each find the other by thy song.",50.41667,3.16667,"14679efffdceffc98747dddcba98621111100027decbc969955bddeedcbacc89cb67bcba9abaa7777acbaa988742100"],
+  "maren.light": ["Keep the lamp lit. I shall watch with thee.",53.88333,2.56667,"1457dea545bffffffd967bdedb84366532110000138dedbabddbdec65779b8328ccba98631100"],
+  "maren.heard": ["Hark. Someone answers thee.",56.75,1.93333,"1458dffffc73100000145578befffecacddb877aba864addcaa9752110"],
+  "maren.whistle": ["I heard it. At the very last.",58.98333,1.8,"15adeec89defe9bdc84448968b9adeddccbccccba9756775552100"],
+  "maren.river": ["Who calls me?",61.08333,1.16667,"13558efd878aefeedba9cdcbba974322110"],
+  "maren.child": ["What hast thou there?",62.55,1.46667,"13adfec867beeda885545bcccc96bddcba9987532110"],
+  "maren.oar": ["I shall find thy father. I swear it.",64.31667,2.46667,"14befdcbdd846deefecddc9535bccca79ba974211000126cdb9997aeeddcccb96356421000"],
+  "maren.honest": ["I give thee my word I shall seek him. No more than that.",67.08333,3.3,"139ced88dc759ddeeedcccabdeddca89bbaaa9a98999a954558999852111110003aeffffffedc79cccaaccb985226642100"],
+  "maren.wait": ["Hast thou kept vigil here?",70.68333,1.83333,"136aeffd987444beeed9459ca54557bec89acca89cdccaa98631100"],
+  "maren.tovin": ["Bring him in. His daughter hath waited long enough.",72.81667,2.8,"139efffeeeecbcedcba96311101113adb859efea68aa98985448ded9579a66acdcbabbbba97544443100"],
+  "maren.fares": ["His fares go first.",75.91667,1.5,"25aeea854aeeeeedb867beed9545bddca865553542110"],
+  "maren.sorry": ["I owed thee the truth, face to face. Forgive me.",77.71667,3.2,"15aeffdcceffea7cdbbb6787beedc953335bedb87758a645ceddca8567764211111100125beb9dfe96bdcbaa98532100"],
+  "maren.room": ["Room for one more?",81.21667,1.36667,"137adffeeedb769b98bdcbbbccccba99766642110"],
+  "maren.clock": ["How long hast thou toiled below?",82.88333,2.03333,"146adffffffeefc89bcca787434abba95778bccc9525acccbba9988632100"],
+  "maren.spring": ["Give me time. I shall unbar those doors.",85.21667,2.56667,"127eeb7bee977acddcbaaa96310000029ccabacddeec8cdddca9cca8747cdcccba98677631000"],
+  "maren.mend": ["My hands shake. Canst thou mend that?",88.08333,2.6,"16cfffeb9adeefea9aabcdda634321110001259deec87975addcdddeddddc86aca986346421000"],
+  "maren.minute": ["How didst thou spend thy minute?",90.98333,1.93333,"146adffeb79eeb778734bcccb98748cdcdcabbbcdeddca974256421100"],
+  "maren.lever": ["Take my plate. None shall stay below.",93.21667,2.56667,"1368dfd756ceedc635acccb843554211000128dffffeedaaab9987accc95accccdcba99852110"],
+  "maren.lift": ["I must take the bronze. I shall come back for thee.",96.08333,2.86667,"139dfffffd98778cec7436a76beedcbbaa97775311100115cdcbaca569cefecddb63445997bcba98642100"],
+  "maren.iri": ["Thy shift. Thy bell. The hammer is thine.",99.25,2.86667,"158effeabbbceea64455210000029cded87cddcccb96311000115aaaceffedcaccaa7adddcbaaaa9731000"],
+  "maren.regent": ["All hands, then. His too.",102.41667,1.8,"149efffc98adeedddda86103acbaa85349b97579bdcbaa97432110"],
+  "maren.sea": ["Where is the sea?",104.51667,1.26667,"14adffffedbcc9648a8777accbaa9986432110"],
+  "maren.knot": ["Why leave one knot loose?",106.08333,1.63333,"16aceffeeeccdddb647bddccccb9658bccba8666776532100"],
+  "maren.boots": ["Bind my boots. I shall listen for her.",108.01667,2.36667,"257dffffffeed95bffdb72257764310000028cdbbabcccdb877bca558cb889aa9752110"],
+  "maren.hammer": ["The hammer. She will feel it through the glass.",110.68333,2.46667,"169dda8adefffdcb974100000147abdced9545cefeee93247bcbaa68cddca9755776531000"],
+  "maren.wind": ["What if she hears us not?",113.45,1.56667,"29cefd99dc7799bca9cddec8bb8779cddcba84245432100"],
+  "maren.call": ["Speak. She hears thee.",115.31667,1.5,"1467649efea535789bdabdeffeb864aedcba997432100"],
+  "maren.listen": ["Hush. She hath more to say.",117.11667,1.7,"1469effda77764468becccb66beedc67a988ceddcbba9632100"],
+  "maren.free": ["Open the door. Let the wind bear them hence.",119.11667,2.6,"148dffb55befec89deeddcba84211000115bda46bbbeeeec835bddcb89aa87abba964578764200"],
+  "maren.keep": ["Keep them in the bronze till we find a way.",122.01667,2.26667,"1457dd83349effebadfed848dfedcbbaa888589aacb746bccbaaa9bccba988642100"],
+  "maren.ice": ["These tracks are mine.",124.58333,1.4,"268efec8678bddb64567bddeddddcbbaaa97422100"],
+  "maren.cups": ["Thou hast set two cups.",126.28333,1.73333,"159aeffffebacefea6557adc94358adb668bcb84245555321100"],
+  "maren.heart": ["Here. Bind it o’er my heart.",128.31667,2.03333,"135befffedca7420000016dddeefebb9aca8accbba767acba975247752100"],
+  "maren.hand": ["My wrist. Quickly, ere I think better of it.",130.65,2.73333,"29efffddefeb7787465210000136cd736acdcb93104adeeeedddca54aca75ab9889bb969a854531000"],
+  "maren.lost": ["How shall I know them?",133.68333,1.43333,"13568ceeec9a9cdcabcddedddeeb68baa9976532100"],
+  "maren.bring": ["Home, Edrin. She hath kept thy fire alight.",135.41667,2.96667,"1357cffffffeb7adda89cdcbbaa95211111126abeed85368cb52239ccc9545bcccccccccccbbaa97326642100"],
+  "maren.north": ["Go north, Edrin. Bear a light for them.",138.68333,2.53333,"016dffffffffed9546aca689bcbaaa9732110001245beeddcddcccccb8465687799998543100"],
+  "maren.fare": ["One for passage.",141.51667,1.3,"14adeffffeb7ab669cca887accb757766431100"],
+  "maren.name": ["Who came first?",143.11667,1.23333,"0279cee978ceddec646ceeeca767636753110"],
+  "maren.mercy": ["Teach me to turn aside. I have done harm enough.",144.65,2.9,"158dea6798cfea8a9579cddddc999abccbaaab9532111111115beffc75cfeeda8bddddcccccba7544433210"],
+  "maren.wrath": ["Let him feel his own blade.",147.85,1.76667,"27dfeb789efc755bdeddc99baa9accdccb78bcccba99856421100"],
+  "maren.girl": ["What would the girl have?",149.91667,1.4,"15bdfeb66bc98c88deeddc978bcbaa996556532100"],
+  "maren.both": ["My fare shall serve her father.",151.61667,1.73333,"29efffd744aeeeddbaaaba888bddda68a8449cccb87998752110"],
+  "maren.alone": ["Let her go alone.",153.65,1.33333,"138cefc8589c97bdeeddddddccbaaa9866532100"],
+  "maren.young": ["Give her the coin.",155.28333,1.3,"1578dfe966beeb7a7467addddcbbba987642110"],
+  "maren.king": ["Take the King. I shall stay with her.",156.88333,2.2,"147aefd8545b967cfeddcb97310000004bedaaaca986beeeedceb547aba9752100"],
+  "maren.hour": ["Whose name was on the Bell?",159.38333,1.63333,"1345befec99beedddddcbbdc99bbccb74accba99874322100"],
+  "maren.help": ["Give me thy hand. We shall draw it together.",161.31667,2.66667,"1568dfe86dffdbdddcb879cccbaaaa9864221111113aeebaacd967ceefe847887acb77aa97432210"],
+  "maren.release": ["Draw it thyself. I shall stay with thee.",164.28333,2.63333,"28b8aefffe959cddb888bdddcb854433211000014addcbacb8777cdddcabb5228decba997532100"],
+  "maren.now": ["Now, Lucian. Breathe.",167.21667,1.96667,"14beffeeeeeeddefd99aaabbaa997421000015adedcbaaa853456431100"],
+  "maren.home": ["Here thou art.",169.48333,1.2,"1346cfffeaadddddc79bcbaa963466542110"],
+  "maren.what": ["What befell thee after I left?",170.98333,1.76667,"29cefd843ac756beeedbbdcccb8547abbbbccdcba864443663100"],
+  "maren.another": ["Go on, then.",173.05,1.16667,"1369efffdbcdddddb68bbaaa99766531100"],
+  "maren.apart": ["It hung a breath from thine own breast.",174.51667,2.06667,"15de868aefffc77dfdb8534459cdcbbbcca88bddddb68bcba8656775562100"],
+  "oren.sack": ["Barley, hid beneath the axle. Enough for the square or a night at the mill.",176.88333,4.63333,"3bffffebaa974222225dfeb8649dcdfec84348a879bb7357767642100000000000014adffeb75469a9b9888449effeca9875324adeecbcceedc9535664479bbccb976432110"],
+  "oren.yesterday": ["Yesterday, I think. What day is this?",181.81667,2.5,"159dffc9745bcacdbbaaabcc9548dec974321000000016dec645beffedb9764687544443100"],
+  "oren.bread": ["Then thou must tell my wife I ate before the little ones.",184.61667,3.7,"16dffffda9ceffffedddb986236adffdcbaaaa98acba964332127acc9338bdc853232100000029a769deb9bbbdb779a8788765444454210"],
+  "oren.night": ["So be it. The heel is thine.",188.61667,2.13333,"2569effea7aeeeda533210000003896546bdeeec99a975558cdba86555432110"],
+  "oren.caught": ["Aye. Hired him. He hath been at my door since dawn, begging to start early.",191.05,5.13333,"27beffda87764210000012357beffedb75577542100000000011128effc633beeeea8ceeeeb77dfffdb878bca76315dfffecbaa9742122103bfeb77999855778756bba974335acdb9776532100"],
+  "oren.flour": ["Thou shouldst see the lad. Flour to his ears!",196.48333,2.96667,"15aefffec9668cec7554457bdc9abbcddcb876544210000000001259efffffdb8569bba86559bcb8764444310"],
+  "elin.song": ["Six voices in my choir, and still I come in a beat too soon.",199.75,3.8,"1457bd946654aefec879eea8cdccccc94447ddcccccb8522125ceb76539dedcdddc6357bdddddda636bb96212679cca7657dfecba988641000"],
+  "elin.far": ["As far as the square. Or I can light the road for those still to come.",203.85,4.06667,"02bd9745ccbcdeb744aa766436cdccccba985222111113cfffebbcc857ddddcccca635cc9aeeeddc7547b9bdddc976656ceec8679546accb9888642100"],
+  "elin.names": ["A breath after every name.",208.21667,1.86667,"13bec749ddca735acba7438eec53aec86accdddddddcba9876641100"],
+  "elin.road": ["Good. Hold it low. See yonder man on crutches?",210.38333,3.1,"017dffeb64459efdb9dd86adedddddcb974211000125679bbacedcbdedcccbbbccba8446ab73478bdba8766642100"],
+  "elin.third": ["The third window! My little sister.",213.78333,2.2,"029db4227dedec889eeccbacdcca89bccddcbca67cc97668ba76647cca98642100"],
+  "elin.steps": ["Hark. A step, a scrape. He is nearly here.",216.28333,3.1,"0137dffffc634410000018ca7658dc83127b977735cfeed9520000002336bdec97dfeedeeeda65acdeedba9863100"],
+  "nera.boy": ["All this way he ran to let me hear him whistle.",219.68333,2.63333,"2bfffe99dc98754bddcba974111114acadeddccb87acdb769b9659ceda9bbaaabdb9889a8764100"],
+  "nera.again": ["Oh, now we shall hear it till sundown.",222.61667,2.1,"2aefffecbbcccccddbabba9897559bcdcca63478a9888bccdbaba9887752100"],
+  "nessa.warn": ["If he calls thee, answer not.",225.01667,1.9,"03cd8bd967aeeeed9548bbaa974103aeeda756acddedba97435653100"],
+  "nessa.reeds": ["The reeds. They borrow the voice of one thou lovest.",227.21667,2.93333,"2aeddffeedccb9644432100002aee957deeeeeeb7b869ddca8669747bcccb98bbbbcbbcb8587665454531000"],
+  "nessa.coin": ["Father’s last fare. Thirty-one souls he took across. The boat came back alone.",230.45,4.5,"124dfeec9cc86bedccb65544bdcaa999741100014dffc88cdcdeeed856bddcba7689679868656bdb9765444310000002bdbdfffc5446beec9ca8559bccccbaa98876310"],
+  "nessa.wick": ["Take the long wick. He will see thee coming.",235.25,2.33333,"167dfc7545ceeefffeeeeeeca6310000133224bdcdb7558bca9a8457acca9888863100"],
+  "nessa.oil": ["Take the oil. It heals. Thou needst tell me no lies.",237.88333,3.2,"26adb644ac97beffedcb977a9545adddca877654321000028eeeffffffc7444258bcccccbbbbaabbba98776665443100"],
+  "nessa.promise": ["Thou didst swear it. Say it again.",241.38333,2.16667,"28efffeb9dea54445555beeeedbba84200000133445aeeddbb98bba9999863100"],
+  "nessa.look": ["Thou saidst thou wouldst look. The others walked away.",243.85,2.93333,"17dfffd856beec954328dddddbbeb5555bedb84244321000027ddceecbdda769cda547abbcdcba9877763100"],
+  "nessa.six": ["Six blue lights. Lead them to the mirrors, and Father need not row alone.",247.08333,3.83333,"2456cb655436ceeedeeccb9632445421000013befe97deeb989cffffedca9986568ba537ddcca9cdddcb86cec7458ccccbbaabcbba987776310"],
+  "nessa.boat": ["One boat. Father on one bank. All the others on the far shore.",251.21667,3.66667,"5bffffebbdcddb7310000155423adddc8cdddddddcccddaaa99875432100003cffebccaacc88a97679bba85349b99987779ba876664210"],
+  "nessa.two": ["Six hands at the oars! We can fetch them all. Who first?",255.18333,3.16667,"1446cc755569deffeca69ca9ceedcaa98655ac87deb56dd75764bffedddca998521000014dd845bedca987544342100"],
+  "nessa.broke": ["Thou gavest me thy word. An empty boat told me the rest.",258.65,3.56667,"158deeeda6aeeddb8bb7546cdc9bbbbcbaaddcba99875421100028ee836dfea767bc86cedb73267bca7aba9babdca87654554552100"],
+  "nessa.row": ["I am learning to row. The river pulls hardest just short of home.",262.51667,3.4,"3beffeedfffffeeeddb87aaaccb98888521100028dcceeabc7335acca64569ccca798654249b976579a988557bba9887764200"],
+  "nessa.ticket": ["Father set a bench for me in the bow of the boat. I mark the fares!",266.21667,3.53333,"125deedbbc856bcbca8cddc877549ccbba97aefea8addddda65a86accb98535421000015cfffffda643487449ccba9887665543210"],
+  "nessa.pass": ["I kept thee a place. Here, by me.",270.05,2.26667,"14cfc569db424adea45aeedb98655542100001236dffedb87ccbcdddcba999873100"],
+  "nessa.stay": ["Sit with me awhile. Say nothing.",272.61667,1.86667,"2457cea69b79effedbddccbba99754556cddddddb734888888631100"],
+  "iri.third": ["First bell, below. Second, to work. Dost thou hear a third?",274.78333,4.03333,"124beffd97326deeefd96cfffeddcbbba7311100001479cea56aeeda88bbacefdb96324310000003bec88745bcccb968dedccb94238bba98875531110"],
+  "iri.time": ["Three hundred years by this wheel. Less an hour for dinner.",279.11667,3.56667,"1247adfeeda78dffeaceb7579cdefddb8535abba76a977439aa9888621111111126cffc999ced84adeeeeda645a968ddca987642100"],
+  "iri.hand": ["An hour brake. Wrought it with my good hand. Shall I set it against time, or pain?",282.98333,5.2,"29eeb9defffea57deeeea4100000144459beffeb678cb669948cccb737deb6568aa999997521111111111257adefffc8998cc7799bb79dcba7886467bccbbbbcb87adb5202558bcbba9998752100"],
+  "iri.long": ["Count to six. Every second is thine.",288.48333,2.66667,"148dffea77bc8767dec7325554310000027dfebadfd8679db636bccbbcb9645aeedcba9999752110"],
+  "iri.heal": ["Thy wrist, here. There. The worst is past.",291.45,2.73333,"28deffdcdfea76201456bdccba77ceedca986310000015ddbbeffec7669a852469bb98755553431110"],
+  "iri.secret": ["I let the wheel slip. Sixty seconds we had. Pell taught me to dance.",294.48333,4.36667,"27dfffffec748dccefffec87766aba8523211111111468da56659dc88bdb56bdc97aca9bcdcca8763100000146adefc7669efd99cca67a97bddcbaa974566531110"],
+  "iri.six": ["Six still remember. Wind up each heart on the golden beat. Together we can bear the weight.",299.15,5.73333,"1579bd94579867cffecbeeeffeefeb9987752110000149ceffffffecdb83457ba7478569ccb97668bccb849dedc969bcb88bb96425531111111110137cb7aefd9bdcacd946aefd85cedcbba859a88bba986324642100"],
+  "iri.open": ["When thou dost ring it, leave the doors wide. I would see where they go.",305.18333,4.23333,"29effffefec79deb877666aeeedb96311016abdffec644bc79dddccb8758bccba9888755211111111113adeddd98998acddbaddcb86aca637bba99887632110"],
+  "iri.offer": ["Take the plate and one must stay to feed the fire. I shall stay.",309.71667,3.73333,"146cfea5545c8358defec8456adeeeefffffffea88766bddc9579635acb76a744accba98886311211111129efd989cb87748cba988752110"],
+  "iri.all": ["Six hands at the wheel will keep the city warm. Who shall strike the bell?",313.75,4.1,"1468bda556668ceffffdab859cb9befffedca9bc83459b832499778a77acb9adffedbaaa9621111111114debaadc97757cedb6434a96acba98887521100"],
+  "iri.debt": ["Thou didst shut the gate. I counted every floor as the lift went up.",318.15,4.33333,"27cefffea6befc778647888cc83127a86bdcb98535531111111127cea66adfffe9bdaa7aeea9cec6445bffeedcb99ba864adddeeb643449bbb979aa85223321100"],
+  "iri.spring": ["We wrought a new heart. Did the bronze reach thee in time?",322.78333,3.33333,"27cedbbeffd968aceeeedda766aba98753453112111127c96cb638effeeefeda867bda5368637aaaa96668aa988777642110"],
+  "iri.dance": ["Pell brought the whole square to a halt at noon. We teach them the steps now.",326.41667,4.3,"15aefffd96cffe958b98aeffeeb87635cedccb8467acca7559eec9546a96adffedbaaa9731111111128dc5688dd847854beedb8866ba733666aba998888631100"],
+  "iri.talk": ["I cannot give thee back thine hours either. Shall we begin with this one?",331.01667,4.1,"28cc7568beefec8546deb648ca69ccb9632435abccb759bccdddc99aaaabb74788762111111111479cedefc8cd848efffffdb6228dc9985588888741100"],
+  "kaia.sea": ["Beneath thy feet. Tread lightly.",335.41667,2.16667,"04dffffffc5239dddc94349bba62210000002569deb89bccccb86799988764210"],
+  "kaia.knot": ["My sister shall tie the last. When she comes home.",337.88333,3.0,"2aeffd756bea549da78dc7558bdefdaddcdccbaa9754323210000016cec87b857bddcca6458cdddcba99875100"],
+  "kaia.gift": ["Take a strip of red. Shall I hush thy tread, or bid thy hammer heal thee?",341.18333,4.23333,"146dea6cd8755aed63adb89adeedcbb96542100000246beeffec9adda7549cddb55556cddcccb978cdb756dfd966bccbb978abccb9659ccba855aa988775210"],
+  "kaia.boots": ["Left foot first. Sera would laugh to hear me say it.",345.71667,3.13333,"28dffea54435de93235ceddca6533210000013457ceffeffeced9acdddca8435aa9addcccca6559bbaa98862321100"],
+  "kaia.iron": ["Hold fast. Pull too hard and the knot slips.",349.15,2.8,"14befffd8436dedccc954333100000149efc6456dffebabcccccbcccddcccb8444458ba9852344432100"],
+  "kaia.three": ["Three winds stole her voice. Raise every stone along each road.",352.25,3.86667,"1149cefffdbeeeeeec75546ceedccdc97addca9865444210000015aeefffe9643aed88bca6556cdcccba989abccbbbb9645448bba98887542100"],
+  "kaia.door": ["Leave the door ajar. One moment more, I pray thee.",356.41667,3.1,"16aefea54bb7beeeeeec8668cedcbba974210000026adeeeeeefeddda78accbba77ab9311347bcba7478876653100"],
+  "kaia.found": ["Sera! All three winds together. Lend me thy hammer. Please.",359.81667,3.96667,"1456befffffedb620000028effea4246bddddbbeedb755797bcb889987521000014aefffffdbdedca88accbba962100001344adcba9988755543100"],
+  "kaia.gone": ["Their voices fail. Shall we give them to the wind, or keep them in the bronze?",364.08333,4.26667,"14cffd9aeffeb67bca65424addddcba9863100000146aeeeea6aee978cddb7699cdb99deddcbbbb9868cb7201345aa4126bcccccca659ccbaa98888755442100"],
+  "kaia.laugh": ["She bade me move my shoes! A whole sea betwixt us, and she minds my shoes!",368.65,4.66667,"1346de99effebbeffeefffeb77bdddc86569dedcbba85321000002ac979dfffeb6545abbb88b7545bb544459ca85432103ab966bccddcccbba658bbaa85569bb998765433100"],
+  "kaia.bound": ["I lay mine ear against the bronze. I hear her making tea.",373.61667,3.5,"3aeedcdefefffeddddedb79cddcdda69cb96536966bedcba98876554210000029dda55befeb9accccc8348aa84556aa9877664210"],
+  "kaia.gull": ["A gull followed me hither. It whistled just as she did.",377.41667,3.13333,"29db75aefffeb634beeeefdacedcaadc89bba986310000017dc9aeea66acb8646bca7558a7656a969bba9875432100"],
+  "kaia.last": ["Give me thy hand. This knot is thine.",380.85,2.36667,"39ee9befebeeedb879cccbbbba953100000029c866addb89ba7524acbbba99888764210"],
+  "vey.tracks": ["Tread in them. The ice remembers the way home.",383.51667,3.26667,"026877dfeec79efdddcdddbaa8521000001499549bbccb76666bedddddccaaca7535bb8beddcb8668cddddca9986321100"],
+  "vey.cup": ["He will not drink cold tea. Yet every morn I pour it.",387.08333,4.16667,"1236bedceffffeda54469efdb8642256addddcb9522677cdccba99852222210000127dfb6633add968cddeeeddddcbaabbb93346ceeddddcba73576531000"],
+  "vey.brother": ["Lucian took my brother from the tower. Help me light the lamps. Heart or hand?",391.55,5.16667,"027bdefec989eedc878db545accdc84aeea7cd845abbbcb54668abbcdeedba742246beea325bcdccdccca5214ceeeedccb9743577642111111135aefeedb64656ceda768bccccbaaa9976421000"],
+  "vey.heart": ["The heart, then. Each echo shall mend it a little.",397.01667,3.3,"13559dc878cefffea6531014deddccba85200000029cc8558879ca6347cedb878cdcddeddedbc97accdd9469cdcb9632100"],
+  "vey.wrist": ["Ere thy first blow falls silent, the second shall sound.",400.61667,3.86667,"02aefffe98ccddb5336dfed963225ceeeeda5349ddcca65666abbcdeddedb8645321114c9656cd9446ccba8777bca7656bdccbbbaa9986421000"],
+  "vey.calves": ["Three blue fins beneath the ice. Keep close. A frightened calf falls silent.",404.78333,5.66667,"11236adeeed96adffdca5338efdddca7439eccdda63228cdeeddcbb8666531000000146cc832347beeeedb865654211111111113cc745cfeed867ced84256adeed953225cfeddc866668cccdeedddca85465421000"],
+  "vey.two": ["One tap for good night. Two when sleep would not come.",410.75,3.76667,"138beffedc7769cca42349d957dfc68cdedcccb9635654321000001577cddddcbaefdba76668cda7325bb7adeda532469cddcbaa998631000"],
+  "vey.all": ["The calves are safe. Shall he come home, or teach the herd to fly without our lamps?",414.81667,5.36667,"015bd757adedeed977ada7667bdeeeca8543321111111111368dedeb657addddc9adeeedcbbb962004cec62367bb7447744bb9adeffc526995335bedccdddcbaca8ccb87acddccddcbb96445665531000"],
+  "vey.few": ["He may stay and light the tower, or seek the lost ones in the north.",420.48333,4.13333,"0136dffffd97648dedefeddcbbdeddc95215a636668aabcddeedba8631115ced96667ba63333aeccdeb7665447cdcbaa87acbbbcbbcdddcba86433221100"],
+  "vey.tea": ["One night at home, and already we quarrel over who shall lay the fire.",424.91667,4.26667,"159dfeeddddedcb868ba6568bddedcba9962221126bdaefecaced87aa98a73245addddedb99cded85ad9548ba889accbbcdddca74985335bcbbbbba987531100"],
+  "vey.sky": ["Two taps upon the roof this morn. I scarce stirred from my bed.",429.48333,4.26667,"0268ceec7467accc84457c945adddddbacedd95325bc7655adedddccba84222211101128ded966549efffc766643befffd8546ccbcccca66dedccca655421000"],
+  "vey.apple": ["I never saw an apple tree in bloom. Doth it always snow so?",434.05,4.23333,"028deffeedc88ca7667cddeeda64ab9524ab736779cbaabbbbb859ddffecba996322211001129da55dd649ddccbbeeda766669ccccb97667addcccbb9742100"],
+  "corvin.line": ["To the end of the line, living or dead.",438.58333,2.76667,"0169dedc96aeffdbca87acccdeddddca99987421025beffecaccbbba6349bba868dedca876554332110"],
+  "corvin.coin": ["Put it by. How else wilt thou come home?",441.65,2.6,"27deec869eedddcbaaa9867adcabdeca8756beec95238cbbb9678cccba989deddba97776532210"],
+  "corvin.first": ["A girl. To keep his daughter here, the King struck every name from the rolls.",444.55,4.83333,"39dcbceffeedcba842000000159b867aec956bca857dfdca77aa966ceeca987521100039b879dfffeda8756bec854238debacedcdddcccbba856bbbbaaabdeddcb987666555542110"],
+  "corvin.gift": ["Turn thy coin an instant ere the blade falls. Shall I teach thee mercy, or wrath?",449.68333,5.43333,"158efffefedcccb7478befeddccbba746dfea75437bba8535adddbaaa98bdddccb975335cedcb98776653210000000148ceffedc95678cb8566548cdddedddcb86669aa97435accbaadedca976433321110"],
+  "corvin.kind": ["A rare choice here. Spend it on the ungrateful.",455.41667,3.43333,"27dfedeffeeddb85788deeddb86546decb9887531100000136765beeeedbcb7545adeddcbaabbcb98beeec95434798776542110"],
+  "corvin.hard": ["Then keep thy thumb clear of the edge.",459.15,2.66667,"15aeffffc977dec84249dcccb74335deedddcb76779deeddcba878988aca77addca9766666532110"],
+  "corvin.letter": ["Three scraps of a letter. Seek them beyond the veil.",462.11667,3.5,"1236beffeca77647efeb85456acbaccdddedb867bba8875311000002567dea6434adddcb9cddddcccbba99deddcba877776543110"],
+  "corvin.ask": ["Hath any soul thought to ask her?",465.91667,2.33333,"159dfec86dfffedb86557beedddcb8536deca656ac869cddcb8643569a987776432100"],
+  "corvin.own": ["She hath her own penny. Thy fare would buy her father a seat.",468.55,3.96667,"1479befffeb857dec9bdeeedc9558deddb988763210000003beeec8548deeddcbbcb977adccccbbabb9634addcccaabaa98766569dda85334432110"],
+  "corvin.short": ["One coin short. The King or the girl. The choice is thine.",472.81667,3.86667,"26beffeec978beedddc97778deec85442110000039b7478efeeeeb868ab9aa88deedcba9877897688dfedcb8669a98657cddccba876665422100"],
+  "corvin.crown": ["His crown fell overboard. Neither spared it a glance.",476.98333,3.73333,"025cec9569aeeddccccb8559ddcb968cfecbcb98beeddca987642110000028dffeeedaaba76644beddcaa989978ceeddba87545555432100"],
+  "corvin.hand": ["He asked whether I had need of a hand. I gave him an oar.",481.01667,3.93333,"125beb659eedcb9762245aeecbdddccccbbcca8befedccabb99a9878adddcb99887642110000028deda9deeed979cccbba8339efeca97765322110"],
+  "corvin.wait": ["One stayed behind. There is ever one upon the bank.",485.25,3.53333,"15befffec8766ceedda86aba99cedddcba99887532110000017dffec8548debceecbcdccbba9745acbbba98bddcba8754444322110"],
+  "corvin.sun": ["I had forgotten the warmth of the sun upon my hands.",489.08333,3.4,"26beffec856bdb9aefc845bddcbbbaabeffeda8535a987998667cddcba98742269768dedddcbbaaa88bddcba87766655542110"],
+  "lucian.clapper": ["Tell me, smith. How near came the clapper?",492.78333,3.46667,"158dffedefeda87768ceeddca865433222111259deeededdeedc9656ceeddccca65668cdccb8658aa98887665432211111110000"],
+  "lucian.admit": ["Mine. Six letters, and I could not bear to hear them sounded.",496.55,5.16667,"15cfffffeddddddddedc8666667dea86766adeec868bba98766543222111110028efffec967adbbefeda7667adedddcca779ca767cdeddca9bbba87666adccccccb999887554322211111000000"],
+  "lucian.bronze": ["Here lies the seventh. Draw it forth, and the Bell shall toll for me.",502.01667,5.76667,"0235aeffeeedddddedddccbcdddedb9658cb87767beedbbcba975433222111100001379beffefedb8655445beddddbaa864333223aefeeda9ceedccbb98889ccca76667ceddcca8655abbbb9998776532221111110000"],
+  "lucian.hand": ["I pray thee, loose me not.",508.08333,3.0,"16bdeeeec865566beedddddcca98bdccbbaa854335aceffdba8767cdddcccdddcbba8654455432211111100000"],
+  "lucian.self": ["A thousand years, and still my hand trembles.",511.38333,4.23333,"17dfe96546cedcccddedcaadeedbabcccdddddbaa98766533222111128eec8756aefedddddcccb99bcddcccba865567cedddbaa988755555432211111110000"],
+  "sera.berth": ["Kaia, we have two berths. The high one is thine.",515.91667,2.7,"125adeeeddcbdcbcb63278ceb7aedca9743566531100013bb77bdeeedeefec844bdccba8777631100"],
+  "sera.map": ["I know the way, little sister. Keep thy red scarf in my sight.",518.91667,3.53333,"02aefffffeedaddbdddccb9ababb8667ca6556998752111111115ada33bddeda9deed966764acccb759cccbba8667bba9864453100"],
+  "sera.boat": ["Children on the rocks! Turn back for them. I shall wait.",522.75,2.86667,"1479efc9beefeefeecbdec9424666410000015aeffeda6335bb9bbbb831000016adc98accacca985343110"],
+  "enna.pain": ["I thought it would hurt to die. What hurt was Father bidding me wait.",525.91667,3.5,"02aefc54bfedda9d9559deb6357a98ccaa98889621111110028ed767dfea46ab9734beedc9cc858ddcdddccbaadcb974246531000"],
+  "enna.day": ["For my birthday I asked to ride in the ferry. Ere he answered, the boatman looked to Father.",529.71667,4.76667,"015cfffffd9aefe9436cdb9aba9ab98747ab9bdccccca9bcca7324bca988878731111111100002bffffd9acaaceec8989b95212996aefe959ccddcda422578437cbba7676664100"],
+  "enna.coat": ["My name is Enna. If thou findest this, let me pay mine own fare. The penny is in my coat.",534.78333,5.33333,"2aefeffffeeffd9ababdcccba98763111100003ca44cffd8434aeefffeba87437a87768ba69dc6459cccddcbbba89bccb8435aa98776411111110002a7357aeffeb88a99acccbaa73459ba9752564100"],
+  "maren.list": ["Show me where to begin.",540.41667,1.46667,"1579adfeeffedcbdedc96787a957cccba99975322110"],
+  "maren.waited": ["I am listening still.",542.18333,1.46667,"137cdeeeddeeeeec8779ccbba97776accba998632110"],
+  "maren.back": ["How shall I make thee amends?",543.95,1.76667,"1457befebaabdda6adeefeedb63437bbcccddcbbaa98777642100"],
+  "maren.count": ["I shall stay till the last hath answered.",546.01667,2.16667,"14befdbbdec8767deeedc878baadeeedddb965656984659cdc96667aa96432100"],
+  "maren.water": ["Wilt thou let me take the other oar?",548.48333,2.06667,"15aceffd846549cdddddddb87ac9587aca65449bbba78aaa8accba98753210"],
+  "maren.won": ["Wilt thou dance with me again?",550.85,1.86667,"16aceffe845548bcccdb749cccba76878955abbb969bba9998742110"],
+  "maren.yours": ["And thou? What wouldst thou have?",553.01667,1.83333,"37beffd8cedddcccb9748dc7ac78a85acbbca768aaa998644432100"],
+  "maren.teach": ["Didst thou tread upon his toes?",555.15,2.06667,"289aefeb86763445adddeda677bdcac757bcccb87478bcccccba9866642100"],
+  "iri.good": ["Every one of them. Best minute of my life.",557.51667,2.7,"2aee97beecbeffffc7438baaab95211000016dec989856dfeedb78975acbbbbcccba9876443332110"],
+  "maren.shift": ["The first dance is thine. I swear it.",560.51667,2.56667,"16bd86aefeb844beedca777aca745beeddcbaabba8421100014add98877deeddccba735631100"],
+  "maren.refuse": ["I must away. The hour grows short.",563.38333,2.36667,"139dffffda987bcacddcbaa974211000129cbbceeeeb66adddba89999bbba9634642100"],
+  "maren.carry": ["Shall I bear it for thee?",566.05,1.43333,"14799deeedeeb64ceedddd95459a89ccba998632210"],
+  "maren.pace": ["I shall match my step to thine.",567.78333,1.93333,"14befeaa9ceefffedb64775bcbb98877bb73357a87cdccbaaa99742100"],
+  "maren.helped": ["I meant to do thee good.",570.01667,1.46667,"148beeffffeed9647998bdb8b956acdcba8555432100"],
+  "nessa.sit": ["A little while. Then I shall teach thee to steer.",571.78333,2.6,"2aeffeb8beecdedddccbaa9731000014befdddc989ba5456aa656548a867754437ccb987765210"],
+  "nessa.no": ["So said my father.",574.68333,1.53333,"2457dffeb645beecabedbba8434bcccca7888776432100"]
 };
 
-;
+window.TollCaptions = {
+  "intro": [
+    [
+      0.14,
+      1.01,
+      "[A metallic click]"
+    ],
+    [
+      1.04,
+      4.49,
+      "MAREN · A thousand years hath this arrow hung in flight."
+    ],
+    [
+      4.87,
+      7.54,
+      "[Wind across the battlefield]"
+    ],
+    [
+      7.81,
+      11.49,
+      "MAREN · Of old, the kingdoms knew but twelve hours."
+    ],
+    [
+      12.19,
+      14.61,
+      "Lucian wrought a thirteenth."
+    ],
+    [
+      14.87,
+      16.31,
+      "[The clock locks into place]"
+    ],
+    [
+      16.77,
+      20.09,
+      "MAREN · Upon the Vesper Bell were writ the names of the dying."
+    ],
+    [
+      20.44,
+      23.21,
+      "At the next toll, their hour was spent."
+    ],
+    [
+      23.27,
+      25.04,
+      "[Letters carve themselves into bronze]"
+    ],
+    [
+      25.34,
+      28.88,
+      "MAREN · Even gods, it seemed, had their appointed hour."
+    ],
+    [
+      29.91,
+      32.37,
+      "LUCIAN · Then let the world wait."
+    ],
+    [
+      32.48,
+      34.37,
+      "[A deep bronze note swells]"
+    ],
+    [
+      34.49,
+      37.33,
+      "[The Bell shatters]"
+    ],
+    [
+      37.4,
+      39.36,
+      "[Silence]"
+    ],
+    [
+      39.6,
+      41,
+      "[Air rushes in]"
+    ]
+  ],
+  "forge": [
+    [
+      0.53,
+      2.57,
+      "[Coals flare]"
+    ],
+    [
+      4.94,
+      7.82,
+      "[A faint heartbeat]"
+    ],
+    [
+      10.43,
+      12.45,
+      "[Hammer strikes bronze]"
+    ],
+    [
+      13.05,
+      14.53,
+      "[One drop splashes]"
+    ],
+    [
+      15.18,
+      17.62,
+      "[Marble cracks]"
+    ]
+  ],
+  "father": [
+    [
+      0.38,
+      2.652,
+      "MAREN   ·   There he stands, just as I left him."
+    ],
+    [
+      3.78,
+      6.229,
+      "The cinder on his sleeve hath yet to fall."
+    ]
+  ],
+  "reclaim": [
+    [
+      0.435,
+      2.433,
+      "[The core rings out]"
+    ]
+  ],
+  "breath": [
+    [
+      0.075,
+      2.038,
+      "MAREN   ·   Hark. Beneath the stone."
+    ],
+    [
+      2.05,
+      3.94,
+      "[Hammer strikes. Stone cracks.]"
+    ],
+    [
+      4.03,
+      5.58,
+      "[Father draws breath]"
+    ],
+    [
+      5.79,
+      7.435,
+      "My father drew a breath."
+    ],
+    [
+      11.76,
+      13.825,
+      "Seven plates were torn asunder."
+    ],
+    [
+      15.3,
+      17.017,
+      "I shall bring them home."
+    ],
+    [
+      18.15,
+      20.8,
+      "[A bronze chime]"
+    ]
+  ],
+  "crossing": [
+    [
+      0.5,
+      2.557,
+      "NESSA   ·   If he calls thee, answer not."
+    ],
+    [
+      3.57,
+      4.95,
+      "MAREN   ·   Who calls me?"
+    ]
+  ],
+  "river": [
+    [
+      0.32,
+      4.314,
+      "MAREN   ·   Thirty-one fares in the ledger. One more, in a child’s hand."
+    ]
+  ],
+  "stag": [
+    [
+      0.32,
+      4.205,
+      "MAREN   ·   Something in the reeds knows my name. It calls in Father’s voice."
+    ]
+  ],
+  "returning": [
+    [
+      0.24,
+      3.4,
+      "[A low note rings through the water]"
+    ],
+    [
+      3.73,
+      7.283,
+      "MAREN   ·   The first plate sings. Beneath the river, something answers."
+    ]
+  ],
+  "descent": [
+    [
+      0.52,
+      4.686,
+      "IRI   ·   First bell, below. Second, to work. Dost thou hear a third?"
+    ]
+  ],
+  "minute": [
+    [
+      1.46,
+      3.864,
+      "IRI   ·   One minute in an hour. We danced."
+    ]
+  ],
+  "span": [
+    [
+      0.48,
+      4.199,
+      "MAREN   ·   A spark falls upwards. Below the bridge, my hammer answers."
+    ]
+  ],
+  "sovereign": [
+    [
+      1.26,
+      4.19,
+      "REGENT   ·   I volunteered for one shift. One."
+    ]
+  ],
+  "dawn": [
+    [
+      0.22,
+      2.61,
+      "[The third bell rings]"
+    ],
+    [
+      2.92,
+      5.54,
+      "MAREN   ·   After three hundred years, the lift ascends."
+    ]
+  ],
+  "horizon": [
+    [
+      1.21,
+      2.63,
+      "MAREN   ·   Where is the sea?"
+    ],
+    [
+      3.43,
+      5.741,
+      "KAIA   ·   Beneath thy feet. Tread lightly."
+    ]
+  ],
+  "vow": [
+    [
+      1.41,
+      3.709,
+      "KAIA   ·   A knot a day, till the thread ran out."
+    ]
+  ],
+  "sail": [
+    [
+      1.03,
+      2.982,
+      "KAIA   ·   Softly. She remembers the sea."
+    ]
+  ],
+  "leviathan": [
+    [
+      0.39,
+      3.818,
+      "MAREN   ·   I hear them now. A thousand voices in a single shell."
+    ]
+  ],
+  "breeze": [
+    [
+      0.12,
+      2.6,
+      "[Wind rises over the glass]"
+    ],
+    [
+      3.01,
+      5.917,
+      "MAREN   ·   The wind bears the scent of salt. And snow."
+    ]
+  ],
+  "floe": [
+    [
+      0.84,
+      2.377,
+      "MAREN   ·   These tracks are mine."
+    ],
+    [
+      3.36,
+      6.754,
+      "VEY   ·   Tread in them. The ice remembers the way home."
+    ]
+  ],
+  "beacon": [
+    [
+      1.47,
+      4.055,
+      "VEY   ·   Each spring my brother lit the way."
+    ]
+  ],
+  "rupture": [
+    [
+      3.15,
+      4.888,
+      "VEY   ·   Run! The sea awakes!"
+    ]
+  ],
+  "giant": [
+    [
+      0.24,
+      3.416,
+      "MAREN   ·   A bell within his breast. A hand upon the clapper."
+    ],
+    [
+      3.69,
+      5.584,
+      "Someone within would be free."
+    ]
+  ],
+  "thaw": [
+    [
+      0.19,
+      3.23,
+      "[A whale sings across the valley]"
+    ],
+    [
+      3.72,
+      6.513,
+      "MAREN   ·   The first sound of spring is a drop of water."
+    ]
+  ],
+  "pall": [
+    [
+      0.49,
+      3.392,
+      "CORVIN   ·   To the end of the line, living or dead."
+    ],
+    [
+      4.31,
+      5.743,
+      "MAREN   ·   One for passage."
+    ]
+  ],
+  "ferryman": [
+    [
+      2.01,
+      4.504,
+      "CORVIN   ·   My first fare waits here still."
+    ]
+  ],
+  "march": [
+    [
+      3.31,
+      5.926,
+      "CORVIN   ·   Stir, and it shall know thee for the living."
+    ]
+  ],
+  "king": [
+    [
+      0.34,
+      2.43,
+      "LORD OF THE OSSUARY   ·   Who taught my dead to speak?"
+    ],
+    [
+      3.12,
+      4.29,
+      "MAREN   ·   They taught me."
+    ]
+  ],
+  "obol": [
+    [
+      0.65,
+      5.056,
+      "MAREN   ·   A thousand names upon the water. I listen for hers till the boat is gone."
+    ]
+  ],
+  "zenith": [
+    [
+      3.77,
+      7.383,
+      "LUCIAN   ·   Tell me, smith. How near came the clapper?"
+    ]
+  ],
+  "pinion": [
+    [
+      0.3,
+      2.62,
+      "MAREN   ·   Father held the iron whilst I struck."
+    ],
+    [
+      3.67,
+      6.156,
+      "One day he let go. I struck true."
+    ]
+  ],
+  "trial": [
+    [
+      0.67,
+      2.62,
+      "[Bronze plates lock together]"
+    ],
+    [
+      2.89,
+      4.79,
+      "[A heartbeat under cracking armor]"
+    ],
+    [
+      5.17,
+      9.29,
+      "[Wings unfurl] LUCIAN · Wake them, and certain death wakes with them."
+    ],
+    [
+      9.84,
+      11.75,
+      "MAREN · A thousand years…"
+    ],
+    [
+      11.9,
+      14.09,
+      "and still thou fearest it."
+    ],
+    [
+      14.78,
+      17.74,
+      "[A single strike. The floor splits.]"
+    ],
+    [
+      17.86,
+      19.86,
+      "[Strings surge]"
+    ],
+    [
+      20.42,
+      22.75,
+      "[Hammer and sword collide]"
+    ]
+  ],
+  "laststand": [
+    [
+      0.29,
+      2.08,
+      "MAREN   ·   Whose name was on the Bell?"
+    ],
+    [
+      2.79,
+      7.92,
+      "LUCIAN   ·   Mine. Six letters, and I could not bear to hear them sounded."
+    ]
+  ],
+  "toll": [
+    [
+      0.16,
+      1.3,
+      "[The hammer falls]"
+    ],
+    [
+      1.61,
+      4.2,
+      "[A great bell tolls]"
+    ],
+    [
+      4.6,
+      6.64,
+      "[The arrow flies]"
+    ],
+    [
+      7.75,
+      10.753,
+      "MAREN   ·   The arrow flew. And somewhere a child drew breath."
+    ]
+  ],
+  "morning": [
+    [
+      0.24,
+      4.31,
+      "FATHER   ·   Thy nail still holds. East gate. Third plank up."
+    ],
+    [
+      4.53,
+      6.731,
+      "MAREN   ·   I thought thou hadst cast it away."
+    ],
+    [
+      7.19,
+      10.788,
+      "FATHER   ·   A bent nail bites, lass. The door will hold."
+    ]
+  ],
+  "trailer": [
+    [
+      0.14,
+      1.01,
+      "[A metallic click]"
+    ],
+    [
+      1.04,
+      4.49,
+      "MAREN · A thousand years hath this arrow hung in flight."
+    ],
+    [
+      4.87,
+      7.54,
+      "[Wind across the battlefield]"
+    ],
+    [
+      7.81,
+      11.49,
+      "MAREN · Of old, the kingdoms knew but twelve hours."
+    ],
+    [
+      12.19,
+      14.61,
+      "Lucian wrought a thirteenth."
+    ],
+    [
+      14.87,
+      16.31,
+      "[The clock locks into place]"
+    ],
+    [
+      16.77,
+      20.09,
+      "MAREN · Upon the Vesper Bell were writ the names of the dying."
+    ],
+    [
+      20.44,
+      23.21,
+      "At the next toll, their hour was spent."
+    ],
+    [
+      23.27,
+      25.04,
+      "[Letters carve themselves into bronze]"
+    ],
+    [
+      25.34,
+      28.88,
+      "MAREN · Even gods, it seemed, had their appointed hour."
+    ],
+    [
+      29.91,
+      32.37,
+      "LUCIAN · Then let the world wait."
+    ],
+    [
+      32.48,
+      34.37,
+      "[A deep bronze note swells]"
+    ],
+    [
+      34.49,
+      37.33,
+      "[The Bell shatters]"
+    ],
+    [
+      37.4,
+      39.36,
+      "[Silence]"
+    ],
+    [
+      39.6,
+      41.3,
+      "[Air rushes in]"
+    ],
+    [
+      41.53,
+      43.57,
+      "[Coals flare]"
+    ],
+    [
+      45.94,
+      48.82,
+      "[A faint heartbeat]"
+    ],
+    [
+      51.43,
+      53.45,
+      "[Hammer strikes bronze]"
+    ],
+    [
+      54.05,
+      55.53,
+      "[One drop splashes]"
+    ],
+    [
+      56.18,
+      58.62,
+      "[Marble cracks]"
+    ],
+    [
+      60.43,
+      62.56,
+      "[Drums quicken]"
+    ],
+    [
+      63.3,
+      65.14,
+      "[A beast roars]"
+    ],
+    [
+      66.23,
+      69.36,
+      "[Brass rings and gears grind]"
+    ],
+    [
+      69.59,
+      71.98,
+      "[Thunderous footsteps]"
+    ],
+    [
+      72.95,
+      73.99,
+      "[A bright chime]"
+    ],
+    [
+      74.38,
+      76.11,
+      "[The shard clicks into place]"
+    ],
+    [
+      76.52,
+      78.29,
+      "[The armor hums]"
+    ],
+    [
+      78.58,
+      80.18,
+      "[A crash cuts to a thin ringing]"
+    ],
+    [
+      80.47,
+      82.13,
+      "[Footsteps in the hush]"
+    ],
+    [
+      82.73,
+      84.54,
+      "[Metal buckles]"
+    ],
+    [
+      84.68,
+      86.87,
+      "[Maren shouts and strikes the giant]"
+    ],
+    [
+      87.39,
+      89.43,
+      "[Sand hisses]"
+    ],
+    [
+      90.16,
+      91.59,
+      "[Glass screeches]"
+    ],
+    [
+      92.3,
+      94.53,
+      "[A blow echoes through the ice]"
+    ],
+    [
+      95.52,
+      97.12,
+      "[Ice splits]"
+    ],
+    [
+      97.35,
+      98.74,
+      "[A shard chimes]"
+    ],
+    [
+      98.87,
+      100.15,
+      "[A deep growl]"
+    ],
+    [
+      100.33,
+      102.72,
+      "[A greatsword slams down. Maren grunts.]"
+    ],
+    [
+      103.92,
+      105.87,
+      "[Bronze plates lock together]"
+    ],
+    [
+      106.14,
+      108.04,
+      "[A heartbeat under cracking armor]"
+    ],
+    [
+      108.42,
+      112.54,
+      "[Wings unfurl] LUCIAN · Wake them, and certain death wakes with them."
+    ],
+    [
+      113.09,
+      115.0,
+      "MAREN · A thousand years…"
+    ],
+    [
+      115.15,
+      117.34,
+      "and still thou fearest it."
+    ],
+    [
+      118.03,
+      120.99,
+      "[A single strike. The floor splits.]"
+    ],
+    [
+      121.11,
+      123.11,
+      "[Strings surge]"
+    ],
+    [
+      123.67,
+      126.0,
+      "[Hammer and sword collide]"
+    ],
+    [
+      126.74,
+      128.06,
+      "[A metallic click]"
+    ],
+    [
+      128.12,
+      128.91,
+      "[The arrow flies]"
+    ],
+    [
+      129.18,
+      132.81,
+      "[A great bell tolls]"
+    ]
+  ],
+  "grate": [
+    [
+      0.533,
+      1.573,
+      "[A bright chime]"
+    ],
+    [
+      1.963,
+      3.693,
+      "[The shard clicks into place]"
+    ],
+    [
+      4.103,
+      5.873,
+      "[The armor hums]"
+    ],
+    [
+      6.163,
+      7.763,
+      "[A crash cuts to a thin ringing]"
+    ],
+    [
+      8.053,
+      9.713,
+      "[Footsteps in the hush]"
+    ],
+    [
+      10.313,
+      12.123,
+      "[Metal buckles]"
+    ],
+    [
+      12.263,
+      14.38,
+      "[Maren shouts and strikes the giant]"
+    ]
+  ],
+  "glass": [
+    [
+      0.12,
+      1.47,
+      "[Wind rises]"
+    ],
+    [
+      1.54,
+      2.76,
+      "[Glass shatters]"
+    ],
+    [
+      2.81,
+      4.95,
+      "[A chime fades into the wind]"
+    ]
+  ],
+  "winterbell": [
+    [
+      0.423,
+      2.573,
+      "[A hammer strikes. Ice splinters.]"
+    ],
+    [
+      2.823,
+      4.683,
+      "[A chime over the rumbling ice]"
+    ]
+  ],
+  "names": [
+    [
+      0.21,
+      2.12,
+      "[A low rumble]"
+    ],
+    [
+      2.38,
+      4.63,
+      "[A clear note rises from the bronze]"
+    ]
+  ]
+};
+
+(function(){
+"use strict";
+const MEDIA=window.TollMedia;
+const FILM_CC=window.TollCaptions;
 const PI=Math.PI,TAU=2*PI,{sin,cos,abs,max,min,round,hypot,atan2,sqrt,floor}=Math;
 const clip=(n,l=0,h=1)=>max(l,min(n,h)),lerp=(a,b,n)=>a+(b-a)*n,turn=a=>atan2(sin(a),cos(a));
 const span=(a,b)=>hypot(a.x-b.x,a.z-b.z),at=(x,z)=>({x,z}),yawTo=(a,b)=>atan2(b.x-a.x,a.z-b.z);
@@ -239,10 +1013,10 @@ const notes=[
  ['The public scales','Grain was weighed here on the last day of the siege. Thirty loaves lie on one pan. A fistful of wedding rings lies on the other.','There was flour enough in the upper ward.'],
  ['A chalk mark','Two lines on the wall. One says WATER. The second, a head higher, says WATER NEXT YEAR.','Someone carved a little boat above both.'],
  ['The miller’s sleeve','A shred of blue linen winds around the axle. During the war, the miller ran the wheel at night, grinding barley for the infirmary.','The grain went out in sacks marked ASH.'],
- ['The ferryman’s cup','The coins inside were struck from grave bells. Lucian called them the peace issue.','They bear no year.'],
+ ['The ferryman’s cup','The coins were struck from grave bells. A name fills one face of each. The other bears a clock with thirteen hours.','They bear no year.'],
  ['Flood order','“Keep the far bank dry at any cost.” Below it, in Father’s hand, the number of families on the near bank.','Forty-three.'],
  ['A hymn for the deaf','At the school we bolted the benches to the sounding board. You felt the notes in your knees.','I used to sit here after everyone went home.'],
- ['An unsent petition','“Warden, my boy asks why the dying are forbidden to ring the little bell. Please tell me what to say to him.”','Someone answered in the margin. “Let him ring.”'],
+ ['An unsent petition','“Warden, my lad asks why the dying may no longer ring the little bell. What answer shall I give him?”','Someone answered in the margin. “Let him ring.”'],
  ['Wind chimes','Each tube is a different length. A name is punched into the brass where the note ought to be.','These are the apprentices who went to war.'],
  ['A singer’s slate','“When the voices thin, do not sing louder. Move closer.”','The slate is worn smooth beneath the last two words.'],
  ['The last ledger','Twelve iron masks. Twelve hooded coats. Thirteen men returned from the foundry.','There is a charge for an extra meal.'],
@@ -8062,8 +8836,8 @@ function echoCourt(W,s) {
   }
   function choose(api){
     const options=mill?
-     ['Bread before sunrise','“I hid a sack of barley under the axle. Shall I carry it to the square or keep grinding through the night for the infirmary?”','Feed the square  +3','Run the night mill  +5']:
-     ['The song at the gate','“I can carry one note all the way home. Should I sing for the square or keep a light here for those still on the road?”','Sing in the square  +3','Light the road  +5'];
+     ['Bread before sunrise','“I hid barley beneath the axle. Shall I bear it to the square or grind through the night for the infirmary?”','Feed the square  +3','Run the night mill  +5']:
+     ['The song at the gate','“My voice will carry to the square. Shall I sing, or keep a light here for the stragglers?”','Sing in the square  +3','Light the road  +5'];
     api.choose(...options,n=>{
       if(complete()||(n!==1&&n!==2))return;
       s.choices[id]=n;davenRemnants(W,s);let reward=n===1?3:5;
@@ -8275,9 +9049,9 @@ function davenRemnants(W,s){
 function readAftermath(o,s,emit){
   const stayed=s.choices[o.g]===2;
   const story=o.g===3?stayed?
-    ['The first shift','“Hear that?” Oren asks. Between two turns of the stone comes a small, impatient knock. “The boy wants to know if he can start early.”','Oren knocks twice in answer.']:
+    ['The first shift','“Dost thou hear it?” Oren asks. Between two turns of the stone comes a small, impatient knock. “The lad begs leave to begin early.”','Oren knocks twice in answer.']:
     ['The empty sack','Oren has left one clean square of linen under a weight. A child has drawn the way to the bread table in flour.','Every turn on the way home.']:
-    stayed?['The slowest walker','Elin lowers her lamp. Behind us someone sets a crutch carefully between the stones. “You go ahead,” she says to me. “I know the pace now.”','She keeps the flame at knee height.']:
+    stayed?['The slowest walker','Elin lowers her lamp. Behind us someone sets a crutch carefully between the stones. “Go thou ahead,” she says to me. “I know his pace now.”','She keeps the flame at knee height.']:
     ['Six open doors','Each cage is empty. Six small plumes catch the light. One of the swifts comes back, sits on the open latch and goes again.','It can leave whenever it likes.'];
   emit('read',...story,o)
 }
@@ -9466,7 +10240,7 @@ function game(save,events){
   switch(o.type){
    case 'family':
     if(readyForLife(s,o))startLife(o);
-    else if(s.awakened?.family)emit('read','The last step','“He was running to tell me he could whistle,” Nera says. The boy tries again. Air comes through the gap in his teeth. She holds him tighter.','This time she hears him.');
+    else if(s.awakened?.family)emit('read','The last step','“All this way he ran to let me hear him whistle,” Nera says. The boy tries again. Air comes through the gap in his teeth. She holds him tighter.','This time she hears him.');
     else emit('read','Two hands apart','A boy, a single step from his mother. On his coat a waterwheel is stitched in blue. On hers, a small bell in gold.','Restore the mill and the bell ward, then return to the river gate.');
     break;
    case 'echo':
@@ -9476,7 +10250,7 @@ function game(save,events){
    case 'gift':{
     if(s.missingSecond&&readyForLife(s,o)){startLife(o);break}
     let j=o.g,here=s.choices[j]===1;
-    let lines=j===3?(here?['The first flour','Oren tears open a sack and draws the mill wheel in fresh flour. When he takes his finger away, the last mark keeps turning.','The bread line is moving again.']:['The night shift','A blue sleeve and a scrap of paper. “The infirmary has enough meal for a week. I have hired the boy who used to steal it.”','Oren is at the wheel.']):(here?['A song in the square','Elin sings the names of the choir. She leaves a space after each one. On the third, a window rings back.','She asks me to stay until the last name.']:['Light on the road','A little procession of lanterns moves along the bridge. Elin keeps hers low so that those behind can see the stones.','The last light stops to wait.']);
+    let lines=j===3?(here?['The first flour','Oren tears open a sack and draws the mill wheel in fresh flour. When he takes his finger away, the last mark keeps turning.','The bread line is moving again.']:['The night shift','A blue sleeve and a scrap of paper. “The infirmary hath meal enough for a week. I have hired the lad who stole it.”','Oren is at the wheel.']):(here?['A song in the square','Elin sings the names of the choir. She leaves a space after each one. On the third, a window rings back.','She asks me to stay until the last name.']:['Light on the road','A little procession of lanterns moves along the bridge. Elin keeps hers low so that those behind can see the stones.','The last light stops to wait.']);
     emit('read',...lines,o);break}
    case 'forge':
     approachForge(o);
@@ -9837,7 +10611,7 @@ function game(save,events){
   if(!close){tell('Get closer',objective(),1.47);return true}
   if(i===62&&!a.step&&W.spirit){
    p.pulse=.001;fxn('falseBreath',a.shade);a.shade.walk=1;layToRest(a);
-   tell('“Walk where I would be.”','Turn to Flesh. Mirror her steps and strike the root with K.',4.3)
+   tell('“Walk where I would tread.”','Turn to Flesh. Mirror her steps and strike the root with K.',4.3)
   }else if(i===63&&+W.spirit===m.side&&a.ready){
    p.pulse=.001;fxn('brake');layToRest(a);
    if(!a.done)tell('The inner star holds','L   Turn to Flesh. Stop the outer star as it crosses the crown.',3.31)
@@ -9968,15 +10742,15 @@ function game(save,events){
    case 'veil':tell('Follow the opening','Press L to match its colour. Walk north through the moving gap.',2.5);return true;
    case 'boatman':
     if(!d.gift){
-     let ch=s.ice?.ending===1?' “Two cups on a table. You left a light on up there.”':s.ice?.ending===2?' “The last whale to pass here had a man on its back.”':'';
-     emit('choice',{title:'The ferryman’s wage',body:'“The king scraped every name from the rolls so Death could never find his girl. Now nobody can leave.” Corvin turns my coin over. “Change sides just before a blow lands. I can make the crossing kinder.”'+ch,one:'Mercy   /   Heal on a close escape',two:'Wrath   /   Stronger counterblows',cb:n=>{
+     let ch=s.ice?.ending===1?' “Two cups upon a table. Thou didst leave a light above.”':s.ice?.ending===2?' “The last whale to pass here had a man on its back.”':'';
+     emit('choice',{title:'The ferryman’s wage',body:'“The King struck every name from the rolls that Death might never find his child. Now none may leave.” Corvin turns my coin over. “Cross ere the blow falls. I can make the passage kinder.”'+ch,one:'Mercy   /   Heal on a close escape',two:'Wrath   /   Stronger counterblows',cb:n=>{
       d.gift=n;s.done[i]=true;fxn('forge');check();if(!s.movies.ferryman)emit('movie','ferryman')
      }})
-    }else emit('read','Corvin, ferryman',i===71?'“A bell is a boat, in a way. You put a sound in it, and it takes it as far as it can.”':'“The girl left pieces of a letter on the first stretch of each road. Look between the curtains. The living see only empty air.”',boneLetters(s)+' / 3 letters   ·   L to enter Spirit, V to search');
+    }else emit('read','Corvin, ferryman',i===71?'“A bell is a boat. Give it a sound and it shall bear it to the farther shore.”':'“Seek three scraps of her letter beyond the veil. To living eyes they are but air.”',boneLetters(s)+' / 3 letters   ·   L to enter Spirit, V to search');
     return true;
    case 'thread':
     d.letters[i]=true;s.bronze+=3;fxn('collect');check();
-    emit('read','A letter from the princess',({62:'“I thought the worst part of dying would be the pain. It was the way Father kept telling me to wait.”',64:'“The ferryman asked what I wanted for my birthday. I said I wanted to ride in his boat. He looked at Father before he answered.”',66:'“My name is Enna. If you find this, please let me pay for my own crossing. The coin is in my coat.”'})[i],boneLetters(s)===3?'The letter is whole. Enna can choose.':boneLetters(s)+' of 3 fragments   /   +3 bronze');return true;
+    emit('read','A letter from the princess',({62:'“I thought it would hurt to die. What hurt was Father bidding me wait.”',64:'“For my birthday I asked to ride in the ferry. Ere he answered, the boatman looked to Father.”',66:'“My name is Enna. If thou findest this, let me pay mine own fare. The penny is in my coat.”'})[i],boneLetters(s)===3?'The letter is whole. Enna can choose.':boneLetters(s)+' of 3 fragments   /   +3 bronze');return true;
    case 'book':emit('epitaph',i-62);return true;
    case 'shroud':
     startMarch();return true;
@@ -9986,7 +10760,7 @@ function game(save,events){
     emit('read','The fifth plate','Beneath his breastbone I find the stolen bronze. A thousand names stamped so close together my thumb can feel the spaces between them. Just above his heart there is room for one more.','A ferry waits through the northern arch.');return true;
    case 'passage':{
     let all=boneLetters(s)===3;
-    emit('choice',{title:'One fare short',body:all?'A girl steps into the boat. “I want to go across,” Enna says. “But I want him to see me go.” She presses her own coin into Corvin’s hand. The King waits on the bank. I can spend my fare on him.':'The river fills with boats. Corvin counts the coins twice. “One short.” The King holds out his hand. A little girl is holding on to the edge of his sleeve. I have a single coin.',one:all?'Let her father go with her':'Give it to the girl',two:all?'Let her go alone':'Give it to the king',cb:n=>{d.ending=n;s.done[i]=s.won=true;check();fxn('win');emit('movie','obol')}});
+    emit('choice',{title:'One fare short',body:all?'A girl steps into the boat. “I would cross,” Enna says. “But I would have him see me go.” She presses her own coin into Corvin’s hand. The King waits on the bank. I can spend my fare on him.':'The river fills with boats. Corvin counts the coins twice. “One coin short.” The King holds out his hand. A little girl is holding on to the edge of his sleeve. I have a single coin.',one:all?'Let her father go with her':'Give it to the girl',two:all?'Let her go alone':'Give it to the king',cb:n=>{d.ending=n;s.done[i]=s.won=true;check();fxn('win');emit('movie','obol')}});
     return true
    }
   }
@@ -10030,7 +10804,7 @@ function game(save,events){
   a.x=0;a.z=-12;a.yaw=yawTo(a,p);a.run=0;lock=null;shots=[];W.broke=0;W.brand=null;W.decoy=null;W.brands=[];W.delay=1.2;
   p.st=breath();p.energy=100;p.hp=min(life(),p.hp+45);p.inv=1.4;
   rain(a,'ring',13,1.45,0xff8e30);fxn('boss');shake=.45;
-  tell(a.phase===2?'“She was only seven.”':'“What was her name?”',a.phase===2?'Stand in the matching ring until the red target locks. Then run.':'F on the chain leaves an echo. Run while the sword follows it.',5);
+  tell(a.phase===2?'“She was but seven.”':'“What was her name?”',a.phase===2?'Stand in the matching ring until the red target locks. Then run.':'F on the chain leaves an echo. Run while the sword follows it.',5);
   emit('phase',a.phase);return true
  }
  function judgment(a,dt){
@@ -10446,9 +11220,9 @@ function game(save,events){
   if(['blue','gold','star','endIce'].includes(o.type)){echoCommand();return true}
   if(o.type==='keeper'){
    if(!d.pact){
-    let carry=s.sand?.ending===2?' “Something inside your bronze is singing.”':s.sand?.ending===1?' “That southern wind is full of voices.”':'';
-    emit('choice',{title:'The keeper’s offer',body:'“The whales used to carry spring north. My brother kept their lamps lit until Lucian took him. Help me light the towers.” Vey unwinds two lengths of copper wire.'+carry,one:'Bind my heart   /   Heal with echoes',two:'Bind my hand   /   Faster echoes',cb:n=>{d.pact=n;s.done[i]=true;fxn('forge');check();if(!s.movies.beacon)emit('movie','beacon')}})
-   }else emit('read','Vey, the keeper',i===59?'“He still used to tap on the inside of the bell. Once for good night. Twice when he couldn’t sleep.”':'“The little ones hide on the three lower roads. Look for the blue fins. Walk with them under the light of the astrolabe. They spook if you stray too far.”',iceYoung(s)+' of 3 calves home');
+    let carry=s.sand?.ending===2?' “Something sings within thy bronze.”':s.sand?.ending===1?' “The south wind bears a host of voices.”':'';
+    emit('choice',{title:'The keeper’s offer',body:'“The whales bore spring northward. My brother tended their lamps till Lucian took him. Help me light the towers.” Vey unwinds two lengths of copper wire.'+carry,one:'Bind my heart   /   Heal with echoes',two:'Bind my hand   /   Faster echoes',cb:n=>{d.pact=n;s.done[i]=true;fxn('forge');check();if(!s.movies.beacon)emit('movie','beacon')}})
+   }else emit('read','Vey, the keeper',i===59?'“He tapped within the bell. Once for good night. Twice when sleep would not come.”':'“Seek blue fins on the three lower roads. Walk beside them under the astrolabe. Stray too far and they will take fright.”',iceYoung(s)+' of 3 calves home');
    return true
   }
   if(o.type==='calf'){
@@ -10737,7 +11511,7 @@ function game(save,events){
    if(i===36&&all)s.done[i]=true;
    if(i!==36&&all){
     d.records[i]=true;p.hp=life();s.bronze+=3;
-    let [h,b]=[['The spare berth','“Kaia, they gave us a cabin with two bunks. I’ve left you the high one.”'],['A torn map','“I know the way, little sister. Keep the red scarf where I can see it.”'],['The other boat','“There are children on the rocks. Turn back for them. I’ll wait.”']][(i-38)/2];
+    let [h,b]=[['The spare berth','“Kaia, we have two berths. The high one is thine.”'],['A torn map','“I know the way, little sister. Keep thy red scarf in my sight.”'],['The other boat','“Children on the rocks! Turn back for them. I shall wait.”']][(i-38)/2];
     emit('read',h,b,'Sera’s voice   ·   '+sunRecords(s)+' of 3   ·   +3 bronze')
    }else tell(all?'The shore answers':n>=bellGoal(W)?W.windTrial?'Sera’s voice is close':'The wind harp is ready':'A voice in the glass',all?'Go through the gold arch to the Sailmarket.':n>=bellGoal(W)?'One more stone holds a memory of Sera.':'L   Listen again. The turquoise rings muffle your steps.',2.4);
    check();return true
@@ -10745,8 +11519,8 @@ function game(save,events){
   if(o.type==='lens'){if(foes[0]?.phase===3&&!W.bait)pulse();else listen();return true}
   if(o.type==='board'){startRide();return true}
   if(o.type==='sailor'){
-   if(d.oath)emit('read','Kaia, last pilot',i===47?'“If you’ve heard my sister, could you leave the door open a little longer?”':'“Sera was still out there when the water went hard. Three winds carried pieces of her voice to shore.”',i===47?'The wind is yours.':'Raise every stone on a road to hear what she left behind.');
-   else emit('choice',{title:'The pilot’s gift',body:'“That was the sea,” Kaia says. “The third plate came down and every wave turned to glass. My sister was still out there.” She holds out a length of her scarf. “Let me tie this where it will help.”',one:'Boots   /   Quieter travel',two:'Hammer   /   Heal on a battle echo',cb:n=>{
+   if(d.oath)emit('read','Kaia, last pilot',i===47?'“If thou hast heard my sister, leave the door ajar a moment more, I pray thee.”':'“Sera was at sea when the water turned to glass. Three winds bore her voice ashore.”',i===47?'The wind is yours.':'Raise every stone on a road to hear what she left behind.');
+   else emit('choice',{title:'The pilot’s gift',body:'“There once lay the sea,” Kaia says. “The third plate fell. The waves turned to glass with my sister still at sea.” She holds out a length of her scarf. “Where shall I bind the cloth?”',one:'Boots   /   Quieter travel',two:'Hammer   /   Heal on a battle echo',cb:n=>{
     d.oath=n;s.done[i]=true;fxn('toll',2);check();tell('Three roads, three winds','Choose a gold arch. M opens the pilot’s chart.',3.8)
    }});return true
   }
@@ -10760,7 +11534,7 @@ function game(save,events){
   }
   if(o.type==='door'){
    let all=sunRecords(s)===3;
-   emit('choice',{title:'One last crossing',body:all?'I strike the three stones in turn. Sera’s voice is whole. The door swings open. “Tell my sister I’m here,” she says. Kaia holds out her hand for the hammer.':'The voices are fading. One last strike can send them out across the world, or bind them to the plate until a way is found to bring them home.',one:all?'Let Kaia answer':'Send them on the wind',two:all?'Give Sera the final word':'Keep them in the bronze',cb:n=>{
+   emit('choice',{title:'One last crossing',body:all?'I strike the three stones in turn. Sera’s voice is whole. The door swings open. “Tell my sister I am here,” she says. Kaia holds out her hand for the hammer.':'The voices are fading. One last strike can send them out across the world, or bind them to the plate until a way is found to bring them home.',one:all?'Let Kaia answer':'Send them on the wind',two:all?'Give Sera the final word':'Keep them in the bronze',cb:n=>{
     d.ending=n;s.done[i]=s.won=true;check();fxn('win');emit('movie','breeze')
    }});return true
   }
@@ -11068,10 +11842,10 @@ function game(save,events){
   }
   if(o.type==='iri'){
    if(d.iri){
-    let body=i===35?'“When it rings, please leave the doors open. We’ve had a long time to think about where we want to go.”':'“There are six of us who remember the way home. When the watch falls, listen for a little tick. Wind each heart to its own beat and we can take the strain together.”';
+    let body=i===35?'“When thou dost ring it, leave the doors wide. I would see where they go.”':'“Six of us remember the way. Wind each heart to its own beat and together we shall bear the weight.”';
     emit('read','Iri, coppersmith',body,i===35?'Go to the Dawn Bell.':'V reveals the workers. Press E on the gold beat.');return true
    }
-   emit('choice',{title:'A minute of her own',body:'“The third bell ends our shift. Three hundred years ago, the Warden cut off its hammer.” Iri offers her one good hand. “My hour brake can buy you time, or mend what time has broken.”',one:'Long spring   /   Longer slowdown',two:'Warm spring   /   Heal 18 per use',cb:n=>{
+   emit('choice',{title:'A minute of her own',body:'“The third bell ends our shift. Three hundred years by this wheel, and still we wait.” Iri offers her one good hand. “Shall I set the brake against time, or pain?”',one:'Long spring   /   Longer slowdown',two:'Warm spring   /   Heal 18 per use',cb:n=>{
     d.iri=true;d.oil=n;s.done[25]=true;fxn('toll',3);check();
     tell('Two lines feed the bell','Visit the anvil, then take the west or east arch.   M   Map',5)
    }});return true
@@ -11088,11 +11862,11 @@ function game(save,events){
   }
   if(o.type==='plate'){
    d.plate=true;s.done[34]=true;fxn('win');check();rain(p,'ring',6,1);
-   emit('read','The second plate','The Regent holds out a curved piece of bronze. There is a child’s handprint on the underside. “When you sound it,” he says, “I’d like to hear it from outside.”','Take the second Bell plate to the Dawn Bell.');return true
+   emit('read','The second plate','The second plate locks against my shoulder. A giant’s fist hangs over me for one stolen second. The Regent kneels. “When thou dost sound it, I would hear it from outside.”','Take the second Bell plate to the Dawn Bell.');return true
   }
   if(o.type==='bell'){
    const all=savedKin(s)===6;
-   emit('choice',{title:all?'A seventh pair of hands':'The price of daylight',body:all?'Six workers link their gears to the Regent’s. Together they can keep the city warm without binding anyone to the furnaces. Iri opens the doors. “Who rings the bell?”':'The third bell will break their bonds. The furnaces still heat the homes above. Iri offers to stay alone. The plate could take her place, if I leave it here.',one:all?'Give Iri the hammer':'Leave the plate   /   Free everyone',two:all?'Ring it with the Regent':'Take the plate   /   Iri stays',cb:n=>{
+   emit('choice',{title:all?'A seventh pair of hands':'The price of daylight',body:all?'Six workers link their gears to the Regent’s. Together they can keep the city warm without binding anyone to the furnaces. Iri opens the doors. “Who shall strike the bell?”':'The third bell will break their bonds. The furnaces still heat the homes above. Iri offers to stay alone. The plate could take her place, if I leave it here.',one:all?'Give Iri the hammer':'Leave the plate   /   Free everyone',two:all?'Ring it with the Regent':'Take the plate   /   Iri stays',cb:n=>{
      d.ending=n;d.plate=all||n===2;s.done[35]=s.won=true;check();fxn('toll',0);emit('movie','dawn')
    }});return true
   }
@@ -11371,8 +12145,8 @@ function game(save,events){
     if(!p.flame)flareWard();
     if(p.flame>0)kindle(o);return true;
    case 'child':
-    if(m.heard)emit('read','Nessa at the tree','“The water keeps a little blue light for each of the six who held the boat steady. Lead them to the round mirrors. If they all come home, Father won’t have to row alone.”','Look for blue lights along each bank. Press V to find them.');
-    else emit('choice',{title:'Nessa’s offering',body:'“Father took thirty-one people across when the sky fell. The boat came back empty.” She opens her palm. “He gave me these for the way home. Which one will you take?”',one:'Long wick   /   +2s lantern light',two:'Healing oil   /   +20 life per flare',cb:n=>{
+    if(m.heard)emit('read','Nessa at the tree','“Six blue lights. Lead them to the mirrors, and Father need not row alone.”','Look for blue lights along each bank. Press V to find them.');
+    else emit('choice',{title:'Nessa’s offering',body:'“Thirty-one souls he took across. The boat came back alone.” She opens her palm. “He gave me these for the way home. Which wilt thou take?”',one:'Long wick   /   +2s lantern light',two:'Healing oil   /   +20 life per flare',cb:n=>{
       m.heard=true;m.oath=n;s.done[15]=true;fxn('toll',n);
       tell('Two banks, one river','M   Choose a route. Visit the anvil to temper your hammer.',5.6);check()
     }});return true;
@@ -11417,11 +12191,11 @@ function game(save,events){
   }
   if(o.type==='loom'){emit('heliograph',o.n);return true}
   if(o.type==='sixth'){d.six=s.done[i]=true;fxn('toll',5);check();
-   emit('read','A hand on the other side','Under the sixth plate is a print of my left hand. I turn it over. Smaller than mine. The hand of the girl I was the day I made my first nail.','He kept a copy of each of us, the last time we were happy.');return true}
+   emit('read','The sixth plate','I hold the sixth plate to the light. Five torn edges answer. The last gap is the breadth of a man’s hand. Across the hall, gold burns beneath Lucian’s breastplate.','The seventh lies against his heart.');return true}
   if(o.type==='mercy'){
-   emit('choice',{title:'The last prisoner',body:'Lucian opens his breastplate. The seventh shard has been keeping his heart still for a thousand years. “If you pull it out, I’ll feel all of it.” His hand is shaking. For the first time, he has to ask.',one:'Offer him your hand',two:'Let him pull it free',cb:n=>{
+   emit('choice',{title:'The seventh plate',body:'Lucian opens his breastplate. “Draw it forth, and the Bell shall toll for me.” He reaches for the bronze. His hand shakes.',one:'Give him thy hand',two:'Let him draw it free',cb:n=>{
     d.verdict=n;d.seven=s.done[81]=true;fxn('toll',6);check();
-    tell(n===1?'He takes my hand.':'He draws his first breath.',n===1?'I stay until he lets go.':'He lays the shard across my palms.',4.5)
+    tell(n===1?'He takes my hand.':'He frees the bronze.',n===1?'I stay until he lets go.':'He lays the plate across my palms.',4.5)
    }});return true
   }
   if(o.type==='ringBell'){
@@ -11431,11 +12205,11 @@ function game(save,events){
   if(o.type==='visitor'&&i===83){
    let n=o.n,story;
    switch(n){
-    case 0:story=wakeCount(s)===6?'“Dad made me a seat up front. I said we could fit someone else there. He said he meant someone who knows the river.” She turns a brass ticket punch over in her hands.':s.mist.ending===1?'“We came up the river this morning. He let me steer. Only for the length of the pier, but I got to steer.”':'Nessa stands in a patch of warm light. “Every night I light a lamp for him. You can see it from the other bank.”';break;
-    case 1:story=s.deep.plate===false?'“You left us a heartbeat. We learned to make another.” Iri shows me the empty wrapping from the plate. It is lined with a hundred names.':savedKin(s)===6?'“Pell has declared the first minute of every hour a holiday.” Iri opens her hand. A tiny brass cricket plays the whistle for the end of the shift.':'“I brought you a little time.” Iri sets a clock on the cobbles. For a whole minute we sit together and do nothing.';break;
-    case 2:story=sunRecords(s)===3?'Two short taps on my shoulder. One long. Kaia tucks a folded scrap of red under my strap. “Sera wanted you to have the last knot.”':'“When the wind came back, I went out on the flats barefoot. You can feel a wave coming long before you hear it.”';break;
-    case 3:story=iceYoung(s)===3?'Vey holds a cup to my ear. Three calls tumble over one another. “They followed the river south. They must have wanted to hear it ring.”':'Vey has never seen an apple tree in flower. She has brought a little box to take the snow home in.';break;
-    case 4:story=boneLetters(s)===3?'Corvin gives me a scrap of paper. The King has drawn a boat. Enna has added the oars. “It took them three tries to get the number of seats right.”':'“I wondered who would be waiting on this bank.” Corvin puts both hands in the sun and closes his eyes. “I think I can wait here awhile.”';break;
+    case 0:story=wakeCount(s)===6?'“Father made me a seat in the bow. I asked if we might fit one more. He said we might, if she knew the river.” She turns a brass ticket punch over in her hands.':s.mist.ending===1?'“We came upriver this morn. Father let me steer. Only the length of the pier, but I steered!”':'Nessa stands in a patch of warm light. “Each night I light a lamp for him. Thou canst see it from the farther bank.”';break;
+    case 1:story=s.deep.plate===false?'“Thou didst leave us a heartbeat. We learnt to forge another.” Iri shows me the empty wrapping from the plate. It is lined with a hundred names.':savedKin(s)===6?'“Pell hath declared the first minute of each hour a holiday.” Iri opens her hand. A tiny brass cricket plays the whistle for the end of the shift.':'“I brought thee a little time.” Iri sets a clock on the cobbles. For a whole minute we sit together and do nothing.';break;
+    case 2:story=sunRecords(s)===3?'Two short taps on my shoulder. One long. Kaia tucks a folded scrap of red under my strap. “Sera bade me give thee the last knot.”':'“I went barefoot when the wind returned. Thou canst feel a wave long ere thou hearest it.”';break;
+    case 3:story=iceYoung(s)===3?'Vey holds a cup to my ear. Three calls tumble over one another. “They followed the river south. They must have wished to hear it ring.”':'Vey has never seen an apple tree in flower. She has brought a little box to take the snow home in.';break;
+    case 4:story=boneLetters(s)===3?'Corvin gives me a scrap of paper. The King has drawn a boat. Enna has added the oars. “Thrice they tried ere they had the seats aright.”':'“I wondered who would await me on this shore.” Corvin puts both hands in the sun and closes his eyes. “Methinks I shall tarry here awhile.”';break;
    }
    d.visitors=d.visitors||{};d.visitors[n]=true;check();
    emit('read',['Nessa','Iri','Kaia','Vey','Corvin'][n],story,'A morning in Daven    /    '+Object.keys(d.visitors).length+' conversations');return true
@@ -11640,7 +12414,7 @@ function game(save,events){
    if(!d.reply&&!W.greeted&&p.z<7&&abs(p.x)<3.4){W.greeted=true;fxn('twoTaps');tell('Two taps on the anvil','J   Answer him.',4.3)}
    if(!d.reply&&W.greeted&&p.z<8&&(tap.KeyJ||tap.Mouse0)){
     d.reply=true;fxn('twoTaps');rain(p,'ring',3,.82);check();
-    tell('He still remembers','Two for “I’m home.” One for “I know.”',3.6);W.response=1.14
+    tell('He still remembers','Two for “I am home.” One for “I know.”',3.6);W.response=1.14
    }
    if(W.response>0&&(W.response-=dt)<=0){fxn('forge');rain({x:0,z:-1},'ring',3,.68)}
   }
@@ -15274,8 +16048,8 @@ const ferryNotes=[
  ['What salt keeps','The ink has bled away. I can feel the strokes of the pen in the paper. Someone wrote the same name until the nib went through.','Nessa. Nessa. Nessa.'],
  ['The low pipe','The great pipe had a split lip. The organ keeper wrapped it in the sleeve of his shirt. It sang a little flat from then on.','A strip of linen, patched with blue thread.'],
  ['A line in the rail','Every family here has a notch on the rail. When someone leaves in the evening, a ring is slipped over their notch.','Thirty-two rings have weathered green.'],
- ['A salt worker’s wages','A morning at the kiln bought two seats on the ferry. We worked until our fingers split. Mr Tovin let us aboard and gave us the coins back.','I kept mine.'],
- ['Instructions for a daughter','Keep the little lantern low, Ness. If you cannot see the shore, look for the lamps under the water. They know the road.','He never taught her how to come home alone.'],
+ ['A salt worker’s wages','A morning at the kiln bought two seats on the ferry. We worked until our fingers split. Master Tovin bade us board and gave us back our coin.','I kept mine.'],
+ ['Instructions for a daughter','Keep thy lantern low, Ness. Shouldst thou lose sight of the shore, seek the lamps beneath the water. They know the way.','He never taught her how to come home alone.'],
  ['The last crossing','The day the Bell broke, Tovin turned the boat toward the falling bronze. The wave carried the thirty-one to the trees. The great antlers closed around him.','The ferry came back empty.'],
  ['A bell without a mouth','The Reaper learned our names from the water. When it called in Father’s voice, I almost answered.','I will let the hammer speak.']
 ];
@@ -18239,7 +19013,7 @@ function ferryData(s){
   let bounds=[[0,2],[2,5],[5,8],[8,9],[9,10]][j];
   return {name,seconds:districts.slice(...bounds).reduce((n,a)=>n+a.seconds,0)}
  });
- return {chapter:'The Mire',version:'0.4',seconds:round(s.time-m.start),completed:!!s.won,carried:m.carry,firstBank:m.first===16?'west':m.first===19?'east':null,sections,districts,defeated:s.kills-m.kills,parries:s.parries-m.parries,defeats:s.deaths-m.deaths,souls:wakeCount(s),ending:m.ending||null}
+ return {chapter:'The Mire',version:'0.4',storyEdition:'The Thirteenth Hour',seconds:round(s.time-m.start),completed:!!s.won,carried:m.carry,firstBank:m.first===16?'west':m.first===19?'east':null,sections,districts,defeated:s.kills-m.kills,parries:s.parries-m.parries,defeats:s.deaths-m.deaths,souls:wakeCount(s),ending:m.ending||null}
 }
 function ferryEnd(s){
  const m=s.mist,all=wakeCount(s)===6,first=m.ending===1;
@@ -18554,7 +19328,7 @@ function lineGoal(W,s){
   j.hint=!n?'F   ·   Sound the archive':j.goal?'F   ·   Play the cylinder':'F   ·   Listen for a lost sound'
  }else if(i===31)j.hint=['Reach the first refuge','L   ·   Slow the sweep and cross','Catch the final clock with L'][n]
 }
-const lineStories=(s,n)=>n===1?(s.firstWard==='Mill'?['Oren, before the silence','“The first loaf is always yours.” A knife scrapes burnt crust into a bowl.']:['Elin, before the silence','“No, let her try.” A child misses the note. Then they both start laughing.']):s.mist?.ending===1?['A familiar ticket punch','Two holes for the crossing. A third click, softer. Tovin has punched a fare for himself.']:['Rain on the hull','“If he comes home at night, leave a light on the tree.” Nessa, practising the words.'];
+const lineStories=(s,n)=>n===1?(s.firstWard==='Mill'?['Oren, before the silence','“The first loaf is ever thine.” A knife scrapes burnt crust into a bowl.']:['Elin, before the silence','“Nay, let her try.” A child misses the note. Then they both start laughing.']):s.mist?.ending===1?['A familiar ticket punch','Two holes for the crossing. A third click, softer. Tovin has punched a fare for himself.']:['Rain on the hull','“Should he come by night, leave a light upon the tree.” Nessa, practising the words.'];
 const shiftBeats=[[.5],[.33,.67],[.67,.36],[.33,.5,.67],[.67,.33,.5],[.5,.7,.29]];
 const shiftTiming=w=>w.beats?.[w.hits]??.5;
 const shiftHit=(w,assist)=>abs(workPhase(w)-shiftTiming(w))<(assist?.24:.137);
@@ -20630,7 +21404,7 @@ function gearShrine(index,solved,ring,savedState){
    const i=recommend(),text=hint===1?hint1:hint===2?hint2:cells[i]?'Lift the wheel marked in blue.':'Fit a wheel on the marked socket.';
    plate(x-3,377,w+3,179,12,'#0f2224','#537c79');
    caps(state.win?'Shift released':hint===3?'Next move':'Iri’s hint   '+hint+' / 3',x+14,404,12,blue);
-   para(state.win?'“Listen. One by one, the wheels are turning for us.”':text,x+14,438,w-26,19,24,ivory);
+   para(state.win?'“Hark. One by one the wheels turn for us.”':text,x+14,438,w-26,19,24,ivory);
    if(!state.win)label(hint===3?'H   Hide guidance':'H   Another hint',x+14,532,15.4,blue,'left',284,sans)
   }else{
    row('Sun motor','Turns clockwise. Each mesh reverses it.',(u,v)=>cog(u,v,18,.31,'motor',true,false));
@@ -21229,7 +22003,7 @@ function deepEnd(s){
  C.drawImage(artwork.regent,0,0,1280,720);rect(0,0,1280,720,fade(0,0,1010,0,'#100704fc','#110806df','#04090d00'));
  cap('The Deep Delve   /   Chapter III complete',78,111);
  txt(all?'A day of their own':first?'The borrowed sun':'The last keeper',74,203,57);
- const ending=all?(first?'Iri misses the bell on her first swing. On the second, a hundred hands go still. Pell starts to laugh. When the doors open, Linn is the first to see the sky.':'The Regent puts his hand over mine. The sound carries up the shaft and out across the water. When it fades, he asks Iri if she knows a good place to sit.'):first?'I leave the second plate in the furnace. It beats like a heart as the last of the workers come up. Iri takes my hand. “We’ll find a way to give it back.”':'Iri pulls the lever. The cage rises. I hold the second plate and watch her light grow small. For one minute every hour, she lets the city go dark.';
+ const ending=all?(first?'Iri misses the bell on her first swing. On the second, a hundred hands go still. Pell starts to laugh. When the doors open, Linn is the first to see the sky.':'The Regent puts his hand over mine. The sound carries up the shaft and out across the water. When it fades, he asks Iri if she knows a good place to sit.'):first?'I leave the second plate in the furnace. It beats like a heart as the last of the workers come up. Iri takes my hand. “We shall find a way to give it back.”':'Iri pulls the lever. The cage rises. I hold the second plate and watch her light grow small. For one minute every hour, she lets the city go dark.';
  let y=lines(ending,79,272,551,23,33,parchment);
  lines('Above us the wind sings through a field of black glass.',79,y+13,560,19,27,fog);
  cap(clock(s.time-d.start)+'   /   '+savedKin(s)+' of 6 workers   /   '+(s.kills-d.kills)+' fallen',79,478,13,teal);
@@ -21288,7 +22062,7 @@ function deepData(s){
   let bounds=[[0,2],[2,5],[5,8],[8,10],[10,12]][j];
   return {name,seconds:districts.slice(...bounds).reduce((n,a)=>n+a.seconds,0)}
  });
- return {chapter:'The Deep Delve',version:'0.5',seconds:round(s.time-m.start),completed:!!s.won,carried:m.carry,firstLine:m.path===26?'west':m.path===29?'east':null,sections,districts,defeated:s.kills-m.kills,parries:s.parries-m.parries,defeats:s.deaths-m.deaths,workers:savedKin(s),plate:m.plate,ending:m.ending||null}
+ return {chapter:'The Deep Delve',version:'0.5',storyEdition:'The Thirteenth Hour',seconds:round(s.time-m.start),completed:!!s.won,carried:m.carry,firstLine:m.path===26?'west':m.path===29?'east':null,sections,districts,defeated:s.kills-m.kills,parries:s.parries-m.parries,defeats:s.deaths-m.deaths,workers:savedKin(s),plate:m.plate,ending:m.ending||null}
 }
 
 function brassTeach(v){
@@ -24222,7 +24996,7 @@ function sunEnd(s){
  C.drawImage(artwork.wings,0,0,1280,720);rect(0,0,1280,720,fade(0,0,948,0,'#08121afa','#07111bd9','#04090d00'));
  cap('The Singing Wastes   /   Chapter IV complete',78,111);
  txt(all?'Two voices':first?'A shore of their own':'The names we carry',73,203,55);
- const ending=all?(first?'Kaia takes the hammer. Two short taps, then one long. A laugh comes back across the glass. The sisters keep talking in their old code until the first stars come out.':'“You left your shoes on the steps again.” Kaia bends double, laughing and crying. As the wind takes her sister’s voice out to sea, she unties the last knot.'):first?'The voices rise from the sand. A gull circles the tallest mast and for a moment we can hear the tide. Kaia lifts the scarf. Somewhere in the chorus her sister whistles back.':'I press their voices into the third plate. The bronze is warm all the way to the edge of the ice. At night I can hear a cup knocking against a saucer.';
+ const ending=all?(first?'Kaia takes the hammer. Two short taps, then one long. A laugh comes back across the glass. The sisters keep talking in their old code until the first stars come out.':'“Thou hast left thy shoes upon the steps again.” Kaia bends double, laughing and crying. As the wind takes her sister’s voice out to sea, she unties the last knot.'):first?'The voices rise from the sand. A gull circles the tallest mast and for a moment we can hear the tide. Kaia lifts the scarf. Somewhere in the chorus her sister whistles back.':'I press their voices into the third plate. The bronze is warm all the way to the edge of the ice. At night I can hear a cup knocking against a saucer.';
  let y=lines(ending,79,269,565,23,33,parchment);
  lines('Beyond the door, a note hangs frozen in the air.',79,y+13,560,19,27,fog);
  cap(clock(s.time-d.start)+'   /   '+sunRecords(s)+' of 3 voices   /   '+d.best+' of 9 wind gates',79,478,13,teal);
@@ -24238,7 +25012,7 @@ function sunData(s){
  let sections=['Shore and market','Dawn road','Salt road','Dusk road','Skyway and city','Titan and door'].map((name,j)=>{
   return {name,seconds:districts.slice(j*2,j*2+2).reduce((n,a)=>n+a.seconds,0)}
  });
- return {chapter:'The Singing Wastes',version:'0.6',seconds:round(s.time-m.start),completed:!!s.won,carried:m.carry,firstRoad:m.first||null,sections,districts,defeated:s.kills-m.kills,parries:s.parries-m.parries,defeats:s.deaths-m.deaths,voices:sunRecords(s),gates:m.best,attempts:m.runs,plate:m.plate,ending:m.ending||null}
+ return {chapter:'The Singing Wastes',version:'0.6',storyEdition:'The Thirteenth Hour',seconds:round(s.time-m.start),completed:!!s.won,carried:m.carry,firstRoad:m.first||null,sections,districts,defeated:s.kills-m.kills,parries:s.parries-m.parries,defeats:s.deaths-m.deaths,voices:sunRecords(s),gates:m.best,attempts:m.runs,plate:m.plate,ending:m.ending||null}
 }
 function sunMap(){
  let {W,s,p,foes,camera}=G.frame();
@@ -24296,7 +25070,7 @@ const iceRoad=[
 ];
 const iceLog=[
  ['One size smaller','The prints ahead are mine. The left heel is chipped where the anvil caught it. Beside them a second pair walks with a shorter stride.','I last wore those boots when I was nine.'],
- ['Keepers’ rules','Trim the wick at noon. Test the mirrors at dusk. If the first whale has a calf beside her, douse every lamp but one.','“Little ones can’t tell a star from a window.”'],
+ ['Keepers’ rules','Trim the wick at noon. Test the mirrors at dusk. If the first whale has a calf beside her, douse every lamp but one.','“Little ones know not a star from a window.”'],
  ['The first fall','On the day the fourth plate fell, the ice caught us all between one step and the next. Every winter it plays those steps again.','From the choir stalls I hear the shuffle of seven hundred feet.'],
  ['Noon','The keeper paid a boy one penny to stop the bells at noon. He climbed all the way up with a woollen mitten for each clapper.','The mittens are still warm.'],
  ['Fallow','The stag came back without his antlers this year. We found them in the branches, still carrying their little lanterns.','A new path through the trees.'],
@@ -27100,7 +27874,7 @@ function iceData(s){
  let sections=['Ice and sound','Cathedral','Forest','Whale road','Crossing and city','Furnace and cradle'].map((name,j)=>{
   return {name,seconds:districts.slice(j*2,j*2+2).reduce((n,a)=>n+a.seconds,0)}
  });
- return {chapter:'The Rime-Bound Reaches',version:'0.7',seconds:round(s.time-m.start),completed:!!s.won,carried:m.carry,firstRoad:m.first||null,sections,districts,defeated:s.kills-m.kills,parries:s.parries-m.parries,defeats:s.deaths-m.deaths,calves:iceYoung(s),echoes:m.echoes,clean:m.best,attempts:m.runs,plate:m.plate,ending:m.ending||null}
+ return {chapter:'The Rime-Bound Reaches',version:'0.7',storyEdition:'The Thirteenth Hour',seconds:round(s.time-m.start),completed:!!s.won,carried:m.carry,firstRoad:m.first||null,sections,districts,defeated:s.kills-m.kills,parries:s.parries-m.parries,defeats:s.deaths-m.deaths,calves:iceYoung(s),echoes:m.echoes,clean:m.best,attempts:m.runs,plate:m.plate,ending:m.ending||null}
 }
 function iceMap(){
  let {W,s,p,foes,camera}=G.frame();
@@ -30320,7 +31094,7 @@ function boneEnd(s){
  C.drawImage(artwork.throne,0,0,1280,720);rect(0,0,1280,720,fade(0,0,966,0,'#090609fb','#0a0708e7','#04020400'));boneAsh(age);
  cap('The Ossuary Plain    /    Chapter VI complete',78,89);
  txt(all?(first?'Two fares':'Her own way'):first?'An empty throne':'A small hand',73,177,55,parchment);
- const ending=all?(first?'The King has forgotten how to sit in a boat. Enna puts his hand on the gunwale and shows him. Halfway across, the crown slides from his head. Neither of them turns to look.':'She hands him the folded letter and steps away. He watches until the last light goes out. Then he takes off the crown and asks Corvin if he needs a second pair of hands.'):first?'The boat leaves with one small passenger. The King stands in the shallows until the ash covers his shoulders. For the first time in years the bells of the Plain ring out a name.':'The King steps aboard. A little hand closes around mine. “Will you wait with me?” she asks. We sit on the bank together until the light changes.';
+ const ending=all?(first?'The King has forgotten how to sit in a boat. Enna puts his hand on the gunwale and shows him. Halfway across, the crown slides from his head. Neither of them turns to look.':'She hands him the folded letter and steps away. He watches until the last light goes out. Then he takes off the crown and asks Corvin if he needs a second pair of hands.'):first?'The boat leaves with one small passenger. The King stands in the shallows until the ash covers his shoulders. For the first time in years the bells of the Plain ring out a name.':'The King steps aboard. A little hand closes around mine. “Wilt thou wait with me?” she asks. We sit on the bank together until the light changes.';
  let y=lines(ending,79,243,571,22,32,parchment);
  lines('Far above the ash, a hammer strikes white marble.',79,y+12,560,19,27,fog);
  cap(clock(s.time-s.bone.start)+'   /   '+boneLetters(s)+' letters   /   '+s.bone.evades+' close escapes',79,464,13,teal);
@@ -30334,7 +31108,7 @@ function boneEnd(s){
 function boneData(s){
  let m=s.bone,districts=boneRoad.map(([name],j)=>({name,seconds:round(s.seconds[j+60]||0),defeats:s.falls?.[j+60]||0}));
  let sections=['Pall and ferry','Orchard','Mercury','Widow’s road','Procession','Seat and shore'].map((name,j)=>({name,seconds:districts.slice(j*2,j*2+2).reduce((n,a)=>n+a.seconds,0)}));
- return {chapter:'The Ossuary Plain',version:'0.8',seconds:round(s.time-m.start),completed:!!s.won,carried:m.carry,firstRoad:m.first||null,sections,districts,defeated:s.kills-m.kills,parries:s.parries-m.parries,defeats:s.deaths-m.deaths,changes:m.changes,escapes:m.evades,chains:m.chains,letters:boneLetters(s),faults:m.faults,plate:m.plate,ending:m.ending||null}
+ return {chapter:'The Ossuary Plain',version:'0.8',storyEdition:'The Thirteenth Hour',seconds:round(s.time-m.start),completed:!!s.won,carried:m.carry,firstRoad:m.first||null,sections,districts,defeated:s.kills-m.kills,parries:s.parries-m.parries,defeats:s.deaths-m.deaths,changes:m.changes,escapes:m.evades,chains:m.chains,letters:boneLetters(s),faults:m.faults,plate:m.plate,ending:m.ending||null}
 }
 function boneMap(){
  let {W,s,p,foes,camera}=G.frame();
@@ -30395,16 +31169,16 @@ const zenRoad=[
 ];
 const zenLore=[
  ['Inventory','The sealed room holds a thousand iron nails and a single feather. Someone has numbered the feather.','In the margin, “For testing the wind.”'],
- ['Escapement','At noon the master clock struck thirteen. The clockmaker blamed a loose tooth. The Warden asked whether the extra hour could be kept.','A careful drawing of a cage.'],
+ ['Escapement','At noon the master clock struck thirteen. The Warden had cut a thirteenth tooth by hand. The mechanism will turn no farther.','The file lies where he dropped it.'],
  ['Rain garden','The water here grew upwards. Children used to come on holidays and send their names up in paper boats.','I turn one over. The ink is still wet.'],
- ['Order of closure','No citizen shall be obliged to mourn a second time. No citizen shall grow older than they are today.','At the foot of the decree, space for a vote. It is blank.'],
+ ['Order of closure','By order of the High Warden, bind the clapper. Let no hand approach the Bell till the hour hath passed.','No one told them how long an hour might last.'],
  ['The first mould','My grandmothers left a gap between the halves. When the metal runs in, the air has to go somewhere.','Here, the moulds are sealed.'],
  ['The noon shift','We ate together in the shade of the great hand. We knew when lunch was over by the sun on our knees.','Six bowls on a narrow sill.'],
- ['A folded letter','“When I told you I was afraid to die, you held my hand. That helped. Then you let go to build this place.”','It was never posted.'],
- ['Under glass','A pair of tiny bronze shoes. The soles are worn smooth, the way they get when someone has only just learned to run.','A label in the Warden’s hand. My sister, on her fastest day.'],
+ ['A folded letter','“Master smith, if one name be struck from the bronze, shall the Bell yet know its owner?”','The wax bears the Warden’s seal. Father wrote one word beneath it. “Aye.”'],
+ ['Under glass','Six thin curls of bronze under a lens. Each came from a different letter. Lucian tried to scrape his name away.','The letters grew back before the filings cooled.'],
  ['The last casting','Five plates went down into the world. The sixth was hammered flat against the vault door. The Warden wore the seventh against his heart.','Seven broken edges. One note.'],
- ['High Warden’s oath','I will stand watch until the last person to come through this gate is safe.','He has scratched out the word “until”.'],
- ['Founder’s mark','A bell must hang free of its frame. The tighter you hold it, the less it can sing.','I know the shape of that handwriting.'],
+ ['High Warden’s oath','I shall stand watch until the Bell calleth me by name.','A thumb has worn the last word smooth.'],
+ ['Founder’s mark','Let a bell hang free of its frame. The tighter thou holdest it, the less it can sing.','I know the shape of that handwriting.'],
  ['A shopping list','Lamp oil. Two onions. Nails for the east gate. Let the dog out.','Someone has crossed off the onions.']
 ];
 const zenFates=['Daven','The Mire','The Delve','The Wastes','The Reaches','The Plain','Maren'];
@@ -30482,7 +31256,7 @@ function zenMemory(s,n){
   s.deep?'From the Delve I hear '+savedKin(s)+' rescued workers counting the seconds. They reach sixty. They start again.':'For the first time in years the workers hear the whistle that ends their shift.',
   s.sand?'All '+sunRecords(s)+' voices I carried out of the Wastes find the wind at once.':'A girl has tied a red scarf to a wind harp. The whole desert can hear it.',
   s.ice?'The keeper lights the shore. '+iceYoung(s)+' calves answer. I can feel them through my boots.':'Somewhere under the ice, a whale takes an enormous breath.',
-  s.bone?(boneLetters(s)===3?'Enna counts out her own fare. The ferryman waits for her to step aboard.':s.bone.ending===2?'The child beside me on the bank squeezes my hand. “I knew you’d wait.”':'A little crown of ripples opens where the girl’s boat slipped away.'):'I hear an oar lift out of mercury. The ferryman is humming to his passengers.'
+  s.bone?(boneLetters(s)===3?'Enna counts out her own fare. The ferryman waits for her to step aboard.':s.bone.ending===2?'The child beside me on the bank squeezes my hand. “I knew thou wouldst wait.”':'A little crown of ripples opens where the girl’s boat slipped away.'):'I hear an oar lift out of mercury. The ferryman is humming to his passengers.'
  ][n]
 }
 
@@ -32576,7 +33350,7 @@ function zenProps(G,v,tri){
 ;
 const ZEN_FILE='eternity.lastforge.zenith.ch7.r1';
 let selectZen=true,zenSave=null;
-const zenFilms={zenith:'Before there was light',pinion:'The first nail',trial:'Every breath you stole',laststand:'One more hour',toll:'The toll of eternity',morning:'A morning in Daven'};
+const zenFilms={zenith:'The approaching clapper',pinion:'The first nail',trial:'The Thirteenth Hour',laststand:'Six letters',toll:'The toll of eternity',morning:'A morning in Daven'};
 function validZen(s){
  let d=s.zen;
  return Number.isFinite(d.start)&&d.voices&&d.flight&&Number.isInteger(d.rung)&&d.rung>=0&&d.rung<=7&&[1,2,3,4].includes(d.phase)&&Object.entries(d.flight).every(([j,n])=>[72,74,76,78].includes(+j)&&Number.isInteger(n)&&n>=0&&n<=zenZone(+j).wind.length)
@@ -32594,7 +33368,7 @@ function zenTitle(t){
  C.save();C.shadowColor='#0a060d';C.shadowBlur=14;
  txt('The Zenith',71,251,81,'#fff9e8','left','Georgia, serif',507);
  txt('Foundry',70,335,94,'#ffd998','left','Georgia, serif',523);C.restore();
- txt(s?(s.won?'Journey complete':names[s.i])+'    ·    '+clock(s.time-s.zen.start):boneSave?.won?'The last ferry has arrived.':'Above the clouds, one heart still beats.',78,409,22,'#fff1d6');
+ txt(s?(s.won?'Journey complete':names[s.i])+'    ·    '+clock(s.time-s.zen.start):boneSave?.won?'The last ferry has arrived.':'Above the clouds, the last plate waits.',78,409,22,'#fff1d6');
  makeButton(76,453,291,57,s?(s.won?'View the ending':'Continue journey'):boneSave?.won?'Continue from the Plain':'Enter the Foundry',primaryStart,'primary');
  makeButton(381,453,225,57,'Import checkpoint',loadSave);
  makeButton(76,524,138,44,'Controls',()=>openScreen('help'),'tiny');makeButton(225,524,142,44,'Settings',()=>openScreen('settings'),'tiny');
@@ -32607,9 +33381,9 @@ function zenEnd(s){
  C.drawImage(artwork.heaven,0,0,1280,720);rect(0,0,1280,720,fade(0,0,940,0,'#061223fb','#0a1728cd','#060b180d'));mist(age);
  cap('Chapter VII    /    Journey complete',79,85);
  txt('Toll of Eternity',75,161,64,parchment);
- let y=lines(d.verdict===1?'Years later, a man with a scar in his palm comes to Daven to have a kettle mended. We sit on the step, Lucian and I, until the water boils.':'Every spring, a man walks up to the Foundry with a little pair of shoes. This year Lucian came down with them. He left them outside the school.',79,228,574,22,32,parchment);
+ let y=lines(d.verdict===1?'Lucian held my hand until the toll. When I opened it, a curl of bronze lay in my palm. The first letter of his name.':'Lucian drew the plate free himself. At the toll, his name faded from the bronze. I stayed beside him until the last note died.',79,228,574,22,32,parchment);
  y=lines(d.reply&&d.answer===6?'Six letters arrive. Everyone wants to know when I’m coming back. At dusk I walk to the gate and knock.':d.reply?'When I come home at dusk, I knock the way he taught me. I have been doing it every night for years. Tonight he answers.':d.answer===6?'Six letters arrive in the morning post. Each asks the same thing. When are you coming back?':'Father asks what we should make with the last of the bronze.',79,y+13,573,19,28,'#d6eeff');
- txt(d.reply?'Two taps from the street. One from inside.':d.answer===6?'I take out the map.':'“A doorbell,” I tell him.',79,y+28,23,amber);
+ txt(d.reply?'Two taps from the street. One from inside.':d.answer===6?'I take out the map.':'“A bell for our door,” I tell him.',79,y+28,23,amber);
  cap(clock(s.time-d.start)+'   /   '+zenCount(s)+' voices    /    '+d.turns+' returns',79,470,12,teal);
  makeButton(78,510,238,51,'Replay films',()=>openScreen('films'),'primary');
  makeButton(331,510,211,51,'Journal',()=>openScreen('journal'));
@@ -32621,7 +33395,7 @@ function zenEnd(s){
 function zenData(s){
  let d=s.zen,districts=zenRoad.map(([name],j)=>({name,seconds:round(s.seconds[j+72]||0),defeats:s.falls?.[j+72]||0}));
  let sections=['The ascent','Garden and lens','Furnace Sea','Star Archive','Lucian','Home'].map((name,j)=>({name,seconds:districts.slice(j*2,j*2+2).reduce((n,a)=>n+a.seconds,0)}));
- return {chapter:'The Zenith Foundry',version:'0.9',seconds:round(s.time-d.start),completed:!!s.won,carried:d.carry,sections,districts,defeated:s.kills-d.kills,parries:s.parries-d.parries,defeats:s.deaths-d.deaths,voices:zenCount(s),returns:d.turns,phase:d.phase,verdict:d.verdict,rung:d.rung,links:d.perfect,missed:d.falls}
+ return {chapter:'The Zenith Foundry',version:'0.9',storyEdition:'The Thirteenth Hour',seconds:round(s.time-d.start),completed:!!s.won,carried:d.carry,sections,districts,defeated:s.kills-d.kills,parries:s.parries-d.parries,defeats:s.deaths-d.deaths,voices:zenCount(s),returns:d.turns,phase:d.phase,verdict:d.verdict,rung:d.rung,links:d.perfect,missed:d.falls}
 }
 function zenMap(){
  let {s,W,p,camera}=G.frame();heading('Zenith Foundry    /    M to close','The staircase of the sun');
@@ -32729,7 +33503,7 @@ function recoveryKey(s, title, body, hint) {
   return row && row[0] === title && !s.movies[row[1]] ? row[1] : null;
 }
 for (const [list, key, title, ending] of [
-  [deepFilms,'grate','A handprint in bronze','dawn'],
+  [deepFilms,'grate','The stolen second','dawn'],
   [sunFilms,'glass','The broken shell','breeze'],
   [iceFilms,'winterbell','The bell beneath the ice','thaw'],
   [boneFilms,'names','The weight of a name','obol']
@@ -32747,25 +33521,17 @@ const Campaign=(()=>{
  const realm=['Daven','The Mire of Drowned Echoes','The Deep Delve','The Singing Wastes','The Rime-Bound Reaches','The Ossuary Plain','The Zenith Foundry'];
  const sigils=['I','II','III','IV','V','VI','VII'],short=['Daven','Mire','Delve','Wastes','Reaches','Ossuary','Zenith'];
  const folios=['daven','mire','delve','wastes','reaches','plain','zenith'].map(n=>'folio-'+n);
- const chapters=['The first breath','What the water remembers','The stolen minute','The last crossing','The first thaw','A coin for the mouth','Every breath you stole'];
+ const chapters=['The first breath','What the water remembers','The stolen minute','The last crossing','The first thaw','A coin for the mouth','The Thirteenth Hour'];
  const lore=[
- 'On the day a child was born in Daven, the family brought a crooked nail to the forge. We melted them all together each winter. That was how we knew how many voices the Bell had gained.',
+ 'A thousand years ago the Vesper Bell bore the names of the dying. At the next toll their hour was spent. Then six letters burned into the bronze. LUCIAN. In Daven, one forge still glows.',
  'There are thirty-one seats on a ferry. The boatwright carves a thirty-second name under the keel. When fog takes the lamps, the river can still call its ferryman home.',
- 'For one minute at the end of each shift the gears ran loose. A worker could whistle through the speaking tubes and hear a friend six hundred feet above. The Regent counted that minute as a loss.',
+ 'The wheel below has counted three hundred years in the world’s single, unfinished hour. Once each shift it slips. For sixty seconds the workers may whistle to the friends they cannot see.',
  'There was salt water here once. Pilots knotted a red scarf for each voyage. After the sea turned to glass they kept the knots. A child with a shell could still hear a whole crossing.',
  'A whale calf learns the road under the ice by singing into the belly of its mother. The keepers borrowed the trick. In a whiteout a traveller can follow the sound of her own boots home.',
  'Coins here have two faces. One is the likeness of the dead. The living press a thumb into the other while the silver is warm. Corvin knows which shore you came from by the side you rub smooth.',
- 'The first founders cast a narrow stair inside the mountain. Each step is a different length. Climb it in company and the noise of your feet becomes a bell. No one climbing alone has ever heard it.'
+ 'The Warden broke the Bell when his own name appeared. At the Foundry, six plates may be joined. The seventh lies beneath his armour. There the thirteenth hour must end.'
  ];
- const letters=[
- 'Maren, I found your first nail. You missed the head six times and bent the tip clean over. I told the guild it went into the winter melt. I have carried it ever since.',
- 'Tovin asked why I was taking a child’s nail upriver. I said the Warden wanted to hear what happiness sounded like. He put a spare wick in my pocket. “For the way back,” he said.',
- 'Iri made me a spring small enough to turn the nail once every minute. The little machine played the sound of you laughing at your thumb. I missed my shift listening to it.',
- 'A pilot showed me how to play the sound backwards. There was a catch in your breath I had forgotten. You were crying before you laughed. I nearly turned back then.',
- 'I played the two sounds to a keeper. Could she take the hurt out of the first one? She took a seam out of her mitten and gave me a handful of wool. I had my answer.',
- 'I found Lucian waiting barefoot for the ferry. Beside him, a little pair of shoes. I should have sat with him. Instead I showed him how to hold an instant still.',
- 'I told you the core needed mending. I hid it in our anvil because I was afraid of what I had taught him. If I am stone when you read this, wake me. I owe you the whole story.'
- ];
+ const letters=["Maren, thy first nail lies in the east gate, third plank up. Six times didst thou miss the head. I told the guild it went into the melt. I kept its crooked twin for thee.","Tovin asked why I carried a bent nail upriver. I told him the Warden wished to hear how long a single note might last. “Take a wick,” said he. “For thy way home.”","Iri set thy nail upon a spring. Once a minute it struck the glass. Betwixt two strokes she slipped a little wheel, and the hand stood still.","A pilot bound red thread about the spring. “Pull here,” she bade me. The note hung in the air. A gull beyond the rail hung with it.","I asked a keeper how to hold one note and let the rest fall free. She drew a single thread from her mitten. All the wool came away in her hand.","Lucian waited by the ferry. He bade me stay the clapper for a single breath. I showed him the spring. Then he turned his palm. Six letters glowed there.","I hid the living core in our anvil. An age may pass ere thou readest this. Shouldst thou find me turned to stone, strike twice, lass. I shall know thy hand."];
  const relics=[['Crooked nail','A perfect parry restores 9 life.'],['Spare wick','A draught restores 22 more life.'],['Minute spring','Blocking costs 5 less stamina.'],['Red knot','Pulses reach 2 metres farther.'],['Wool seam','Recover 3 extra resonance each second.'],['Worn silver','Survive one lethal blow per district visit.'],['Bell pin','Heavy blows deal 20% more damage.']];
  const road=[
  'Follow the submerged road. A ferryman is still counting his passengers.',
@@ -32773,7 +33539,7 @@ const Campaign=(()=>{
  'Take the freight line up to the coast. The tide is out as far as the horizon.',
  'Beyond the glass, a lamp flashes under the ice. It is keeping time with your steps.',
  'Follow the herd to the dark water. A girl is waiting with a coin under her tongue.',
- 'The last stair lifts clear of the ash. Somewhere above the sun, Lucian is listening.'
+ 'The stair rises above the ash. At its head waits a god who heard his own name called.'
  ];
  const chapter=i=>starts.findIndex(n=>n>i)-1;
  const builders=[()=>null,voyage,descent,crossingSun,crossingIce,crossingBone,ascend];
@@ -32781,6 +33547,25 @@ const Campaign=(()=>{
  const flags=j=>{selectZen=j===6;selectBone=j===5;selectIce=j===4;selectSun=j===3;selectDeep=j===2;selectMire=j===1};
  const count=(s,j)=>Object.keys(s.notes).filter(k=>+k>=starts[j]&&+k<starts[j+1]&&s.notes[k]).length;
  let active=false,practice=false,primary=null,side=[],pending=null,leaf=0,entry=-1,menu=0,unlocked='',theme=null,gesture=false,initial=0;
+ function refreshMemories(s){
+  if(!s?.bonds||s.storyEdition===13)return s;
+  const r=s.bonds;
+  if(r.lucian?.last){
+   r.lucian.last=s.zen?.verdict===1?'His hand shook as we drew the plate free. I held fast.':
+    s.zen?.verdict===2?'He drew the plate himself. I stayed beside him as he faced the toll.':
+    s.movies?.trial?'He warned me that death would wake with us. He still fears his own hour.':
+    'He asked how near the clapper came. He knows the distance to a hair.'
+  }
+  if(r.nessa?.last&&/punching tickets/i.test(r.nessa.last))r.nessa.last='Nessa marks the fares from her bench in the bow. She kept a place beside her for me.';
+  if(r.father?.last){
+   const f=r.father.moments||{};
+   if(f.morning)r.father.last='I found my crooked nail in the east gate. Third plank up.';
+   else if(f.breath)r.father.last='His first words were about my hammer. All that time, he could hear me.';
+   else if(f.father)r.father.last='Two taps told him I was home. His single stroke told me I was heard.';
+   else if(f.intro)r.father.last='Father set my crooked nail aside. He said a bent nail bites.'
+  }
+  s.storyEdition=13;return s
+ }
  function valid(s){
   if(!goodSave(s)||s.davenStudy||Array.isArray(s.forks)||typeof s.forks!=='object'||!s.forks||!Array.isArray(s.tier)||!s.tier.every(v=>Number.isInteger(v)&&v>=0&&v<=7))return false;
   if(!['bronze','kills','deaths','parries','draught','time'].every(n=>Number.isFinite(s[n])&&s[n]>=0))return false;
@@ -32791,10 +33576,10 @@ const Campaign=(()=>{
  }
  function boot(){
   active=true;let r=readLocal(slot),previous=readLocal(slot+'.backup');
-  primary=valid(r)?r:valid(previous)?previous:null;
+  primary=valid(r)?refreshMemories(r):valid(previous)?refreshMemories(previous):null;
   side=[davenSave,mireSave,deepSave,sunSave,iceSave,boneSave,zenSave].map((old,j)=>{
    let own=readLocal(slot+'.replay.'+j);
-   return valid(own)&&chapter(own.i)===j?own:valid(old)&&chapter(old.i)===j?old:null
+   return valid(own)&&chapter(own.i)===j?refreshMemories(own):valid(old)&&chapter(old.i)===j?refreshMemories(old):null
   });
   onMode('title');
   if(primary&&primary!==r)tip='Recovered the last intact journey checkpoint.'
@@ -32849,7 +33634,7 @@ const Campaign=(()=>{
  }
  function start(s,replaying=false){
   if(!replaying&&primary&&s!==primary&&valid(primary))writeLocal(slot+'.backup',primary);
-  practice=replaying;let j=chapter(s?.i??0);flags(j);tip='';unlocked='';pending=null;
+  refreshMemories(s);practice=replaying;let j=chapter(s?.i??0);flags(j);tip='';unlocked='';pending=null;
   begin(s)
  }
  function next(){
@@ -32870,11 +33655,11 @@ const Campaign=(()=>{
   rect(0,y,1280,height,fade(0,y,0,y+height,'#05080c59','#04070900','#060b10ef'));
  }
  const titleItems=()=>[
-  ['Enter the Last Forge',()=>{let s=fresh();s.movies.intro=true;s.forgeStudy=true;start(s,true)}],
-  ['Return to Daven',showStudy],
-  [primary?(primary.won?(primary.zen?'Return to the epilogue':'Continue the journey'):'Continue the journey'):'Begin the journey',pressStart],
+  [primary?(primary.won&&primary.zen?'Return to the epilogue':'Continue the journey'):'Begin the journey',pressStart],
   ['Explore the realms',()=>openScreen('realms')],
   ['Watch the trailer',()=>film('trailer','title')],
+  ['Enter the Last Forge',()=>{let s=fresh();s.movies.intro=true;s.forgeStudy=true;start(s,true)}],
+  ['Return to Daven',showStudy],
   ...(primary?[['New journey',()=>ask(null)]]:[])
  ];
  function opening(t){
@@ -32889,7 +33674,7 @@ const Campaign=(()=>{
   C.letterSpacing='2px';txt('ETERNITY',267,214,82,gold,'center','Georgia, serif',430);C.restore();
   for(let d of [-1,1])line(267+d*25,285,267+d*194,285,fade(267+d*24,0,267+d*194,0,'#edbd77','#f8c37511'));
   stamp(267,285,16);
-  cap('D A V E N     /     T H E   L A S T   F O R G E',267,73,12,amber,'center');
+  cap('T H E    T H I R T E E N T H    H O U R',267,73,12,amber,'center');
   let list=titleItems();
   for(let i=0;i<list.length;i++){
    let [label,fn]=list[i],y=(primary?322:338)+i*46,hover=hit(60,y-22,362,44,fn),selected=gamepadActive()?gamepadFocused(i):menu===i||hover;
@@ -32925,7 +33710,7 @@ const Campaign=(()=>{
   txt(realm[leaf],71,324,53,parchment);tabs(406);
   lines(lore[leaf],76,484,625,22,31,parchment);
   cap('←   →     Change realm',76,659,12,amber);
-  if(leaf===6)makeButton(372,625,279,48,'The last hour   /   T',()=>zenStudy(0),'tiny');
+  if(leaf===6)makeButton(372,625,279,48,'The thirteenth hour   /   T',()=>zenStudy(0),'tiny');
   if(leaf===5)makeButton(372,625,279,48,'Book of names   /   T',()=>boneStudy(0),'tiny');
   if(leaf===4)makeButton(372,625,279,48,'Whale paths   /   T',()=>iceStudy(0),'tiny');
   if(leaf===3)makeButton(372,625,279,48,'Wind roads   /   T',()=>windStudy(0),'tiny');
@@ -32949,13 +33734,13 @@ const Campaign=(()=>{
  const outcomes=[s=>['The first breath','His hand closes around mine. The wheel turns once. Somewhere below the bridge, a second heartbeat answers.'],
   s=>{const m=s.mist,all=wakeCount(s)===6,first=m.ending===1;const ending=all?(first?'Nessa runs into the water before her father can tie up. Behind him the six bring the others in, two to an oar.':'They come ashore in pairs. The last passenger turns to help a man onto the pier. Nessa knows him by his hands.'):first?'Tovin takes the little coin and punches it twice. On the far shore, thirty-one lights go out. Nessa folds his hands around hers.':'At dawn the thirty-first passenger steps ashore. Nessa waits until the water is flat. Then she takes her father’s place at the oars.';
    return [all?'The second boat':first?'The last fare':'Thirty-one lights',ending]},
-  s=>{const d=s.deep,all=savedKin(s)===6,first=d.ending===1;const ending=all?(first?'Iri misses the bell on her first swing. On the second, a hundred hands go still. Pell starts to laugh. When the doors open, Linn is the first to see the sky.':'The Regent puts his hand over mine. The sound carries up the shaft and out across the water. When it fades, he asks Iri if she knows a good place to sit.'):first?'I leave the second plate in the furnace. It beats like a heart as the last of the workers come up. Iri takes my hand. “We’ll find a way to give it back.”':'Iri pulls the lever. The cage rises. I hold the second plate and watch her light grow small. For one minute every hour, she lets the city go dark.';
+  s=>{const d=s.deep,all=savedKin(s)===6,first=d.ending===1;const ending=all?(first?'Iri misses the bell on her first swing. On the second, a hundred hands go still. Pell starts to laugh. When the doors open, Linn is the first to see the sky.':'The Regent puts his hand over mine. The sound carries up the shaft and out across the water. When it fades, he asks Iri if she knows a good place to sit.'):first?'I leave the second plate in the furnace. It beats like a heart as the last of the workers come up. Iri takes my hand. “We shall find a way to give it back.”':'Iri pulls the lever. The cage rises. I hold the second plate and watch her light grow small. For one minute every hour, she lets the city go dark.';
    return [all?'A day of their own':first?'The borrowed sun':'The last keeper',ending]},
-  s=>{const d=s.sand,all=sunRecords(s)===3,first=d.ending===1;const ending=all?(first?'Kaia takes the hammer. Two short taps, then one long. A laugh comes back across the glass. The sisters keep talking in their old code until the first stars come out.':'“You left your shoes on the steps again.” Kaia bends double, laughing and crying. As the wind takes her sister’s voice out to sea, she unties the last knot.'):first?'The voices rise from the sand. A gull circles the tallest mast and for a moment we can hear the tide. Kaia lifts the scarf. Somewhere in the chorus her sister whistles back.':'I press their voices into the third plate. The bronze is warm all the way to the edge of the ice. At night I can hear a cup knocking against a saucer.';
+  s=>{const d=s.sand,all=sunRecords(s)===3,first=d.ending===1;const ending=all?(first?'Kaia takes the hammer. Two short taps, then one long. A laugh comes back across the glass. The sisters keep talking in their old code until the first stars come out.':'“Thou hast left thy shoes upon the steps again.” Kaia bends double, laughing and crying. As the wind takes her sister’s voice out to sea, she unties the last knot.'):first?'The voices rise from the sand. A gull circles the tallest mast and for a moment we can hear the tide. Kaia lifts the scarf. Somewhere in the chorus her sister whistles back.':'I press their voices into the third plate. The bronze is warm all the way to the edge of the ice. At night I can hear a cup knocking against a saucer.';
    return [all?'Two voices':first?'A shore of their own':'The names we carry',ending]},
   s=>{const d=s.ice,all=iceYoung(s)===3,first=d.ending===1;const ending=all?(first?'Edrin arrives on the back of the smallest calf. Vey sets a second cup on the table. I wait outside until I hear the two of them arguing over whose turn it is to lay the fire.':'Edrin carries the calves’ route into the oldest whale’s memory. Vey turns out the lantern. The herd comes home in the dark. For the first time, a keeper can sleep through the night.'):first?'The old lantern burns again. Vey takes her brother’s hand on the narrow stair. Above them the herd turns, leaving a strip of sky clear for the missing calves.':'I hear two taps above my head. Vey answers on the lamp glass. Through the long night Edrin carries a light along the road where the little ones went missing.';
    return [all?(first?'The second cup':'A sky without lamps'):first?'One more winter':'North by starlight',ending]},
-  s=>{let all=boneLetters(s)===3,first=s.bone.ending===1;const ending=all?(first?'The King has forgotten how to sit in a boat. Enna puts his hand on the gunwale and shows him. Halfway across, the crown slides from his head. Neither of them turns to look.':'She hands him the folded letter and steps away. He watches until the last light goes out. Then he takes off the crown and asks Corvin if he needs a second pair of hands.'):first?'The boat leaves with one small passenger. The King stands in the shallows until the ash covers his shoulders. For the first time in years the bells of the Plain ring out a name.':'The King steps aboard. A little hand closes around mine. “Will you wait with me?” she asks. We sit on the bank together until the light changes.';
+  s=>{let all=boneLetters(s)===3,first=s.bone.ending===1;const ending=all?(first?'The King has forgotten how to sit in a boat. Enna puts his hand on the gunwale and shows him. Halfway across, the crown slides from his head. Neither of them turns to look.':'She hands him the folded letter and steps away. He watches until the last light goes out. Then he takes off the crown and asks Corvin if he needs a second pair of hands.'):first?'The boat leaves with one small passenger. The King stands in the shallows until the ash covers his shoulders. For the first time in years the bells of the Plain ring out a name.':'The King steps aboard. A little hand closes around mine. “Wilt thou wait with me?” she asks. We sit on the bank together until the light changes.';
    return [all?(first?'Two fares':'Her own way'):first?'An empty throne':'A small hand',ending]},
  ];
  function crossing(t){
@@ -32968,8 +33753,8 @@ const Campaign=(()=>{
     rect(773,153,428,418,'#070d14e6','#b19058');
     stamp(987,215,24);
     cap('Seven letters    /    A postscript',987,278,12,amber,'center');
-    lines('At the bottom of the last envelope I find a nail, bent clean over. Father has tried to straighten it.',813,331,349,21,29);
-    lines('I put it back in the vice and bend it the way it was. He laughs first this time.',813,461,349,21,29,amber)
+    lines('A rubbing falls from the last envelope. The grain of a plank. The crescent of a crooked nail.',813,331,349,21,29);
+    lines('At the east gate I lay my thumb over the mark. From the other side comes a single tap.',813,461,349,21,29,amber)
    }
    return
   }
@@ -33405,7 +34190,7 @@ const foundryMenu=[
  ['The Furnace Sea','Brake in midair to catch a crosswind.',76],
  ['The Star Archive','Return a lost memory in reverse.',78],
  ['Vault of the Seventh','Discover what Lucian sealed behind the door.',80],
- ['The Throne of Glass','Face the High Warden through four phases.',81],
+ ['The Throne of Glass','Hear Lucian’s warning and face him in four phases.',81],
  ['The Last Silence','Fight beneath the corona, with all six voices.',81],
  ['Vesper Belfry','Raise the Bell. Bring the world back.',82],
  ['A Morning in Daven','Listen for two taps in the square.',83]
@@ -33493,7 +34278,7 @@ function visitIce(n){
 }
 let windPage=0;
 const windMenu=[
- ['Shore of Glass','Watch the new arrival and listen for the sea.',36],
+ ['Shore of Glass','Listen for the sea beneath the glass.',36],
  ['Temple of the First Wind','Use Daven’s Undertone to turn a travelling gust.',39],
  ['The Salt Armada','Take a lost lifeboat home on a tide of sand.',40],
  ['Palace of Mirrors','Let your echo hold the light while you aim the beam.',41],
@@ -33635,7 +34420,7 @@ function paintStudy(t){
  C.drawImage(img,1280-img.width*k,(720-img.height*k)*.32,img.width*k,img.height*k);
  rect(0,0,1280,720,fade(0,0,1190,0,'#05090efc','#060c14ee','#070c12a5','#04070805'));
  rect(0,519,1280,201,fade(0,519,0,720,'#05090e00','#03070bef'));
- stamp(91,76,24);cap(zen?'Chapter VII       /       The last hour':ash?'Chapter VI       /       The book of names':polar?'Chapter V       /       The whale paths':wind?'Chapter IV       /       Wind roads':shift?'Chapter III       /       The night shift':riverMenu?'Chapter II       /       River memories':'Chapter I       /       Possible futures',143,77,13,amber);
+ stamp(91,76,24);cap(zen?'Chapter VII       /       The thirteenth hour':ash?'Chapter VI       /       The book of names':polar?'Chapter V       /       The whale paths':wind?'Chapter IV       /       Wind roads':shift?'Chapter III       /       The night shift':riverMenu?'Chapter II       /       River memories':'Chapter I       /       Possible futures',143,77,13,amber);
  txt(zen?'The Zenith Foundry':ash?'The Ossuary Plain':polar?'The Rime-Bound Reaches':wind?'The Singing Wastes':shift?'The Deep Delve of the Brass-Kin':riverMenu?'The Mire of Drowned Echoes':'Return to Daven',72,149,riverMenu?47:55,'#ffedcf');
  for(let j=0;j<rows.length;j++){
   const y=ash?199+47*j:205+54*j,active=j===(zen?heightPage:ash?namesPage:polar?icePage:wind?windPage:shift?shiftPage:riverMenu?riverPage:studyIndex);
@@ -33763,7 +34548,7 @@ function bondPages(s,folios,realm,hit,back){
  };
  const awake=s.movies?.breath||s.mist?.carry||s.zen?.reply||s.i===83;
  add('father','Father',0,'The bellfounder',s.i<14||s.movies?.father||awake,
-  awake?'He made the same face he used to make when the kettle boiled over. All that work to bring him back, and I’d forgotten that face.':
+  awake?'He made the same face he used to make when the kettle boiled over. After all this time, the first thing he noticed was the pitch of my hammer.':
    s.found?'He’s where I left him, in the square. I laid my cheek against his apron. There’s still a little heat in the bronze.':
     'When I was small he’d let me hold the tongs. I knew he was still taking the weight. I never told him.',
   z.reply?'I tapped twice. He answered once. We used to do that through the wall when I was afraid of the dark.':
@@ -33793,7 +34578,7 @@ function bondPages(s,folios,realm,hit,back){
   'Her father took thirty-one passengers across the river. When the boat came back empty, Nessa stayed by the tree.',
   home[0]&&crew?'Nessa has a seat of her own up front now. I think she could find that pier in the dark.':
    m?.ending?crew?(m.ending===1?'We brought Tovin in first. Nessa was in the water before he could tie up. The others came in two to an oar.':'The last passenger helped a man onto the pier. Nessa knew her father by his hands.'):
-    m.ending===1?'I kept my promise to her. Tovin came home. I can still see the far bank where the passengers waited.':
+    m.ending===1?(m.oath===1?'I kept my promise to her. Tovin came home. I can still see the far bank where the passengers waited.':'I promised to look for him. I brought him home. Thirty-one lights went out on the far bank.'):
     'I used the last light for the passengers. Now Nessa rows the ferry. At night she keeps a lamp lit for Tovin.':
    crew?'Six lights reached the mirrors. That’s six more hands to help her father row.':
    m?.oath===1?'She gave me the long wick. When the flame should have gone out, it held.':m?.oath===2?'She gave me the oil her father kept for the journey home.':'I keep listening for the scrape of a boat on the landing.',
@@ -33839,10 +34624,10 @@ function bondPages(s,folios,realm,hit,back){
    letter?'I have all three scraps of the letter. Enna wants to pay for her own passage.':c?.gift?'He says the girl left a letter on the roads. I’ll have to look for it from the other side.':'His boat lies so still in the water I can’t tell where its reflection begins.',
   ['His guard is up','A shared crossing','A seat beside him']);
  add('lucian','Lucian',6,'The High Warden',z.verdict||s.movies?.trial,
-  'When the war ended, he promised no one would ever suffer again. I wonder how long he’d been awake when he said it.',
-  z.verdict===1?'I gave him my hand. He held it a long time after the bronze came free.':
-   z.verdict===2?'He pulled the shard free himself. When he set it in my hands, I heard him draw breath.':
-   s.movies?.trial?'He asked what I would give them. I told him. Every breath he stole.':'Every road I’ve taken leads back to the promise he made.',
+  'I saw his name cut itself into the Bell. The next toll was his. He broke the bronze and made the whole world wait.',
+  z.verdict===1?'I gave him my hand. He held it long after the plate came free.':
+   z.verdict===2?'He drew the seventh plate free. His name shone through my fingers.':
+   s.movies?.trial?'He warned me that death would wake with us. A thousand years, and he still fears his own hour.':'Every road leads back to those six letters.',
   ['Still opposed','An uneasy silence','A moment of trust']);
  let selected=people.findIndex(p=>p.id===s.lastBond);
  if(selected<0)selected=Math.max(0,people.length-1);
@@ -34046,192 +34831,10 @@ function voiceStage(d,v){
 }
 
 ;
-const spokenLines={
-"father.nail":["Save that one for me.",0.35,1.53,"0169aaaabdbdecabdddb87acdca7569abaa87664200000"],
-"father.why":["Holds the door better. Crooked nails fight back.",2.23,4.23,"00111100029d92000011112210147adcccbb979ca88adddcca99aa97778620000000000000016aceea8cd99ceeeddcba9a9635bdb963127bcba875113320000"],
-"father.twice":["Two taps when you get in. So I know it's you.",6.81,3.09,"04bb87789ccbb9878bdd944543453377776777531100000000000000028dfecbbca7559a88766adc9766543210000"],
-"father.breath":["Been trying to tell you something. Your hammer's ringing flat.",10.25,3.78,"0013344548ca99bbbbdcddcb858a9bcbcdcbaa9aa75568730000000000000000014bdcbbabdeddddcdba9acdeedca877777abbba8632310000"],
-"father.stay":["I heard every word, love. Even the ones you took back.",14.38,3.9,"0028deda9aceedb74248bca999bccbaabcba8653333577653442000000000000000000017dfeddeeddccccdddcb86877779741169997531221000"],
-"father.door":["Still got that nail. East gate. Third plank up.",18.63,3.87,"0000037898537bbbbabddcb87bddb978abbbbbbbbba62000000000000029efeb757cdc973100000000000247dffdb7347bedca8bcba7300000000"],
-"maren.bent":["It bent again.",22.85,1.25,"01576202aeec856cb749bcdcbb866664310000"],
-"maren.straight":["I've got a dozen straight ones.",24.45,2.5,"01233459ec79b952543bdaccba864337ceed889a98887776446acca9658a987655654431000"],
-"maren.answer":["And one from you. So I know you're there.",27.3,2.89,"0147756bddddb8557888cdddcba975432100000000000000026ab99ceffdccdeedbabca437aaaa976420000"],
-"maren.still":["Dad? If you can hear me... I haven't forgotten.",30.54,3.9,"157bdeddca64321000000000000000134678a9557bddb878dfedccbaa95321000000000000000147cdcbbccdb79ca44676879bcb847cc94100000"],
-"maren.flat":["You've been stone for days. That's what you want to tell me?",34.79,4.95,"038866544332101474100000000000003689bdb85257bcecaaaa746accddc74479610268877889877666786310000000000000028bdfffd99a8cda8accdeedb8ba77cdcbbbcccb7300000"],
-"maren.nailhome":["I thought you'd thrown it away.",40.09,1.94,"003589988999bdd957bdb3037aa9cffdbbaba877acca987655432100000"],
-"maren.bread":["How long since you ate, Oren?",42.38,2.03,"00268acb89baabbb888befea9acca89bbabdcb765558bbbaabbbba8520000"],
-"maren.share":["You take the first loaf. Then feed the square.",44.76,3.17,"16adffc99cec8439a6349ddca886579865422221000000000169ceedccca620001238bba76aca9835bdca87654200000"],
-"maren.night":["I'll tell the infirmary. Mind you eat, too.",48.28,3.09,"17deda78bdeec9acdddb6239baa9998766542110000000000017bdeddccbacdb527aba96256324679a98654210000"],
-"maren.early":["Did you ever catch that little thief?",51.72,2.37,"013238dda86beabb9cbbcba968ca73443adc856645ab98adc9aa62016988998200000000"],
-"maren.gate":["How far can you carry a note?",54.44,2.1,"00369bec877777aefeda62578cded94789bdddcccccbaaba986321014531000"],
-"maren.sing":["Sing in the square. Give them a way to find each other.",56.89,3.72,"01379a98cedccca9aa99bb8668abbba9865321000000000000000145896557ceeeeeeeddcb9787644449bcccb99863698896368974200000"],
-"maren.light":["Keep a light here. I'll take the first watch with you.",60.96,2.96,"0149ec69dddedca86445898655410000000000029deda8adc73299337cdca87559a9524436741367654320000"],
-"maren.heard":["There's someone answering you.",64.27,1.81,"01689a9cefecba768bb95548aa9648dd97798633567766533200000"],
-"maren.whistle":["I heard it. Just at the end.",66.43,2.43,"0037aaaaabbdedcaaa97457532100000000000002aeccbddabb62589cedca853224520000"],
-"maren.river":["Who's calling me?",69.21,1.66,"000123445adda8557731157779cdddefedcba8877642100000"],
-"maren.child":["What's that you've got there?",71.22,1.53,"00148ba8aa879dda53add954addb6248cedcba74210000"],
-"maren.oar":["I'll find your father. I promise.",73.1,2.91,"146acdca644335beffffebcdc95348aa9973587764210000000000000000148721467acbba86457876300000"],
-"maren.honest":["I can't promise he'll come back. I can promise I'll look.",76.36,4.34,"02598358aaadedb6115667bddddcb988866ab73467abba9aa987631222100000000000000000028ca4579bceffffd8679bbbbba8887537bcbbaaa97511343200000"],
-"maren.wait":["Did you wait here all night?",81.05,1.67,"27777bdcacb878bcca9999beeddddddcbcccbb9742267410000"],
-"maren.tovin":["Bring him in. His daughter's waited long enough.",83.07,3.25,"01358ceecdeeddcbbaa866543210000000000028cb97426ceedc9acb9899bcb967aa88abbcdedbacbba986421221000000"],
-"maren.fares":["Take the passengers first.",86.67,1.59,"17aa97335754bfecbdec87ab989bc8667887668997531000"],
-"maren.sorry":["I should've come back and told you myself.",88.61,2.56,"0124689adffdaacdb8759aa9cdcbcedb73579bba987aba79abcddcb9bddb9aab9644455421000"],
-"maren.room":["Is there room for one more?",91.52,1.7,"01568bb679aaa988befecb9667accbdedbabcccb98544310000"],
-"maren.clock":["How long have you been down here?",93.57,1.9,"00257acca999abccccca9abb98ceeed99bbaabccdbaaaa87655310000"],
-"maren.spring":["Give me time. I'll get those doors open.",95.82,2.68,"1489bdcaadeed978bcbaa99865531000000016bddda8bc944adca855accb976899731465443200000"],
-"maren.mend":["My hands are shaking. Can you fix that?",98.85,3.13,"017baa999aaabdddeedaaba9abb9899862478abaa874100000000000013469cefffd96545aa458858a988754310000"],
-"maren.minute":["What did you do with your minute?",102.33,1.92,"02799bb735ac657cfd8778bcdcbbcb646addddddccbba7432135310000"],
-"maren.lever":["Take my plate. Nobody stays down here.",104.6,2.67,"038bdd947cdc8348bca8534663100000026bdeeeeec8bcaa986548cca853599878778765542100000"],
-"maren.lift":["I'm taking the bronze. I'll find a way back for you.",107.62,3.71,"016899a6227abddb768bbcddda867bddccba987777765421000000000000018dda7447ceddeedcbdddb87aba843433788888765432000000"],
-"maren.iri":["Your shift. Your bell. You ring it.",111.68,3.32,"158beedca9aa99bb963222122000000000000169ceeec965adccb9876543100000000000028bddcbbceecbb9742135310000"],
-"maren.regent":["We'll ring it together. Even him.",115.35,2.41,"038ceedcabddddc8348b98bcb96676542000000000000017cedbacdddcccbaa9986410000"],
-"maren.sea":["Where's the water?",118.11,1.48,"01345789bdedb8865cfeccccca733688ab88875200000"],
-"maren.knot":["What's the loose knot for?",119.94,1.73,"0379bb8455327bddedddb8777adedb9732222268766654200000"],
-"maren.boots":["Tie it round my boots. I'll listen for her.",122.02,2.79,"037adfffeda8beeedddeddca759ba96413677532100000000039cdddddda9889a8325887777666410000"],
-"maren.hammer":["The hammer. She'll feel it through the glass.",125.16,2.93,"138cedcbbcdeeddcb9876420000000000038bbdeb754335addefecb722467aba9a669bbbba87655788631000"],
-"maren.wind":["What if she can't hear us?",128.44,1.72,"00258ba9998beeb747ababca446778beebaa9876568987531000"],
-"maren.call":["Go on. She's listening.",130.51,2.14,"279ceedeedcbbba743432000000000027cdbccccaaaa9abb967a9653223210000"],
-"maren.listen":["Wait. She's trying to say something.",133.0,2.49,"017dfeb8412884100000000000015acaacb9ccbcb84489bddcbb989cca85212577631000000"],
-"maren.free":["Open the door. Let the wind carry them.",135.84,3.12,"16ced948defffd97adcbba987531000000000000016acb7216bca989cccccba98754213469a9988752576654210000"],
-"maren.keep":["Keep them in the bronze. Just until we find a way.",139.31,3.38,"0258ced734adeeedddc978acba9876545665311000000000001689bdca99769ded98accabdc8459bbbbaaa9999876531000000"],
-"maren.ice":["Those are my footprints.",143.04,1.82,"0379ceeedda89deddeedcbabb963349941023687655445665310000"],
-"maren.cups":["You put out two cups.",145.21,1.69,"0036787425bccddeda6202bec866329a9a96410169997410000"],
-"maren.heart":["Bind it here, over my heart.",147.25,2.3,"149adeeeeebb9655559bba977642000000000015acb9abccbbba86798653113310000"],
-"maren.hand":["My wrist. Quickly, before I change my mind.",149.9,3.6,"029cccdca988acddca9998645531000000000016add837bdda987310000000014bb657ceeeed979acdcc99acbaaaba98766653210000"],
-"maren.lost":["How do I know when I've found them?",153.85,1.93,"01379bcddbbccdeeeeedddddcbcddccb843238aabccc98876655410000"],
-"maren.bring":["Come home, Edrin. She's kept the fire going.",156.13,3.23,"15679beffdb99dffdca98855aca68869ba975310000000000000379abcb78aca314aa766acddddcb77aba998876410000"],
-"maren.north":["Go north with them. Show them the way.",159.71,2.67,"0279cddbacedca876656743359b96311110000000000000149decbcca9cdddeedcbbb986532100000"],
-"maren.fare":["One for the crossing.",162.73,1.37,"148ceeedddb54abbb6789ba9766688765531000000"],
-"maren.name":["Who was first in line?",164.45,1.62,"002469decabbbdda768cdcaacbaacddeeddcba86433310000"],
-"maren.mercy":["Teach me to turn aside. I've done enough harm.",166.42,3.44,"1489befc999aded88a87889cddccb99989aaaa98743321000000000000148ba753116abbdddeeedddda654345899987774200000"],
-"maren.wrath":["I want him to feel what he's done.",170.21,2.4,"16dfedcbbdeecb878bcca77a83100018decccb97667975555787653116bb975431100000"],
-"maren.girl":["What does the girl want?",172.96,1.66,"00126bdc74abbcdc88843aaabcdca86579aa96322676310000"],
-"maren.both":["Here. My fare for her father.",174.97,2.55,"0014bddba87665310000000000018deedc95336cedddca5238aaabb8412799875345544200000"],
-"maren.alone":["Let her go on her own.",177.87,1.55,"14adeda89bdc87bddddddccccbbbbaa9987554431000000"],
-"maren.young":["Give the coin to the girl.",179.77,1.62,"148adfda88bb7679ceddcccb98abab946bcba976544210000"],
-"maren.king":["Take the King. I'll stay with her.",181.74,2.35,"28bcdc9768a78aaaddca7542210000000000000017dfedddbcddcbaba7789aa97420000"],
-"maren.hour":["Did she ask you to stop the world?",184.44,2.05,"166549efeb8bddca9abb689aa6976acdb898741236abaacdcb987311310000"],
-"maren.help":["Give me your hand. We'll do it together.",186.84,2.75,"013679877ceededdb999bdcba742243210000000000000028dfc69cdccb72299567bdc76aca74310000"],
-"maren.release":["You can do this. I'll stay right here.",189.94,3.05,"0135686479ceecaabcbb9668987679aa8631000000000000000159ccbbbba9ceeedbaceedb977779cca986420000"],
-"maren.now":["Now. Breathe.",193.34,2.24,"001233444bfffedba98776532100000122111111000027ceedca8865456642100000"],
-"maren.home":["You made it.",195.93,1.31,"00138aceeddddddc99accbddcba8535653200000"],
-"maren.what":["What happened after I left?",197.59,1.94,"01313addb9899aacb625bffedddc966889bdeeedccccb97333323200000"],
-"maren.another":["Tell me the rest.",199.88,1.25,"0258acddddeedbacbbbcb97643455422200000"],
-"maren.apart":["I know. That's why I came.",201.48,2.24,"0259dddeeedba86533211000000000000026a959a67ceedcb83568aa998874110000"],
-"oren.sack":["I hid barley under the axle. Enough for the square or a night at the mill.",204.07,4.52,"15bccbceda8753aeeeedba98877888777689bbbb945654421000000000000000028deeec6448aaba888649cddcbbaa87544457889999aa9acddcaa724addccca64200000"],
-"oren.yesterday":["Yesterday, I think. What day is it?",208.94,3.29,"02456679bddcccb9bcbaaaa9986554333356667642239cba865432110000000000001369aadd512beeefeb88acb62110000"],
-"oren.bread":["You'll have to tell my wife I ate before the children.",212.58,3.61,"0144445ba301342000001000000016ceddedc626a868cedccdccbbceedc942269ba7218ddb7312675349ba8775688bb97544321110000"],
-"oren.night":["Fine. But you're having the heel.",216.54,2.68,"0012249ccb998533322221100000000025addb512479bdeeeedbabddb789989ab98bcb85311100000"],
-"oren.caught":["Hired him. He's been knocking since five, asking if he can start early.",219.57,4.88,"00000001235bcbcdeeeda8538855542100000000000029ec989ccaaabccdd936acb8669ba8753213aedccba86421000000148acb9767abaa859a659a98755beec979bbaa99754210000"],
-"oren.flour":["You should see him now. Flour up to his ears.",224.8,3.6,"001139ddddedbabdc988989bddddcaaabbcccba7642000000024555558bdddeeeddddedb51137bbaba754312589aceedb85322210000"],
-"elin.song":["Six voices in my choir. I keep starting on the wrong beat.",228.75,4.26,"0148ccc97549db6245667acb87aba9987775116545689887665443321000000000000147424688836bddca999aabdffffedcaaddcdee9216abcca73027841000"],
-"elin.far":["To the square. Or I can stay and light the road for the stragglers.",233.36,4.59,"028ddaacaa9449deeddca87643100000000000017ceedb96531000244799842689988649efeddca999aabbbbaacedb627bbadeddc855887988659bb9744887654345410000"],
-"elin.names":["I'll leave a space after each name.",238.3,2.35,"00017bcccbacb968cdefe94adca8769cdb636cc8638a8448a749dcbaba9754211000000"],
-"elin.road":["Good. Hold it low. There's a man coming up on crutches.",241.0,4.04,"02889decb964321000000000025adda89a757abba987642100000000000018ceeccdffedcbaa97347acdcbaa97359bba63468973356765323576410000"],
-"elin.third":["The third window. That's my little sister.",245.39,3.35,"0023455669ba8646bddccab98bdeebbbba865310134432211000001114beda8cdbbdca9bc9889bddd979cdb8aba8753200000"],
-"elin.steps":["Listen. Two steps and a tap. He's nearly here.",249.09,4.11,"00269bdeec8653100000000000000000029cacdcbdec58bb85138cc9315bdcba6389aa9753201210000000000136adecbdeeddb9bc96569a876543210000"],
-"nera.boy":["He ran all this way to show me he could whistle.",253.55,3.68,"00134566666788adedddc93002bcbccca7adccca648decbba8620023322211128acdcccbccdccdb878ba458b96459ccddc8875432100000"],
-"nera.again":["Oh, now he's going to do it all day.",257.58,3.72,"0157877779ca6432226bd856bc51154100135665543310039cdeeddbadedb9abccccbab958bbcdc9300158abbbbca889ccccccbbb9520000"],
-"nessa.warn":["If you hear him call, don't answer.",261.65,2.65,"169999ba998abbcddbbddba869ddcccccca865310000000013bdca852259aa856adc988654210000"],
-"nessa.reeds":["That's the reeds. They borrow somebody you miss.",264.65,3.79,"0259ccbba8646acdc88bb9414cecbbddddeffdcabbcb96543110000000016bdc854bccccdedaabbbcddccbcccccddddcbbbcb99aaa98631000"],
-"nessa.coin":["Dad's last fare. He took thirty-one people across. Only the boat came back.",268.79,5.84,"0368ceffeda7777adddcba88765448a9778877741000000000000014abaada65532227cedc9abba889cdddcbb9669a835aaa965579aa87657887520000000000000149cdedca9bb96beec732458aaba98888631332100000"],
-"nessa.wick":["Take the long wick, then. He'll see you coming.",274.98,2.74,"137bd9303adba9adeffdcccccca844325887666664100000027cec9779bbca7569cbaab865665320000"],
-"nessa.oil":["Have the oil. It heals things. You won't have to lie to me.",278.07,4.32,"0137acefeb999cda8adeedcbba97642111000000000169a99aba9accaacec88aaa879857aba8521100000000136bdedb89bbca9aaabbbcddcb9aaaa99753100000"],
-"nessa.promise":["You promised. Say it again.",282.74,2.43,"015897301356668999aabcdddb9888874563100000014799adedddcdc9dedcb9887631000"],
-"nessa.look":["You said you'd look. That's more than the others did.",285.52,3.4,"002478adffdcdc977acb76889bba852128743211000000000001379867bcb9beeddc97acdeeeddca8abbabb89aaa9755310000"],
-"nessa.six":["Six blue lights. If you get them to the mirrors, Dad won't have to row alone.",289.27,4.69,"02699adda358963349bddccbbdb9753126887642000000002ab9acb9beea33bcca9babdddddedddcccc988741002129ccdecacdcabbbcb768abbbdddddcbbcca9887777631000"],
-"nessa.boat":["One boat. Dad on one bank. Everyone else on the other.",294.31,4.13,"001689abcccb9aa8765575322100000011121148ceccdddddcbccdccbaabbbba96764200010110002bfd9addcdedeebaaa99abbcbbbbba86777764210000"],
-"nessa.two":["Six hands on the oars! We can bring them all back. Who goes first?",298.79,4.43,"01466668dda7888acdddb98bcaaccbcdbacddbbbca8863000012238b87cc979bcddeeb8976bbabdea69ba88785245200000000039da7beb86536cddbb855664221000"],
-"nessa.broke":["You promised me. I had to work that out from an empty boat.",303.57,4.35,"012347610267666789bb98abaa997679aa99998764100000000000000017bbbbbb769ba9aeea534bdccefea678cdefc9512aca9647ab964128989ba851025631000"],
-"nessa.row":["I'm learning to row. The current pulls hardest just before home.",308.27,4.28,"02588423479998687337b9644457788765322221110000000000017dc7bcbbdeffd95379bcbbb8889bdecabba9abb625bbbcca559a9769bcb88acca9884100000"],
-"nessa.ticket":["Dad put a seat up front for me. I get to punch the tickets.",312.9,3.74,"01566acccdc7324abbca88779bddcdc51129dda6435ab99aa86653100257339da57ca47c93126ada877539b5577bc758cdca6225665420000"],
-"nessa.pass":["I've saved a place for you. Next to me.",316.99,2.56,"15aba779acefd87bb546cfda988549cddddca99852000000000016cda568989abbba999851000"],
-"nessa.stay":["Sit with me a minute. Don't say anything.",319.9,2.8,"0037bdedcddaaca888bdb85357645542100000000000000000029dedb8cdbbddca978843565421100000"],
-"iri.third":["First bell, below. Second, to work. Do you hear a third?",323.05,5.62,"00246beeedcb95312bfedcbaa986432211000000015bbbbbbbaa987542100000000000000159acec658cb98766310000000016abda88bddba875114300000000000000015accb869bbab95334bdddcbacb9741000"],
-"iri.time":["Three hundred years. Give or take a lunch break.",329.02,3.48,"0134678cdcdca889cddcbbdd8458cedcba98778aa84100000000000014328cc99bdd969bddb68ddccdda868833aba9a9424420000"],
-"iri.hand":["An hour brake. I made it with my good hand. I can tune it for time, or for pain.",332.85,6.96,"0013447bbbb92017aabbbaabb8411357788999862168754321000000000000159abcdeffececbcc88bcca6217ded9788bba9999a83001111000000000016cd97acecabbcdcbbca679c84899bdedddcbaa9742100000016abbaa997656697213568aa9888876520000"],
-"iri.long":["Count to six. You get every second.",340.16,2.85,"147beda74259aa9999ceca83017aa972000000039dc7bdda30002aeea7669aa999bc9625bdb87656851000"],
-"iri.heal":["Give me your wrist. There. That's the worst of it.",343.36,3.59,"169aa9869b98998767aa866adecb8753100000000000000029effecba752000000000000129db9bdb9ccabcbbccba957996329a51000"],
-"iri.secret":["Let the wheel slip. We got sixty seconds. Pell taught me to dance.",347.3,5.37,"00114acbba972039ba99befeeecbaaa989bcccba7312442100000017bb9deb6689989ca56766aa888aa8539dcbbba9884100000000000000168bddcccdc768adda8acb6ada65acb99ba87547aa98510000"],
-"iri.six":["Six workers remember. Wind their hearts on the gold beat, and we can share the load.",353.02,6.4,"037999bc92169865aeeed836bddba9759ccbbbcbaa979a9852000000000000000148ceeddcbb98cdccca99dfeddc738aacdb9aa6216acccdcb96312adb975228a7200000017cdb97459eeb96459bba9aa99abbaa968cccbccbba998745862000"],
-"iri.open":["When you ring it, leave the doors open. I want to see where they go.",359.77,4.17,"15aefddddfebabeebababdc74896200029bcccb54bc7228ccccddb822addb8227bca9863100000000149cbaa8567aaa99aa99cda7bcb625bddccbaa8520000"],
-"iri.offer":["If you take that plate, somebody has to stay and feed the furnace. I'll do it.",364.29,4.91,"0387568bc94799aa72248a9610245799864268643210137899beeeeeeddca9aa9747a99854acbbba98644599743886546aa99876458aa8410000000000002aefeda78a96542146410000"],
-"iri.all":["Six of us. Enough to keep the city warm. Who gets the hammer?",369.55,4.2,"037abdc946abee9aba8679aa85100000000029dddec96438b758bb625bca9aca78bcb88bccccddb87520000000000036bdc87aa87986cc879bbcedba841000"],
-"iri.debt":["You pulled the gate shut. I counted every floor on your way up.",374.1,4.21,"039dd921567dfd857b738cca736bdcbaba98634997410000000000025995568abba9bc852029dda657bdc87667adedba999aaaaaba879aa9999753101210000"],
-"iri.spring":["We made a new heart. Your bronze got there in time, didn't it?",378.66,4.19,"028ccccbbbbbb9bcddedddddeddc98779a988873148731000000000025acd9227deb99aa848ed86adddeedca7988a978abbaa8439c948a99cedba736751000"],
-"iri.dance":["Pell stopped the whole square at noon. We're teaching them the steps.",383.2,5.21,"15743221102ab6100234433100000147adedcbbaa964bec8202aeda75558ddbbccbaaa637cdcccccceeb46abbcddcba9877510000000000027ced869cd9549bcbbddccdca855bbaa9621699851000"],
-"iri.talk":["I can't give you those hours back either. We could start with this one.",388.76,4.54,"01698427abbcba72168a97789878aaacc75acbaaaaba538ba733569aa84589987532100000000000000000000037beeb447de7228cb98ceeb6ada35ccbca7bddcb9610000"],
-"kaia.sea":["You're standing on it. Watch your feet.",393.65,2.59,"015988a9987646bcdeffeddccb97555532154210000000368aca8bdeea753369a9a83256310000"],
-"kaia.knot":["My sister ties the last one. When she comes home.",396.59,3.43,"17ceeca9aacca97aed95677acccb9624acbbcba8787434666533541000000000000002aefdaaab9769cdc98569bcb8644541000"],
-"kaia.gift":["Take a strip. I can quiet your steps or let your hammer mend you.",400.37,5.11,"0279dd56ccbba879ba531011100000000000000015b9459dec88547cdcccb848cc98ab979ccba61148a98874100128bbcba99988763149bb989bca8879cdefffeddcddddddb888765544210000"],
-"kaia.boots":["Left foot first. Sera used to laugh at me for that.",405.83,3.71,"1589bdeda422323aec52113cfdcda778887565321000000001379aa867bdcccb99bb87758bb999aadec9425986787762147778aa98741000"],
-"kaia.iron":["Hold it steady. These knots slip if you pull too hard.",409.89,3.74,"00257cefdade84799974adb99854322211000000000028bbbbceedcca45aba9877acedb7215785468733448b9556689767777543322100000"],
-"kaia.three":["Three winds caught her voice. Raise every stone on each road.",413.98,5.28,"001345668bdeedba98ceeedddcb98996366779a96333698557987544346776420000000000000000158dffeecba7215bdb877addcabba967cdccbbaaa9769bba731588866764259a876665422100000"],
-"kaia.door":["Leave the door open. One more minute.",419.61,2.53,"01478bdda76bb799766554102333222100000000000013589bdefffeddcca976531210000000"],
-"kaia.found":["That's her. All three pieces. Give me the hammer. Please.",422.49,5.0,"00122333346aba649b87898777643100000111111111225becdd745adcb737799999865568975321000001222222116cebeffebdcaabccaaa88754320000000001445adca9878aa9620000"],
-"kaia.gone":["They're fading. The wind can take them, or we can keep them in the plate.",427.84,4.87,"000024655543227878a9aa98775421000000000000000015bb89cdeec568cda8558a73226bddee95100000000011235bdeedddcabb548dd96689326acccbb9422356641134210000000"],
-"kaia.laugh":["She told me to move my shoes. A whole sea between us. My shoes!",433.06,6.73,"0013443210015861000000000000025788997774489659abaabbbcba86345899767776678887655568752100000000000000027998765447999989abaaa9999899abb8599466558aa9988766788875100000000029effedddcbaeffffffecb977787520000"],
-"kaia.bound":["Sometimes I put my ear to the bronze. I hear her making tea.",440.14,4.17,"016befdb75adccc967ddb8579a888dedb6239aaa864885587216788755531128bb8410000000000000015aa8889cda89cedcca87867a969b88998631000000"],
-"kaia.gull":["A gull followed me all the way here. Whistled just like her.",444.66,4.21,"01341002acdedb9877866addb9aaaa89aba5226bbbaa879a88aa9878879aaa9886431000000000000000026abefeccb6128ba9ced958bb73788989974210000"],
-"kaia.last":["Give me your hand. This one's your knot.",449.22,2.6,"0026cc78dfedccb976677765445543100000000000029db9868abcdb88abbbba97763013310000"],
-"vey.tracks":["Step in them. The ice remembers the way back.",452.17,3.55,"0159b948a9856775322444310000000000000000000158dc66beeda9bcdb77cdddeeddcb99989ba7677468986579a98631001530000"],
-"vey.cup":["He hates cold tea. I make it anyway.",456.07,3.22,"0035667ceca9999abccb9537aa88999aa98646bb899999996432100000000000269bcdddca68dcdfffeca9aaa99841000"],
-"vey.brother":["Lucian took my brother from the tower. Help me light the lamps. Heart or hand?",459.64,5.56,"029deeda899adedb788883389aa62159aa7677533688886578899887777641000000000000027cee95aefeeedb724accca87542146654200000000000000248bca975113420000017a975569aa8643333221000"],
-"vey.heart":["Heart, then. Each echo will mend a little of it.",465.55,3.74,"0025789dfda97426511578888876410000000000002aeec76ab847bb63669bbba9869bbdeeedccddc9aaaa998666666776324542014410000"],
-"vey.wrist":["You'll hear your second strike before the first has faded.",469.64,3.55,"0258bceed97aeffecbcca866668bc836aa8777656777786331178531028ccbb98a73224bea766655668875215987643333213200000"],
-"vey.calves":["Three blue fins under the ice. Stay close. A frightened calf goes silent.",473.54,6.08,"001248acdeeefd527ceffec97546bdcbbaa9997349cddbb97ba658bba766899974100000000269a8acb748a89a9545789862000000000000000147765568bcb8479beea53788abba986444225887679999789aa9877653114420000"],
-"vey.two":["One tap for good night. Two, when he couldn't sleep.",479.97,4.57,"00259cca6434ab9987642102124665228766645665431000155200000000000000000000002acadffdb98741000000000002aefedcdc77a9bacda79bba9aba974113200000"],
-"vey.all":["The calves are safe. He can come home or teach the herd to fly without our lamps.",484.89,5.32,"0169638bcbbbba8678787787777887666543332000000000000014a967adc979ceffda9bdeeeddddb77988527989a768849db99beeb426853226bdcaaa9877878aa97677999877887542126777520000"],
-"vey.few":["He can stay and light the tower, or follow the lost ones north.",490.56,4.76,"0158999aa648bba976663139bceeefffdbabbccb512852799aaaaa99aaba620000000000001379cdca997643331139bcbdeb88cb9acb8777554589abb978bccba86433432100000"],
-"vey.tea":["He's home a single night and we're arguing over who lays the fire.",495.67,5.06,"014321111027895100123444453129ba97557cdddb88ab8655566adddddbbdddeddccddcb8778635539cddddc724adefec979a8766689759a758bbaaceca8742673211289778986443221000"],
-"vey.sky":["Two taps on the roof this morning. I didn't even have to get up.",501.08,3.91,"17ca879859cccb9759dd99abba98ab98877789cdd9689986577643222100000000000027a96acb9befec869dba976689779cb89bb8532014310000"],
-"vey.apple":["I've never seen an apple tree in flower. Does it always snow like this?",505.34,4.79,"01588656ceddca9758ca9998878cdc99bcddb88a96457768989a9998985446999988899962000000000000017ba9ada423aefffecdca989aa99aa9998988521269aa756877631000"],
-"corvin.line":["Back of the line. Even if you're only visiting.",510.48,3.25,"02237bcb846a989dedddddcbba988778975421000000001357aa9bdddb768deeedddddddc9779ba7665555533222210000"],
-"corvin.coin":["Put that away. It's the only way you'll get back.",514.08,3.25,"17987779dfedcb9559dedb97543210000000000000028ca578733aca898787668bba98887538a984128eedca6212431000"],
-"corvin.first":["A girl. The King struck every name from the rolls to keep his daughter here.",517.68,5.18,"17a9648deedb986444320000000000000000028b6259bddeeda97547cc84441015acc977acddddddca98888657aaccccaadeeba987777646633569a525aa97427deda76667654468986544310000"],
-"corvin.gift":["Turn the coin just before the blade lands. Shall I teach you mercy, or wrath?",523.21,6.28,"158bdeedeedb525779ccba99a98631479bdca8864327a9634aeedc8ab868abccba879bbbb986422336875200000000000000000147cdddccb7358aa7689abccdeeedb98778887776776310000000149cccba9889bdeedb988763110000000"],
-"corvin.kind":["A rare choice here. Don't waste it on the grateful.",529.84,3.51,"001469bbbdeeeec955bedccccbcdedc989aa998653100000000000000028cdc9427cddcdc78bbbccb999868bba7577778986420000"],
-"corvin.hard":["Best keep your thumb clear of the edge.",533.7,2.53,"02445bdcba975579ba55aeda864334beedb999865657ceddb96679abccba974479a976520000"],
-"corvin.letter":["Three scraps of a letter. You'll see them on the other side of the veil.",536.58,4.5,"001259bdedcaa997335cedb963689ab99cddedc97776664431000000000000000015beeb98889acda8aaaabcccdddddca9bba989cccbb9aa77ab878cdba876543210000"],
-"corvin.ask":["Has anyone thought to ask her?",541.43,1.98,"014789a9abdeeeeffdb73126aa85269972159bbaaaa96588bca964200000"],
-"corvin.own":["She's brought her own penny. Your fare would buy her father a seat.",543.76,4.41,"01368bb97213aedb8569cdeefedcb9425779a9864321000000000000000226bccb964336cedcbbaaaaadd954adddb879a84228cca9679aaba87766677631013310000"],
-"corvin.short":["One coin short. The King or the girl. I won't decide for you.",548.52,5.22,"00259ba986357779aa9779baaa8776666414753210000000000000000168427abcefeecb9864310168ab9bb768ddbaaab973100000000000000015acddeffea8accbbcdcba8767898788765420000"],
-"corvin.crown":["His crown fell in. Neither of them even looked round.",554.09,4.27,"001223237ba9997356667bdccdca9876668cddddccccba87677410000000000000000159bcddc9bddca988bdddeedbaadeeedeb53567bccbba987654444310000"],
-"corvin.hand":["He asked if I needed another pair of hands. I gave him an oar.",558.71,4.32,"002479acdddcbba42798547bba978999aa8899abbb8787359bcbaa9668a99aaa974236aa8410000000000000000000148a969deecbceefffd9accb999996410000"],
-"corvin.wait":["Someone stayed behind. There's always someone left on the bank.",563.38,4.12,"01479bccddeeefdbbddb9bccb738cddeeddedca97656653210000000000000000369bdeddddcbabbceeddbaaabbaaabdd9548aaa99855adca85214421000"],
-"corvin.sun":["I've forgotten what the sun feels like on the backs of my hands.",567.85,3.96,"002579ab96446ab747cddda9bdeddca314aba99999abcddb743359bdedb9999abcc9425bdddd953acba74799976aeedba9889aaa865433466531000"],
-"lucian.knock":["Two taps. You still expect him to answer.",572.16,3.43,"039866552299766545425677654200000000000000027decccdc68deeecb838ca78deb649cdc9a967acdec9569a866665321000"],
-"lucian.sister":["She asked me to sit with her. I was busy saving her.",575.94,4.15,"0148cdcddbbdfecbc948acddcbbbbccba95534677766776554210000000000000000000000159dedbccba637decbbbcbbbbbacddc97ab6655676543210000"],
-"lucian.bronze":["The last piece is here. If I take it out, I'll feel all of it.",580.44,5.41,"01489999aceffdbaa720017bcaaabaa9aaaa9abcdcbcccccca6310122222111111111147646ad9428abb779ccceffecb977884100000000148a975433345899a962000016decbccbba767a9611676310000"],
-"lucian.hand":["Please. Don't let go.",586.2,2.64,"158757dfeddc9879aa973100233233321000000000002adcaba6229cee9302accca9886433200000"],
-"lucian.self":["A thousand years. I've forgotten how.",589.19,3.63,"0025677778adeedcbbaa99658988789a9876547aa951001232222221110000000026adca768cb5aefeda79cccbabcccba974211000000"],
-"sera.berth":["Kaia, they gave us a cabin with two bunks. I've left you the high one.",593.17,4.63,"01579aaaaabbcca876420000129dc626cedb89ca99b724568abc99ddccdc41001776cfd9648cbbbba7347997410000000029dc87beeb5247debcc9889cccb87655443200000"],
-"sera.map":["I know the way, little sister. Keep the red scarf where I can see it.",598.15,4.34,"002249baabddbaaaaaa98ceedddccba889857986667987653698752000000000000168dc414bdbbdec659c947cdca865339cbaa942589889aa99976310002210000"],
-"sera.boat":["There are children on the rocks. Turn back for them. I'll wait.",602.84,3.79,"025bdccdb637abbdeebadeccdcbbcc9addcba634777520000000278bdefea65accb854459ca8ab9876310011212aeddcaacdccb83146410000"],
-"enna.pain":["I thought the worst part of dying would be the pain. It was the way Father kept telling me to wait.",606.98,5.81,"0026aca99bccca748cca69cdddefc638cdccbb85249ccbcddb889aa756aba768428a999cdcbba9854321000000000000000015bbaabdeb8bcaceeec9777bccb9cd847abb525bbaacdddcccccbaa84238aa9973116951000"],
-"enna.day":["The ferryman asked what I wanted for my birthday. I said I wanted to ride in his boat. He looked at Father before he answered.",613.14,7.69,"038a745beedcccddcdd959cccbb9972236acccca78abcbcb95348aabba538ba82017ba98765310000000000018deda888adeddb998acdbabccbbb9879977beeec99abaaba7229ccccb731000000000000000025bdbbdc626bc943459deeda59bba96687547ab9669bcbba987779998753210000"],
-"enna.coat":["My name is Enna. If you find this, please let me pay for my own crossing. The coin is in my coat.",621.18,6.63,"15adffedeffeeddddda6ac97412addcaaa8654210000000000029847ceb523aecb99aaaaa97776310000002348beeeeda76ab88ab83478996448aabba724acbaaa64458ba76677986664100000000029a5778bcbbcca889bbcba7356579963134200000"],
-"maren.list":["Then show me where to start.",628.16,1.76,"016bcbbbbccabdeddeeedcbbb966567788579aa99753134210000"],
-"maren.waited":["I’m still listening.",630.27,1.37,"0037755aeec8aaa98766889cdda558875322100000"],
-"maren.back":["How can I make it right?",631.99,1.79,"000135799bda66789deeedbbbb9446863589a99874214532100000"],
-"maren.count":["I’ll stay till you finish counting.",634.13,2.03,"0158989ceeb6aaaa9755ada8778887778668bdb68a9753269766532110000"],
-"maren.water":["I can take the other oar, if you like.",636.51,2.09,"03acb55bddbbdd9779ceeecacecabbbaa9996201479747abaa9a98532100000"],
-"maren.won":["We should try that again sometime.",638.95,2.02,"002579dfec935cdbcdda56acaa8449bdd967bdb9853389998765311110000"],
-"maren.yours":["It’s your turn. What do you want?",641.32,2.46,"013546bdcaaccb99b988875311110000000000000000259b74abaceeeeedcca52136631000"],
-"maren.teach":["Were you any good?",644.13,1.39,"1685239ddcddca9aaaaaa9bba868bcba9972000000"],
-"iri.good":["Terrible. Best minute of the day.",645.87,3.78,"025787765542113ac5100000000015ab9326ba45cec737cdc930002467766543321000029dcccdc96addbcdbab843ac67bcccccb9875310000"],
-"maren.shift":["You get the first dance. I mean it.",650.0,2.75,"0147adedb9bdb413a930029eedb864323698754211244320000000017bddddeeeddccb9620135410000"],
-"maren.refuse":["I can’t stay. I have to keep moving.",653.1,2.82,"00368538bcbaa86adcbbbbba876543200000000000000014beddefd97a95689a858deeca88aa974210000"],
-"maren.carry":["May I carry that for you?",656.27,1.65,"159ceeeec9886259bddddccaabb963347bcccbbcba84100000"],
-"maren.pace":["I can walk at your pace.",658.27,1.64,"038bca446cddeeeda56aa88abccb72369a8765456653100000"],
-"maren.helped":["I thought I was helping.",660.26,1.66,"0135789aa8889abbcccdcaa9bddbcddcdb429aaa9754421000"],
-"nessa.sit":["Just for a bit. Then I’ll show you how to steer.",662.27,2.94,"027a98abc96678997467887631266322100000000000017ceeeedbeeccdddcccbb98aabca6898765543210000"],
-"nessa.no":["He said that too.",665.56,1.74,"00234567bcccddcabdb66beedc5128dda8bdeeedbaab842100000"]
-};
-
-;
+const spokenLines=window.TollDialogue;
 const voiceNames={maren:'Maren',father:'Father',nessa:'Nessa',iri:'Iri',kaia:'Kaia',vey:'Vey',corvin:'Corvin',oren:'Oren',elin:'Elin',nera:'Nera',lucian:'Lucian',sera:'Sera',enna:'Enna'};
 function recollect(s,id,key,note,change=0,choice=0){
+ s.storyEdition=13;
  if(!voiceNames[id]||id==='maren'||id==='sera'||id==='enna')return;
  if(!s.bonds||typeof s.bonds!=='object'||Array.isArray(s.bonds))s.bonds={};
  let old=s.bonds[id],b=old&&typeof old==='object'?old:{};
@@ -34248,16 +34851,16 @@ function spokenScene(id,key,title,lines,note,extra={}){
 }
 function arrivalScene(s,k){
  const doors={
-  intro:['father','The crooked nail','maren.bent father.nail maren.straight father.why','He kept the first nail I ever made. He said a bent one holds the door better.'],
+  intro:['father','A memory   /   The crooked nail','maren.bent father.nail maren.straight father.why','Father set my crooked nail aside. He said a bent nail bites.'],
   crossing:['nessa','A voice in the reeds','nessa.reeds','A girl warned me that the reeds borrow the voices of people we miss.'],
   descent:['iri','A break in the shift','maren.clock iri.time','She has been listening for the third bell for three hundred years.'],
   horizon:['kaia','The waterline','','A pilot talked me out onto what used to be a sea.'],
   floe:['vey','The way back','','She knew the ice would remember my footsteps.'],
   pall:['corvin','A single fare','corvin.coin','He wouldn’t take my coin. I might need it for the way home.'],
-  zenith:['lucian','At the threshold','maren.apart','He knows the knock. How long has he been listening?'],
-  father:['father','One from you','father.twice maren.answer maren.still','I remembered our knock. Two taps meant I was home. One meant he was listening.'],
+  zenith:['lucian','At the threshold','maren.apart','He asked how near the clapper came. He knows the distance to a hair.'],
+  father:['father','A memory   /   The answering stroke','father.twice maren.answer maren.still','Two taps told him I was home. His single stroke told me I was heard.'],
   morning:['father','The east gate','','I found my crooked nail in the east gate. Third plank up.'],
-  breath:['father','A little flat','father.breath maren.flat father.stay','He heard me all that time. I wish I could remember everything I said.']
+  breath:['father','Thy hammer rings flat','father.breath maren.flat father.stay','His first words were about my hammer. All that time, he could hear me.']
  };
  if(!Object.hasOwn(doors,k))return null;
  const [id,title,lines,note]=doors[k];
@@ -34284,7 +34887,7 @@ function offerScene(s,choice){
  }
  case 'A seventh pair of hands':
  case 'The price of daylight':return savedKin(s)===6?
-   meet('iri','iri.all','maren.iri','maren.regent','I gave her the hammer. The whole shift saw her ring it.','We rang the bell with the Regent. For once he asked to sit down.',[2,1],'shift'):
+   meet('iri','iri.all','maren.iri','maren.regent','I put the hammer in her hand. The whole shift saw her ring it.','We rang the bell with the Regent. For once he asked to sit down.',[2,1],'shift'):
    meet('iri','iri.offer','maren.lever','maren.lift','I left the plate to keep the furnaces alive. She held my hand all the way to the lift.','I took the plate and left her alone below. I can still see her through the gate.',[2,-3],'shift');
  case 'One last crossing':return sunRecords(s)===3?
    meet('kaia','kaia.found','maren.call','maren.listen','I let her answer her sister. Two quick taps and a long one.','Sera had the last word. I’d never heard Kaia laugh like that.',[2,2],'wind'):
@@ -34296,7 +34899,7 @@ function offerScene(s,choice){
  case 'One fare short':return boneLetters(s)===3?
    meet('corvin','maren.girl corvin.own','maren.both','maren.alone','I spent my fare on her father. She showed him where to sit.','Enna paid her own fare. The King stayed to take an oar.',[2,2],'coin'):
    meet('corvin','corvin.short','maren.young','maren.king','The little girl went first. Corvin waited until the King could stand alone.','I stayed on the bank with Enna. The King crossed alone.',[1,-1],'coin');
- case 'The last prisoner':return meet('lucian','lucian.bronze','maren.help lucian.hand maren.now','maren.release lucian.self maren.now','His hand was shaking. I held on until he was ready.','He took the last shard out himself. I stayed and counted his breaths.',[2,1],'seventh');
+ case 'The seventh plate':return meet('lucian','lucian.bronze','maren.help lucian.hand maren.now','maren.release lucian.self maren.now','His hand shook as we drew the plate free. I held fast.','He drew the plate himself. I stayed beside him as he faced the toll.',[2,1],'seventh');
  }
 }
 function voiceVisit(s,id){
@@ -34305,11 +34908,11 @@ function voiceVisit(s,id){
  if(known&&id!=='nessa'&&id!=='iri')return scene('In the square',({kaia:'maren.carry kaia.last',vey:'vey.two maren.waited',corvin:'corvin.sun maren.pace'})[id],b.last);
  if(id==='nessa'){
   const saved=wakeCount(s)===6||s.mist?.ending===1;
-  if(saved)return scene('A seat up front',known?'maren.room nessa.pass':'maren.home nessa.ticket maren.room nessa.pass','Nessa has a job punching tickets. There’s a place next to her for me.',{delta:1});
+  if(saved)return scene('A seat up front',known?'maren.room nessa.pass':'maren.home nessa.ticket maren.room nessa.pass','Nessa marks the fares from her bench in the bow. She kept a place beside her for me.',{delta:1});
   const broke=s.mist?.oath===1;
   if(b?.moments?.sit)return scene('An oar between us',b.trust<0?'maren.back nessa.stay':'maren.water nessa.sit',b.last);
   return spokenScene(id,'sit','An empty boat',broke?'nessa.broke maren.sorry nessa.stay':'nessa.row maren.water nessa.stay','',{
-    options:['Sit with her','Tell her you have to go'],answers:[['maren.waited','nessa.sit'],['maren.refuse','nessa.no']],shifts:[2,-1],
+    options:['Stay by her side','Take thy leave'],answers:[['maren.waited','nessa.sit'],['maren.refuse','nessa.no']],shifts:[2,-1],
     notes:['I sat beside her without trying to explain. She offered to teach me to steer.','I left her at the water. It sounded too much like her father’s last goodbye.']
   })
  }
@@ -34318,7 +34921,7 @@ function voiceVisit(s,id){
   if(b?.moments?.dance)return scene('An hour of our own',b.choice===1?'iri.dance maren.won':left?'iri.debt maren.sorry':'maren.minute iri.secret maren.teach iri.good',b.last);
   const begin=left?'iri.debt maren.back iri.talk':savedKin(s)===6?(b?.moments?.listen?'maren.what iri.dance':'maren.minute iri.secret maren.teach iri.good'):'iri.spring maren.home';
   return spokenScene(id,'dance','An hour of our own',begin,'',{
-   options:['Stay for a dance','Say you have to go'],answers:[begin.endsWith('iri.dance')?['maren.shift']:['maren.shift','iri.dance'],['maren.refuse']],shifts:[left?3:1,-2],
+   options:['Stay for a dance','Take thy leave'],answers:[begin.endsWith('iri.dance')?['maren.shift']:['maren.shift','iri.dance'],['maren.refuse']],shifts:[left?3:1,-2],
    notes:['I finally gave Iri an hour of my own. We danced in the square.','She asked for an hour. I told her I had to go.']
   })
  }
@@ -34346,12 +34949,12 @@ function visitScene(s,title,subject){
  case 'Nessa at the tree':{
   const vow=s.mist.oath===1;
   if(said('nessa'))return chat('nessa','guide','maren.list nessa.six','Six blue lights can bring a second boat to the crossing.');
-  return invite('nessa','maren.wait '+(vow?'nessa.promise':'nessa.look'),'Stay and listen','Get back to the river',(vow?'maren.oar ':'maren.list ')+'nessa.six','maren.refuse nessa.no','We traced the six lights in the mud together.','I was in a hurry. So was the last person who left her on this bank.')
+  return invite('nessa','maren.wait '+(vow?'nessa.promise':'nessa.look'),'Stay and listen','Return to the river',(vow?'maren.oar ':'maren.list ')+'nessa.six','maren.refuse nessa.no','We traced the six lights in the mud together.','I was in a hurry. So was the last person who left her on this bank.')
  }
  case 'Iri, coppersmith':
   if(s.i===35)return after('iri','maren.yours iri.open','She asked me to leave the doors open when the bell rings.');
   if(said('iri'))return chat('iri','guide','maren.list iri.six','The six workers can take the strain together.');
-  return invite('iri','maren.minute iri.secret','Ask her about the dance','Ask about the other workers','maren.teach iri.good','maren.list iri.six','She was a terrible dancer. She misses it every day.','She was telling me about a dance. I steered her back to the work.');
+  return invite('iri','maren.minute iri.secret','Ask of the dance','Ask of the other workers','maren.teach iri.good','maren.list iri.six','She stepped on every one of Pell’s toes. She misses that minute.','She was telling me about a dance. I asked about the workers instead.');
  case 'Kaia, last pilot':
   if(s.i===47)return after('kaia','kaia.door maren.waited','I held the Wind Door open a little longer.');
   if(said('kaia'))return chat('kaia','guide','maren.wind kaia.three','There’s a piece of Sera’s voice on each road.');
@@ -34359,11 +34962,11 @@ function visitScene(s,title,subject){
  case 'Vey, the keeper':
   if(s.i===59)return after('vey','vey.two maren.waited','Two taps when he was awake. It’s almost the same as ours.');
   if(said('vey'))return chat('vey','guide','maren.lost vey.calves','We went over the three roads where the calves hide.');
-  return invite('vey','maren.lost vey.calves','Hear more about her brother','Leave for the ice','maren.another vey.two','maren.refuse','She taught me to recognise her brother’s knock.','I went out onto the ice before she could talk about him.');
+  return invite('vey','maren.lost vey.calves','Ask of her brother','Leave for the ice','maren.another vey.two','maren.refuse','She taught me to recognise her brother’s knock.','I went out onto the ice before she could talk about him.');
  case 'Corvin, ferryman':
   if(s.i===71)return after('corvin','maren.girl corvin.ask','For once he asked what the girl wanted.');
   if(said('corvin'))return chat('corvin','guide','maren.list corvin.letter','There are three fragments beyond the veil.');
-  return invite('corvin','corvin.letter','Ask about the girl','Leave for the crossing','maren.girl corvin.ask','maren.refuse','We agreed the child ought to have a say.','I left before I could ask what Enna wanted.');
+  return invite('corvin','corvin.letter','Ask of the girl','Leave for the crossing','maren.girl corvin.ask','maren.refuse','We agreed the child ought to have a say.','I left before I could ask what Enna wanted.');
  case 'The spare berth':case 'A torn map':case 'The other boat':return chat('sera','glass',({38:'sera.berth',40:'sera.map',42:'sera.boat'})[s.i]||'sera.boat','',{intro:true});
  case 'A letter from the princess':return chat('enna','letter',({62:'enna.pain',64:'enna.day',66:'enna.coat'})[s.i]||'enna.coat','',{intro:true});
  }
@@ -34383,28 +34986,26 @@ function visitScene(s,title,subject){
 }
 
 function decisionText(scene,s){
- const t=scene.title;
- switch(t){
- case 'Bread before sunrise':return 'Oren has one sack left. The square needs bread now. The infirmary needs flour by morning.';
- case 'The song at the gate':return 'Elin could call the missing home from the square, or stay out here with the last few walkers.';
- case 'Nessa’s offering':return 'Nessa holds out her father’s things. Taking the wick means promising to find him. Take the oil and tell her you can only promise to look.';
- case 'A minute of her own':return 'Iri can tune the hour brake once. Do you need another second to get clear, or a chance to heal?';
- case 'The pilot’s gift':return 'Kaia waits with a strip of her sister’s scarf. Where should she tie it?';
- case 'The keeper’s offer':return 'Vey cuts a length of copper. Around your heart it heals you when you call an echo. Around your hand it brings the second strike sooner.';
- case 'The ferryman’s wage':return 'A crossing at the last instant can mend a wound or turn an enemy’s blow against them. Corvin will teach you one technique.';
- case 'Six hands on the oars':return 'The six you rescued brought a second boat. Everyone gets home. Who should land first?';
- case 'One crossing left':return (s.mist.oath===1?'You promised Nessa you would find him. ':'')+'One light remains. Tovin stands on one bank. His thirty-one passengers wait on the other.';
- case 'A seventh pair of hands':return 'All six workers have joined their gears. They can keep the city warm in shifts. Who rings the bell?';
- case 'The price of daylight':return 'The homes above need heat. Leave the plate to power the furnaces, or take it with you and leave Iri at the lever.';
- case 'One last crossing':return sunRecords(s)===3?'You found all three pieces of Sera’s voice. There’s time for one last message between the sisters.':'The voices are fading. You can send them out on the wind or keep them in the plate until you find another way.';
- case 'The last keeper':return iceYoung(s)===3?'All three calves are safe. Edrin can go home, or teach the herd a route that needs no lamps.':'Edrin can stay at the tower with Vey or follow the missing calves into the long night.';
- case 'One fare short':return boneLetters(s)===3?'Enna has paid her own way. Spend your fare on her father, or let her go alone while he stays to help Corvin.':'You have one fare left. The little girl is holding on to the edge of the King’s sleeve.';
- case 'The last prisoner':return 'The last shard has kept his heart still for a thousand years. Lucian reaches for it. His hand shakes.';
+ switch(scene.title){
+ case 'Bread before sunrise':return 'One sack of barley. Bread for the square ere sunset, or flour for the infirmary by dawn?';
+ case 'The song at the gate':return 'If Elin sings in the square, the lost may hear her. If she stays by the gate, the weary shall have light.';
+ case 'Nessa’s offering':return 'For the wick I must swear to bring her father home. For the oil I need only swear to seek him.';
+ case 'A minute of her own':return 'Iri may set the brake but once. Shall it give me time to flee, or ease my wounds?';
+ case 'The pilot’s gift':return 'Kaia unwinds a strip of her sister’s scarf. Shall I bid her bind it to my boots or to my hammer?';
+ case 'The keeper’s offer':return 'Bound about my heart, the copper heals me with each echo. About my wrist, it hastens the second blow.';
+ case 'The ferryman’s wage':return 'Turn the coin ere the blade falls. Corvin can teach me to mend a wound or to turn a blow upon its master.';
+ case 'Six hands on the oars':return 'The six I led home have brought a second boat. All shall cross. Who comes ashore first?';
+ case 'One crossing left':return (s.mist.oath===1?'I gave Nessa my word. ':'')+'One light remains. Tovin waits upon this bank. His thirty-one passengers stand upon the other.';
+ case 'A seventh pair of hands':return 'Six hands at the wheel, and all the hearths shall burn. Who shall ring the third bell?';
+ case 'The price of daylight':return 'If I leave the plate, the fires shall burn and all may go free. If I take it, Iri must tend the furnace alone.';
+ case 'One last crossing':return sunRecords(s)===3?'All three winds have borne Sera’s voice to us. One word more may pass between the sisters.':'Their voices fade. Shall I give them to the wind, or keep them in the bronze till I find another way?';
+ case 'The last keeper':return iceYoung(s)===3?'The calves are safe. Edrin may go home, or teach the herd to find its way without the lamps.':'Shall Edrin stay with Vey at the tower, or seek the lost calves in the long night?';
+ case 'One fare short':return boneLetters(s)===3?'Enna hath paid her own fare. Mine would buy her father a seat. Else he shall stay to help Corvin.':'One coin remains in my palm. The little girl holds fast to the King’s sleeve.';
+ case 'The seventh plate':return 'The seventh plate lies against his heart. When the Bell is whole, it shall toll for Lucian. His hand trembles.';
  default:return scene.decision.body
  }
 }
 
-;
 const Dialogue=(()=>{
  let scene=null,ac=null,bank=null,pending=null,src=null,gain=null,failed=false;
  const level=()=>settings.volume*(settings.voice??1);
@@ -34489,7 +35090,8 @@ const Dialogue=(()=>{
   const [, ,len,env]=d.cue,t=d.lineTime*30,i=floor(t);
   const a=parseInt(env[i]||'0',16),b=parseInt(env[i+1]||'0',16);
   d.mouth=(a+(b-a)*(t-i))/15;
-  if(d.lineTime>=len+.21)next()
+  const reading=settings.cc||!src?min(6.5,max(1.62,d.cue[0].length/18.5)):0;
+  if(d.lineTime>=max(len+.26,reading))next()
  }
  function pause(yes){
   let d=scene;if(!d||d.hold===yes)return;
@@ -34562,7 +35164,7 @@ let hiddenHUD=false,portraitView=null;
 let mouse={x:-10,y:-10},buttons=[],mode='title',G=null,renderer=null,artwork={},age=0,pausedAt=0,previous=0;
 let settings={ultra:true,assist:false,voice:1,cc:true,music:.80,volume:.76,shake:true,low:false,look:1,contrast:false},localOK=true;
 let currentChoice=null,saved=null,currentPuzzle=null,book=[],index=0,panel='',origin='play',reel=null,silent=false,loading=false,report='',needGesture=false,drag=null,loaded=false,tip='',lastAuto=0,wasLive=false;
-const runtimeLabels={intro:'The day the Bell went silent',forge:'The clapper’s core',father:'A face in the ash',reclaim:'The empty hand',breath:'The first breath'};
+const runtimeLabels={intro:'The name upon the Bell',forge:'One drop of rain',father:'A face in the ash',reclaim:'The empty hand',breath:'The first breath'};
 const keyPages=[
  ['Movement','W A S D   or   ↑ ↓','Walk and strafe. Use ← → to turn.'],
  ['Camera','Drag or arrows','Drag the view. Scroll for distance. Z faces forward.'],
@@ -34647,10 +35249,10 @@ async function loadTrailer(parts,session){
   }));
   if(trailerRequest!==controller||reel!==session)return;
   const clip=new Blob(blocks,{type:'video/mp4'});
-  if(clip.size!==27438890)throw Error('Incomplete trailer');
+  if(clip.size!==37146017)throw Error('Incomplete trailer');
   movieUrl=URL.createObjectURL(clip);
   trailerRequest=null;
-  V.onended=finishFilm;V.onerror=()=>{if(reel===session)needGesture=true};
+  V.onended=()=>finishFilm(true);V.onerror=()=>{if(reel===session)needGesture=true};
   V.src=movieUrl;playAgain()
  }catch(err){
   if(trailerRequest!==controller||reel!==session)return;
@@ -34687,7 +35289,7 @@ function finishFilm(natural=false){
  if(back)return;
  if(k==='zenith')G.tell('The Stair of Morning','WASD   Walk     ·     Drag to turn     ·     E   Take the golden feather',5);
  if(k==='pinion')G.tell('The Furnace Sea','L   Take off. Bank with A or D and use F to slow time.',4.6);
- if(k==='trial')G.tell('Every breath you stole','L   Return his blades when the bar enters gold. Q locks on.',5);
+ if(k==='trial')G.tell('The Thirteenth Hour','L   Return his blades when the bar enters gold. Q locks on.',5);
  if(k==='toll')G.tell('The first morning',G.frame().s.mist?'Visit your friends before you go to Father.    V   Reveal':'There is someone in the square.',5);
  if(k==='pall')G.tell('A coin for the mouth','Walk with WASD. Drag to look. Press E at the coin.',5);
  if(k==='ferryman')G.tell('What the girl left behind','Look for her letters in Spirit on each of the three roads.   M   Map',6);
@@ -34777,7 +35379,7 @@ function runData(s){
  const block=(a,b)=>round(seconds.slice(a,b+1).reduce((n,v)=>n+v,0));
  const hubReturn=Math.min(seconds[1],Number(s.returnSeconds)||0);
  const blocks=[round(seconds[0]+seconds[1]-hubReturn),block(2,5),block(6,9),block(10,12),round(seconds[13]+hubReturn)];
- return {chapter:'Daven',version:'0.3',completed:!!s.won,firstWard:s.firstWard||null,seconds:round(s.time),
+ return {chapter:'Daven',version:'0.3',storyEdition:'The Thirteenth Hour',completed:!!s.won,firstWard:s.firstWard||null,seconds:round(s.time),
   timing:'Simulation time including puzzles, retries and idle play. Films, reading and menus are excluded. Older checkpoints can lack section and defeat details.',
   sections:['Forge and square','Mill ward','Bell ward','Ascent','Cantor and return'].map((name,i)=>({name,seconds:blocks[i]})),
   districts:names.slice(0,14).map((name,i)=>({name,seconds:round(seconds[i]),defeats:s.falls?.[i]||0})),
@@ -34817,11 +35419,11 @@ function pauseScreen(){
  for(let j=0;j<a.length;j++){
   let [s,n]=a[j];makeButton(75+j%2*245,243+floor(j/2)*75,231,58,s,()=>setMode(n),j===0?'primary':'normal')
  }
- if(s.davenStudy)makeButton(75,480,231,50,s.zenStudy?'The last hour':s.boneStudy?'Book of names':s.iceStudy?'Whale paths':s.windStudy?'Wind roads':s.shiftStudy?'Night shift':s.riverStudy?'River memories':'Return to Daven',s.zenStudy?()=>zenStudy():s.boneStudy?()=>boneStudy():s.iceStudy?()=>iceStudy():s.windStudy?()=>windStudy():s.shiftStudy?()=>shiftStudy():s.riverStudy?()=>riverStudy():showStudy);
+ if(s.davenStudy)makeButton(75,480,231,50,s.zenStudy?'The thirteenth hour':s.boneStudy?'Book of names':s.iceStudy?'Whale paths':s.windStudy?'Wind roads':s.shiftStudy?'Night shift':s.riverStudy?'River memories':'Return to Daven',s.zenStudy?()=>zenStudy():s.boneStudy?()=>boneStudy():s.iceStudy?()=>iceStudy():s.windStudy?()=>windStudy():s.shiftStudy?()=>shiftStudy():s.riverStudy?()=>riverStudy():showStudy);
  else makeButton(75,480,231,50,'Export checkpoint',downloadSave);
  makeButton(320,480,231,50,'Return to title',()=>{G.check();G=null;setMode('title');Sound.hush(true)});
  if(s.zenStudy||s.boneStudy||s.riverStudy||s.shiftStudy||s.windStudy||s.iceStudy){
-  cap(s.zenStudy?'Chapter VII    /    The last hour':s.boneStudy?'Chapter VI    /    Book of names':s.iceStudy?'Chapter V    /    Whale paths':s.windStudy?'Chapter IV    /    Wind roads':s.shiftStudy?'Chapter III    /    Night shift':'Chapter II    /    River memories',76,570,13,amber);
+  cap(s.zenStudy?'Chapter VII    /    The thirteenth hour':s.boneStudy?'Chapter VI    /    Book of names':s.iceStudy?'Chapter V    /    Whale paths':s.windStudy?'Chapter IV    /    Wind roads':s.shiftStudy?'Chapter III    /    Night shift':'Chapter II    /    River memories',76,570,13,amber);
   lines('T returns to the scene list. This visit ends when you leave. Choose Play the realm to use a separate replay checkpoint.',77,606,505,17,24,fog)
  }else if(s.davenStudy){
   cap('Chapter I     /     A possible future',76,570,13,amber);
@@ -34866,8 +35468,8 @@ function pauseScreen(){
   return
  }
  C.drawImage(artwork.forge,620,236,578,241);
- txt('The Warden’s promise',630,530,27);makeButton(950,508,239,43,'Run report',()=>openScreen('run'),'tiny');
- lines('“No one will ever suffer again.” Lucian stilled the world. The clapper’s core kept one forge alive. Use it to return the first stolen breath.',630,576,545,20,30,fog)
+ txt('The Warden’s name',630,530,27);makeButton(950,508,239,43,'Run report',()=>openScreen('run'),'tiny');
+ lines('The Bell bore Lucian’s name. He broke it before it could toll. A living shard stirs in the forge. Use its pulse to wake Father.',630,576,545,20,30,fog)
 }
 function options(){
  heading('Options','Sight & sound');
@@ -35040,7 +35642,18 @@ function movieFrame(){
  makeButton(1091,650,152,39,'Space   Skip',finishFilm,'tiny');
  makeButton(40,650,123,39,settings.cc?'C   CC on':'C   CC off',()=>{settings.cc=!settings.cc;preferences()},'tiny');
  let q=(FILM_CC[reel.k]||[]).find(([a,b])=>V.currentTime>=a&&V.currentTime<b);
- if(q&&(settings.cc||!settings.volume)){C.font='24px Georgia, serif';let w=min(890,C.measureText(q[2]).width+35);rect(640-w/2,625,w,42,'#03060cda');txt(q[2],640,646,24,'#fff2d9','center','Georgia, serif',860)}
+ if(q&&(settings.cc||!settings.volume)){
+  C.font='24px Georgia, serif';
+  const rows=[];let row='';
+  for(let token of q[2].split(/\s+/)){
+   if(row&&C.measureText(row+' '+token).width>839){rows.push(row);row=''}
+   row+=(row?' ':'')+token
+  }
+  rows.push(row);
+  let w=Math.min(880,Math.max(...rows.map(x=>C.measureText(x).width))+36),y=641-31*(rows.length-1);
+  rect(640-w/2,y-21,w,42+31*(rows.length-1),'#03060ce6');
+  rows.forEach((r,i)=>txt(r,640,y+i*31,24,'#fff2d9','center','Georgia, serif',848))
+ }
 }
 function retry(){origin='play';G.retry();setMode('play')}
 function key(code,down=true,repeat=false){
@@ -35325,7 +35938,9 @@ async function boot(){
   const polar=['#first-footprint','#lantern-sound','#hanging-bells','#forest-of-antlers','#glasshouse','#whale-road','#breaking-sea','#white-furnace'].indexOf(location.hash);
   const ash=['#the-pall','#corvin','#weeping-orchard','#orrery-of-skulls','#river-of-mercury','#widows-stair','#godless-bell','#procession-of-ash','#seat-of-bone'].indexOf(location.hash);
   const zen=['#stair-of-morning','#garden-of-rain','#furnace-sea','#star-archive','#vault-of-the-seventh','#throne-of-glass','#last-silence','#vesper-belfry','#morning-in-daven'].indexOf(location.hash);
-  if(location.hash==='#zenith'||location.hash==='#zenith-foundry')Campaign.crossingMap(6);
+  if(location.hash==='#duel')film('trial','title');
+  else if(location.hash==='#trailer')film('trailer','title');
+  else if(location.hash==='#zenith'||location.hash==='#zenith-foundry')Campaign.crossingMap(6);
   else if(zen>=0)zenStudy(zen);
   else if(location.hash==='#ossuary'||location.hash==='#ossuary-plain')Campaign.crossingMap(5);
   else if(ash>=0)boneStudy(ash);
